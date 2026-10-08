@@ -798,19 +798,39 @@
     .gt-wx.is-expanded .gt-wx-sleeves:not(.has-mtg) .gt-wx-sleeve--mtg {
         display: none;
     }
+    /* Secondary sleeves: lift off the hero with border + shadow. */
+    .gt-wx .gt-wx-sleeve--details,
+    .gt-wx .gt-wx-sleeve--mtg {
+        background: #fff;
+        border: 1px solid rgba(31, 42, 54, 0.12);
+        box-shadow:
+            0 4px 14px rgba(15, 23, 42, 0.12),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
     .gt-wx .gt-wx-sleeve--details {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 10px;
         align-items: stretch;
         justify-content: flex-start;
+    }
+    /* Quick stats + place sit as one unit; forecast is the detail callout below. */
+    .gt-wx .gt-wx-quick {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        align-items: stretch;
+        min-width: 0;
     }
     .gt-wx .gt-wx-stats {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 0;
         margin: 0;
-        padding: 0;
+        padding: 8px 4px;
+        border-radius: 8px;
+        background: #faf7f1;
+        border: 1px solid rgba(180, 140, 80, 0.14);
         position: relative;
         z-index: 1;
     }
@@ -866,6 +886,7 @@
         line-height: 1.2;
         position: relative;
         z-index: 1;
+        padding: 0 2px;
     }
     .gt-wx .gt-wx-loc-ico {
         display: inline-flex;
@@ -877,20 +898,24 @@
     .gt-wx .gt-wx-loc-ico svg { width: 100%; height: 100%; display: block; }
     .gt-wx .gt-wx-detail {
         margin: 0;
-        padding: 7px 8px;
+        padding: 8px 10px 8px 12px;
         border-radius: 8px;
-        border: 1px solid rgba(31, 42, 54, 0.1);
-        background: rgba(15, 23, 42, 0.05);
-        font-size: 11px;
-        font-weight: 600;
-        line-height: 1.4;
-        color: #3b4450;
-        text-align: center;
+        border: 1px solid rgba(31, 42, 54, 0.08);
+        border-left: 3px solid rgba(196, 120, 40, 0.55);
+        background: #eef1f5;
+        font-size: 10.5px;
+        font-weight: 500;
+        line-height: 1.45;
+        color: #5a6572;
+        text-align: left;
         position: relative;
         z-index: 1;
         box-sizing: border-box;
         overflow-wrap: anywhere;
         word-break: break-word;
+    }
+    .gt-wx.is-cool .gt-wx-detail {
+        border-left-color: rgba(60, 110, 180, 0.55);
     }
     .gt-wx .gt-wx-sleeve--mtg {
         display: flex;
@@ -904,10 +929,9 @@
         flex-direction: column;
         align-items: flex-start;
         justify-content: center;
-        flex-wrap: wrap;
-        gap: 6px;
+        gap: 8px;
         margin: 0;
-        padding: 0;
+        padding: 2px 0;
         font-size: 11px;
         font-weight: 600;
         line-height: 1.35;
@@ -917,6 +941,7 @@
         box-sizing: border-box;
         overflow-wrap: anywhere;
         width: 100%;
+        flex: 1 1 auto;
     }
     .gt-wx .gt-mtg b { font-weight: 800; color: #1a2330; }
     .gt-wx .gt-mtg-tag {
@@ -937,21 +962,53 @@
     @media (prefers-reduced-motion: reduce) {
         .gt-wx .gt-mtg.is-live .gt-mtg-tag::before { animation: none; }
     }
+    .gt-wx .gt-mtg-date {
+        display: block;
+        width: 100%;
+        font-size: 10px;
+        font-weight: 600;
+        color: #8a97a5;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+    }
     .gt-wx .gt-mtg-line {
         display: block;
         width: 100%;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #3b4450;
         overflow-wrap: anywhere;
         word-break: break-word;
     }
+    .gt-wx .gt-mtg-line .gt-mtg-team { font-weight: 800; color: #1a2330; }
+    .gt-wx .gt-mtg-line .gt-mtg-sc { font-weight: 800; color: #1a2330; font-variant-numeric: tabular-nums; }
     .gt-wx .gt-mtg-chips {
         display: flex;
         flex-wrap: wrap;
-        gap: 4px;
-        align-items: center;
+        gap: 8px;
+        align-items: flex-end;
+        width: 100%;
+        margin-top: 2px;
+    }
+    .gt-wx .gt-mtg-chip-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        min-width: 0;
+    }
+    .gt-wx .gt-mtg-chip-lbl {
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #8a97a5;
+        line-height: 1;
     }
     .gt-wx .gt-mtg-chip {
-        font-size: 9px; font-weight: 800; border-radius: 4px; padding: 2px 6px;
-        flex: 0 0 auto; min-height: 20px; display: inline-flex; align-items: center;
+        font-size: 9px; font-weight: 800; border-radius: 4px; padding: 3px 7px;
+        flex: 0 0 auto; min-height: 22px; display: inline-flex; align-items: center;
     }
     .gt-wx .gt-mtg-chip.w, .gt-wx .gt-mtg-chip.cov, .gt-wx .gt-mtg-chip.ov {
         background: #e6eef7; color: #1e4e8c;
@@ -1860,19 +1917,21 @@ function gtWeatherHtml(d, name) {
             '</div>' +
             '<div class="gt-wx-sleeves">' +
                 '<div class="gt-wx-sleeve gt-wx-sleeve--details">' +
-                    '<div class="gt-wx-stats">' +
-                        '<div class="gt-wx-stat">' +
-                            '<span class="gt-wx-stat-val">' + gtEsc(rainVal) + '</span>' +
-                            '<span class="gt-wx-stat-lbl">' + gtWxIco('rain') + 'Rain</span>' +
+                    '<div class="gt-wx-quick">' +
+                        '<div class="gt-wx-stats">' +
+                            '<div class="gt-wx-stat">' +
+                                '<span class="gt-wx-stat-val">' + gtEsc(rainVal) + '</span>' +
+                                '<span class="gt-wx-stat-lbl">' + gtWxIco('rain') + 'Rain</span>' +
+                            '</div>' +
+                            '<div class="gt-wx-stat">' +
+                                '<span class="gt-wx-stat-val">' + gtEsc(windVal) + '</span>' +
+                                '<span class="gt-wx-stat-lbl">' + gtWxIco('wind') + 'Wind</span>' +
+                            '</div>' +
                         '</div>' +
-                        '<div class="gt-wx-stat">' +
-                            '<span class="gt-wx-stat-val">' + gtEsc(windVal) + '</span>' +
-                            '<span class="gt-wx-stat-lbl">' + gtWxIco('wind') + 'Wind</span>' +
-                        '</div>' +
+                        (place
+                            ? '<div class="gt-wx-loc">' + gtWxIco('pin') + gtEsc(place) + '</div>'
+                            : '') +
                     '</div>' +
-                    (place
-                        ? '<div class="gt-wx-loc">' + gtWxIco('pin') + gtEsc(place) + '</div>'
-                        : '') +
                     (showDetail ? '<p class="gt-wx-detail">' + gtEsc(detailF) + '</p>' : '') +
                 '</div>' +
                 '<div class="gt-wx-sleeve gt-wx-sleeve--mtg" data-gt-wx-mtg-slot></div>' +
@@ -2009,26 +2068,57 @@ function gtWeatherHtml(d, name) {
                         @if($mtg['live'])
                             <div class="gt-mtg is-live">
                                 <span class="gt-mtg-tag">Live</span>
-                                <span class="gt-mtg-line">{{ $teamDisplayName }} <b>{{ $mtg['live']['team'] }}</b>,
-                                      {{ $mtg['foe'] }} <b>{{ $mtg['live']['foe'] }}</b></span>
+                                <span class="gt-mtg-line">
+                                    <span class="gt-mtg-team">{{ $teamDisplayName }}</span>
+                                    <span class="gt-mtg-sc">{{ $mtg['live']['team'] }}</span>,
+                                    <span class="gt-mtg-team">{{ $mtg['foe'] }}</span>
+                                    <span class="gt-mtg-sc">{{ $mtg['live']['foe'] }}</span>
+                                </span>
                                 <div class="gt-mtg-chips">
-                                    <span class="gt-mtg-chip w">{{ $mtg['live']['period'] }}</span>
+                                    <div class="gt-mtg-chip-wrap">
+                                        <span class="gt-mtg-chip-lbl">Period</span>
+                                        <span class="gt-mtg-chip w">{{ $mtg['live']['period'] }}</span>
+                                    </div>
                                 </div>
                             </div>
                         @else
                             @php $l = $mtg['last']; @endphp
                             <div class="gt-mtg">
                                 <span class="gt-mtg-tag">Last mtg</span>
-                                <span class="gt-mtg-line"><b>{{ $l['date'] }}</b> — {{ $teamDisplayName }} <b>{{ $l['team'] }}</b>,
-                                      {{ $mtg['foe'] }} <b>{{ $l['foe'] }}</b></span>
+                                <span class="gt-mtg-date">{{ $l['date'] }}</span>
+                                <span class="gt-mtg-line">
+                                    <span class="gt-mtg-team">{{ $teamDisplayName }}</span>
+                                    <span class="gt-mtg-sc">{{ $l['team'] }}</span>,
+                                    <span class="gt-mtg-team">{{ $mtg['foe'] }}</span>
+                                    <span class="gt-mtg-sc">{{ $l['foe'] }}</span>
+                                </span>
                                 <div class="gt-mtg-chips">
                                     @if($l['su'] === 'W' || $l['su'] === 'L')
-                                        <span class="gt-mtg-chip {{ strtolower($l['su']) }}">{{ $l['su'] }}</span>
+                                        <div class="gt-mtg-chip-wrap">
+                                            <span class="gt-mtg-chip-lbl">Result</span>
+                                            <span class="gt-mtg-chip {{ strtolower($l['su']) }}">{{ $l['su'] }}</span>
+                                        </div>
                                     @endif
-                                    @if($l['ats'] === 'W')<span class="gt-mtg-chip cov">Cover</span>
-                                    @elseif($l['ats'] === 'L')<span class="gt-mtg-chip nocov">No cover</span>@endif
-                                    @if($l['ou'] === 'O')<span class="gt-mtg-chip ov">Over</span>
-                                    @elseif($l['ou'] === 'U')<span class="gt-mtg-chip un">Under</span>@endif
+                                    @if($l['ats'] === 'W' || $l['ats'] === 'L')
+                                        <div class="gt-mtg-chip-wrap">
+                                            <span class="gt-mtg-chip-lbl">ATS</span>
+                                            @if($l['ats'] === 'W')
+                                                <span class="gt-mtg-chip cov">Cover</span>
+                                            @else
+                                                <span class="gt-mtg-chip nocov">No cover</span>
+                                            @endif
+                                        </div>
+                                    @endif
+                                    @if($l['ou'] === 'O' || $l['ou'] === 'U')
+                                        <div class="gt-mtg-chip-wrap">
+                                            <span class="gt-mtg-chip-lbl">Total</span>
+                                            @if($l['ou'] === 'O')
+                                                <span class="gt-mtg-chip ov">Over</span>
+                                            @else
+                                                <span class="gt-mtg-chip un">Under</span>
+                                            @endif
+                                        </div>
+                                    @endif
                                 </div>
                             </div>
                         @endif
