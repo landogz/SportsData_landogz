@@ -654,13 +654,25 @@
       return found;
     }
 
-    function reloadTable(clearSel) {
+    // keepPaging stays on the current page — only for saves that do not change
+    // which rows match. Anything that changes the result set must reset, or
+    // DataTables keeps the old offset and asks for rows past the end: filter
+    // 886 accounts down to 7 while on page 2 and the table reads
+    // "Showing 26 to 7 of 7 entries" over an empty body.
+    function reloadTable(clearSel, keepPaging) {
       if (clearSel) clearSelection();
       return new Promise(function (resolve) {
         dt.ajax.reload(function () {
+          // Safety net for the paths that do keep their page: deleting or
+          // re-privileging the last row of the last page lands in the same
+          // empty state.
+          var info = dt.page.info();
+          if (info && info.recordsDisplay > 0 && info.start >= info.recordsDisplay) {
+            dt.page('last').draw('page');
+          }
           refreshMeta();
           resolve();
-        }, false);
+        }, keepPaging !== true);
       });
     }
 
@@ -739,7 +751,7 @@
           .then(function (res) {
             toast('success', (res.data && res.data.message) || 'Bulk action complete');
             clearSelection();
-            reloadTable(false);
+            reloadTable(false, true);
           })
           .catch(function (err) {
             toast('error', firstError(err));
@@ -770,7 +782,7 @@
             toast('success', (res.data && res.data.message) || 'User deleted');
             delete state.selected[String(row.id)];
             updateBulkBar();
-            reloadTable(false);
+            reloadTable(false, true);
           })
           .catch(function (err) {
             toast('error', firstError(err));
@@ -792,7 +804,7 @@
         privilege: next,
       }).then(function (res) {
         toast('success', (res.data && res.data.message) || 'Privilege updated');
-        reloadTable(false);
+        reloadTable(false, true);
       }).catch(function (err) {
         toast('error', firstError(err));
       });
@@ -1024,7 +1036,7 @@
             (isEdit ? 'Account saved' : 'User created');
           if (saveSubscriptionToo) msg = 'Account and subscription saved';
           if (row) applyUserUpdate(row);
-          return reloadTable(false).then(function () { return msg; });
+          return reloadTable(false, true).then(function () { return msg; });
         }).then(function (msg) {
           toast('success', msg);
           closeModal();
@@ -1046,7 +1058,7 @@
           .then(function (res) {
             var row = userRowFromResponse(res);
             if (row) applyUserUpdate(row);
-            return reloadTable(false).then(function () { return res; });
+            return reloadTable(false, true).then(function () { return res; });
           })
           .then(function (res) {
             toast('success', (res.data && res.data.message) || 'Subscription updated');
