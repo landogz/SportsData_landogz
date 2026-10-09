@@ -649,21 +649,22 @@
     .gt-modal-body { font-size: 13px; line-height: 1.6; color: #333; text-align: justify; }
     .gt-modal-body p { margin: 0 0 10px; }
 
-    /* Weather — lobby glass card on a hue-wheel banner.
-       --gt-wx-h0…h3 come from condition → romper_lobby daypart hues. */
+    /* Weather — warm stadium glow (default) or cool rain/storm banner;
+       white sleeves hold compact hero + expanded 2-column details | LAST MTG. */
     .gt-wx {
-        --gt-wx-h0: 210;
-        --gt-wx-h1: 205;
-        --gt-wx-h2: 200;
-        --gt-wx-h3: 195;
-        --gt-wx-l0: 22%;
-        --gt-wx-l1: 32%;
-        --gt-wx-l2: 42%;
-        --gt-wx-l3: 54%;
+        --gt-wx-h0: 32;
+        --gt-wx-h1: 36;
+        --gt-wx-h2: 40;
+        --gt-wx-h3: 44;
+        --gt-wx-l0: 38%;
+        --gt-wx-l1: 48%;
+        --gt-wx-l2: 56%;
+        --gt-wx-l3: 64%;
+        --gt-wx-s: 72%;
         position: relative;
         overflow: visible;
         border-radius: 12px;
-        padding: 16px 12px 16px 28px;
+        padding: 14px 12px 14px 28px;
         box-sizing: border-box;
         width: 100%;
         display: flex;
@@ -671,103 +672,86 @@
         align-items: stretch;
         justify-content: center;
         background: linear-gradient(90deg,
-            hsl(var(--gt-wx-h0), 58%, var(--gt-wx-l0)) 0%,
-            hsl(var(--gt-wx-h1), 62%, var(--gt-wx-l1)) 28%,
-            hsl(var(--gt-wx-h2), 68%, var(--gt-wx-l2)) 62%,
-            hsl(var(--gt-wx-h3), 72%, var(--gt-wx-l3)) 100%);
-        border: 1px solid rgba(255, 255, 255, 0.18);
+            hsl(var(--gt-wx-h0), var(--gt-wx-s), var(--gt-wx-l0)) 0%,
+            hsl(var(--gt-wx-h1), var(--gt-wx-s), var(--gt-wx-l1)) 28%,
+            hsl(var(--gt-wx-h2), var(--gt-wx-s), var(--gt-wx-l2)) 62%,
+            hsl(var(--gt-wx-h3), var(--gt-wx-s), var(--gt-wx-l3)) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        box-shadow: 0 10px 24px rgba(80, 40, 8, 0.18);
+    }
+    .gt-wx.is-cool {
+        --gt-wx-s: 52%;
+        --gt-wx-l0: 28%;
+        --gt-wx-l1: 38%;
+        --gt-wx-l2: 48%;
+        --gt-wx-l3: 58%;
         box-shadow: 0 10px 24px rgba(11, 37, 69, 0.18);
     }
-    /* Daytime sky — brighter blues so Partly Cloudy / Clear read as day, not dusk. */
-    .gt-wx.is-day {
-        --gt-wx-l0: 36%;
-        --gt-wx-l1: 46%;
-        --gt-wx-l2: 56%;
-        --gt-wx-l3: 66%;
-    }
-    /* Stack centers in the banner; Expand sits outside the glass so dome + outdoor match. */
     .gt-wx .gt-wx-stack {
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: stretch;
         justify-content: center;
         gap: 8px;
         width: 100%;
         min-width: 0;
     }
-    .gt-wx .rm-weather-card {
+    /* White frosted sleeves — dark type for contrast on warm/cool banners. */
+    .gt-wx .gt-wx-sleeve {
         position: relative;
         isolation: isolate;
         overflow: visible;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas:
-            "copy"
-            "mtg"
-            "stats"
-            "loc"
-            "detail";
-        align-items: center;
-        column-gap: 0;
-        row-gap: 8px;
         min-width: 0;
-        width: calc(100% - 22px);
-        max-width: 100%;
-        margin: 0 0 0 22px;
-        padding: 14px 14px 12px 64px;
-        border-radius: 16px;
-        color: #fff;
-        background:
-            radial-gradient(120% 140% at 0% 0%, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 45%),
-            linear-gradient(135deg, rgba(120,170,255,.42) 0%, rgba(90,130,230,.38) 45%, rgba(100,90,200,.36) 100%);
-        border: 1px solid rgba(255, 255, 255, 0.42);
+        width: 100%;
+        margin: 0;
+        padding: 12px 12px 10px;
+        border-radius: 14px;
+        color: #1f2a36;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.95);
         box-shadow:
-            0 8px 20px rgba(8, 16, 40, 0.28),
-            inset 0 1px 0 rgba(255, 255, 255, 0.45);
-        -webkit-backdrop-filter: blur(14px) saturate(1.25);
-        backdrop-filter: blur(14px) saturate(1.25);
+            0 6px 16px rgba(15, 23, 42, 0.12),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        -webkit-backdrop-filter: blur(10px) saturate(1.1);
+        backdrop-filter: blur(10px) saturate(1.1);
         box-sizing: border-box;
     }
-    .gt-wx .rm-weather-card::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        pointer-events: none;
-        z-index: 0;
-        background:
-            radial-gradient(circle at 18% 120%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 42%),
-            radial-gradient(circle at 92% -10%, rgba(255,255,255,.2) 0%, rgba(255,255,255,0) 40%);
+    .gt-wx .gt-wx-sleeve--hero {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-left: 64px;
+        margin-left: 18px;
+        width: calc(100% - 18px);
     }
     .gt-wx .rm-weather-icon {
         position: absolute;
         z-index: 4;
-        left: -26px;
+        left: -22px;
         top: 50%;
         transform: translateY(-50%);
         -webkit-transform: translateY(-50%);
-        width: 78px;
-        height: 78px;
+        width: 72px;
+        height: 72px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         pointer-events: none;
-        filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.45));
+        filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.35));
     }
     .gt-wx .rm-weather-icon img {
         display: block;
-        width: 78px;
-        height: 78px;
+        width: 72px;
+        height: 72px;
         object-fit: contain;
     }
     .gt-wx .rm-weather-emoji {
-        font-size: 64px;
+        font-size: 58px;
         line-height: 1;
         display: block;
-        filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.35));
+        filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.28));
     }
     .gt-wx .rm-weather-copy {
-        grid-area: copy;
         position: relative;
         z-index: 1;
         min-width: 0;
@@ -775,40 +759,81 @@
         flex-direction: column;
         align-items: flex-start;
         justify-content: center;
-        gap: 3px;
+        gap: 2px;
+        flex: 1 1 auto;
     }
     .gt-wx .rm-weather-temp {
         font-family: Inter, Arial, sans-serif;
         font-size: clamp(16px, 2.8vw, 20px);
         font-weight: 800;
         line-height: 1.15;
-        color: #fff;
+        color: #1a2330;
         letter-spacing: -.01em;
-        text-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
         white-space: normal;
         min-width: 0;
     }
     .gt-wx .rm-weather-desc {
         font-size: 12px;
         font-weight: 700;
-        color: #fff;
+        color: #4a5764;
         line-height: 1.25;
-        text-shadow: 0 1px 6px rgba(15, 23, 42, 0.2);
         overflow-wrap: anywhere;
         word-break: break-word;
     }
-    .gt-wx .gt-wx-stats {
-        grid-area: stats;
+    /* Expanded row: left weather details · right LAST MTG / Live. */
+    .gt-wx .gt-wx-sleeves {
         display: none;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        align-items: stretch;
+    }
+    .gt-wx.is-expanded .gt-wx-sleeves {
+        display: grid;
+    }
+    .gt-wx.is-expanded .gt-wx-sleeves:not(.has-mtg) {
+        grid-template-columns: 1fr;
+    }
+    .gt-wx.is-expanded .gt-wx-sleeves:not(.has-mtg) .gt-wx-sleeve--mtg {
+        display: none;
+    }
+    /* Secondary sleeves: lift off the hero with border + shadow. */
+    .gt-wx .gt-wx-sleeve--details,
+    .gt-wx .gt-wx-sleeve--mtg {
+        background: #fff;
+        border: 1px solid rgba(31, 42, 54, 0.12);
+        box-shadow:
+            0 4px 14px rgba(15, 23, 42, 0.12),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .gt-wx .gt-wx-sleeve--details {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+        justify-content: flex-start;
+    }
+    /* Quick stats + place sit as one unit; forecast is the detail callout below. */
+    .gt-wx .gt-wx-quick {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        align-items: stretch;
+        min-width: 0;
+    }
+    .gt-wx .gt-wx-stats {
+        display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 0;
         margin: 0;
-        padding: 8px 0 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.22);
+        padding: 8px 4px;
+        border-radius: 8px;
+        background: #faf7f1;
+        border: 1px solid rgba(180, 140, 80, 0.14);
         position: relative;
         z-index: 1;
     }
-    .gt-wx.is-expanded .gt-wx-stats { display: grid; }
     .gt-wx .gt-wx-stat {
         display: flex;
         flex-direction: column;
@@ -820,15 +845,14 @@
         min-width: 0;
     }
     .gt-wx .gt-wx-stat + .gt-wx-stat {
-        border-left: 1px solid rgba(255, 255, 255, 0.18);
+        border-left: 1px solid rgba(31, 42, 54, 0.12);
     }
     .gt-wx .gt-wx-stat-val {
         font-family: Inter, Arial, sans-serif;
         font-size: 13px;
         font-weight: 800;
-        color: #fff;
+        color: #1a2330;
         line-height: 1.15;
-        text-shadow: 0 1px 4px rgba(15, 23, 42, 0.2);
     }
     .gt-wx .gt-wx-stat-lbl {
         display: inline-flex;
@@ -839,96 +863,96 @@
         font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.72);
+        color: #6b7683;
         line-height: 1;
     }
     .gt-wx .gt-wx-stat-ico {
         display: inline-flex;
         width: 10px;
         height: 10px;
-        color: rgba(255, 255, 255, 0.85);
+        color: #5a6775;
         flex: 0 0 auto;
     }
     .gt-wx .gt-wx-stat-ico svg { width: 100%; height: 100%; display: block; }
     .gt-wx .gt-wx-loc {
-        grid-area: loc;
-        display: none;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 5px;
-        justify-self: center;
+        align-self: center;
         font-size: 11px;
         font-weight: 700;
-        color: rgba(255, 255, 255, 0.92);
+        color: #3b4450;
         line-height: 1.2;
         position: relative;
         z-index: 1;
+        padding: 0 2px;
     }
-    .gt-wx.is-expanded .gt-wx-loc { display: inline-flex; }
     .gt-wx .gt-wx-loc-ico {
         display: inline-flex;
         width: 11px;
         height: 11px;
-        color: rgba(255, 255, 255, 0.8);
+        color: #6b7683;
         flex: 0 0 auto;
     }
     .gt-wx .gt-wx-loc-ico svg { width: 100%; height: 100%; display: block; }
     .gt-wx .gt-wx-detail {
-        grid-area: detail;
-        display: none;
         margin: 0;
-        padding: 8px 10px;
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.28);
-        background: rgba(8, 18, 40, 0.55);
-        font-size: 12px;
-        font-weight: 600;
-        line-height: 1.4;
-        color: #fff;
-        text-align: center;
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+        padding: 8px 10px 8px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(31, 42, 54, 0.08);
+        border-left: 3px solid rgba(196, 120, 40, 0.55);
+        background: #eef1f5;
+        font-size: 10.5px;
+        font-weight: 500;
+        line-height: 1.45;
+        color: #5a6572;
+        text-align: left;
         position: relative;
         z-index: 1;
         box-sizing: border-box;
         overflow-wrap: anywhere;
         word-break: break-word;
     }
-    .gt-wx.is-expanded .gt-wx-detail { display: block; }
-
-    /* Matchup strip: last meeting, or the live score once the game starts.
-       Shown whether or not the card is expanded — it is the one line Marc
-       wants on the face of the card, not detail behind the toggle. */
-    .gt-wx .gt-mtg {
-        grid-area: mtg;
+    .gt-wx.is-cool .gt-wx-detail {
+        border-left-color: rgba(60, 110, 180, 0.55);
+    }
+    .gt-wx .gt-wx-sleeve--mtg {
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        align-items: stretch;
         justify-content: center;
-        flex-wrap: wrap;
-        gap: 5px;
+        min-height: 44px;
+    }
+    .gt-wx .gt-mtg {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 8px;
         margin: 0;
-        padding: 5px 9px;
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        background: rgba(8, 18, 40, 0.42);
-        font-size: 10.5px;
+        padding: 2px 0;
+        font-size: 11px;
         font-weight: 600;
-        line-height: 1.3;
-        color: rgba(255, 255, 255, 0.92);
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+        line-height: 1.35;
+        color: #3b4450;
         position: relative;
         z-index: 1;
         box-sizing: border-box;
         overflow-wrap: anywhere;
+        width: 100%;
+        flex: 1 1 auto;
     }
-    .gt-wx .gt-mtg b { font-weight: 800; color: #fff; }
+    .gt-wx .gt-mtg b { font-weight: 800; color: #1a2330; }
     .gt-wx .gt-mtg-tag {
         font-size: 8px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.75);
-        border: 1px solid rgba(255, 255, 255, 0.35);
-        border-radius: 4px; padding: 1px 4px; flex: 0 0 auto;
+        color: #6b7683;
+        border: 1px solid rgba(107, 118, 131, 0.45);
+        border-radius: 4px; padding: 2px 5px; flex: 0 0 auto;
+        align-self: flex-start;
     }
     .gt-wx .gt-mtg.is-live .gt-mtg-tag {
-        color: #fff; border-color: rgba(255, 138, 128, 0.8); background: rgba(192, 57, 43, 0.55);
+        color: #fff; border-color: rgba(192, 57, 43, 0.7); background: #c0392b;
     }
     .gt-wx .gt-mtg.is-live .gt-mtg-tag::before {
         content: ''; display: inline-block; width: 5px; height: 5px; margin-right: 3px;
@@ -938,9 +962,53 @@
     @media (prefers-reduced-motion: reduce) {
         .gt-wx .gt-mtg.is-live .gt-mtg-tag::before { animation: none; }
     }
+    .gt-wx .gt-mtg-date {
+        display: block;
+        width: 100%;
+        font-size: 10px;
+        font-weight: 600;
+        color: #8a97a5;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+    }
+    .gt-wx .gt-mtg-line {
+        display: block;
+        width: 100%;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #3b4450;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+    .gt-wx .gt-mtg-line .gt-mtg-team { font-weight: 800; color: #1a2330; }
+    .gt-wx .gt-mtg-line .gt-mtg-sc { font-weight: 800; color: #1a2330; font-variant-numeric: tabular-nums; }
+    .gt-wx .gt-mtg-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: flex-end;
+        width: 100%;
+        margin-top: 2px;
+    }
+    .gt-wx .gt-mtg-chip-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        min-width: 0;
+    }
+    .gt-wx .gt-mtg-chip-lbl {
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #8a97a5;
+        line-height: 1;
+    }
     .gt-wx .gt-mtg-chip {
-        font-size: 9px; font-weight: 800; border-radius: 4px; padding: 1px 5px;
-        flex: 0 0 auto; text-shadow: none;
+        font-size: 9px; font-weight: 800; border-radius: 4px; padding: 3px 7px;
+        flex: 0 0 auto; min-height: 22px; display: inline-flex; align-items: center;
     }
     .gt-wx .gt-mtg-chip.w, .gt-wx .gt-mtg-chip.cov, .gt-wx .gt-mtg-chip.ov {
         background: #e6eef7; color: #1e4e8c;
@@ -950,32 +1018,32 @@
     }
     @media (max-width: 480px) {
         .gt-wx {
-            padding: 14px 10px 14px 22px;
+            padding: 12px 10px 12px 22px;
             border-radius: 10px;
         }
         .gt-wx .gt-wx-stack { gap: 6px; }
-        .gt-wx .rm-weather-card {
-            margin: 0 0 0 16px;
-            width: calc(100% - 16px);
-            padding: 12px 12px 10px 54px;
-            border-radius: 14px;
-            column-gap: 8px;
-            row-gap: 6px;
+        .gt-wx .gt-wx-sleeve { border-radius: 12px; padding: 10px; }
+        .gt-wx .gt-wx-sleeve--hero {
+            margin-left: 14px;
+            width: calc(100% - 14px);
+            padding-left: 54px;
+            gap: 8px;
+        }
+        .gt-wx.is-expanded .gt-wx-sleeves,
+        .gt-wx.is-expanded .gt-wx-sleeves.has-mtg {
+            grid-template-columns: 1fr;
         }
         .gt-wx .rm-weather-icon {
-            width: 64px;
-            height: 64px;
-            left: -20px;
-            top: 50%;
-            transform: translateY(-50%);
-            -webkit-transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            left: -18px;
         }
-        .gt-wx .rm-weather-icon img { width: 64px; height: 64px; }
-        .gt-wx .rm-weather-emoji { font-size: 52px; }
+        .gt-wx .rm-weather-icon img { width: 60px; height: 60px; }
+        .gt-wx .rm-weather-emoji { font-size: 48px; }
         .gt-wx .rm-weather-temp { font-size: 15px; }
         .gt-wx .rm-weather-desc { font-size: 11px; }
         .gt-wx .gt-wx-stat-val { font-size: 12px; }
-        .gt-wx .gt-wx-detail { font-size: 11px; padding: 7px 8px; }
+        .gt-wx .gt-wx-detail { font-size: 10.5px; padding: 6px 7px; }
     }
 
     .gt-syn { border-bottom: 1px solid #eee; padding: 6px 0; }
@@ -1685,10 +1753,6 @@ function gtHas(v) {
     return s !== '' && s !== '°F' && s !== '%' && s !== 'null';
 }
 
-/* Hue wheel = config/romper_lobby.php dayparts. Condition picks a segment;
-   the banner sweeps the shorter arc to the next hue on the wheel. */
-var GT_WX_DAYPARTS = @json(config('romper_lobby.dayparts'));
-
 function gtHueNorm(h) {
     return ((Math.round(h) % 360) + 360) % 360;
 }
@@ -1699,77 +1763,23 @@ function gtHueLerp(a, b, t) {
     return gtHueNorm(a + d * t);
 }
 
-function gtWxParts() {
-    var raw = GT_WX_DAYPARTS || [];
-    var out = [];
-    for (var i = 0; i < raw.length; i++) {
-        var s = raw[i] || {};
-        if (!s.key) continue;
-        out.push({
-            key: String(s.key),
-            start: Math.max(0, Math.min(23, parseInt(s.start, 10) || 0)),
-            hue: gtHueNorm(parseInt(s.hue, 10) || 0)
-        });
-    }
-    return out;
-}
-
-function gtWxHueByKey(key) {
-    var parts = gtWxParts();
-    for (var i = 0; i < parts.length; i++) {
-        if (parts[i].key === key) return parts[i].hue;
-    }
-    return 213;
-}
-
-function gtWxNextHue(key) {
-    var parts = gtWxParts();
-    if (!parts.length) return gtWxHueByKey(key);
-    for (var i = 0; i < parts.length; i++) {
-        if (parts[i].key === key) {
-            return parts[(i + 1) % parts.length].hue;
-        }
-    }
-    return gtHueNorm(gtWxHueByKey(key) + 30);
-}
-
-/* Map forecast wording → a daypart key on our wheel. */
-function gtWeatherIsSkyDay(desc) {
+/* Cool = rain / storm / snow. Everything else (incl. dome) → warm stadium glow. */
+function gtWeatherIsCool(desc) {
     var d = String(desc || '').toLowerCase();
-    if (/night|tonight|overnight/.test(d)) return false;
-    return /cloud|partly|sun|clear|fair|hot|overcast/.test(d)
-        && !/thunder|storm|rain|snow|fog|dome|controlled/.test(d);
-}
-
-function gtWeatherHueKey(desc) {
-    var d = String(desc || '').toLowerCase();
-
-    if (/dome|controlled weather|climate controlled/.test(d)) return 'midnight';
-    if (/thunder|tstorm|storm|lightning/.test(d)) return 'dusk';
-    if (/snow|sleet|flurr|blizzard|ice|wintry/.test(d)) return 'night';
-    if (/rain|shower|drizzle|precip/.test(d)) return 'midnight';
-    if (/fog|haze|mist|smoke/.test(d)) return 'dawn';
-    if (/wind|breez|gust/.test(d)) return 'midnight';
-    if (/overcast/.test(d)) return 'midnight';
-    // Partly / cloudy / clear → sky blue (midnight 222), not evening magenta.
-    if (/cloud|partly|sun|clear|fair|hot/.test(d)) {
-        return /night|tonight|overnight/.test(d) ? 'evening' : 'midnight';
-    }
-    if (/night/.test(d)) return 'night';
-    return 'morning';
+    return /rain|shower|drizzle|precip|thunder|tstorm|storm|lightning|snow|sleet|flurr|blizzard|ice|wintry/.test(d);
 }
 
 function gtWeatherHueStyle(desc) {
-    var key = gtWeatherHueKey(desc);
     var a;
     var b;
-    if (gtWeatherIsSkyDay(desc)) {
-        // Daytime sky blues — cyan→azure (not purple dusk).
-        a = 212;
+    if (gtWeatherIsCool(desc)) {
+        // Moody cool blues for inclement weather.
+        a = 210;
         b = 198;
     } else {
-        a = gtWxHueByKey(key);
-        b = gtWxNextHue(key);
+        // Warm amber / late-afternoon stadium backlight.
+        a = 28;
+        b = 44;
     }
 
     return '--gt-wx-h0:' + gtHueLerp(a, b, 0) +
@@ -1825,10 +1835,9 @@ function gtWxIco(kind) {
     return '';
 }
 
-/* Move the server-rendered matchup strip into the weather card, directly under
-   the temperature and condition. The card is rebuilt on every forecast render,
-   so the strip lives in its own node rather than inside that HTML. Cards with
-   no strip have no source node and nothing happens. */
+/* Move the server-rendered matchup strip into the right expand sleeve.
+   The weather card is rebuilt on every forecast render, so the strip lives
+   in its own node and is slotted in afterwards. */
 function gtPlaceMatchup(wrap, box) {
     var src = wrap.querySelector('.gt-mtg-src');
     if (!src) { return; }
@@ -1836,15 +1845,13 @@ function gtPlaceMatchup(wrap, box) {
     var strip = src.firstElementChild;
     if (!strip) { return; }
 
-    var card = box.querySelector('.rm-weather-card');
-    if (!card) { return; }   // forecast failed; keep the strip out of the error
+    var slot = box.querySelector('[data-gt-wx-mtg-slot]');
+    var sleeves = box.querySelector('.gt-wx-sleeves');
+    if (!slot) { return; }
 
-    var copy = card.querySelector('.rm-weather-copy');
-    if (copy && copy.nextSibling) {
-        card.insertBefore(strip, copy.nextSibling);
-    } else {
-        card.appendChild(strip);
-    }
+    // Clone — keep the source node so cache re-paints still get a strip.
+    slot.appendChild(strip.cloneNode(true));
+    if (sleeves) { sleeves.classList.add('has-mtg'); }
 }
 
 function gtWeatherHtml(d, name) {
@@ -1890,7 +1897,7 @@ function gtWeatherHtml(d, name) {
     var hueSrc = cond + (isDome ? ' dome' : '');
     var emoji = gtWeatherEmoji(hueSrc);
     var hueStyle = gtWeatherHueStyle(hueSrc);
-    var dayClass = gtWeatherIsSkyDay(hueSrc) ? ' is-day' : '';
+    var moodClass = gtWeatherIsCool(hueSrc) ? ' is-cool' : ' is-warm';
     var iconSrc = String(d.weatherIcon || '').trim();
     if (iconSrc && iconSrc.charAt(0) !== '/' && iconSrc.indexOf('http') !== 0) {
         iconSrc = '/' + iconSrc.replace(/^\/+/, '');
@@ -1899,28 +1906,35 @@ function gtWeatherHtml(d, name) {
         ? '<img src="' + gtEsc(iconSrc) + '" alt="">'
         : '<span class="rm-weather-emoji">' + emoji + '</span>';
 
-    return '<div class="gt-wx' + dayClass + '" style="' + hueStyle + '" data-gt-wx-cond="' + gtEsc(cond) + '">' +
+    return '<div class="gt-wx' + moodClass + '" style="' + hueStyle + '" data-gt-wx-cond="' + gtEsc(cond) + '">' +
         '<div class="gt-wx-stack">' +
-            '<div class="rm-weather-card">' +
+            '<div class="gt-wx-sleeve gt-wx-sleeve--hero">' +
                 '<div class="rm-weather-icon" aria-hidden="true">' + iconHtml + '</div>' +
                 '<div class="rm-weather-copy">' +
                     (temp ? '<div class="rm-weather-temp">' + gtEsc(temp) + '</div>' : '') +
                     '<div class="rm-weather-desc">' + gtEsc(cond) + '</div>' +
                 '</div>' +
-                '<div class="gt-wx-stats">' +
-                    '<div class="gt-wx-stat">' +
-                        '<span class="gt-wx-stat-val">' + gtEsc(rainVal) + '</span>' +
-                        '<span class="gt-wx-stat-lbl">' + gtWxIco('rain') + 'Rain</span>' +
+            '</div>' +
+            '<div class="gt-wx-sleeves">' +
+                '<div class="gt-wx-sleeve gt-wx-sleeve--details">' +
+                    '<div class="gt-wx-quick">' +
+                        '<div class="gt-wx-stats">' +
+                            '<div class="gt-wx-stat">' +
+                                '<span class="gt-wx-stat-val">' + gtEsc(rainVal) + '</span>' +
+                                '<span class="gt-wx-stat-lbl">' + gtWxIco('rain') + 'Rain</span>' +
+                            '</div>' +
+                            '<div class="gt-wx-stat">' +
+                                '<span class="gt-wx-stat-val">' + gtEsc(windVal) + '</span>' +
+                                '<span class="gt-wx-stat-lbl">' + gtWxIco('wind') + 'Wind</span>' +
+                            '</div>' +
+                        '</div>' +
+                        (place
+                            ? '<div class="gt-wx-loc">' + gtWxIco('pin') + gtEsc(place) + '</div>'
+                            : '') +
                     '</div>' +
-                    '<div class="gt-wx-stat">' +
-                        '<span class="gt-wx-stat-val">' + gtEsc(windVal) + '</span>' +
-                        '<span class="gt-wx-stat-lbl">' + gtWxIco('wind') + 'Wind</span>' +
-                    '</div>' +
+                    (showDetail ? '<p class="gt-wx-detail">' + gtEsc(detailF) + '</p>' : '') +
                 '</div>' +
-                (place
-                    ? '<div class="gt-wx-loc">' + gtWxIco('pin') + gtEsc(place) + '</div>'
-                    : '') +
-                (showDetail ? '<p class="gt-wx-detail">' + gtEsc(detailF) + '</p>' : '') +
+                '<div class="gt-wx-sleeve gt-wx-sleeve--mtg" data-gt-wx-mtg-slot></div>' +
             '</div>' +
         '</div>' +
     '</div>';
@@ -2054,23 +2068,58 @@ function gtWeatherHtml(d, name) {
                         @if($mtg['live'])
                             <div class="gt-mtg is-live">
                                 <span class="gt-mtg-tag">Live</span>
-                                <span>{{ $teamDisplayName }} <b>{{ $mtg['live']['team'] }}</b>,
-                                      {{ $mtg['foe'] }} <b>{{ $mtg['live']['foe'] }}</b></span>
-                                <span class="gt-mtg-chip w">{{ $mtg['live']['period'] }}</span>
+                                <span class="gt-mtg-line">
+                                    <span class="gt-mtg-team">{{ $teamDisplayName }}</span>
+                                    <span class="gt-mtg-sc">{{ $mtg['live']['team'] }}</span>,
+                                    <span class="gt-mtg-team">{{ $mtg['foe'] }}</span>
+                                    <span class="gt-mtg-sc">{{ $mtg['live']['foe'] }}</span>
+                                </span>
+                                <div class="gt-mtg-chips">
+                                    <div class="gt-mtg-chip-wrap">
+                                        <span class="gt-mtg-chip-lbl">Period</span>
+                                        <span class="gt-mtg-chip w">{{ $mtg['live']['period'] }}</span>
+                                    </div>
+                                </div>
                             </div>
                         @else
                             @php $l = $mtg['last']; @endphp
                             <div class="gt-mtg">
                                 <span class="gt-mtg-tag">Last mtg</span>
-                                <span><b>{{ $l['date'] }}</b> · {{ $teamDisplayName }} <b>{{ $l['team'] }}</b>,
-                                      {{ $mtg['foe'] }} <b>{{ $l['foe'] }}</b></span>
-                                @if($l['su'] === 'W' || $l['su'] === 'L')
-                                    <span class="gt-mtg-chip {{ strtolower($l['su']) }}">{{ $l['su'] }}</span>
-                                @endif
-                                @if($l['ats'] === 'W')<span class="gt-mtg-chip cov">Cover</span>
-                                @elseif($l['ats'] === 'L')<span class="gt-mtg-chip nocov">No cover</span>@endif
-                                @if($l['ou'] === 'O')<span class="gt-mtg-chip ov">Over</span>
-                                @elseif($l['ou'] === 'U')<span class="gt-mtg-chip un">Under</span>@endif
+                                <span class="gt-mtg-date">{{ $l['date'] }}</span>
+                                <span class="gt-mtg-line">
+                                    <span class="gt-mtg-team">{{ $teamDisplayName }}</span>
+                                    <span class="gt-mtg-sc">{{ $l['team'] }}</span>,
+                                    <span class="gt-mtg-team">{{ $mtg['foe'] }}</span>
+                                    <span class="gt-mtg-sc">{{ $l['foe'] }}</span>
+                                </span>
+                                <div class="gt-mtg-chips">
+                                    @if($l['su'] === 'W' || $l['su'] === 'L')
+                                        <div class="gt-mtg-chip-wrap">
+                                            <span class="gt-mtg-chip-lbl">Result</span>
+                                            <span class="gt-mtg-chip {{ strtolower($l['su']) }}">{{ $l['su'] }}</span>
+                                        </div>
+                                    @endif
+                                    @if($l['ats'] === 'W' || $l['ats'] === 'L')
+                                        <div class="gt-mtg-chip-wrap">
+                                            <span class="gt-mtg-chip-lbl">ATS</span>
+                                            @if($l['ats'] === 'W')
+                                                <span class="gt-mtg-chip cov">Cover</span>
+                                            @else
+                                                <span class="gt-mtg-chip nocov">No cover</span>
+                                            @endif
+                                        </div>
+                                    @endif
+                                    @if($l['ou'] === 'O' || $l['ou'] === 'U')
+                                        <div class="gt-mtg-chip-wrap">
+                                            <span class="gt-mtg-chip-lbl">Total</span>
+                                            @if($l['ou'] === 'O')
+                                                <span class="gt-mtg-chip ov">Over</span>
+                                            @else
+                                                <span class="gt-mtg-chip un">Under</span>
+                                            @endif
+                                        </div>
+                                    @endif
+                                </div>
                             </div>
                         @endif
                     </div>

@@ -104,6 +104,14 @@ Counts: **3** Mjr priorities · **7** Moving · **10** Up next · **2** Blocked 
 - Files: `_game_tabs.blade.php`, `resources/css/app.css`, `public/css/app.css`, `public/css/nfltouchdown2.css`
 - Verify: `/nfltouchdown2026` Dallas + outdoor team with detail; CFB same `_game_tabs`
 
+### Weather white sleeves + warm backlight (2026-10-08)
+
+- Compact = one **white sleeve** (icon · temp · condition)
+- Expand = **2 sleeves** same row — left Rain/Wind/place/detail · right LAST MTG / Live (hidden until expand; full-width left if no `$mtg`)
+- Banner: **warm amber** default (incl. dome); **cool blue** only for rain / storm / snow
+- `gtPlaceMatchup` clones strip into right sleeve slot (cache-safe)
+- Mobile ≤480px stacks sleeves; File: `_game_tabs.blade.php`
+
 ### Game Odds — Live | Yday rotate packs (2026-10-05)
 
 - **Live Odds → Game Odds**; bigger panel; Live Picks compact
