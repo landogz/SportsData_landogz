@@ -75,9 +75,26 @@
   .sbz-switch .sbz-swbtn:hover{color:var(--sbz-ink);}
   .sbz-switch .sbz-swbtn.on{background:var(--sbz-ink);color:#fff;}
   .sbz-pulse[hidden]{display:none;}
-  .sbz-extremes{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:.15rem 0 0;font-size:.72rem;color:var(--sbz-muted);}
-  .sbz-extremes strong{font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:.62rem;color:var(--sbz-accent);margin-right:.35rem;}
-  .sbz-extremes em{font-style:normal;font-weight:700;color:var(--sbz-ink);font-variant-numeric:tabular-nums;}
+  .sbz-extremes{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.25rem 0 0;}
+  .sbz-ext{display:flex;align-items:center;gap:.85rem;padding:1.05rem 1.15rem;border-radius:16px;
+    border:2px solid transparent;min-width:0;}
+  .sbz-ext--hot{background:linear-gradient(135deg,#fff1e8,#ffe3d2);border-color:#ffc4a8;}
+  .sbz-ext--cold{background:linear-gradient(135deg,#eaf3fb,#dceaf6);border-color:#b8d6ee;}
+  .sbz-ext-ico{flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;
+    background:#fff;border-radius:11px;box-shadow:0 2px 5px rgba(14,21,40,.14);}
+  .sbz-ext-ico svg{width:24px;height:24px;display:block;}
+  /* .sbz-pulse centres its text on narrow screens; these read as a label
+     and a scoreline, so they stay left-aligned at every width. */
+  .sbz-ext-body{min-width:0;flex:1 1 auto;text-align:left;}
+  .sbz-ext-k{display:block;font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;}
+  .sbz-ext--hot .sbz-ext-k{color:#c2410c;}
+  .sbz-ext--cold .sbz-ext-k{color:#1e5f96;}
+  .sbz-ext-game{display:block;font-size:1rem;font-weight:800;color:var(--sbz-ink);
+    line-height:1.22;margin-top:.15rem;overflow-wrap:break-word;}
+  .sbz-ext-v{flex:0 0 auto;font-size:2.9rem;font-weight:900;line-height:.95;letter-spacing:-.04em;
+    font-variant-numeric:tabular-nums;}
+  .sbz-ext--hot .sbz-ext-v{color:#e8590c;}
+  .sbz-ext--cold .sbz-ext-v{color:#1e5f96;}
   .sbz-tile.dark .sbz-sep{color:rgba(255,255,255,.35);}
   .sbz-tile.dark .sbz-tile-v{color:#fff;}
   .sbz-bar{height:7px;border-radius:999px;background:rgba(14,21,40,.1);overflow:hidden;margin-top:.55rem;}
@@ -113,6 +130,7 @@
   }
   @media (max-width:575.98px){
     .sbz-tiles{grid-template-columns:1fr 1fr;}
+    .sbz-extremes{grid-template-columns:1fr;}
     .sbz-tiles .sbz-tile.dark{grid-column:1/-1;}
     .sbz-ticker{grid-template-columns:1fr;}
   }
@@ -280,10 +298,33 @@
             <div class="sbz-bar green"><span style="width:{{ $overPct }}%"></span></div>
           </div>
           @if ($mHigh && $mLow)
-          <p class="sbz-extremes" style="grid-column:1/-1">
-            <span><strong>Highest</strong> {{ $mHigh['label'] }} <em>({{ $mHigh['points'] }})</em></span>
-            <span><strong>Lowest</strong> {{ $mLow['label'] }} <em>({{ $mLow['points'] }})</em></span>
-          </p>
+          {{-- Pulled out of the stats grid and sized to survive being shrunk
+               to a thumbnail: the combined score is the hero, the matchup
+               reads underneath. Flame and snowflake are inline SVG rather
+               than emoji, which render as flat blobs in some browsers. --}}
+          <div class="sbz-extremes" style="grid-column:1/-1">
+            <div class="sbz-ext sbz-ext--hot">
+              <span class="sbz-ext-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2.5c.6 3.2-1.3 4.6-2.7 6.1-1.5 1.6-2.6 3-2.6 5.4A5.9 5.9 0 0 0 12 20.5a5.9 5.9 0 0 0 5.3-6.5c-.2-2.3-1.5-3.6-2.6-5.2-.5 1-1.2 1.6-2 1.9.7-2.9-.1-5.9-.7-8.2z" fill="#ff7a3d"/><path d="M12 11c.4 1.8-.8 2.4-1.3 3.4-.5 1 .1 2.6 1.3 2.6s1.8-1.4 1.4-2.5c-.3-.9-1.1-1.5-1.4-3.5z" fill="#ffd9a8"/></svg>
+              </span>
+              <div class="sbz-ext-body">
+                <span class="sbz-ext-k">Highest</span>
+                <span class="sbz-ext-game">{{ $mHigh['label'] }}</span>
+              </div>
+              <span class="sbz-ext-v">{{ $mHigh['points'] }}</span>
+            </div>
+
+            <div class="sbz-ext sbz-ext--cold">
+              <span class="sbz-ext-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><g stroke="#3f8fd0" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.6v18.8M4 7.2l16 9.6M20 7.2 4 16.8"/><path d="M9.3 4.8 12 6.6l2.7-1.8M9.3 19.2 12 17.4l2.7 1.8"/><path d="m4.4 10.6.3 3.2 2.8 1.4M19.6 10.6l-.3 3.2-2.8 1.4"/><path d="m4.4 13.4-.3-3.2 2.8-1.4M19.6 13.4l.3-3.2-2.8-1.4"/></g></svg>
+              </span>
+              <div class="sbz-ext-body">
+                <span class="sbz-ext-k">Lowest</span>
+                <span class="sbz-ext-game">{{ $mLow['label'] }}</span>
+              </div>
+              <span class="sbz-ext-v">{{ $mLow['points'] }}</span>
+            </div>
+          </div>
           @endif
         </div>
       </div>
