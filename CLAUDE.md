@@ -82,6 +82,7 @@ A card should answer in ~3s: edge/even → key rhythm live? → where do they co
 ## Membership Activity (login · permissions · levels · member page)
 
 - **Master (share w/ Tim):** `docs/membership-activity-master.html` · live `https://sportsdata.com/docs/membership-activity-master.html` · pointer `docs/membership-activity-master.md`
+- **Access map (who sees what):** `docs/member-access-map.html` — gate matrix per surface, enforce on/off. Read before gating a new page.
 - **Play path:** `https://devexperts.sportsdataodds.com/login` → `/member` (User privilege)
 - **Phase 1 engineering:** `docs/member-access-ecosystem.md` · build plan `docs/member-access-ecosystem.html`
 - **Admin:** `/member` · `/users` (grant/revoke) · `/member-promo-codes` · API `/api/v1/member-center/*`

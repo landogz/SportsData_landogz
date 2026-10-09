@@ -482,6 +482,11 @@
           url: $(this).attr('action'),
           type: 'POST',
           data: formData,
+          // Say so explicitly. Without this header the server answers with a
+          // 302, the XHR follows it, and success() is handed a page of HTML
+          // with no redirect in it — see the fallback below.
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+          dataType: 'json',
           success: function(response) {
             // Stop token refresh since we're redirecting
             if (window.csrfTokenManager) {
@@ -496,12 +501,15 @@
               timer: 2000,
               showConfirmButton: false
             }).then(() => {
-              // Redirect to the response URL or default
-              if (response.redirect) {
-                window.location.href = response.redirect;
-              } else {
-                window.location.href = '/dashboard';
-              }
+              // Where to land. The server normally says; if its answer came
+              // back without one, fall back to the page the lock icon was
+              // clicked on, which is already in this form. Never the admin
+              // dashboard: this form is reached from public pages, and most
+              // people filling it in cannot open /dashboard at all.
+              var target = (response && response.redirect)
+                || $('input[name="redirect"]').val()
+                || '/home';
+              window.location.href = target;
             });
           },
           error: function(xhr) {
