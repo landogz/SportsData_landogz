@@ -16,6 +16,7 @@ class DocsPageController extends Controller
     private const PAGES = [
         'membership-activity-master' => 'membership-activity-master.html',
         'member-access-ecosystem' => 'member-access-ecosystem.html',
+        'member-access-map' => 'member-access-map.html',
         'plasma-views-master' => 'plasma-views-master.html',
     ];
 

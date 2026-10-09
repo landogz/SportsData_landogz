@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Center Access Map — Who Sees What</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0e1626; --panel: #16223a; --panel-2: #1c2b47; --line: #2a3c5e;
+    --text: #eaf0fa; --soft: #9fb0cc; --dim: #7189ab;
+    --accent: #FF6B2C; --good: #2fbf71; --warn: #f5b53d; --bad: #ef5b5b; --new: #a97bff;
+  }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    line-height: 1.55; -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 64px; }
+  .hero {
+    background: linear-gradient(180deg, #0b1220 0%, #16223a 100%);
+    border-bottom: 3px solid var(--accent); padding: 28px 16px 24px;
+  }
+  .hero-inner { max-width: 1180px; margin: 0 auto; }
+  .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-size: clamp(22px, 4.4vw, 36px); line-height: 1.15; margin: 6px 0 10px; font-weight: 800; }
+  .lede { color: var(--soft); font-size: clamp(14px, 2.2vw, 16px); max-width: 78ch; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag {
+    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 6px 10px; border-radius: 999px;
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--soft);
+  }
+  .tag.accent { border-color: var(--accent); color: var(--accent); }
+  .tag.good { border-color: var(--good); color: #b9f0d1; }
+  a { color: #7eb6ff; overflow-wrap: anywhere; }
+  a:hover { color: #a8d0ff; }
+  nav.toc {
+    margin: 22px 0 34px; padding: 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  }
+  nav.toc h2 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+  nav.toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav.toc a {
+    display: flex; align-items: center; min-height: 44px;
+    padding: 8px 12px; border-radius: 9px;
+    background: var(--panel-2); border: 1px solid var(--line);
+    color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600;
+  }
+  nav.toc a:active { border-color: var(--accent); }
+  section { margin-bottom: 40px; scroll-margin-top: 16px; }
+  h2.sec {
+    font-size: clamp(18px, 3vw, 24px); font-weight: 800;
+    padding-bottom: 8px; margin-bottom: 6px; border-bottom: 2px solid var(--line);
+  }
+  .sec-note { color: var(--soft); font-size: 14px; margin: 10px 0 18px; max-width: 84ch; }
+  h3 { font-size: 15px; font-weight: 700; margin: 18px 0 8px; }
+  p + p { margin-top: 10px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .88em; background: #0b1220; border: 1px solid var(--line);
+    padding: 1px 5px; border-radius: 5px; color: #cfe0ff; overflow-wrap: anywhere;
+  }
+  strong { color: #fff; }
+  .grid { display: grid; gap: 14px; }
+  .grid.three { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-left: 4px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  }
+  .card.p1 { border-left-color: var(--accent); }
+  .card.p2 { border-left-color: var(--warn); }
+  .card.p3 { border-left-color: var(--new); }
+  .card.good { border-left-color: var(--good); }
+  .card .kicker {
+    font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 6px;
+  }
+  .card p, .card li { font-size: 13.5px; color: var(--soft); }
+  .card ul { list-style: none; margin-top: 8px; }
+  .card ul li { padding-left: 14px; position: relative; margin-bottom: 5px; }
+  .card ul li::before { content: '—'; position: absolute; left: 0; color: var(--dim); }
+  .flow { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .lane-label {
+    font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 7px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chip {
+    background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 9px; padding: 9px 12px; font-size: 13px; font-weight: 600;
+    min-height: 44px; display: inline-flex; align-items: center;
+  }
+  .chip.accent { border-color: var(--accent); color: #ffc4a8; }
+  .chip.good { border-color: var(--good); color: #b9f0d1; }
+  .chip.warn { border-color: var(--warn); color: #f7d79a; }
+  .arrow { color: var(--accent); font-size: 16px; margin: 6px 0; font-weight: 700; }
+  .callout {
+    background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 12px; padding: 14px 16px; margin: 14px 0;
+  }
+  .callout.good { border-left-color: var(--good); }
+  .callout.warn { border-left-color: var(--warn); }
+  .callout p { color: var(--soft); font-size: 14px; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; }
+  table {
+    width: 100%; border-collapse: collapse; min-width: 520px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  }
+  th, td {
+    text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line);
+    font-size: 13.5px; vertical-align: top;
+  }
+  th {
+    background: var(--panel-2); color: var(--dim); font-size: 11px;
+    letter-spacing: .1em; text-transform: uppercase;
+  }
+  td { color: var(--soft); }
+  tr:last-child td { border-bottom: none; }
+  .tier-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+  .tier {
+    flex: 1 1 140px; min-height: 72px; padding: 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    font-weight: 800; font-size: 15px; text-align: center;
+  }
+  .links {
+    display: grid; gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .links a {
+    display: flex; align-items: center; min-height: 48px;
+    padding: 12px 14px; border-radius: 10px;
+    background: var(--panel); border: 1px solid var(--line);
+    text-decoration: none; color: var(--text); font-weight: 600; font-size: 14px;
+  }
+  .links a span { display: block; font-size: 12px; color: var(--dim); font-weight: 500; margin-top: 2px; }
+  .checklist { list-style: none; }
+  .checklist li {
+    position: relative; padding: 10px 10px 10px 28px; margin-bottom: 6px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    color: var(--soft); font-size: 14px;
+  }
+  .checklist li::before {
+    content: ''; position: absolute; left: 10px; top: 16px;
+    width: 10px; height: 10px; border-radius: 3px; border: 2px solid var(--accent);
+  }
+  footer {
+    border-top: 1px solid var(--line); margin-top: 8px; padding-top: 18px;
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim);
+  }
+  @media (max-width: 767px) {
+    nav.toc ol { flex-direction: column; }
+    nav.toc a { width: 100%; }
+    table { min-width: 0; }
+    .tier { flex: 1 1 100%; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    .hero { background: none; border-bottom: 2px solid #000; }
+    nav.toc { display: none; }
+    .card, .flow, .callout, .tier { border-color: #999; background: none; }
+    .lede, .sec-note, td, .card p { color: #222; }
+    a { color: #000; }
+  }
+</style>
+<style>
+  .matrix td.open { color: #b9f0d1; font-weight: 700; }
+  .matrix td.lock { color: #ffb3b3; font-weight: 700; }
+  .matrix td.part { color: #f7d79a; font-weight: 700; }
+  .matrix th.who { color: var(--text); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 0; font-size: 12px; color: var(--dim); }
+  .legend span b { font-weight: 800; }
+  .verdict { font-size: 13.5px; color: var(--soft); }
+  .verdict strong { color: #fff; }
+  .num { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">SportsData Odds · Engineering · Oct 2026</div>
+    <h1>Member Center Access Map</h1>
+    <p class="lede">Who sees what, on every gated surface, in both enforce states — read off the code, not the plan.
+       Build pages against this, not against the tier names.</p>
+    <div class="hero-meta">
+      <span class="tag accent">Who sees what</span>
+      <span class="tag">Enforce on / off</span>
+      <span class="tag">Gate types</span>
+      <span class="tag warn">3 open gaps</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <h2>On this page</h2>
+  <ol>
+    <li><a href="#headline">Read this first</a></li>
+    <li><a href="#axes">The two axes</a></li>
+    <li><a href="#matrix">Who sees what</a></li>
+    <li><a href="#gates">Gate types</a></li>
+    <li><a href="#sports">Sport entitlement</a></li>
+    <li><a href="#users">Reading /users</a></li>
+    <li><a href="#truth">Where it is enforced</a></li>
+    <li><a href="#gaps">Open gaps</a></li>
+    <li><a href="#rules">Rules for building</a></li>
+  </ol>
+</nav>
+
+<section id="headline">
+  <h2 class="sec">Read this first</h2>
+  <p class="sec-note">One behaviour explains most of the confusion, and it will bite anyone building a page against
+     the tier names.</p>
+
+  <div class="callout warn">
+    <p><strong>While <code>MEMBER_ACCESS_ENFORCE</code> is false, there is no such thing as a free member.</strong>
+       <code>hasPaidEntitlement()</code> returns <code>true</code> for every logged-in user, so
+       <code>accessLevel()</code> returns <code>guest</code>, <code>paid</code> or <code>admin</code> —
+       <em>never</em> <code>member</code>. The member tier is unreachable today.</p>
+  </div>
+
+  <p class="verdict">That means a "logged in but unpaid" state <strong>cannot be seen or tested on the live site
+     right now</strong>. Build it, and it sits dormant until Coach flips enforce — at which point it appears
+     everywhere at once, for <strong class="num">884</strong> of the <strong class="num">885</strong> accounts on
+     the books. Exactly one account currently holds <code>permission_level = 1</code>.</p>
+
+  <div class="callout">
+    <p>To see the real thing while building, flip the flag for yourself only:
+       <code>config(['member_access.enforce' =&gt; true])</code> in a tinker session, or
+       <code>MEMBER_ACCESS_ENFORCE=true</code> in a local <code>.env</code>. Never test the member tier by reading
+       the tier name off a live page — today it lies.</p>
+  </div>
+</section>
+
+<section id="axes">
+  <h2 class="sec">The two axes</h2>
+  <p class="sec-note">Who you are decides the chrome. What you bought decides the content. They are independent, and
+     a lot of bugs come from treating them as one.</p>
+
+  <div class="grid two">
+    <div class="card p1">
+      <div class="kicker">Axis 1 · identity</div>
+      <p><code>users.privilege</code></p>
+      <ul>
+        <li><code>User</code> → member lane, Member Center chrome</li>
+        <li>anything else, <em>including blank</em> → admin</li>
+        <li>Registration always writes <code>User</code></li>
+        <li>Decides post-login landing and admin-URL access</li>
+      </ul>
+    </div>
+    <div class="card p2">
+      <div class="kicker">Axis 2 · entitlement</div>
+      <p><code>hasActiveSubscription()</code> OR <code>permission_level &gt;= 1</code></p>
+      <ul>
+        <li>Either one alone counts as paid</li>
+        <li>Set together by <code>grantSubscription()</code></li>
+        <li>Cleared together on revoke</li>
+        <li>Decides board content, never chrome</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>How <code>accessLevel()</code> resolves — first match wins</h3>
+  <div class="table-scroll">
+    <table>
+      <tr><th>Order</th><th>Test</th><th>Result</th></tr>
+      <tr><td>1</td><td>no user</td><td><code>guest</code></td></tr>
+      <tr><td>2</td><td><code>privilege !== 'User'</code></td><td><code>admin</code></td></tr>
+      <tr><td>3</td><td><code>hasPaidEntitlement()</code></td><td><code>paid</code></td></tr>
+      <tr><td>4</td><td>everything else</td><td><code>member</code> <em>— unreachable while enforce is off</em></td></tr>
+    </table>
+  </div>
+  <p class="verdict">Admin is checked <strong>before</strong> payment, so an admin never needs a subscription and
+     <code>canView()</code> short-circuits <code>true</code> for them on every product.</p>
+</section>
+
+<section id="matrix">
+  <h2 class="sec">Who sees what</h2>
+  <p class="sec-note">Generated by calling the service directly for each level against each product — not inferred
+     from config. Left half is today; right half is the day enforce flips.</p>
+
+  <div class="table-scroll">
+    <table class="matrix">
+      <tr>
+        <th class="who">Surface</th><th>Gate</th>
+        <th>Guest<br><small>now / after</small></th>
+        <th>Free member<br><small>now / after</small></th>
+        <th>Paid<br><small>now / after</small></th>
+        <th>Admin<br><small>now / after</small></th>
+      </tr>
+      <tr>
+        <td><strong>CFB Playoffs 2026</strong><br><code>/cfbplayoffs2026</code> · SU column</td><td>column</td>
+        <td class="open">open / open</td><td class="open">open / open</td>
+        <td class="open">open / open</td><td class="open">open / open</td>
+      </tr>
+      <tr>
+        <td><strong>CFB Playoffs 2026</strong><br>ATS · OU columns</td><td>column</td>
+        <td class="lock">locked / locked</td><td class="part">open / <strong>LOCKED</strong></td>
+        <td class="open">open / open</td><td class="open">open / open</td>
+      </tr>
+      <tr>
+        <td><strong>NFL Touchdown 2026</strong><br><code>/nfltouchdown2026</code> · ATS · OU</td><td>column</td>
+        <td class="lock">locked / locked</td><td class="part">open / <strong>LOCKED</strong></td>
+        <td class="open">open / open</td><td class="open">open / open</td>
+      </tr>
+      <tr>
+        <td><strong>2 Mins Matrix</strong><br><code>/2mins-matrix</code></td><td>paid</td>
+        <td class="lock">preview / preview</td><td class="part">open / <strong>preview</strong></td>
+        <td class="open">open / open</td><td class="open">open / open</td>
+      </tr>
+      <tr>
+        <td><strong>2 Mins Complex</strong><br><code>/2mins-complex</code></td><td>paid</td>
+        <td class="lock">preview / preview</td><td class="part">open / <strong>preview</strong></td>
+        <td class="open">open / open</td><td class="open">open / open</td>
+      </tr>
+      <tr>
+        <td><strong>MLB 2026 Matrix</strong><br><code>/mlb2026</code></td><td>soft</td>
+        <td class="open">open / open</td><td class="open">open / open</td>
+        <td class="open">open / open</td><td class="open">open / open</td>
+      </tr>
+      <tr>
+        <td><strong>Member Center</strong><br><code>/member</code> and siblings</td><td><code>auth</code></td>
+        <td class="lock">login / login</td><td class="open">open / open</td>
+        <td class="open">open / open</td><td class="open">open / open</td>
+      </tr>
+      <tr>
+        <td><strong>Admin</strong><br><code>/dashboard</code>, admin tools</td><td><code>admin</code></td>
+        <td class="lock">login / login</td><td class="lock">→ /member / → /member</td>
+        <td class="lock">→ /member / → /member</td><td class="open">open / open</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="legend">
+    <span><b style="color:#b9f0d1">open</b> full content</span>
+    <span><b style="color:#f7d79a">preview</b> guest slice only, rest locked</span>
+    <span><b style="color:#ffb3b3">locked</b> gated out</span>
+    <span>→ redirected (JSON <code>403</code> on XHR)</span>
+  </div>
+
+  <div class="callout warn">
+    <p>Every <strong>Free member</strong> cell that changes is a support ticket on flip day. There are four of them,
+       and they cover both football boards and both 2 Mins boards — the whole paid catalogue except MLB.</p>
+  </div>
+</section>
+
+<section id="gates">
+  <h2 class="sec">Gate types</h2>
+  <p class="sec-note">Set per product in <code>config/member_access.php</code>. The gate decides what "locked" means
+     for that surface — there is no single lock behaviour.</p>
+
+  <div class="grid three">
+    <div class="card p1">
+      <div class="kicker">gate: paid</div>
+      <p>Whole board is paid, with a guest slice.</p>
+      <ul>
+        <li><code>view = 'preview'</code> or <code>'guest'</code> always passes</li>
+        <li>Anything else needs paid <em>and</em> the right sport</li>
+        <li>Used by both 2 Mins boards</li>
+      </ul>
+    </div>
+    <div class="card p2">
+      <div class="kicker">gate: column</div>
+      <p>Board is public; some columns are paid.</p>
+      <ul>
+        <li><code>free_views</code> pass for everyone — today <code>['su']</code></li>
+        <li>ATS and OU need paid + sport</li>
+        <li>Used by CFB and NFL 2026</li>
+      </ul>
+    </div>
+    <div class="card p3">
+      <div class="kicker">gate: soft</div>
+      <p>Nothing is enforced server-side.</p>
+      <ul>
+        <li><code>canView()</code> returns <code>true</code> for everyone, always</li>
+        <li>Any lock is cosmetic, drawn in the page</li>
+        <li>Used by MLB 2026</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>A product missing from the registry is not ungated — it is fully paid.</strong>
+       <code>canView()</code> falls through to <code>hasPaidEntitlement()</code> when it cannot find the product
+       key. Misspell the code and the board locks for everyone once enforce is on.</p>
+  </div>
+</section>
+
+<section id="sports">
+  <h2 class="sec">Sport entitlement</h2>
+  <p class="sec-note">A second gate behind the paid check. Only ever narrows — it cannot grant.</p>
+
+  <div class="table-scroll">
+    <table>
+      <tr><th>Plan</th><th>Price</th><th><code>entitled_sports</code></th><th>Unlocks</th></tr>
+      <tr><td><code>early</code></td><td>$3 / day</td><td>one sport, e.g. <code>["cfb"]</code></td><td>That sport only</td></tr>
+      <tr><td><code>daily</code></td><td>$5 / day</td><td><code>null</code></td><td>All sports</td></tr>
+      <tr><td><code>weekly</code></td><td>$15 / week</td><td><code>null</code></td><td>All sports</td></tr>
+      <tr><td><em>no plan code</em></td><td>—</td><td>anything</td><td><strong>All sports</strong></td></tr>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <p>That last row is live behaviour, not a typo. <code>canViewSport()</code> returns <code>true</code> when
+       <code>subscription_plan</code> is empty, so an account granted <code>permission_level = 1</code> without a
+       plan code gets every sport. Admin grants and promo redemptions must set a plan, or they quietly hand out
+       the $15 tier.</p>
+  </div>
+
+  <p class="verdict">An <code>early</code> account with an empty <code>entitled_sports</code> array also gets
+     everything — the check is <code>$entitled === [] || in_array(...)</code>. Empty means unrestricted, not
+     "nothing".</p>
+</section>
+
+<section id="users">
+  <h2 class="sec">Reading the <code>/users</code> screen</h2>
+  <p class="sec-note">The admin directory shows the same two axes — but it shows what is <em>stored</em>, and this
+     map shows what is <em>effective</em>. While enforce is off those are different things.</p>
+
+  <div class="table-scroll">
+    <table>
+      <tr><th>Column</th><th>Field</th><th>Axis</th></tr>
+      <tr><td>PRIVILEGE</td><td><code>privilege</code></td><td>1 · identity</td></tr>
+      <tr><td>PLAN</td><td><code>subscription_plan</code></td><td>2 · entitlement</td></tr>
+      <tr><td>EXPIRES</td><td><code>subscription_expires_at</code></td><td>2 · entitlement</td></tr>
+      <tr><td>Permission level <small>(edit modal)</small></td><td><code>permission_level</code></td><td>2 · entitlement</td></tr>
+    </table>
+  </div>
+
+  <h3>The same account, both ways</h3>
+  <div class="table-scroll">
+    <table>
+      <tr><th>Source</th><th>Says</th></tr>
+      <tr><td><code>/users</code> row</td><td><code>privilege=User</code> · <code>plan=None</code> · <code>expires=—</code> · <code>permission_level=0</code></td></tr>
+      <tr><td>Effective, enforce <strong>false</strong></td><td><code>level=paid</code> · CFB ATS <span style="color:#b9f0d1;font-weight:700">open</span> · 2 Mins <span style="color:#b9f0d1;font-weight:700">open</span></td></tr>
+      <tr><td>Effective, enforce <strong>true</strong></td><td><code>level=member</code> · CFB ATS <span style="color:#ffb3b3;font-weight:700">LOCKED</span> · 2 Mins <span style="color:#ffb3b3;font-weight:700">LOCKED</span></td></tr>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <p>A row reading <code>USER · None · —</code> looks like an account with no access. It is not — that account
+       sees every paid board today. <strong>Every <code>PLAN None</code> row on that screen is an account that
+       loses the paid boards the day enforce flips</strong>, unless grace runs first. That list is the flip-day
+       forecast.</p>
+  </div>
+</section>
+<section id="truth">
+  <h2 class="sec">Where it is enforced</h2>
+  <p class="sec-note">Four places decide access. Only two of them go through the service.</p>
+
+  <div class="table-scroll">
+    <table>
+      <tr><th>Layer</th><th>What it guards</th><th>Uses the service?</th></tr>
+      <tr><td><code>EnsureAdmin</code></td><td><code>/dashboard</code> and admin tools</td><td>No — privilege only</td></tr>
+      <tr><td><code>RedirectMemberFromAdmin</code><br><small>global middleware</small></td><td>Sends <code>User</code> privilege off admin URLs to <code>/member</code></td><td>No — privilege only</td></tr>
+      <tr><td>Page services<br><small>2 Mins Matrix · Complex</small></td><td>Row/section locking, <code>locked</code> flags in the payload</td><td><strong>Yes</strong> — <code>canView()</code></td></tr>
+      <tr><td>Branding blades<br><small>CFB conference · NFL division</small></td><td><code>paid</code> / <code>free</code> tier string for the board chrome</td><td><strong>Yes</strong> — <code>columnAccessTier()</code></td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="gaps">
+  <h2 class="sec">Open gaps</h2>
+  <p class="sec-note">Found by reading the wiring, each one independently able to defeat the flip.</p>
+
+  <div class="grid two">
+    <div class="card" style="border-left-color: var(--bad)">
+      <div class="kicker">Gap 1 · dead middleware</div>
+      <p><code>EnsureProductAccess</code> is registered in <code>Kernel.php</code> as <code>product.access</code>
+         and applied to <strong>zero routes</strong>.</p>
+      <ul>
+        <li><code>redirectIfDenied()</code> never runs</li>
+        <li>No board redirects to <code>/subscriptions</code> on a denial</li>
+        <li>Gating is page-level only — the route itself is open</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left-color: var(--bad)">
+      <div class="kicker">Gap 2 · team cards bypass the service</div>
+      <p>The merged game card and the tab strip gate on <code>@auth</code> and
+         <code>auth()-&gt;check()</code>, not on entitlement.</p>
+      <ul>
+        <li>PF-PA · LINE · ROLE · OU behind a bare login check</li>
+        <li>Weather, Injuries, Synopsis, Score Buzz likewise</li>
+        <li>Correct only while enforce is off — then it leaks the paid columns to free members</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="border-left-color: var(--bad); margin-top: 14px;">
+    <div class="kicker">Gap 3 · the population</div>
+    <p><strong class="num">884</strong> accounts at <code>permission_level 0</code>,
+       <strong class="num">1</strong> at <code>1</code>. Flipping enforce without running
+       <code>member-access:grant-grace</code> first locks out effectively the entire user base in one step.
+       Dry run it: <code>php artisan member-access:grant-grace --dry-run</code>.</p>
+  </div>
+</section>
+
+<section id="rules">
+  <h2 class="sec">Rules for building</h2>
+  <p class="sec-note">What to hold to when putting a page on top of this.</p>
+
+  <div class="grid two">
+    <div class="card good">
+      <div class="kicker">Do</div>
+      <ul>
+        <li>Ask <code>canView($user, $product, $view)</code> — never read <code>privilege</code> or
+            <code>permission_level</code> in a blade</li>
+        <li>Register a new board in <code>config/member_access.php</code> before gating it</li>
+        <li>Drive UI from <code>entitlementsPayload()</code>: it already returns <code>locked</code> and the right
+            CTA per product</li>
+        <li>Test with enforce <strong>on</strong>; that is the state you are building for</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left-color: var(--bad)">
+      <div class="kicker">Don't</div>
+      <ul>
+        <li>Treat <code>@auth</code> as "paid" — it is the bug in gap 2</li>
+        <li>Trust <code>accessLevel()</code> to return <code>member</code> on the live site today</li>
+        <li>Grant <code>permission_level</code> without a plan code — that is the all-sports tier</li>
+        <li>Assume a missing registry key means open; it means paid</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>The CTA ladder is already decided</h3>
+  <div class="table-scroll">
+    <table>
+      <tr><th>State</th><th>CTA</th><th>Target</th></tr>
+      <tr><td>unlocked</td><td>Open board</td><td>the product URL</td></tr>
+      <tr><td>locked, logged out</td><td>Login</td><td><code>/login?redirect=&lt;product&gt;</code></td></tr>
+      <tr><td>locked, logged in</td><td>Subscribe</td><td><code>/subscriptions?product=…&amp;redirect=…</code></td></tr>
+    </table>
+  </div>
+  <p class="verdict">Use these rather than inventing new copy or targets — <code>ctaForProduct()</code> already
+     emits them, and the Member Center cards read them straight from the payload.</p>
+</section>
+
+<footer style="border-top: 1px solid var(--line); padding-top: 18px; color: var(--dim); font-size: 12px;">
+  SportsData Odds · Member Center Access Map · docs/member-access-map.html · Oct 2026 ·
+  companion to <a href="./membership-activity-master.html">Membership Activity Master</a>
+</footer>
+
+</div>
+</body>
+</html>
