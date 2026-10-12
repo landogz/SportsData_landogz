@@ -81,6 +81,8 @@
                         </div>
                          <!-- Form to handle input and buttons -->
                          <form id="modalForm" action="" method="GET">
+                            {{-- Same reason as the header links: come back here after signing in. --}}
+                            <input type="hidden" name="redirect" value="{{ request()->fullUrl() }}">
                             <div class="modal-body" style="padding: 0px;">
                                 <input id="emailInput" type="email" name="email" class="form-control mb-3" placeholder="Type your email..." required>
                             </div>
