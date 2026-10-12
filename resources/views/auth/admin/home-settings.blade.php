@@ -133,6 +133,82 @@
         border-radius: 5px;
         border: 2px solid #e9ecef;
     }
+
+    .hs-photo-library {
+        margin-top: 0.85rem;
+        padding: 0.75rem;
+        border: 1px solid #e9ecef;
+        border-radius: 12px;
+        background: #f8fafc;
+    }
+    .hs-photo-library-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #64748b;
+        margin-bottom: 0.6rem;
+    }
+    .hs-photo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+        gap: 8px;
+        max-height: 220px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-right: 2px;
+    }
+    .hs-photo-tile {
+        appearance: none;
+        border: 2px solid #e2e8f0;
+        background: #fff;
+        border-radius: 10px;
+        padding: 4px;
+        cursor: pointer;
+        min-height: 72px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        transition: border-color .15s ease, box-shadow .15s ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+    .hs-photo-tile:hover,
+    .hs-photo-tile:focus-visible {
+        border-color: #007bff;
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.18);
+        outline: none;
+    }
+    .hs-photo-tile.is-selected {
+        border-color: #007bff;
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.22);
+    }
+    .hs-photo-tile img {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+        display: block;
+    }
+    .hs-photo-tile span {
+        font-size: 9px;
+        line-height: 1.1;
+        color: #64748b;
+        text-align: center;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    @media (max-width: 575.98px) {
+        .hs-photo-grid {
+            grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+            max-height: 180px;
+        }
+        .hs-photo-tile { min-height: 64px; }
+        .hs-photo-tile img { width: 48px; height: 48px; }
+    }
 </style>
 
 <div class="container-fluid">
@@ -228,48 +304,92 @@
                 <h6 class="fw-bold text-secondary mb-3">
                     <i class="bi bi-display me-2"></i>Homepage V2 — Hero Scoreboard
                 </h6>
+                @php
+                    $jumbotronPath = trim((string) ($homeSettings->Hero_Jumbotron ?? ''));
+                    $logoPath = trim((string) ($homeSettings->Hero_Scoreboard_Logo ?? ''));
+                    $jumbotronUrl = $heroJumbotronUrl ?? asset('img/homepage-v2/jumbotron-underside.jpg');
+                    $logoUrl = $heroScoreboardLogoUrl ?? asset('img/SportsData_NFL.png');
+                    $logoPos = strtolower(trim((string) ($homeSettings->Hero_Scoreboard_Logo_Position ?? 'bottom'))) === 'top' ? 'top' : 'bottom';
+                    $logoHidden = (bool) ($homeSettings->Hero_Scoreboard_Logo_Hidden ?? false);
+                    $heroJumbotronLibrary = $heroJumbotronLibrary ?? [];
+                    $heroLogoLibrary = $heroLogoLibrary ?? [];
+                @endphp
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label for="hero_jumbotron" class="form-label">Jumbotron Underside Image</label>
                         <input type="file" class="form-control" id="hero_jumbotron" name="hero_jumbotron" accept="image/*">
-                        <small class="text-muted">Arena scoreboard / underside photo behind the hero KPI hang.</small>
-                        @php
-                            $jumbotronPath = trim((string) ($homeSettings->Hero_Jumbotron ?? ''));
-                            $jumbotronUrl = $jumbotronPath !== ''
-                                ? asset('storage/' . ltrim($jumbotronPath, '/'))
-                                : asset('img/homepage-v2/jumbotron-underside.jpg');
-                        @endphp
+                        <input type="hidden" name="hero_jumbotron_library" id="hero_jumbotron_library" value="">
+                        <small class="text-muted">Arena scoreboard / underside photo behind the hero KPI hang. Upload a new file or pick from the library (e.g. <code>img/homepage-v2/jumbotron-underside.jpg</code>).</small>
                         <div class="mt-2">
                             <p class="text-muted mb-1">Current:</p>
-                            <img src="{{ $jumbotronUrl }}" alt="Jumbotron underside" class="image-preview">
+                            <img src="{{ $jumbotronUrl }}" alt="Jumbotron underside" class="image-preview" id="hero_jumbotron_current_img" data-hs-current-path="{{ $jumbotronPath }}">
                         </div>
                         <div id="hero_jumbotron_preview" class="mt-2" style="display: none;">
                             <p class="text-muted mb-1">New Preview:</p>
                             <img src="" alt="Jumbotron preview" class="image-preview" id="hero_jumbotron_preview_img">
                         </div>
+                        @if(count($heroJumbotronLibrary))
+                            <div class="hs-photo-library" data-hs-library="jumbotron">
+                                <div class="hs-photo-library-title">Photo library</div>
+                                <div class="hs-photo-grid" role="listbox" aria-label="Jumbotron underside library">
+                                    @foreach($heroJumbotronLibrary as $tile)
+                                        <button type="button"
+                                                class="hs-photo-tile{{ $jumbotronPath === $tile['path'] ? ' is-selected' : '' }}"
+                                                data-hs-pick="jumbotron"
+                                                data-path="{{ $tile['path'] }}"
+                                                data-url="{{ $tile['url'] }}"
+                                                title="{{ $tile['label'] }}"
+                                                aria-label="Select {{ $tile['label'] }}">
+                                            <img src="{{ $tile['url'] }}" alt="">
+                                            <span>{{ $tile['label'] }}</span>
+                                        </button>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endif
                     </div>
                     <div class="col-md-6 mb-3">
                         <label for="hero_scoreboard_logo" class="form-label">Scoreboard Logo</label>
                         <input type="file" class="form-control" id="hero_scoreboard_logo" name="hero_scoreboard_logo" accept="image/*">
-                        <small class="text-muted">Shield / crest on the jumbotron — also used in the Homepage V2 footer.</small>
-                        @php
-                            $logoPath = trim((string) ($homeSettings->Hero_Scoreboard_Logo ?? ''));
-                            $logoUrl = $logoPath !== ''
-                                ? asset('storage/' . ltrim($logoPath, '/'))
-                                : asset('img/SportsData_NFL.png');
-                        @endphp
+                        <input type="hidden" name="hero_scoreboard_logo_library" id="hero_scoreboard_logo_library" value="">
+                        <small class="text-muted">Shield / crest on the jumbotron — also used in the Homepage V2 footer. Upload or pick a main logo (e.g. <code>img/MLBGroupOrange.png</code>).</small>
                         <div class="mt-2">
                             <p class="text-muted mb-1">Current:</p>
-                            <img src="{{ $logoUrl }}" alt="Scoreboard logo" class="image-preview" style="max-width: 140px; max-height: 140px;">
+                            <img src="{{ $logoUrl }}" alt="Scoreboard logo" class="image-preview" id="hero_scoreboard_logo_current_img" style="max-width: 140px; max-height: 140px;" data-hs-current-path="{{ $logoPath }}">
                         </div>
                         <div id="hero_scoreboard_logo_preview" class="mt-2" style="display: none;">
                             <p class="text-muted mb-1">New Preview:</p>
                             <img src="" alt="Logo preview" class="image-preview" id="hero_scoreboard_logo_preview_img" style="max-width: 140px; max-height: 140px;">
                         </div>
-                        @php
-                            $logoPos = strtolower(trim((string) ($homeSettings->Hero_Scoreboard_Logo_Position ?? 'bottom'))) === 'top' ? 'top' : 'bottom';
-                        @endphp
+                        @if(count($heroLogoLibrary))
+                            <div class="hs-photo-library" data-hs-library="logo">
+                                <div class="hs-photo-library-title">Main logos library</div>
+                                <div class="hs-photo-grid" role="listbox" aria-label="Scoreboard logo library">
+                                    @foreach($heroLogoLibrary as $tile)
+                                        <button type="button"
+                                                class="hs-photo-tile{{ $logoPath === $tile['path'] ? ' is-selected' : '' }}"
+                                                data-hs-pick="logo"
+                                                data-path="{{ $tile['path'] }}"
+                                                data-url="{{ $tile['url'] }}"
+                                                title="{{ $tile['label'] }}"
+                                                aria-label="Select {{ $tile['label'] }}">
+                                            <img src="{{ $tile['url'] }}" alt="">
+                                            <span>{{ $tile['label'] }}</span>
+                                        </button>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endif
                         <div class="mt-3">
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" role="switch"
+                                       name="hero_scoreboard_logo_hidden" id="hero_scoreboard_logo_hidden"
+                                       value="1" {{ $logoHidden ? 'checked' : '' }}>
+                                <label class="form-check-label fw-semibold" for="hero_scoreboard_logo_hidden">
+                                    Hide logo on Homepage V2
+                                </label>
+                                <div class="form-text">Removes the crest from the hero hang and footer. Upload / library pick stays saved for when you turn it back on.</div>
+                            </div>
                             <label class="form-label d-block">Logo position on Homepage V2</label>
                             <div class="d-flex flex-wrap gap-3">
                                 <div class="form-check">
@@ -386,6 +506,45 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         bindFilePreview('hero_jumbotron', 'hero_jumbotron_preview', 'hero_jumbotron_preview_img');
         bindFilePreview('hero_scoreboard_logo', 'hero_scoreboard_logo_preview', 'hero_scoreboard_logo_preview_img');
+
+        // File upload clears library pick; library pick clears the file input.
+        $('#hero_jumbotron').on('change', function() {
+            if (this.files && this.files.length) {
+                $('#hero_jumbotron_library').val('');
+                $('[data-hs-pick="jumbotron"]').removeClass('is-selected');
+            }
+        });
+        $('#hero_scoreboard_logo').on('change', function() {
+            if (this.files && this.files.length) {
+                $('#hero_scoreboard_logo_library').val('');
+                $('[data-hs-pick="logo"]').removeClass('is-selected');
+            }
+        });
+
+        $(document).on('click', '[data-hs-pick]', function() {
+            var $btn = $(this);
+            var kind = $btn.data('hs-pick');
+            var path = $btn.data('path');
+            var url = $btn.data('url');
+            if (!path || !url) return;
+
+            if (kind === 'jumbotron') {
+                $('#hero_jumbotron').val('');
+                $('#hero_jumbotron_library').val(path);
+                $('#hero_jumbotron_preview_img').attr('src', url);
+                $('#hero_jumbotron_preview').show();
+                $('#hero_jumbotron_current_img').attr('src', url);
+                $('[data-hs-pick="jumbotron"]').removeClass('is-selected');
+            } else if (kind === 'logo') {
+                $('#hero_scoreboard_logo').val('');
+                $('#hero_scoreboard_logo_library').val(path);
+                $('#hero_scoreboard_logo_preview_img').attr('src', url);
+                $('#hero_scoreboard_logo_preview').show();
+                $('#hero_scoreboard_logo_current_img').attr('src', url);
+                $('[data-hs-pick="logo"]').removeClass('is-selected');
+            }
+            $btn.addClass('is-selected');
+        });
 
         function toast(icon, title) {
             Swal.fire({

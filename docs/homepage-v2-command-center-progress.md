@@ -112,6 +112,17 @@ Counts: **3** Mjr priorities · **7** Moving · **10** Up next · **2** Blocked 
 - `gtPlaceMatchup` clones strip into right sleeve slot (cache-safe)
 - Mobile ≤480px stacks sleeves; File: `_game_tabs.blade.php`
 
+### Weather survive odds refresh + hero meta (2026-10-09)
+
+- **Default tab:** Live Odds (Weather not underlined)
+- **Weather first view (Marc mock):** compact hero only — icon · temp/condition · city · `1:00 pm est` · `Dallas -6 | 48`. Re-click Weather → expand (details | LAST MTG)
+- **Marc locked (dimes):** City + Time on the caramel hero — keep the laugh; line|OU stays as the third meta row
+- **Board poll:** NFL/CFB `applyCards` snapshots painted `.gt-wx` before swap and restores HTML + expand + rematchup + meta — odds refresh no longer kills the vane
+- **Hero meta:** `data-gt-wx-kickoff` / team / line / total on `.gt-wrap` + `gtApplyWxMeta` (live wrap after swap); `TeamLiveOdds` `kickoffLabel` · `team_short` · `total`
+- Mobile ≤480px stacks meta under condition; empty odds fields omitted; meta column does not flex-shrink away on desktop
+- Files: `_game_tabs.blade.php`, `TeamLiveOdds.php`, `nfltouchdown2026.blade.php`, `cfbplayoffs2026.blade.php`
+- Verify: `/nfltouchdown2026` Dallas — Live Odds → Weather = City · Time · line|OU; re-click expands; poll keeps weather; CFB same
+
 ### Game Odds — Live | Yday rotate packs (2026-10-05)
 
 - **Live Odds → Game Odds**; bigger panel; Live Picks compact

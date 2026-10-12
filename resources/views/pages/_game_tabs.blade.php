@@ -1,12 +1,14 @@
 {{--
-    Team card tab strip: Weather (default) | Live Odds | Injuries | Synopsis | Score Buzz
+    Team card tab strip: Weather | Live Odds (default) | Injuries | Synopsis | Score Buzz
     Replaces the separate _game_weather_btn + _game_insights_btn buttons.
 
     Required : $teamSlug, $teamDisplayName, $teamId
     Optional : $injuries, $margins, $game, $accent (defaults to the Texas orange)
 
-    Weather is the default Options view and auto-fits the box. Fetched on init
-    for cards that open on Weather (and again when the tab is clicked).
+    Live Odds is the default Options tab (Marc). Weather first view = compact hero
+    (icon · temp/condition · City · Time · line|OU — Marc: City+Time = dimes).
+    Re-click Weather toggles expand (details | LAST MTG). Once per team per load;
+    applyCards preserves paint.
 --}}
 @php
     $slug   = $teamSlug;
@@ -72,12 +74,32 @@
     // Words of synopsis shown on the card before "Continue Reading".
     $synopsisPreviewWords = 55;
 
-    // Prefer Weather as the default Options view (Marc / Magic TLC).
-    // Fall back to the first unlocked tab if Weather is locked (guests).
-    $defaultTab = in_array('weather', $unlockedTabs, true)
-        ? 'weather'
-        : (collect(array_keys($tabs))->first(fn ($k) => in_array($k, $unlockedTabs, true))
-            ?? array_key_first($tabs));
+    // Land on Live Odds (Marc): Weather is not underlined by default —
+    // click Weather to open expanded. Fall back to first unlocked non-weather
+    // tab, then Weather, then any unlocked tab.
+    $defaultTab = in_array('odds', $unlockedTabs, true)
+        ? 'odds'
+        : (collect(array_keys($tabs))->first(fn ($k) => $k !== 'weather' && in_array($k, $unlockedTabs, true))
+            ?? (in_array('weather', $unlockedTabs, true) ? 'weather' : null)
+            ?? (collect(array_keys($tabs))->first(fn ($k) => in_array($k, $unlockedTabs, true))
+                ?? array_key_first($tabs)));
+
+    // Hero meta — Marc mock: city · "1:00 pm est" · "Dallas -6 | 48".
+    // City from weather paint; kickoff / line / OU from live or next game.
+    // Plain data-* attrs (not JSON) so the client always reads them.
+    $wxMetaTeam = '';
+    $wxMetaKick = '';
+    $wxMetaLine = '';
+    $wxMetaTotal = '';
+    if ($odds) {
+        $wxMetaTeam = trim((string) ($odds['team_short'] ?? ''));
+        if ($wxMetaTeam === '') {
+            $wxMetaTeam = trim((string) ($odds['team_name'] ?? $teamDisplayName));
+        }
+        $wxMetaKick  = trim((string) ($odds['kickoff'] ?? ''));
+        $wxMetaLine  = trim((string) ($odds['current'] ?? ''));
+        $wxMetaTotal = trim((string) ($odds['total'] ?? ''));
+    }
 @endphp
 
 @once
@@ -724,6 +746,49 @@
         margin-left: 18px;
         width: calc(100% - 18px);
     }
+    /* Marc dimes: City · Time (then line|OU) — never shrink this column away. */
+    .gt-wx .gt-wx-meta {
+        flex: 0 0 auto;
+        flex-shrink: 0;
+        margin-left: auto;
+        min-width: 5.75rem;
+        max-width: 46%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 1px;
+        text-align: left;
+        position: relative;
+        z-index: 2;
+    }
+    .gt-wx .gt-wx-meta:empty { display: none; }
+    .gt-wx .gt-wx-meta-city,
+    .gt-wx .gt-wx-meta-kick,
+    .gt-wx .gt-wx-meta-line {
+        font-family: Inter, Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.25;
+        color: #3b4450;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        max-width: 100%;
+    }
+    .gt-wx .gt-wx-meta-city {
+        font-size: 12px;
+        font-weight: 800;
+        color: #1a2330;
+    }
+    .gt-wx .gt-wx-meta-kick {
+        font-weight: 600;
+        color: #4a5764;
+    }
+    .gt-wx .gt-wx-meta-line {
+        color: #1a2330;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+    }
     .gt-wx .rm-weather-icon {
         position: absolute;
         z-index: 4;
@@ -755,6 +820,7 @@
         position: relative;
         z-index: 1;
         min-width: 0;
+        max-width: 52%;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
@@ -1028,7 +1094,24 @@
             width: calc(100% - 14px);
             padding-left: 54px;
             gap: 8px;
+            flex-wrap: wrap;
+            align-items: flex-start;
         }
+        /* Stack meta under condition — no horizontal scroll on narrow phones. */
+        .gt-wx .gt-wx-meta {
+            flex: 1 1 100%;
+            flex-shrink: 1;
+            min-width: 0;
+            max-width: none;
+            margin-left: 0;
+            align-items: flex-start;
+            text-align: left;
+            padding-top: 2px;
+        }
+        .gt-wx .rm-weather-copy { max-width: none; }
+        .gt-wx .gt-wx-meta-city { font-size: 11px; }
+        .gt-wx .gt-wx-meta-kick,
+        .gt-wx .gt-wx-meta-line { font-size: 10.5px; }
         .gt-wx.is-expanded .gt-wx-sleeves,
         .gt-wx.is-expanded .gt-wx-sleeves.has-mtg {
             grid-template-columns: 1fr;
@@ -1299,13 +1382,17 @@ document.addEventListener('click', function (e) {
     if (key === 'weather') {
         gtLoadWeather(wrap);
         wx = wrap.querySelector('.gt-wx') || wx;
-        // Board restore clicks are silent — only a real re-click expands.
-        if (!silent && prevKey === 'weather' && wx) {
-            var open = wx.classList.toggle('is-expanded');
-            tab.setAttribute('aria-expanded', open ? 'true' : 'false');
-        } else if (!silent && wx) {
-            wx.classList.remove('is-expanded');
-            tab.setAttribute('aria-expanded', 'false');
+        // First view = Marc compact hero (city · kickoff · line|OU). Re-click
+        // toggles expand. Silent restore leaves expand alone (applyCards snapshot).
+        if (!silent) {
+            if (prevKey === 'weather' && wx) {
+                var open = wx.classList.toggle('is-expanded');
+                tab.setAttribute('aria-expanded', open ? 'true' : 'false');
+            } else {
+                if (wx) { wx.classList.remove('is-expanded'); }
+                tab.setAttribute('aria-expanded', 'false');
+                wrap.removeAttribute('data-gt-wx-expand-on-load');
+            }
         }
     } else if (wx) {
         wx.classList.remove('is-expanded');
@@ -1656,19 +1743,36 @@ document.addEventListener('DOMContentLoaded', function () {
 var GT_WEATHER_URL = @json(url('api/weather'));
 var GT_WEATHER_CACHE = Object.create(null);
 
+function gtExpandWeatherIfPending(wrap, box) {
+    if (wrap.getAttribute('data-gt-wx-expand-on-load') !== '1') { return; }
+    wrap.removeAttribute('data-gt-wx-expand-on-load');
+    var wx = box && box.querySelector('.gt-wx');
+    var tab = wrap.querySelector('.gt-tab[data-gt-tab="weather"]');
+    if (wx) { wx.classList.add('is-expanded'); }
+    if (tab) { tab.setAttribute('aria-expanded', 'true'); }
+}
+
 function gtLoadWeather(wrap, force) {
     var id   = wrap.getAttribute('data-gt-team-id');
     var name = wrap.getAttribute('data-gt-team-name') || 'this team';
     var box  = document.getElementById(wrap.getAttribute('data-gt-weather-box'));
     if (!id || !box) return;
 
-    if (!force && wrap.getAttribute('data-gt-weather-loaded')) return;
+    if (!force && wrap.getAttribute('data-gt-weather-loaded')) {
+        // Odds attrs may have refreshed on board poll — keep meta current.
+        gtApplyWxMeta(wrap, box);
+        gtExpandWeatherIfPending(wrap, box);
+        return;
+    }
 
     // Same page session — paint from cache, skip the network.
     if (!force && GT_WEATHER_CACHE[id]) {
         wrap.setAttribute('data-gt-weather-loaded', '1');
         box.innerHTML = GT_WEATHER_CACHE[id];
         gtPlaceMatchup(wrap, box);
+        gtApplyWxMeta(wrap, box);
+        GT_WEATHER_CACHE[id] = box.innerHTML;
+        gtExpandWeatherIfPending(wrap, box);
         return;
     }
 
@@ -1689,10 +1793,16 @@ function gtLoadWeather(wrap, force) {
             return r.json();
         })
         .then(function (d) {
-            var html = gtWeatherHtml(d, name);
-            GT_WEATHER_CACHE[id] = html;
-            box.innerHTML = html;
-            gtPlaceMatchup(wrap, box);
+            // Board poll may have swapped the card mid-fetch — use the live wrap.
+            var liveBox = document.getElementById(wrap.getAttribute('data-gt-weather-box') || '');
+            var liveWrap = (liveBox && liveBox.closest('.gt-wrap')) || wrap;
+            if (!liveBox) { return; }
+            liveBox.innerHTML = gtWeatherHtml(d, name, gtReadWxMeta(liveWrap));
+            gtPlaceMatchup(liveWrap, liveBox);
+            gtApplyWxMeta(liveWrap, liveBox);
+            // Cache after meta paint so board-swap restore keeps City · Time · line.
+            GT_WEATHER_CACHE[id] = liveBox.innerHTML;
+            gtExpandWeatherIfPending(liveWrap, liveBox);
         })
         .catch(function () {
             delete GT_WEATHER_CACHE[id];
@@ -1705,6 +1815,7 @@ function gtLoadWeather(wrap, force) {
                     '<button type="button" class="gt-wx-empty-retry" data-gt-wx-retry>Try again</button>' +
                 '</div>';
             wrap.removeAttribute('data-gt-weather-loaded');
+            wrap.removeAttribute('data-gt-wx-expand-on-load');
         });
 }
 
@@ -1854,7 +1965,85 @@ function gtPlaceMatchup(wrap, box) {
     if (sleeves) { sleeves.classList.add('has-mtg'); }
 }
 
-function gtWeatherHtml(d, name) {
+function gtReadWxMeta(wrap) {
+    if (!wrap) { return {}; }
+    return {
+        team: (wrap.getAttribute('data-gt-wx-team') || '').trim(),
+        kickoff: (wrap.getAttribute('data-gt-wx-kickoff') || '').trim(),
+        line: (wrap.getAttribute('data-gt-wx-line') || '').trim(),
+        total: (wrap.getAttribute('data-gt-wx-total') || '').trim()
+    };
+}
+
+/* Marc first view: city · kickoff · "Dallas -6 | 48". Omit empty lines. */
+function gtWxMetaHtml(meta, city) {
+    meta = meta || {};
+    var parts = [];
+    if (city) {
+        parts.push('<div class="gt-wx-meta-city">' + gtEsc(city) + '</div>');
+    }
+    if (meta.kickoff) {
+        parts.push('<div class="gt-wx-meta-kick">' + gtEsc(meta.kickoff) + '</div>');
+    }
+    var lineBits = [];
+    if (meta.team && meta.line) {
+        lineBits.push(String(meta.team) + ' ' + String(meta.line));
+    } else if (meta.line) {
+        lineBits.push(String(meta.line));
+    }
+    if (meta.total) {
+        if (lineBits.length) {
+            lineBits[0] = lineBits[0] + ' | ' + String(meta.total);
+        } else {
+            lineBits.push(String(meta.total));
+        }
+    }
+    if (lineBits.length) {
+        parts.push('<div class="gt-wx-meta-line">' + gtEsc(lineBits[0]) + '</div>');
+    }
+    return parts.join('');
+}
+
+/* Paint / refresh .gt-wx-meta after forecast load or board swap.
+   Marc dimes: City + Time must land here whenever kickoff exists on the wrap. */
+function gtApplyWxMeta(wrap, box) {
+    if (!box) { return; }
+    // Prefer the wrap still in the document (post applyCards).
+    var liveWrap = box.closest('.gt-wrap') || wrap;
+    if (!liveWrap) { return; }
+
+    var hero = box.querySelector('.gt-wx-sleeve--hero');
+    if (!hero) { return; }
+
+    var el = box.querySelector('[data-gt-wx-meta-box]');
+    if (!el) {
+        el = document.createElement('div');
+        el.className = 'gt-wx-meta';
+        el.setAttribute('data-gt-wx-meta-box', '');
+        hero.appendChild(el);
+    }
+
+    var city = el.getAttribute('data-gt-wx-city') || '';
+    if (!city) {
+        var loc = box.querySelector('.gt-wx-loc[data-gt-wx-place]');
+        if (loc) {
+            city = (loc.getAttribute('data-gt-wx-place') || '').trim();
+        } else {
+            loc = box.querySelector('.gt-wx-loc');
+            if (loc) {
+                city = (loc.textContent || '').replace(/^\s+|\s+$/g, '');
+            }
+        }
+        if (city) { el.setAttribute('data-gt-wx-city', city); }
+    }
+
+    var html = gtWxMetaHtml(gtReadWxMeta(liveWrap), city);
+    el.innerHTML = html;
+    el.hidden = !html;
+}
+
+function gtWeatherHtml(d, name, meta) {
+    meta = meta || {};
     var place = [d.city, d.state].filter(gtHas).join(', ');
     var shortF = gtHas(d.shortForecast) ? String(d.shortForecast).trim() : '';
     var detailF = gtHas(d.detailedForecast) ? String(d.detailedForecast).trim() : '';
@@ -1906,6 +2095,8 @@ function gtWeatherHtml(d, name) {
         ? '<img src="' + gtEsc(iconSrc) + '" alt="">'
         : '<span class="rm-weather-emoji">' + emoji + '</span>';
 
+    var metaHtml = gtWxMetaHtml(meta, place);
+
     return '<div class="gt-wx' + moodClass + '" style="' + hueStyle + '" data-gt-wx-cond="' + gtEsc(cond) + '">' +
         '<div class="gt-wx-stack">' +
             '<div class="gt-wx-sleeve gt-wx-sleeve--hero">' +
@@ -1913,6 +2104,9 @@ function gtWeatherHtml(d, name) {
                 '<div class="rm-weather-copy">' +
                     (temp ? '<div class="rm-weather-temp">' + gtEsc(temp) + '</div>' : '') +
                     '<div class="rm-weather-desc">' + gtEsc(cond) + '</div>' +
+                '</div>' +
+                '<div class="gt-wx-meta" data-gt-wx-meta-box data-gt-wx-city="' + gtEsc(place) + '">' +
+                    metaHtml +
                 '</div>' +
             '</div>' +
             '<div class="gt-wx-sleeves">' +
@@ -1929,7 +2123,8 @@ function gtWeatherHtml(d, name) {
                             '</div>' +
                         '</div>' +
                         (place
-                            ? '<div class="gt-wx-loc">' + gtWxIco('pin') + gtEsc(place) + '</div>'
+                            ? '<div class="gt-wx-loc" data-gt-wx-place="' + gtEsc(place) + '">' +
+                                gtWxIco('pin') + gtEsc(place) + '</div>'
                             : '') +
                     '</div>' +
                     (showDetail ? '<p class="gt-wx-detail">' + gtEsc(detailF) + '</p>' : '') +
@@ -1946,7 +2141,11 @@ function gtWeatherHtml(d, name) {
      style="--gt-accent: {{ $accent }};"
      data-gt-team-id="{{ $teamId }}"
      data-gt-team-name="{{ $teamDisplayName }}"
-     data-gt-weather-box="gt-weather-{{ $slug }}">
+     data-gt-weather-box="gt-weather-{{ $slug }}"
+     data-gt-wx-team="{{ $wxMetaTeam }}"
+     data-gt-wx-kickoff="{{ $wxMetaKick }}"
+     data-gt-wx-line="{{ $wxMetaLine }}"
+     data-gt-wx-total="{{ $wxMetaTotal }}">
 
     <div class="gt-bar">
         <span class="gt-bar-ytd">SU &bull; ATS &bull; OU YTD</span>
