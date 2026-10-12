@@ -11702,7 +11702,26 @@ public function homeSettings()
         ->orderBy('teams.team_fullname')
         ->get();
 
-    return view('auth.admin.home-settings', compact('homeSettings', 'allTeams'));
+    $photoLibrary = app(\App\Services\HomeSettings\HomeSettingsHeroPhotoLibrary::class);
+    $heroLogoLibrary = array_values(array_merge($photoLibrary->logos(), $photoLibrary->uploads()));
+    $heroJumbotronLibrary = array_values(array_merge($photoLibrary->jumbotrons(), $photoLibrary->uploads()));
+    $heroJumbotronUrl = \App\Services\HomeSettings\HomeSettingsHeroPhotoLibrary::url(
+        $homeSettings->Hero_Jumbotron ?? null,
+        'img/homepage-v2/jumbotron-underside.jpg'
+    );
+    $heroScoreboardLogoUrl = \App\Services\HomeSettings\HomeSettingsHeroPhotoLibrary::url(
+        $homeSettings->Hero_Scoreboard_Logo ?? null,
+        'img/SportsData_NFL.png'
+    );
+
+    return view('auth.admin.home-settings', compact(
+        'homeSettings',
+        'allTeams',
+        'heroLogoLibrary',
+        'heroJumbotronLibrary',
+        'heroJumbotronUrl',
+        'heroScoreboardLogoUrl'
+    ));
 }
 
 public function updateHomeSettings(Request $request)
@@ -11715,6 +11734,8 @@ public function updateHomeSettings(Request $request)
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
             'hero_jumbotron' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:8192',
             'hero_scoreboard_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:4096',
+            'hero_jumbotron_library' => 'nullable|string|max:500',
+            'hero_scoreboard_logo_library' => 'nullable|string|max:500',
             'hero_scoreboard_logo_position' => 'nullable|in:top,bottom',
         ]);
 
@@ -11734,16 +11755,31 @@ public function updateHomeSettings(Request $request)
             $updateData['Image'] = $imagePath;
         }
 
+        // Upload wins over library pick when both are sent.
         if ($request->hasFile('hero_jumbotron')) {
             $file = $request->file('hero_jumbotron');
             $name = 'jumbotron_' . time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
             $updateData['Hero_Jumbotron'] = $file->storeAs('home_settings', $name, 'public');
+        } else {
+            $picked = \App\Services\HomeSettings\HomeSettingsHeroPhotoLibrary::sanitizeSelection(
+                $request->input('hero_jumbotron_library')
+            );
+            if ($picked !== null) {
+                $updateData['Hero_Jumbotron'] = $picked;
+            }
         }
 
         if ($request->hasFile('hero_scoreboard_logo')) {
             $file = $request->file('hero_scoreboard_logo');
             $name = 'scoreboard_logo_' . time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
             $updateData['Hero_Scoreboard_Logo'] = $file->storeAs('home_settings', $name, 'public');
+        } else {
+            $picked = \App\Services\HomeSettings\HomeSettingsHeroPhotoLibrary::sanitizeSelection(
+                $request->input('hero_scoreboard_logo_library')
+            );
+            if ($picked !== null) {
+                $updateData['Hero_Scoreboard_Logo'] = $picked;
+            }
         }
 
         // Update the home settings record

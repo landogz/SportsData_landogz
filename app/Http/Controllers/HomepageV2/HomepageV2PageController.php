@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\HomepageV2;
 
 use App\Http\Controllers\Controller;
+use App\Services\HomeSettings\HomeSettingsHeroPhotoLibrary;
 use App\Services\HomepageV2\HomepageV2ScoreboardBarService;
 use App\Services\RomperLobby\RomperLobbyPageService;
 use App\Services\ScoreBuzz\SlateMetrics;
@@ -44,27 +45,16 @@ class HomepageV2PageController extends Controller
             'formattedRecordDate' => $spotlight['formattedRecordDate'],
             'dateString' => $spotlight['dateString'],
             'scoreBuzz' => $this->scoreBuzzBlock(),
-            'heroJumbotronUrl' => $this->heroImage($heroJumbotron, 'img/homepage-v2/jumbotron-underside.jpg'),
-            'heroScoreboardLogoUrl' => $this->heroImage($heroScoreboardLogo, 'img/SportsData_NFL.png'),
+            'heroJumbotronUrl' => HomeSettingsHeroPhotoLibrary::url(
+                $heroJumbotron,
+                'img/homepage-v2/jumbotron-underside.jpg'
+            ),
+            'heroScoreboardLogoUrl' => HomeSettingsHeroPhotoLibrary::url(
+                $heroScoreboardLogo,
+                'img/SportsData_NFL.png'
+            ),
             'heroScoreboardLogoPosition' => $heroScoreboardLogoPosition,
         ]);
-    }
-
-    /**
-     * Resolve a hero image: the admin-uploaded file under storage when it
-     * actually exists on disk, otherwise the bundled default. A home_settings
-     * value can point at an upload that never reached this environment (a DB
-     * dump without its storage files), which would otherwise render broken.
-     */
-    private function heroImage(string $setting, string $default): string
-    {
-        $setting = ltrim($setting, '/');
-
-        if ($setting !== '' && is_file(storage_path('app/public/' . $setting))) {
-            return asset('storage/' . $setting);
-        }
-
-        return asset($default);
     }
 
     /**
