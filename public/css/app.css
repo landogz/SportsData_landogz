@@ -2101,11 +2101,16 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
   box-sizing: border-box;
 }
 
-.bulk-various-color-table-wrapper [data-nfl-team-card]:not([class*="solid-table"]) > .foe-merged,
-.bulk-various-color-table-wrapper [data-cfb-team-card]:not([class*="solid-table"]) > .foe-merged {
+.bulk-various-color-table-wrapper [data-nfl-team-card]:not([class*="solid-table"]) > .foe-merged {
   flex: 0 0 auto;
   min-width: 0;
   height: 447px;
+}
+
+.bulk-various-color-table-wrapper [data-cfb-team-card]:not([class*="solid-table"]) > .foe-merged {
+  flex: 0 0 auto;
+  min-width: 0;
+  height: 424px;
 }
 
 .bulk-various-color-table-wrapper [data-nfl-team-card]:not([class*="solid-table"]) > .gt-wrap,
