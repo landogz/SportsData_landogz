@@ -11,6 +11,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
 
 class TeamsController extends Controller
 {
@@ -222,8 +224,33 @@ class TeamsController extends Controller
             $ext  = strtolower($file->getClientOriginalExtension() ?: $file->guessExtension() ?: 'png');
             $slug = $teamId ? (string) $teamId : Str::random(6);
             $filename = 'team_' . $slug . '_' . time() . '.' . $ext;
+            $dir = public_path(self::LOGO_DIR);
 
-            $file->move(public_path(self::LOGO_DIR), $filename);
+            // A failed move used to escape as a 500 with an empty page, which
+            // says nothing to the admin who just picked a file. The usual cause
+            // is the directory not being writable by the web server user —
+            // deploys here cannot chmod, so the message has to name the path.
+            if (! is_dir($dir)) {
+                @mkdir($dir, 0775, true);
+            }
+
+            if (! is_dir($dir) || ! is_writable($dir)) {
+                throw ValidationException::withMessages([
+                    'logo_file' => 'Cannot save the logo: ' . self::LOGO_DIR
+                        . ' is not writable by the web server. Point "Logo path" at an existing file instead, '
+                        . 'or have the server make that folder writable.',
+                ]);
+            }
+
+            try {
+                $file->move($dir, $filename);
+            } catch (FileException $e) {
+                report($e);
+
+                throw ValidationException::withMessages([
+                    'logo_file' => 'Upload failed while writing to ' . self::LOGO_DIR . ': ' . $e->getMessage(),
+                ]);
+            }
 
             return self::LOGO_DIR . '/' . $filename;
         }
