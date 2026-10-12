@@ -167,13 +167,19 @@ p a{
                                     </form>
                                 </li>
                             @else
+                                {{-- Carry the page being read, the way the lock
+                                     icons do. Without it the post-login fallback
+                                     decides, and for an admin that fallback is
+                                     /dashboard — so signing in from a board sent
+                                     you to the admin home instead of back to it. --}}
+                                @php $loginBack = urlencode(request()->fullUrl()); @endphp
                                 <li>
-                                    <a class="link" href="{{url('login')}}">
+                                    <a class="link" href="{{ url('login') }}?redirect={{ $loginBack }}">
                                         Login
                                     </a>
                                 </li>
                                 <li>
-                                    <a class="link" href="{{url('register')}}">
+                                    <a class="link" href="{{ url('register') }}?redirect={{ $loginBack }}">
                                         Register
                                     </a>
                                 </li>
