@@ -8,11 +8,13 @@
             <div class="row g-4 hv2-footer-grid">
                 <div class="col-xl-4 col-lg-5 col-md-12">
                     <div class="part-about hv2-footer-about">
-                        <div class="footer-logo" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
-                            <a href="{{ url('homepage_v2') }}">
-                                <img src="{{ $heroScoreboardLogoUrl ?? asset('img/SportsData_NFL.png') }}" alt="SportsData" class="logo">
-                            </a>
-                        </div>
+                        @unless($heroScoreboardLogoHidden ?? false)
+                            <div class="footer-logo" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
+                                <a href="{{ url('homepage_v2') }}">
+                                    <img src="{{ $heroScoreboardLogoUrl ?? asset('img/SportsData_NFL.png') }}" alt="SportsData" class="logo">
+                                </a>
+                            </div>
+                        @endunless
                         <h5 class="hv2-footer-tagline" data-aos="fade-up" data-aos-delay="120" data-aos-duration="500" data-aos-easing="ease-in">Discover more from SportsData.com</h5>
                         <form class="hv2-footer-auth" id="hv2FooterAuthForm" action="" method="GET" data-aos="fade-up" data-aos-delay="140" data-aos-duration="500" data-aos-easing="ease-in">
                             <input id="hv2FooterEmail" type="email" name="email" class="form-control" placeholder="Type your email..." required autocomplete="email">

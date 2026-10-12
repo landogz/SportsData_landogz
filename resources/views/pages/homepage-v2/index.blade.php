@@ -109,9 +109,11 @@
                         <div class="hv2-hero-visual-stack">
                             <div class="part-img hv2-hero__visual">
                                 <img src="{{ $heroJumbotronUrl ?? asset('img/homepage-v2/jumbotron-underside.jpg') }}" alt="" class="bg-img hv2-hero-jumbotron-bg" onerror="this.onerror=null;this.src='{{ asset('img/homepage-v2/jumbotron-underside.jpg') }}'">
-                                <a class="hv2-hero-scoreboard-logo hv2-hero-scoreboard-logo--{{ ($heroScoreboardLogoPosition ?? 'bottom') === 'top' ? 'top' : 'bottom' }}" href="{{ url('/homepage_v2') }}" aria-label="SportsData Odds">
-                                    <img src="{{ $heroScoreboardLogoUrl ?? asset('img/SportsData_NFL.png') }}" alt="SportsData Odds" width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('img/SportsData_NFL.png') }}'">
-                                </a>
+                                @unless($heroScoreboardLogoHidden ?? false)
+                                    <a class="hv2-hero-scoreboard-logo hv2-hero-scoreboard-logo--{{ ($heroScoreboardLogoPosition ?? 'bottom') === 'top' ? 'top' : 'bottom' }}" href="{{ url('/homepage_v2') }}" aria-label="SportsData Odds">
+                                        <img src="{{ $heroScoreboardLogoUrl ?? asset('img/SportsData_NFL.png') }}" alt="SportsData Odds" width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('img/SportsData_NFL.png') }}'">
+                                    </a>
+                                @endunless
                             </div>
                             <div class="hv2-hero-kpi-hang" aria-hidden="false">
                                 @include('pages.homepage-v2._hero_kpi')

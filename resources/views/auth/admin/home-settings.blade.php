@@ -310,6 +310,7 @@
                     $jumbotronUrl = $heroJumbotronUrl ?? asset('img/homepage-v2/jumbotron-underside.jpg');
                     $logoUrl = $heroScoreboardLogoUrl ?? asset('img/SportsData_NFL.png');
                     $logoPos = strtolower(trim((string) ($homeSettings->Hero_Scoreboard_Logo_Position ?? 'bottom'))) === 'top' ? 'top' : 'bottom';
+                    $logoHidden = (bool) ($homeSettings->Hero_Scoreboard_Logo_Hidden ?? false);
                     $heroJumbotronLibrary = $heroJumbotronLibrary ?? [];
                     $heroLogoLibrary = $heroLogoLibrary ?? [];
                 @endphp
@@ -380,6 +381,15 @@
                             </div>
                         @endif
                         <div class="mt-3">
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" role="switch"
+                                       name="hero_scoreboard_logo_hidden" id="hero_scoreboard_logo_hidden"
+                                       value="1" {{ $logoHidden ? 'checked' : '' }}>
+                                <label class="form-check-label fw-semibold" for="hero_scoreboard_logo_hidden">
+                                    Hide logo on Homepage V2
+                                </label>
+                                <div class="form-text">Removes the crest from the hero hang and footer. Upload / library pick stays saved for when you turn it back on.</div>
+                            </div>
                             <label class="form-label d-block">Logo position on Homepage V2</label>
                             <div class="d-flex flex-wrap gap-3">
                                 <div class="form-check">

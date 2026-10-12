@@ -11737,6 +11737,7 @@ public function updateHomeSettings(Request $request)
             'hero_jumbotron_library' => 'nullable|string|max:500',
             'hero_scoreboard_logo_library' => 'nullable|string|max:500',
             'hero_scoreboard_logo_position' => 'nullable|in:top,bottom',
+            'hero_scoreboard_logo_hidden' => 'nullable|boolean',
         ]);
 
         $updateData = [
@@ -11744,6 +11745,7 @@ public function updateHomeSettings(Request $request)
             'Description' => $request->description,
             'Team_ID' => $request->team_id ?? 0,
             'Hero_Scoreboard_Logo_Position' => $request->input('hero_scoreboard_logo_position', 'bottom') === 'top' ? 'top' : 'bottom',
+            'Hero_Scoreboard_Logo_Hidden' => $request->boolean('hero_scoreboard_logo_hidden'),
             'updated_at' => now(),
         ];
 

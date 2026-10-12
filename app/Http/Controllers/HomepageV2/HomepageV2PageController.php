@@ -32,6 +32,7 @@ class HomepageV2PageController extends Controller
         $heroScoreboardLogoPosition = strtolower(trim((string) ($homeSettings->Hero_Scoreboard_Logo_Position ?? 'bottom'))) === 'top'
             ? 'top'
             : 'bottom';
+        $heroScoreboardLogoHidden = (bool) ($homeSettings->Hero_Scoreboard_Logo_Hidden ?? false);
 
         return view('pages.homepage-v2.index', [
             'lobby' => $lobby,
@@ -54,6 +55,7 @@ class HomepageV2PageController extends Controller
                 'img/SportsData_NFL.png'
             ),
             'heroScoreboardLogoPosition' => $heroScoreboardLogoPosition,
+            'heroScoreboardLogoHidden' => $heroScoreboardLogoHidden,
         ]);
     }
 
