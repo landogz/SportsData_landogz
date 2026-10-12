@@ -94,6 +94,18 @@
                         $previewLogo = $displayLogo ?? ($team->logo ?? null);
                         $isHelmetPreview = is_string($previewLogo)
                             && (str_contains($previewLogo, 'CFB_Helmets') || str_contains($previewLogo, 'img/helmets/'));
+
+                        // A stored path whose file is gone used to render as a
+                        // broken image with no explanation. 71 CFB teams on the
+                        // 2026 board point at files that were never added, so
+                        // say which path is missing rather than showing a
+                        // shattered icon.
+                        $previewExists = is_string($previewLogo) && $previewLogo !== ''
+                            && is_file(public_path(ltrim(parse_url($previewLogo, PHP_URL_PATH) ?? $previewLogo, '/')));
+                        $missingLogoPath = (is_string($previewLogo) && $previewLogo !== '' && ! $previewExists)
+                            ? $previewLogo
+                            : null;
+                        if (! $previewExists) { $previewLogo = null; }
                     @endphp
                     <div class="mb-3">
                         <img id="logoPreview"
@@ -103,9 +115,16 @@
                              style="max-height: 140px; {{ $previewLogo ? '' : 'display:none;' }}">
                         <div id="logoPlaceholder" class="rounded border border-dashed p-4 bg-light text-muted"
                              style="{{ $previewLogo ? 'display:none;' : '' }}">
-                            <i class="bi bi-image fs-1 d-block mb-1"></i>No logo yet
+                            <i class="bi bi-image fs-1 d-block mb-1"></i>
+                            {{ $missingLogoPath ? 'Logo file not found' : 'No logo yet' }}
                         </div>
                     </div>
+                    @if($missingLogoPath)
+                        <p class="small text-warning-emphasis text-start mb-3">
+                            Nothing on disk at <code>{{ $missingLogoPath }}</code>. Upload a file, or point
+                            “Logo path” at one that exists.
+                        </p>
+                    @endif
                     @if($isHelmetPreview)
                         <p class="small text-muted text-start mb-3">
                             Preview shows the mapped NFL/CFB helmet (same as /odds). Stored logo path below is unchanged unless you upload or edit it.
