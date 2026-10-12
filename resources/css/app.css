@@ -1994,7 +1994,7 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
 .bulk-various-color-table-wrapper [data-cfb-team-card]:not([class*="solid-table"]) > .foe-merged {
   flex: 0 0 auto;
   min-width: 0;
-  height: 424px;
+  height: 397px;
 }
 
 .bulk-various-color-table-wrapper [data-nfl-team-card]:not([class*="solid-table"]) > .gt-wrap,
