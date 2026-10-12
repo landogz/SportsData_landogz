@@ -2717,7 +2717,18 @@ document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(
             // default, so without this a card update would bounce them back to
             // Live Odds mid-read.
             const gtKey = mine.querySelector('.gt-tab.is-active')?.getAttribute('data-gt-tab') || null;
-            const wxExpanded = !!mine.querySelector('.gt-wx.is-expanded');
+            // Client-painted weather is never in the server HTML — snapshot it
+            // so odds refresh does not wipe / flicker the caramel vane.
+            const wxSnap = (function () {
+                const wrap = mine.querySelector('.gt-wrap');
+                const box = wrap && document.getElementById(wrap.getAttribute('data-gt-weather-box') || '');
+                if (!box || !box.querySelector('.gt-wx')) { return null; }
+                return {
+                    html: box.innerHTML,
+                    loaded: wrap.getAttribute('data-gt-weather-loaded') === '1',
+                    expanded: !!box.querySelector('.gt-wx.is-expanded'),
+                };
+            })();
             const beforeScores = readScores(mine);
             const beforeOdds   = readOdds(mine);
 
@@ -2729,11 +2740,27 @@ document.addEventListener('DOMContentLoaded', function () { applyScheduleFilter(
             (tabs[tab] || tabs[0])?.click();
 
             restorePanel(mine, gtKey);
-            if (wxExpanded && gtKey === 'weather') {
-                const wx = mine.querySelector('.gt-wx');
-                const wtab = mine.querySelector('.gt-tab[data-gt-tab="weather"]');
-                if (wx) { wx.classList.add('is-expanded'); }
-                if (wtab) { wtab.setAttribute('aria-expanded', 'true'); }
+            if (wxSnap) {
+                const wrap = mine.querySelector('.gt-wrap');
+                const box = wrap && document.getElementById(wrap.getAttribute('data-gt-weather-box') || '');
+                if (wrap && box) {
+                    box.innerHTML = wxSnap.html;
+                    if (wxSnap.loaded) { wrap.setAttribute('data-gt-weather-loaded', '1'); }
+                    // Fresh .gt-mtg-src may have newer Live/LAST MTG — clear
+                    // the painted slot and re-slot from the new source node.
+                    const slot = box.querySelector('[data-gt-wx-mtg-slot]');
+                    const sleeves = box.querySelector('.gt-wx-sleeves');
+                    if (slot) { slot.innerHTML = ''; }
+                    if (sleeves) { sleeves.classList.remove('has-mtg'); }
+                    if (typeof gtPlaceMatchup === 'function') { gtPlaceMatchup(wrap, box); }
+                    if (typeof gtApplyWxMeta === 'function') { gtApplyWxMeta(wrap, box); }
+                    const wx = box.querySelector('.gt-wx');
+                    const wtab = mine.querySelector('.gt-tab[data-gt-tab="weather"]');
+                    if (wxSnap.expanded && wx) {
+                        wx.classList.add('is-expanded');
+                        if (wtab) { wtab.setAttribute('aria-expanded', 'true'); }
+                    }
+                }
             }
             // The Score Buzz board renders its body client-side; the fresh
             // markup arrives empty, so re-init the boards in this swapped card.

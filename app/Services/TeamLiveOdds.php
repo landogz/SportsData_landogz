@@ -87,6 +87,7 @@ class TeamLiveOdds
                 'last_hour.last_hour_value',
                 DB::raw('foe_open.game as foe_open_game'),
                 DB::raw('foe_lh.last_hour_value as foe_last_hour'),
+                DB::raw('foe.ov_un as foe_ov_un'),
                 DB::raw('foe.team_name as opponent_name'),
                 DB::raw('DATE(odds.event_datetime_input) as event_date_only'),
             ])
@@ -111,7 +112,7 @@ class TeamLiveOdds
                     'team_name'  => $r->team_name,
                     'opponent'   => $r->opponent_name,
                     'game_date'  => $r->event_date_only,
-                    'kickoff'    => self::clean($r->time_input),
+                    'kickoff'    => self::kickoffLabel($r->time_input),
                     // Game line only. The feed mixes totals into these fields —
                     // last_hour in particular stores whichever it last sent —
                     // so an over/under like "u37.5" would otherwise appear in
@@ -122,6 +123,10 @@ class TeamLiveOdds
                     'current'    => self::spread($r->game),
                     'first_half' => self::spread($r->first_half_game),
                     'money_line' => self::clean($r->money_line),
+                    // Full-game total — feed parks o/u on one side of the matchup.
+                    'total'      => self::total($r->ov_un, $r->foe_ov_un ?? null),
+                    // Short city for weather hero: "Dallas -6 | 48" (not full mascot).
+                    'team_short' => self::shortTeamLabel($r->team_name),
                     'score'      => self::score($r),
                 ];
                 continue;
@@ -129,12 +134,18 @@ class TeamLiveOdds
 
             // Otherwise announce the next game. Rows are date-ordered, so the
             // first future one wins; never overwrite a live board.
+            // Kickoff / line / total still feed the Weather hero meta row.
             if ($r->event_date_only > $activeDate
                 && ! isset($out[$teamId])) {
                 $out[$teamId] = [
-                    'live'      => false,
-                    'next_date' => $r->event_date_only,
-                    'opponent'  => $r->opponent_name,
+                    'live'       => false,
+                    'next_date'  => $r->event_date_only,
+                    'opponent'   => $r->opponent_name,
+                    'team_name'  => $r->team_name,
+                    'team_short' => self::shortTeamLabel($r->team_name),
+                    'kickoff'    => self::kickoffLabel($r->time_input),
+                    'current'    => self::spread($r->game),
+                    'total'      => self::total($r->ov_un, $r->foe_ov_un ?? null),
                 ];
             }
         }
@@ -270,6 +281,73 @@ class TeamLiveOdds
         }
 
         return (float) $value === 0.0 ? 'pk' : $value;
+    }
+
+    /**
+     * Full-game total number only ("48", "37.5"), or '' when neither side has one.
+     * Feed values arrive as "o54" / "u37.5" / plain digits.
+     */
+    private static function total($own, $foe = null): string
+    {
+        $mine = self::totalValue($own);
+        if ($mine !== '') {
+            return $mine;
+        }
+
+        return self::totalValue($foe);
+    }
+
+    private static function totalValue($value): string
+    {
+        $value = self::clean($value);
+        if ($value === '') {
+            return '';
+        }
+
+        if (preg_match('/^[ou]?(\d+(?:\.\d+)?)$/i', $value, $m)) {
+            return $m[1];
+        }
+
+        return '';
+    }
+
+    /**
+     * Marc mock: "1:00 pm est" — keep digits/colon, lowercase am/pm + zone.
+     * Feed arrives as "1:00 PM EDT".
+     */
+    private static function kickoffLabel($value): string
+    {
+        $value = self::clean($value);
+        if ($value === '') {
+            return '';
+        }
+
+        return (string) preg_replace_callback(
+            '/\b(AM|PM|EDT|EST|CDT|CST|MDT|MST|PDT|PST)\b/',
+            static fn (array $m): string => strtolower($m[1]),
+            $value
+        );
+    }
+
+    /**
+     * Drop the mascot for the hero line: "Dallas Cowboys" → "Dallas",
+     * "Tampa Bay Buccaneers" → "Tampa Bay".
+     */
+    private static function shortTeamLabel($name): string
+    {
+        $name = self::clean($name);
+        if ($name === '') {
+            return '';
+        }
+
+        $parts = preg_split('/\s+/', $name) ?: [];
+        if (count($parts) <= 1) {
+            return $name;
+        }
+
+        array_pop($parts);
+
+        return implode(' ', $parts);
     }
 
     private static function clean($v): string
