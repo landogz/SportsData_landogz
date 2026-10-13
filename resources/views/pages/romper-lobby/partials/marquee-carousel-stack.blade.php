@@ -60,7 +60,7 @@
       @endforeach
     </div>
     @if($slideCount > 1)
-      <div class="rr-marquee-dots rr-marquee-dots--split" aria-hidden="true">
+      <div class="rr-marquee-dots rr-marquee-dots--split" role="group" aria-label="Marquee slides">
         @foreach($heroSlides as $idx => $slide)
           <button
             type="button"
