@@ -5,10 +5,10 @@
     Required : $teamSlug, $teamDisplayName, $teamId
     Optional : $injuries, $margins, $game, $accent (defaults to the Texas orange)
 
-    Live Odds is the default Options tab (Marc). Weather first view = compact hero
-    (icon · temp/condition · City · Time · line|OU — Marc: City+Time = dimes).
-    Re-click Weather toggles expand (details | LAST MTG). Once per team per load;
-    applyCards preserves paint.
+    Live Odds is default when this team has a live board; otherwise Weather
+    (no "Next Live odds will be on …" empty land). Weather first view = compact
+    hero (icon · temp/condition · City · Time · line|OU). Re-click Weather
+    toggles expand. Once per team per load; applyCards preserves paint.
 --}}
 @php
     $slug   = $teamSlug;
@@ -74,15 +74,17 @@
     // Words of synopsis shown on the card before "Continue Reading".
     $synopsisPreviewWords = 55;
 
-    // Land on Live Odds (Marc): Weather is not underlined by default —
-    // click Weather to open expanded. Fall back to first unlocked non-weather
-    // tab, then Weather, then any unlocked tab.
-    $defaultTab = in_array('odds', $unlockedTabs, true)
+    // Live board → Live Odds. No live board ("Next Live odds will be on …"
+    // or missing row) → Weather. Fall back to first unlocked non-weather,
+    // then Weather, then any unlocked tab.
+    $hasLiveOdds = (bool) ($odds['live'] ?? false);
+    $defaultTab = ($hasLiveOdds && in_array('odds', $unlockedTabs, true))
         ? 'odds'
-        : (collect(array_keys($tabs))->first(fn ($k) => $k !== 'weather' && in_array($k, $unlockedTabs, true))
-            ?? (in_array('weather', $unlockedTabs, true) ? 'weather' : null)
-            ?? (collect(array_keys($tabs))->first(fn ($k) => in_array($k, $unlockedTabs, true))
-                ?? array_key_first($tabs)));
+        : (in_array('weather', $unlockedTabs, true)
+            ? 'weather'
+            : (collect(array_keys($tabs))->first(fn ($k) => $k !== 'weather' && in_array($k, $unlockedTabs, true))
+                ?? (collect(array_keys($tabs))->first(fn ($k) => in_array($k, $unlockedTabs, true))
+                    ?? array_key_first($tabs))));
 
     // Hero meta — Marc mock: city · "1:00 pm est" · "Dallas -6 | 48".
     // City from weather paint; kickoff / line / OU from live or next game.
