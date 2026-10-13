@@ -1130,6 +1130,8 @@
             'daysOfWeekData' => $daysOfWeekData
         ])
 
+        @include('pages.sub-tables-nba-2025_reg._division-splits', ['divisionKey' => 'atlantic'])
+
         <div class="column-span-every-division">
             @include('pages.sub-title-division-nba-2025_reg.central-division')
         </div>
@@ -1197,6 +1199,8 @@
             'rushingStats' => $rushingStatsData['MILWAUKEE-BUCKS'] ?? [],
             'daysOfWeekData' => $daysOfWeekData
         ])
+
+        @include('pages.sub-tables-nba-2025_reg._division-splits', ['divisionKey' => 'central'])
 
 
         <div class="column-span-every-division">
@@ -1272,6 +1276,8 @@
             'daysOfWeekData' => $daysOfWeekData
         ])
 
+        @include('pages.sub-tables-nba-2025_reg._division-splits', ['divisionKey' => 'southeast'])
+
         <div class="column-span-every-division">
             @include('pages.sub-title-division-nba-2025_reg.northwest-division')
         </div>
@@ -1340,6 +1346,8 @@
             'rushingStats' => $rushingStatsData['UTAH-JAZZ'] ?? [],
             'daysOfWeekData' => $daysOfWeekData
         ])
+
+        @include('pages.sub-tables-nba-2025_reg._division-splits', ['divisionKey' => 'northwest'])
 
         <div class="column-span-every-division">
             @include('pages.sub-title-division-nba-2025_reg.pacific-division')
@@ -1410,6 +1418,8 @@
             'daysOfWeekData' => $daysOfWeekData
         ])
 
+        @include('pages.sub-tables-nba-2025_reg._division-splits', ['divisionKey' => 'pacific'])
+
         <div class="column-span-every-division">
             @include('pages.sub-title-division-nba-2025_reg.southwest-division')
         </div>
@@ -1478,6 +1488,8 @@
             'rushingStats' => $rushingStatsData['SAN-ANTONIO-SPURS'] ?? [],
             'daysOfWeekData' => $daysOfWeekData
         ])
+
+        @include('pages.sub-tables-nba-2025_reg._division-splits', ['divisionKey' => 'southwest'])
 
     </div>
 
