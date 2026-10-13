@@ -65,50 +65,6 @@
   $results = $L['results'] ?? [];
   // Last-mile decode: copy can also arrive from auto-copy or config defaults,
   // which never pass through the content service.
-  $fallbackBody = \App\Support\RomperLobby\LobbyText::plain($marquee['body'] ?? '');
-  $heroSlidesRaw = $marquee['hero_slides'] ?? [];
-  if (! is_array($heroSlidesRaw) || $heroSlidesRaw === []) {
-    $heroImagesRaw = $marquee['hero_images'] ?? [];
-    if (! is_array($heroImagesRaw) || $heroImagesRaw === []) {
-      $heroImagesRaw = [($marquee['hero_image'] ?? 'img/romper-lobby/marquee-hero.jpg')];
-    }
-    $heroSlidesRaw = collect($heroImagesRaw)->map(function ($src) {
-      return ['url' => $src, 'caption' => ''];
-    })->all();
-  }
-  $marqueeContent = app(\App\Services\RomperLobby\RomperMarqueeContentService::class);
-  $heroSlides = collect($heroSlidesRaw)->map(function ($slide) use ($fallbackBody, $marqueeContent) {
-    $src = is_array($slide) ? trim((string) ($slide['url'] ?? '')) : trim((string) $slide);
-    if ($src === '') {
-      return null;
-    }
-    if (preg_match('#^https?://#i', $src)) {
-      $url = $src;
-    } else {
-      $url = asset(ltrim($src, '/'));
-    }
-    $caption = is_array($slide) ? \App\Support\RomperLobby\LobbyText::plain($slide['caption'] ?? '') : '';
-    if ($caption === '') {
-      $caption = $fallbackBody;
-    }
-
-    return [
-      'url' => $url,
-      'caption' => $caption,
-      // Re-whitelisted here because the values land in an inline style.
-      'focal' => $marqueeContent->sanitizeFocal(is_array($slide) ? ($slide['focal'] ?? null) : null),
-      'fit' => $marqueeContent->sanitizeFit(is_array($slide) ? ($slide['fit'] ?? null) : null),
-    ];
-  })->filter()->values()->all();
-  if ($heroSlides === []) {
-    $heroSlides = [[
-      'url' => asset('img/romper-lobby/marquee-hero.jpg'),
-      'caption' => $fallbackBody,
-      'focal' => \App\Services\RomperLobby\RomperMarqueeContentService::FOCAL_DEFAULT,
-      'fit' => \App\Services\RomperLobby\RomperMarqueeContentService::FIT_DEFAULT,
-    ]];
-  }
-  $activeMarqueeBody = $heroSlides[0]['caption'] ?? $fallbackBody;
   $chrome = $L['chrome'] ?? [];
   $daypart = $L['daypart'] ?? [];
   $daypartKey = (string) ($daypart['key'] ?? 'morning');
@@ -216,95 +172,7 @@
             <span class="rr-tag"><span class="rr-pulse"></span>Live</span>
           </div>
           <div class="rr-card-body">
-            @php
-              $marqueeHeadline = \App\Support\RomperLobby\LobbyText::plain($marquee['score'] ?? '') ?: 'LIVE MARQUEE';
-            @endphp
-            <div class="rr-marquee">
-              <div class="rr-marquee-text">
-                <h3 class="rr-marquee-headline">{{ $marqueeHeadline }}</h3>
-                <div class="rr-marquee-mid">
-                  @if($activeMarqueeBody !== '')
-                    <p class="rr-marquee-body" data-rr-marquee-body>{{ $activeMarqueeBody }}</p>
-                  @else
-                    <p class="rr-marquee-body" data-rr-marquee-body hidden></p>
-                  @endif
-                </div>
-              </div>
-              <div class="rr-marquee-photo" @if(count($heroSlides) > 1) data-rr-carousel @endif>
-                <div class="rr-marquee-media">
-                  @if(count($heroSlides) > 1)
-                    <div class="rr-marquee-slides">
-                      @foreach($heroSlides as $idx => $slide)
-                      <img
-                        class="rr-marquee-slide{{ $idx === 0 ? ' is-active' : '' }}"
-                        src="{{ $slide['url'] }}"
-                        alt="{{ $marqueeHeadline }}"
-                        data-rr-caption="{{ e($slide['caption'] ?? '') }}"
-                        style="object-fit:{{ $slide['fit'] ?? 'contain' }};object-position:{{ $slide['focal'] ?? 'center' }};"
-                        loading="{{ $idx === 0 ? 'eager' : 'lazy' }}"
-                      >
-                      @endforeach
-                    </div>
-                    <div class="rr-marquee-dots" aria-hidden="true">
-                      @foreach($heroSlides as $idx => $slide)
-                      <button type="button" class="rr-marquee-dot{{ $idx === 0 ? ' is-active' : '' }}" data-rr-dot="{{ $idx }}" aria-label="Slide {{ $idx + 1 }}"></button>
-                      @endforeach
-                    </div>
-                  @else
-                    <img
-                      src="{{ $heroSlides[0]['url'] }}"
-                      alt="{{ $marqueeHeadline }}"
-                      data-rr-caption="{{ e($heroSlides[0]['caption'] ?? '') }}"
-                      style="object-fit:{{ $heroSlides[0]['fit'] ?? 'contain' }};object-position:{{ $heroSlides[0]['focal'] ?? 'center' }};"
-                      loading="lazy"
-                    >
-                  @endif
-                </div>
-                @if(!empty($marquee['badge']))
-                  <div class="rr-marquee-band">{{ \App\Support\RomperLobby\LobbyText::plain($marquee['badge']) }}</div>
-                @endif
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="rr-card rr-mood-neutral rr-card--overview">
-          <div class="rr-card-head"><span class="rr-label">What's Buzzing</span></div>
-          <div class="rr-card-body">
-            @php
-              $buzzTabsRaw = (string) ($buzz['ticker_right'] ?? 'Today · Tomorrow');
-              $buzzTabs = preg_split('/\s*[·•|\/]\s*/u', $buzzTabsRaw, -1, PREG_SPLIT_NO_EMPTY) ?: ['Today', 'Tomorrow'];
-            @endphp
-            <div class="rr-buzz">
-              <div class="rr-buzz-item">
-                <span class="rr-dot" aria-hidden="true"></span>
-                <div class="rr-buzz-copy">
-                  @if(!empty($buzz['greeting']))
-                    <p class="rr-buzz-greeting">
-                      {{ \App\Support\RomperLobby\LobbyText::plain($buzz['greeting']) }}
-                    </p>
-                  @endif
-                  <div class="rr-buzz-body">
-                    {!! nl2br(e(\App\Support\RomperLobby\LobbyText::plain($buzz['body'] ?? ''))) !!}
-                  </div>
-                </div>
-                @if(!empty($buzz['icon']))
-                  <span class="rr-buzz-mark" aria-hidden="true">{{ $buzz['icon'] }}</span>
-                @endif
-              </div>
-              <div class="rr-buzz-foot">
-                <span class="rr-buzz-meta">{{ $buzz['ticker_left'] ?? 'Real-Time Overview' }}</span>
-                <div class="rr-buzz-tabs" role="tablist" aria-label="Buzz window">
-                  @foreach($buzzTabs as $tabIdx => $tabLabel)
-                    <span
-                      class="rr-buzz-tab{{ $tabIdx === 0 ? ' is-active' : '' }}"
-                      role="tab"
-                      aria-selected="{{ $tabIdx === 0 ? 'true' : 'false' }}"
-                    >{{ $tabLabel }}</span>
-                  @endforeach
-                </div>
-              </div>
-            </div>
+            @include('pages.romper-lobby.partials.marquee-carousel-stack', ['marquee' => $marquee, 'buzz' => $buzz])
           </div>
         </div>
       </div>
@@ -441,67 +309,7 @@
   <div class="rr-footnote">{{ $chrome['footnote'] ?? 'SPORTSDATA ODDS · COMMAND CENTER' }}</div>
 </div>
 
-<script>
-(function () {
-  var root = document.querySelector('[data-rr-carousel]');
-  if (!root) return;
-  var slides = Array.prototype.slice.call(root.querySelectorAll('.rr-marquee-slide'));
-  var dots = Array.prototype.slice.call(root.querySelectorAll('[data-rr-dot]'));
-  var bodyEl = document.querySelector('[data-rr-marquee-body]');
-  if (slides.length < 2) return;
-  var i = 0;
-  var timer = null;
-
-  function setBody(idx) {
-    if (!bodyEl) return;
-    var slide = slides[idx];
-    var caption = slide ? String(slide.getAttribute('data-rr-caption') || '') : '';
-    bodyEl.textContent = caption;
-    if (caption) {
-      bodyEl.removeAttribute('hidden');
-    } else {
-      bodyEl.setAttribute('hidden', 'hidden');
-    }
-  }
-
-  function go(n) {
-    i = (n + slides.length) % slides.length;
-    slides.forEach(function (el, idx) {
-      el.classList.toggle('is-active', idx === i);
-    });
-    dots.forEach(function (el, idx) {
-      el.classList.toggle('is-active', idx === i);
-    });
-    setBody(i);
-  }
-
-  function next() { go(i + 1); }
-
-  function start() {
-    stop();
-    timer = setInterval(next, 4500);
-  }
-
-  function stop() {
-    if (timer) clearInterval(timer);
-    timer = null;
-  }
-
-  dots.forEach(function (dot) {
-    dot.addEventListener('click', function () {
-      var n = parseInt(dot.getAttribute('data-rr-dot'), 10);
-      if (isNaN(n)) return;
-      go(n);
-      start();
-    });
-  });
-
-  root.addEventListener('mouseenter', stop);
-  root.addEventListener('mouseleave', start);
-  setBody(0);
-  start();
-})();
-</script>
+<script src="{{ asset('js/modules/romper-lobby/marquee-carousel.js') }}?v=4"></script>
 <script src="{{ asset('js/modules/romper-lobby/kpi-tabs.js') }}?v=1"></script>
 <script src="{{ asset('js/modules/romper-lobby/game-odds-carousel.js') }}?v=2"></script>
 @endsection

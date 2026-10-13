@@ -9,6 +9,7 @@
   $body = $body ?? '';
   $score = $score ?? '';
   $autoCopy = (bool) ($autoCopy ?? true);
+  $shuffleSlides = (bool) ($shuffleSlides ?? false);
   $buzzGreeting = $buzzGreeting ?? '';
   $buzzBody = $buzzBody ?? '';
 @endphp
@@ -591,6 +592,10 @@
         <input type="checkbox" id="rmh-auto-copy" data-rmh-auto-copy {{ $autoCopy ? 'checked' : '' }}>
         <span>Auto-fill from ESPN (last night’s headlines / finals)</span>
       </label>
+      <label class="rmh-auto-toggle" for="rmh-shuffle-slides" style="margin-left:1rem;">
+        <input type="checkbox" id="rmh-shuffle-slides" data-rmh-shuffle-slides {{ $shuffleSlides ? 'checked' : '' }}>
+        <span>Shuffle carousel order for return visitors (daily)</span>
+      </label>
       <div class="rmh-actions">
         <button type="button" class="rmh-btn rmh-btn-ghost" data-rmh-fill-auto>Preview auto fill</button>
       </div>
@@ -720,6 +725,7 @@
     body: @json($body),
     score: @json($score),
     autoCopy: @json($autoCopy),
+    shuffleSlides: @json($shuffleSlides),
     buzzGreeting: @json($buzzGreeting ?? ''),
     buzzBody: @json($buzzBody ?? ''),
     candidatesUrl: @json(url('/api/v1/romper-lobby/marquee/hero-candidates')),
@@ -741,7 +747,7 @@
     window.axios.defaults.headers.common['Accept'] = 'application/json';
   }
 </script>
-<script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=10"></script>
+<script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=11"></script>
 <script src="{{ asset('js/modules/romper-lobby/marquee-indications.js') }}?v=1"></script>
 <script>
 (function () {

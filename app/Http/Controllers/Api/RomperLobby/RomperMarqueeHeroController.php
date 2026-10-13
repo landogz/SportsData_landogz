@@ -58,6 +58,8 @@ class RomperMarqueeHeroController extends Controller
             'hero_images.*' => 'required_with:hero_images|string|max:800',
             'hero_slides' => 'nullable|array|min:1|max:12',
             'hero_slides.*.url' => 'required_with:hero_slides|string|max:800',
+            'hero_slides.*.headline' => 'nullable|string|max:160',
+            'hero_slides.*.tease' => 'nullable|string|max:500',
             'hero_slides.*.caption' => 'nullable|string|max:2000',
             'hero_slides.*.focal' => [
                 'nullable',
@@ -73,6 +75,7 @@ class RomperMarqueeHeroController extends Controller
             'body' => 'nullable|string|max:2000',
             'score' => 'nullable|string|max:160',
             'auto_copy' => 'nullable|boolean',
+            'shuffle_slides' => 'nullable|boolean',
         ]);
 
         if (
@@ -82,6 +85,7 @@ class RomperMarqueeHeroController extends Controller
             && ! array_key_exists('body', $validated)
             && ! array_key_exists('score', $validated)
             && ! array_key_exists('auto_copy', $validated)
+            && ! array_key_exists('shuffle_slides', $validated)
         ) {
             return response()->json([
                 'status' => false,
@@ -115,6 +119,9 @@ class RomperMarqueeHeroController extends Controller
         ) {
             $payload['auto_copy'] = false;
         }
+        if (array_key_exists('shuffle_slides', $validated)) {
+            $payload['shuffle_slides'] = (bool) $validated['shuffle_slides'];
+        }
 
         $data = $marquee->save($payload);
 
@@ -139,6 +146,7 @@ class RomperMarqueeHeroController extends Controller
             'body' => $data['body'] ?? '',
             'score' => $data['score'] ?? '',
             'auto_copy' => (bool) ($data['auto_copy'] ?? true),
+            'shuffle_slides' => (bool) ($data['shuffle_slides'] ?? false),
             'updated_at' => $data['updated_at'] ?? null,
         ];
     }

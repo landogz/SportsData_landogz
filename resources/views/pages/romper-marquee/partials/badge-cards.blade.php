@@ -1,11 +1,15 @@
 {{-- Middle-left stack: Yesterday Tickets + Purchase Special --}}
 @php
   $P = $P ?? [];
+  $purchaseCfg = config('romper_marquee.purchase_special', []);
   $purchase = $P['purchase_special'] ?? [];
-  $purchaseTitle = (string) ($purchase['title'] ?? 'Purchase Special');
-  $purchaseProduct = (string) ($purchase['product'] ?? 'Marquee');
-  $purchasePrices = $purchase['prices'] ?? ['$99 Daily', '$299 Weekly', '$599 Monthly'];
-  $purchaseSteps = $purchase['steps'] ?? [1, 2, 3, 4];
+  if ($purchase === [] || $purchase === null) {
+    $purchase = $purchaseCfg;
+  }
+  $purchaseTitle = (string) ($purchase['title'] ?? $purchaseCfg['title'] ?? 'Purchase Special');
+  $purchaseProduct = (string) ($purchase['product'] ?? $purchaseCfg['product'] ?? 'Marquee');
+  $purchasePrices = $purchase['prices'] ?? $purchaseCfg['prices'] ?? [];
+  $purchaseSteps = $purchase['steps'] ?? $purchaseCfg['steps'] ?? [];
 @endphp
 
 <div class="rm-mid-left">

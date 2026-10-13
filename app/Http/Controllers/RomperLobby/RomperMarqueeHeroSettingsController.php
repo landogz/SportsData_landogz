@@ -25,6 +25,7 @@ class RomperMarqueeHeroSettingsController extends Controller
             'body' => $content['body'] ?? '',
             'score' => $content['score'] ?? '',
             'autoCopy' => (bool) ($content['auto_copy'] ?? true),
+            'shuffleSlides' => (bool) ($content['shuffle_slides'] ?? false),
             'buzzGreeting' => $buzzContent['greeting'] ?? '',
             'buzzBody' => $buzzContent['body'] ?? '',
         ]);

@@ -131,8 +131,10 @@
   function render(root, rows, period) {
     var grid = root.querySelector('[data-rm-foot-grid]');
     if (!grid) return;
-    var list = normalizeRows(rows).slice(0, 2);
+    var list = normalizeRows(rows).slice(0, 4);
+    grid.setAttribute('data-rm-capper-count', String(list.length));
     if (!list.length) {
+      grid.removeAttribute('data-rm-capper-count');
       grid.innerHTML = '<p class="rm-sdx-empty">No SDXperts results for this period.</p>';
       return;
     }

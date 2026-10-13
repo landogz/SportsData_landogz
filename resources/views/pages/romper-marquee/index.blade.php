@@ -91,7 +91,7 @@
     <div class="rm-grid">
       @include('pages.romper-marquee.partials.badge-cards')
 
-      <section class="rm-buzz" aria-label="What's Buzzing">
+      <section class="rm-buzz rm-buzz--compact" data-rm-buzz-root aria-label="What's Buzzing">
         <div class="rm-buzz-head">
           <span class="rm-label">Whats Buzzing</span>
           <span class="rm-buzz-head-right">
@@ -103,7 +103,7 @@
           @if(!empty($buzz['greeting']))
             <p class="rm-buzz-greeting">{{ $buzz['greeting'] }}</p>
           @endif
-          <div class="rm-buzz-copy">
+          <div class="rm-buzz-copy" data-rm-buzz-copy>
             @foreach(preg_split("/\n{2,}/", (string) ($buzz['body'] ?? '')) ?: [] as $para)
               @if(trim($para) !== '')
                 <p>{!! nl2br(e(trim($para))) !!}</p>
@@ -111,9 +111,11 @@
             @endforeach
           </div>
         </div>
-        <div class="rm-buzz-foot">
-          <a class="rm-buzz-more" href="{{ url('/romper-lobby') }}">Cont Reading →</a>
-        </div>
+        @if(trim((string) ($buzz['body'] ?? '')) !== '')
+          <div class="rm-buzz-foot">
+            <button type="button" class="rm-buzz-more" data-rm-buzz-toggle aria-expanded="false">Read More</button>
+          </div>
+        @endif
       </section>
 
       <section class="rm-marquee" aria-label="SportsData Marquee" data-period="{{ $featuredPeriod === 'last7' ? 'last7' : 'yday' }}">
@@ -197,9 +199,19 @@
       @include('pages.romper-marquee.partials.risk-return-panel')
 
       <section class="rm-experts" aria-label="SDXperts">
-        <div class="rm-experts-box">
+        @php
+          $capperList = array_slice(array_values($experts), 0, 4);
+          $capperCount = count($capperList);
+        @endphp
+        <div class="rm-experts-box" data-rm-capper-count="{{ $capperCount }}">
           <div class="rm-experts-head">SDXPERTS · Y'DAY</div>
-          @foreach($experts as $expert)
+          @if($capperCount === 2)
+            <div class="rm-capper-badge" aria-hidden="true">
+              <img src="{{ asset('img/romper-marquee/mlogo.png') }}" alt="">
+            </div>
+          @endif
+          <div class="rm-experts-grid">
+          @foreach($capperList as $expert)
             @php
               $expPhoto = trim((string) ($expert['photo'] ?? ''));
               $expPhotoPublic = $expPhoto !== '' ? public_path(ltrim(parse_url($expPhoto, PHP_URL_PATH) ?: $expPhoto, '/')) : '';
@@ -211,7 +223,7 @@
               $expUrl = (string) ($expert['url'] ?? '#');
               $yday = (string) ($expert['yday'] ?? '0-0');
             @endphp
-            <a class="rm-expert" href="{{ $expUrl }}" @if($expUrl !== '#' && $expUrl !== '') target="_blank" rel="noopener" @endif>
+            <a class="rm-expert{{ $capperCount === 1 ? ' rm-expert--hero' : '' }}" href="{{ $expUrl }}" @if($expUrl !== '#' && $expUrl !== '') target="_blank" rel="noopener" @endif>
               @if($expPhotoOk)
                 <img class="rm-avatar rm-avatar-img" src="{{ str_starts_with($expPhoto, 'http') ? $expPhoto : asset(ltrim($expPhoto, '/')) }}" alt="{{ $expert['name'] ?? '' }}">
               @else
@@ -224,6 +236,7 @@
               <span class="rm-l10"><span class="rm-l10-num">{{ $expert['l10'] ?? '0-0' }}</span></span>
             </a>
           @endforeach
+          </div>
         </div>
       </section>
     </div>
@@ -251,7 +264,8 @@
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js" defer></script>
+<script src="{{ asset('js/modules/romper-marquee/buzz-expand.js') }}?v=1" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/marquee-period.js') }}?v=1" defer></script>
-<script src="{{ asset('js/modules/romper-marquee/foot-period-stats.js') }}?v=7" defer></script>
+<script src="{{ asset('js/modules/romper-marquee/foot-period-stats.js') }}?v=8" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/qualifications-modal.js') }}?v=5" defer></script>
 @endsection

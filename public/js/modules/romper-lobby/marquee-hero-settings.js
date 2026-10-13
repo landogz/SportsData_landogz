@@ -100,7 +100,7 @@
     raw.forEach(function (item) {
       if (typeof item === 'string') {
         var u = String(item || '').trim();
-        if (u) out.push({ url: u, caption: '', focal: FOCAL_DEFAULT, fit: FIT_DEFAULT });
+        if (u) out.push({ url: u, headline: '', tease: '', caption: '', focal: FOCAL_DEFAULT, fit: FIT_DEFAULT });
         return;
       }
       if (item && typeof item === 'object') {
@@ -108,6 +108,8 @@
         if (!url) return;
         out.push({
           url: url,
+          headline: String(item.headline != null ? item.headline : ''),
+          tease: String(item.tease != null ? item.tease : ''),
           caption: String(item.caption != null ? item.caption : ''),
           focal: normalizeFocal(item.focal),
           fit: normalizeFit(item.fit),
@@ -148,6 +150,7 @@
     var bodyInput = root.querySelector('[data-rmh-body]');
     var scoreInput = root.querySelector('[data-rmh-score]');
     var autoCopyInput = root.querySelector('[data-rmh-auto-copy]');
+    var shuffleSlidesInput = root.querySelector('[data-rmh-shuffle-slides]');
     var btnFillAuto = root.querySelector('[data-rmh-fill-auto]');
     var buzzGreetingInput = root.querySelector('[data-rmh-buzz-greeting]');
     var buzzBodyInput = root.querySelector('[data-rmh-buzz-body]');
@@ -175,6 +178,7 @@
     if (bodyInput && cfg.body != null) bodyInput.value = cfg.body;
     if (scoreInput && cfg.score != null) scoreInput.value = cfg.score;
     if (autoCopyInput && typeof cfg.autoCopy === 'boolean') autoCopyInput.checked = cfg.autoCopy;
+    if (shuffleSlidesInput && typeof cfg.shuffleSlides === 'boolean') shuffleSlidesInput.checked = cfg.shuffleSlides;
     if (buzzGreetingInput && cfg.buzzGreeting != null) buzzGreetingInput.value = cfg.buzzGreeting;
     if (buzzBodyInput && cfg.buzzBody != null) buzzBodyInput.value = cfg.buzzBody;
 
@@ -231,6 +235,16 @@
         if (isNaN(idx) || !state.selected[idx]) return;
         state.selected[idx].caption = String(ta.value || '');
       });
+      selectedEl.querySelectorAll('[data-rmh-headline]').forEach(function (inp) {
+        var idx = parseInt(inp.getAttribute('data-rmh-headline'), 10);
+        if (isNaN(idx) || !state.selected[idx]) return;
+        state.selected[idx].headline = String(inp.value || '');
+      });
+      selectedEl.querySelectorAll('[data-rmh-tease]').forEach(function (ta) {
+        var idx = parseInt(ta.getAttribute('data-rmh-tease'), 10);
+        if (isNaN(idx) || !state.selected[idx]) return;
+        state.selected[idx].tease = String(ta.value || '');
+      });
       // Rows re-render on every select/remove, so the focal choice has to be
       // read back too or it is lost with the old markup.
       selectedEl.querySelectorAll('[data-rmh-focal]').forEach(function (sel) {
@@ -275,8 +289,15 @@
                 '<button type="button" class="rmh-chip-remove" data-rmh-remove="' + escapeHtml(url) + '" aria-label="Remove">&times;</button>' +
               '</div>' +
               '<div class="rmh-slide-caption-wrap">' +
-                '<label for="rmh-cap-' + idx + '">Caption (slide ' + (idx + 1) + ')</label>' +
-                '<textarea id="rmh-cap-' + idx + '" class="rmh-slide-caption" data-rmh-caption="' + idx + '" maxlength="2000" rows="4" placeholder="Lobby mid text for this photo…">' +
+                '<label for="rmh-head-' + idx + '">Headline (slide ' + (idx + 1) + ', optional)</label>' +
+                '<input type="text" id="rmh-head-' + idx + '" class="rmh-slide-headline" data-rmh-headline="' + idx + '" maxlength="160" value="' +
+                  escapeHtml(slide.headline || '') + '" placeholder="Falls back to score line">' +
+                '<label for="rmh-tease-' + idx + '">Tease (~25–30 words)</label>' +
+                '<textarea id="rmh-tease-' + idx + '" class="rmh-slide-tease" data-rmh-tease="' + idx + '" maxlength="500" rows="2" placeholder="Short preview before Read More…">' +
+                  escapeHtml(slide.tease || '') +
+                '</textarea>' +
+                '<label for="rmh-cap-' + idx + '">Full copy (after Read More)</label>' +
+                '<textarea id="rmh-cap-' + idx + '" class="rmh-slide-caption" data-rmh-caption="' + idx + '" maxlength="2000" rows="4" placeholder="Full slide text…">' +
                   escapeHtml(slide.caption || '') +
                 '</textarea>' +
                 '<div class="rmh-slide-opts">' +
@@ -324,7 +345,7 @@
           toast('error', 'Max 12 photos for the carousel.');
           return;
         }
-        state.selected.push({ url: url, caption: '' });
+        state.selected.push({ url: url, headline: '', tease: '', caption: '' });
       } else {
         state.selected.splice(i, 1);
       }
@@ -484,6 +505,7 @@
       if (bodyInput && data.body != null) bodyInput.value = data.body;
       if (scoreInput && data.score != null) scoreInput.value = data.score;
       if (autoCopyInput && typeof data.auto_copy === 'boolean') autoCopyInput.checked = data.auto_copy;
+      if (shuffleSlidesInput && typeof data.shuffle_slides === 'boolean') shuffleSlidesInput.checked = data.shuffle_slides;
     }
 
     function applySavedSlides(data) {
@@ -528,11 +550,14 @@
         body: bodyInput ? String(bodyInput.value || '').trim() : '',
         score: scoreInput ? String(scoreInput.value || '').trim() : '',
         auto_copy: !!(autoCopyInput && autoCopyInput.checked),
+        shuffle_slides: !!(shuffleSlidesInput && shuffleSlidesInput.checked),
       };
       if (state.selected.length) {
         payload.hero_slides = state.selected.map(function (s) {
           return {
             url: s.url,
+            headline: String(s.headline || '').trim(),
+            tease: String(s.tease || '').trim(),
             caption: String(s.caption || '').trim(),
             focal: normalizeFocal(s.focal),
             fit: normalizeFit(s.fit),

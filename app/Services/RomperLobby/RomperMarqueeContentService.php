@@ -46,6 +46,8 @@ class RomperMarqueeContentService
 
     public const FIT_DEFAULT = 'contain';
 
+    public const TEASE_MAX_WORDS = 28;
+
     public function __construct(
         private RomperMarqueeAutoCopyService $autoCopy
     ) {}
@@ -70,6 +72,93 @@ class RomperMarqueeContentService
         $fit = strtolower(trim((string) $value));
 
         return isset(self::FIT_MODES[$fit]) ? $fit : self::FIT_DEFAULT;
+    }
+
+    /**
+     * Short preview for carousel tease (~25–30 words).
+     */
+    public function teaseFromCaption(string $caption, int $maxWords = self::TEASE_MAX_WORDS): string
+    {
+        $caption = trim($caption);
+        if ($caption === '') {
+            return '';
+        }
+        $words = preg_split('/\s+/u', $caption, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        if (count($words) <= $maxWords) {
+            return $caption;
+        }
+
+        return implode(' ', array_slice($words, 0, $maxWords)).'…';
+    }
+
+    /**
+     * Lobby / homepage mirror: normalized slides with public URLs and copy fields.
+     *
+     * @param  array<string, mixed>  $marquee
+     * @return array{slides: list<array{url:string,headline:string,tease:string,caption:string,focal:string,fit:string}>, shuffle: bool, global_headline: string}
+     */
+    public function resolveLobbyHeroSlides(array $marquee): array
+    {
+        $fallbackBody = $this->plainText($marquee['body'] ?? '');
+        $globalHeadline = $this->plainText($marquee['score'] ?? $marquee['headline'] ?? '') ?: 'LIVE MARQUEE';
+        $shuffle = (bool) ($marquee['shuffle_slides'] ?? false);
+
+        $heroSlidesRaw = $marquee['hero_slides'] ?? [];
+        if (! is_array($heroSlidesRaw) || $heroSlidesRaw === []) {
+            $heroImagesRaw = $marquee['hero_images'] ?? [];
+            if (! is_array($heroImagesRaw) || $heroImagesRaw === []) {
+                $heroImagesRaw = [($marquee['hero_image'] ?? 'img/romper-lobby/marquee-hero.jpg')];
+            }
+            $heroSlidesRaw = collect($heroImagesRaw)->map(function ($src) {
+                return ['url' => $src, 'caption' => ''];
+            })->all();
+        }
+
+        $slides = collect($heroSlidesRaw)->map(function ($slide) use ($fallbackBody, $globalHeadline) {
+            $src = is_array($slide) ? trim((string) ($slide['url'] ?? '')) : trim((string) $slide);
+            if ($src === '') {
+                return null;
+            }
+            $url = preg_match('#^https?://#i', $src) ? $src : asset(ltrim($src, '/'));
+            $caption = is_array($slide) ? $this->plainText($slide['caption'] ?? '') : '';
+            if ($caption === '') {
+                $caption = $fallbackBody;
+            }
+            $headline = is_array($slide) ? $this->plainText($slide['headline'] ?? '') : '';
+            if ($headline === '') {
+                $headline = $globalHeadline;
+            }
+            $tease = is_array($slide) ? $this->plainText($slide['tease'] ?? '') : '';
+            if ($tease === '') {
+                $tease = $this->teaseFromCaption($caption);
+            }
+
+            return [
+                'url' => $url,
+                'headline' => $headline,
+                'tease' => $tease,
+                'caption' => $caption,
+                'focal' => $this->sanitizeFocal(is_array($slide) ? ($slide['focal'] ?? null) : null),
+                'fit' => $this->sanitizeFit(is_array($slide) ? ($slide['fit'] ?? null) : null),
+            ];
+        })->filter()->values()->all();
+
+        if ($slides === []) {
+            $slides = [[
+                'url' => asset('img/romper-lobby/marquee-hero.jpg'),
+                'headline' => $globalHeadline,
+                'tease' => $this->teaseFromCaption($fallbackBody),
+                'caption' => $fallbackBody,
+                'focal' => self::FOCAL_DEFAULT,
+                'fit' => self::FIT_DEFAULT,
+            ]];
+        }
+
+        return [
+            'slides' => $slides,
+            'shuffle' => $shuffle,
+            'global_headline' => $globalHeadline,
+        ];
     }
 
     public function get(): array
@@ -130,6 +219,9 @@ class RomperMarqueeContentService
         $autoCopy = array_key_exists('auto_copy', $data)
             ? (bool) $data['auto_copy']
             : (bool) config('romper_lobby.marquee.auto_copy', true);
+        $shuffleSlides = array_key_exists('shuffle_slides', $data)
+            ? (bool) $data['shuffle_slides']
+            : (bool) ($defaults['shuffle_slides'] ?? false);
 
         return [
             'score' => $score !== '' ? $score : $defaults['score'],
@@ -143,6 +235,7 @@ class RomperMarqueeContentService
             'hero_images' => $heroImages,
             'hero_slides' => $heroSlides,
             'auto_copy' => $autoCopy,
+            'shuffle_slides' => $shuffleSlides,
             'updated_at' => $data['updated_at'] ?? null,
         ];
     }
@@ -166,11 +259,15 @@ class RomperMarqueeContentService
         } elseif (array_key_exists('hero_images', $fields)) {
             $urls = $this->sanitizeHeroImageList($fields['hero_images']);
             $captionMap = [];
+            $headlineMap = [];
+            $teaseMap = [];
             $focalMap = [];
             $fitMap = [];
             foreach ($current['hero_slides'] ?? [] as $slide) {
                 if (! empty($slide['url'])) {
                     $captionMap[$slide['url']] = (string) ($slide['caption'] ?? '');
+                    $headlineMap[$slide['url']] = (string) ($slide['headline'] ?? '');
+                    $teaseMap[$slide['url']] = (string) ($slide['tease'] ?? '');
                     $focalMap[$slide['url']] = $this->sanitizeFocal($slide['focal'] ?? null);
                     $fitMap[$slide['url']] = $this->sanitizeFit($slide['fit'] ?? null);
                 }
@@ -179,6 +276,8 @@ class RomperMarqueeContentService
             foreach ($urls as $url) {
                 $heroSlides[] = [
                     'url' => $url,
+                    'headline' => $headlineMap[$url] ?? '',
+                    'tease' => $teaseMap[$url] ?? '',
                     'caption' => $captionMap[$url] ?? '',
                     'focal' => $focalMap[$url] ?? self::FOCAL_DEFAULT,
                     'fit' => $fitMap[$url] ?? self::FIT_DEFAULT,
@@ -197,7 +296,14 @@ class RomperMarqueeContentService
                     break;
                 }
             }
-            $heroSlides = [['url' => $url, 'caption' => $cap, 'focal' => $focal, 'fit' => $fit]];
+            $heroSlides = [[
+                'url' => $url,
+                'headline' => '',
+                'tease' => '',
+                'caption' => $cap,
+                'focal' => $focal,
+                'fit' => $fit,
+            ]];
         }
 
         if ($heroSlides === []) {
@@ -213,6 +319,9 @@ class RomperMarqueeContentService
             : ((array_key_exists('score', $fields) || array_key_exists('headline', $fields) || array_key_exists('badge', $fields) || array_key_exists('body', $fields) || array_key_exists('hero_slides', $fields))
                 ? false
                 : (bool) ($current['auto_copy'] ?? true));
+        $shuffleSlides = array_key_exists('shuffle_slides', $fields)
+            ? (bool) $fields['shuffle_slides']
+            : (bool) ($current['shuffle_slides'] ?? false);
 
         $payload = [
             'score' => $score !== '' ? $score : $current['score'],
@@ -225,6 +334,7 @@ class RomperMarqueeContentService
             'hero_images' => $heroImages,
             'hero_slides' => $heroSlides,
             'auto_copy' => $autoCopy,
+            'shuffle_slides' => $shuffleSlides,
             'updated_at' => now()->toIso8601String(),
         ];
         $payload['headline'] = $payload['score'];
@@ -322,7 +432,7 @@ class RomperMarqueeContentService
 
     /**
      * @param  mixed  $raw
-     * @return list<array{url:string,caption:string,focal:string,fit:string}>
+     * @return list<array{url:string,headline:string,tease:string,caption:string,focal:string,fit:string}>
      */
     private function sanitizeHeroSlides($raw): array
     {
@@ -334,11 +444,15 @@ class RomperMarqueeContentService
         $seen = [];
         foreach ($raw as $item) {
             $url = '';
+            $headline = '';
+            $tease = '';
             $caption = '';
             $focal = self::FOCAL_DEFAULT;
             $fit = self::FIT_DEFAULT;
             if (is_array($item)) {
                 $url = trim((string) ($item['url'] ?? $item['hero_image'] ?? ''));
+                $headline = $this->plainText($item['headline'] ?? '');
+                $tease = $this->plainText($item['tease'] ?? '');
                 $caption = $this->plainText($item['caption'] ?? '');
                 $focal = $this->sanitizeFocal($item['focal'] ?? null);
                 $fit = $this->sanitizeFit($item['fit'] ?? null);
@@ -357,9 +471,20 @@ class RomperMarqueeContentService
             if (mb_strlen($caption) > 2000) {
                 $caption = mb_substr($caption, 0, 2000);
             }
+            if (mb_strlen($headline) > 160) {
+                $headline = mb_substr($headline, 0, 160);
+            }
+            if (mb_strlen($tease) > 500) {
+                $tease = mb_substr($tease, 0, 500);
+            }
+            if ($tease === '' && $caption !== '') {
+                $tease = $this->teaseFromCaption($caption);
+            }
             $seen[$url] = true;
             $out[] = [
                 'url' => $url,
+                'headline' => $headline,
+                'tease' => $tease,
                 'caption' => $caption,
                 'focal' => $focal,
                 'fit' => $fit,
@@ -426,6 +551,8 @@ class RomperMarqueeContentService
         foreach ($heroes as $url) {
             $slides[] = [
                 'url' => $url,
+                'headline' => '',
+                'tease' => '',
                 'caption' => '',
                 'focal' => self::FOCAL_DEFAULT,
                 'fit' => self::FIT_DEFAULT,
@@ -444,6 +571,7 @@ class RomperMarqueeContentService
             'hero_images' => $heroes,
             'hero_slides' => $slides,
             'auto_copy' => (bool) ($cfg['auto_copy'] ?? true),
+            'shuffle_slides' => (bool) ($cfg['shuffle_slides'] ?? false),
             'updated_at' => null,
         ];
     }
