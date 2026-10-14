@@ -43,6 +43,12 @@ class ComputeTeamSituationalRecords extends Command
 
     protected $description = 'Precompute per-team situational ATS splits (Home/Away/Fav/Dog/OffWin/FOE/Revenge)';
 
+    /**
+     * Marc's dates and the feed's drift by a day or two, so two rows this
+     * close together in one team's schedule are the same fixture.
+     */
+    private const SAME_GAME_WINDOW_DAYS = 3;
+
     private const LEAGUES = [1, 2];
 
     /**
@@ -92,6 +98,15 @@ class ComputeTeamSituationalRecords extends Command
                 'ue2.team_id as opp_team_id',
                 't2.team_information as opp_conference_raw',
             ]);
+
+        // Marc's Z games — college fixtures against FCS opponents. They carry
+        // no line, so no ATS or OU, but they are real games: they occupy a
+        // date in the schedule, and a win counts straight up. Without them the
+        // sequence angles (2nd BB H, Hm off Away, Aw off Home) were computed
+        // against a schedule with holes in it.
+        $rows = $rows->merge($this->zGames($league, $rows))
+            ->sortBy('game_date')
+            ->values();
 
         $ownConferenceRaw = DB::table('teams')->whereIn('team_id', $rows->pluck('team_id')->unique())
             ->pluck('team_information', 'team_id');
@@ -145,9 +160,12 @@ class ComputeTeamSituationalRecords extends Command
 
                 $parsed = $this->parseRole((string) $game->role);
                 if ($parsed === null) {
+                    // The site is known even when the result is not — a Z game
+                    // was still played at somebody's ground, and the next
+                    // game's "off home" / "back to back" reading depends on it.
+                    $prevSite = str_starts_with(trim((string) $game->team_name), '@') ? 'A' : 'H';
                     if ($hasResult) {
                         $prevSu = trim((string) $game->su);
-                        $prevSite = str_starts_with(trim((string) $game->team_name), '@') ? 'A' : 'H';
                     }
                     continue;
                 }
@@ -443,6 +461,76 @@ class ComputeTeamSituationalRecords extends Command
         return null;
     }
 
+    /**
+     * Marc's Z games: college fixtures against FCS opponents, which no
+     * sportsbook lines and the odds feed does not carry.
+     *
+     * They live as synthetic rows (negative event_id) created by
+     * import:marc-schedule. Only the ones with no feed row for the same team
+     * on the same weekend are returned — every other synthetic row is the
+     * mirror of a real game and including it would count that game twice.
+     *
+     * Shaped like the main query's rows so the caller cannot tell them apart.
+     * role stays empty, so parseRole() declines them and no ATS or OU split is
+     * credited; su is whatever the row holds, so the straight-up record starts
+     * counting them the moment results are available.
+     *
+     * @param  \Illuminate\Support\Collection<int, object>  $feedRows
+     * @return \Illuminate\Support\Collection<int, object>
+     */
+    private function zGames(int $league, $feedRows)
+    {
+        // CFB only — Marc's Z notation is a college thing.
+        if ($league !== 2) {
+            return collect();
+        }
+
+        // Dates already covered by a graded feed row, per team.
+        $covered = [];
+        foreach ($feedRows as $row) {
+            $covered[(int) $row->team_id][] = strtotime((string) $row->game_date);
+        }
+
+        $rows = DB::table('upcoming_events as ue1')
+            ->leftJoin('upcoming_events as ue2', function ($join) {
+                $join->on('ue1.event_id', '=', 'ue2.event_id')
+                     ->whereColumn('ue1.team_id', '!=', 'ue2.team_id');
+            })
+            ->leftJoin('teams as t2', 'ue2.team_id', '=', 't2.team_id')
+            ->where('ue1.league', $league)
+            ->where('ue1.event_id', '<', 0)
+            // Played only. A future synthetic row is just a fixture the feed
+            // has not published yet, not a Z game, and it has nothing to
+            // contribute to a record.
+            ->where('ue1.game_date', '<', now())
+            ->whereNull('ue1.game_type')
+            ->orderBy('ue1.game_date')
+            ->get([
+                'ue1.team_id',
+                'ue1.event_id',
+                'ue1.game_date',
+                'ue1.su',
+                'ue1.pf_pa',
+                'ue1.ou',
+                'ue1.role',
+                'ue1.team_name',
+                'ue2.team_id as opp_team_id',
+                't2.team_information as opp_conference_raw',
+            ]);
+
+        return $rows->filter(function ($row) use ($covered) {
+            $when = strtotime((string) $row->game_date);
+
+            foreach ($covered[(int) $row->team_id] ?? [] as $feedWhen) {
+                // Same weekend = the same game, already counted from the feed.
+                if (abs($feedWhen - $when) <= self::SAME_GAME_WINDOW_DAYS * 86400) {
+                    return false;
+                }
+            }
+
+            return true;
+        })->values();
+    }
     private function blankStats(): array
     {
         $categories = ['home', 'away', 'hfav', 'hdog', 'afav', 'adog', 'nfav', 'ndog', 'offwin', 'offloss', 'foeoffwin', 'foeoffloss', 'hrvng', 'arvng', 'hmoffaway', 'awoffhome', 'bbhome', 'bbaway'];
