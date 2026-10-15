@@ -111,6 +111,11 @@
     if (readBtn && copyLive) {
       readBtn.addEventListener('click', function () {
         toggleCopyLive(copyLive);
+        if (copyLive.classList.contains('is-expanded')) {
+          stop();
+        } else {
+          start();
+        }
       });
     }
 
@@ -179,7 +184,10 @@
     });
 
     root.addEventListener('mouseenter', stop);
-    root.addEventListener('mouseleave', start);
+    root.addEventListener('mouseleave', function () {
+      if (copyLive && copyLive.classList.contains('is-expanded')) return;
+      start();
+    });
 
     syncFromPanel(root, panels[0]);
     if (panels.length > 1) {

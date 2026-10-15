@@ -128,10 +128,7 @@ class RomperMarqueeContentService
             if ($headline === '') {
                 $headline = $globalHeadline;
             }
-            $tease = is_array($slide) ? $this->plainText($slide['tease'] ?? '') : '';
-            if ($tease === '') {
-                $tease = $this->teaseFromCaption($caption);
-            }
+            $tease = $this->teaseFromCaption($caption);
 
             return [
                 'url' => $url,
