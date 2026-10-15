@@ -138,6 +138,17 @@ class WeatherForecast extends Controller
         $lon = $team->long;
         $dome = $team->dome;
 
+        // The finished payload, cached whole. The per-URL caches below already
+        // spare weather.gov the traffic, but every request still re-ran the
+        // queries, the period matching and the icon switch. Keyed on the
+        // kickoff so a rescheduled game gets a fresh answer.
+        $payloadKey = 'wx:payload:' . (int) $team->team_id . ':' . md5((string) $fetchid->event_datetime_input);
+
+        $hit = Cache::get($payloadKey);
+        if (is_array($hit)) {
+            return response()->json($hit);
+        }
+
         // 84 of the 212 CFB teams on the 2026 board have no coordinates on
         // file. Without this the URL came out as "points/," — a guaranteed
         // round trip to weather.gov for an answer that cannot exist.
@@ -158,6 +169,29 @@ class WeatherForecast extends Controller
             return response()->json([
                 'error' => 'Forecast unavailable for this venue right now.',
             ], 503);
+        }
+
+        // A dome's answer is canned, so the two forecast calls below were
+        // fetched and then thrown away for all 11 of them. Only the point
+        // lookup is needed, and that is cached for a month.
+        if ((int) $team->dome === 1) {
+            $domePayload = [
+                'team'             => $team->team_name,
+                'city'             => $point['properties']['relativeLocation']['properties']['city'] ?? null,
+                'state'            => $point['properties']['relativeLocation']['properties']['state'] ?? null,
+                'weatherIcon'      => '/img/weather/dome.png',
+                'shortForecast'    => 'Controlled weather',
+                'detailedForecast' => 'Controlled weather',
+                'temperature'      => '68°F to 72°F',
+                'chanceofrain'     => '0%',
+                'windSpeed'        => 'Controlled weather',
+                'windDirection'    => 'Controlled weather',
+                'time'             => $fetchid->event_datetime_input,
+            ];
+
+            Cache::put($payloadKey, $domePayload, self::FORECAST_TTL);
+
+            return response()->json($domePayload);
         }
 
         // Step 2: the forecasts themselves.
@@ -201,12 +235,26 @@ class WeatherForecast extends Controller
         })->values();
     }
 
-    // Daily forecast: match the period whose day contains the game date
-    $periods2 = collect($periods2)->filter(function ($period2) use ($startOfDay) {
-        $pStart2 = Carbon::parse($period2['startTime']);
-        $pEnd2   = Carbon::parse($period2['endTime']);
-        return $startOfDay->between($pStart2, $pEnd2);
+    // Daily forecast: the period containing kickoff. This used to match on
+    // midnight, and weather.gov's daily periods run 06:00-18:00 ("Today") and
+    // 18:00-06:00 ("Tonight") — midnight sits inside neither once the feed
+    // has rolled over, so detailedForecast came back null and the whole call
+    // was wasted. An evening kickoff wants "Tonight" anyway.
+    $daily = collect($periods2);
+    $periods2 = $daily->filter(function ($period2) use ($gameTime) {
+        return $gameTime->between(
+            Carbon::parse($period2['startTime']),
+            Carbon::parse($period2['endTime'])
+        );
     })->values();
+
+    // Kickoff outside the published window (game more than a week out):
+    // fall back to any period starting on the day of the game.
+    if ($periods2->isEmpty()) {
+        $periods2 = $daily->filter(
+            fn ($period2) => Carbon::parse($period2['startTime'])->isSameDay($startOfDay)
+        )->values();
+    }
     }
 
        $shortForecast = $periods[0]['shortForecast'] ?? null;
@@ -298,7 +346,7 @@ class WeatherForecast extends Controller
         ]);  
         }
         else{
-    return response()->json([
+    $payload = [
             'team'     => $team->team_name,
             'city'     => $point['properties']['relativeLocation']['properties']['city'] ?? null,
             'state'    => $point['properties']['relativeLocation']['properties']['state'] ?? null,
@@ -311,7 +359,11 @@ class WeatherForecast extends Controller
             'windDirection' => $windDirection,
              'time' => $time
 
-        ]);
+        ];
+
+        Cache::put($payloadKey, $payload, self::FORECAST_TTL);
+
+        return response()->json($payload);
         }
     
     }
