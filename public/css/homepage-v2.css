@@ -4101,9 +4101,9 @@ body.homepage-v2 .hv2-live-bar__cards.is-fill .hv2-sc {
 }
 
 body.homepage-v2 .hv2-live-bar__cards.is-scroll .hv2-sc {
-  flex: 0 0 min(270px, 78vw);
-  min-width: min(270px, 78vw);
-  max-width: 290px;
+  flex: 0 0 min(302px, 78vw);
+  min-width: min(302px, 78vw);
+  max-width: 301px;
 }
 
 /* Cards */
@@ -4542,9 +4542,9 @@ body.homepage-v2 .hv2-live-bar .hv2-sc__empty-copy a {
 
   body.homepage-v2 .hv2-live-bar__cards.is-fill .hv2-sc,
   body.homepage-v2 .hv2-live-bar__cards.is-scroll .hv2-sc {
-    flex: 0 0 min(270px, 82vw);
-    min-width: min(270px, 82vw);
-    max-width: 290px;
+    flex: 0 0 min(302px, 78vw);
+    min-width: min(302px, 78vw);
+    max-width: 301px;
   }
 }
 
