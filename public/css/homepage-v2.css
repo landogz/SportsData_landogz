@@ -5445,7 +5445,24 @@ body.homepage-v2 .hv2-hero-kpi-panel--results .hv2-hero-kpi-week {
   font-size: 0.64rem;
 }
 
-/* Featured Marquee sits under Sports Marquee in the lobby fat column */
+/* Second lobby section: Game Odds + Live Picks | Featured Marquee */
+body.homepage-v2 .hv2-lobby .hv2-lobby__grid--capped {
+  margin-top: 32px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid rgba(14, 21, 40, 0.1);
+  border-left: 4px solid #ff4400;
+  border-right: 4px solid #ff4400;
+  border-radius: 16px;
+}
+
+@media (max-width: 767.98px) {
+  body.homepage-v2 .hv2-lobby .hv2-lobby__grid--capped {
+    margin-top: 22px;
+    padding: 10px;
+  }
+}
+
 body.homepage-v2 .hv2-lobby .hv2-featured-mq {
   --hv2-mq-accent: #ff4400;
   padding: 1rem 1rem 1.05rem;
@@ -5453,8 +5470,7 @@ body.homepage-v2 .hv2-lobby .hv2-featured-mq {
   overflow: visible;
   background: #fff;
   border: 1px solid rgba(14, 21, 40, 0.12);
-  border-left: 4px solid var(--hv2-mq-accent);
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: none;
 }
 
@@ -5476,6 +5492,13 @@ body.homepage-v2 .hv2-lobby .hv2-featured-mq .row {
 body.homepage-v2 .hv2-lobby .hv2-featured-mq .row > [class*="col-"] {
   padding-left: 0.45rem;
   padding-right: 0.45rem;
+}
+
+body.homepage-v2 .hv2-lobby .hv2-featured-mq .row > .hv2-featured-mq-preview {
+  flex: 1 1 auto;
+  max-width: none;
+  width: auto;
+  padding-right: 0;
 }
 
 @media (max-width: 767.98px) {

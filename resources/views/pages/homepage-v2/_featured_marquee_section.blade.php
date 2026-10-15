@@ -58,7 +58,7 @@
         </div>
       </div>
 
-      <div class="col-lg-6 col-md-6">
+      <div class="col-lg-7 col-md-6 hv2-featured-mq-preview">
         @if($featuredMarquee === [])
           <p class="hv2-featured-mq-empty">Featured pick coming soon.</p>
         @else
