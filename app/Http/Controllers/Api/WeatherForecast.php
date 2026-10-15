@@ -8,12 +8,87 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Models\Teams;
 use App\Models\Injuries;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 
 
 class WeatherForecast extends Controller
 {
+    /**
+     * A board draws ~130 cards and each one hits this endpoint, so an
+     * uncached call meant ~390 requests to api.weather.gov per page load —
+     * which is what the 429s and the "Weather unavailable" cards were.
+     *
+     * A stadium's grid point never moves, so that lookup is cached for a
+     * month. The forecast is cached for half an hour, which is finer than
+     * the data actually changes.
+     */
+    private const POINT_TTL = 60 * 60 * 24 * 30;
+
+    private const FORECAST_TTL = 60 * 30;
+
+    /** Enough to be useful, short enough that a stall cannot hold a worker. */
+    private const HTTP_TIMEOUT = 8;
+
+    /**
+     * api.weather.gov asks for a contact in the User-Agent and throttles
+     * generic ones harder. Set WEATHER_API_CONTACT in .env.
+     */
+    private function agent(): string
+    {
+        return sprintf(
+            '%s (%s)',
+            config('app.name', 'SportsData Odds'),
+            config('services.weather.contact', env('WEATHER_API_CONTACT', 'support@sportsdata.com'))
+        );
+    }
+
+    /**
+     * One cached GET against the weather service. Returns null rather than
+     * throwing so a single bad stadium cannot take the card down.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function wxGet(string $url, int $ttl): ?array
+    {
+        $key = 'wx:' . sha1($url);
+
+        $cached = Cache::get($key);
+        if (is_array($cached)) {
+            return $cached;
+        }
+
+        try {
+            $res = Http::withHeaders(['User-Agent' => $this->agent()])
+                ->timeout(self::HTTP_TIMEOUT)
+                // Laravel 8's retry() has no $throw flag — it rethrows on the
+                // last attempt, which the catch below turns into a null.
+                ->retry(2, 250)
+                ->get($url);
+
+            if (! $res->successful()) {
+                Log::warning('weather.gov returned ' . $res->status() . ' for ' . $url);
+
+                return null;
+            }
+
+            $json = $res->json();
+        } catch (\Throwable $e) {
+            Log::warning('weather.gov unreachable: ' . $e->getMessage());
+
+            return null;
+        }
+
+        if (! is_array($json)) {
+            return null;
+        }
+
+        Cache::put($key, $json, $ttl);
+
+        return $json;
+    }
     /**
      * Display a listing of the resource.
      *
@@ -63,26 +138,65 @@ class WeatherForecast extends Controller
         $lon = $team->long;
         $dome = $team->dome;
 
-        // Step 1: Get point metadata
-        $point = Http::withHeaders([
-            'User-Agent' => 'MyLaravelApp (me@example.com)',
-        ])->get("https://api.weather.gov/points/{$lat},{$lon}")->json();
+        // The finished payload, cached whole. The per-URL caches below already
+        // spare weather.gov the traffic, but every request still re-ran the
+        // queries, the period matching and the icon switch. Keyed on the
+        // kickoff so a rescheduled game gets a fresh answer.
+        $payloadKey = 'wx:payload:' . (int) $team->team_id . ':' . md5((string) $fetchid->event_datetime_input);
+
+        $hit = Cache::get($payloadKey);
+        if (is_array($hit)) {
+            return response()->json($hit);
+        }
+
+        // 84 of the 212 CFB teams on the 2026 board have no coordinates on
+        // file. Without this the URL came out as "points/," — a guaranteed
+        // round trip to weather.gov for an answer that cannot exist.
+        if (trim((string) $lat) === '' || trim((string) $lon) === '') {
+            return response()->json([
+                'error' => 'No stadium coordinates on file for ' . $team->team_name . '.',
+            ], 422);
+        }
+
+        // Step 1: grid point for the stadium. Cached for a month — a stadium
+        // does not move, and this was a third of every page's weather traffic.
+        $point = $this->wxGet("https://api.weather.gov/points/{$lat},{$lon}", self::POINT_TTL);
 
         $forecastUrl = $point['properties']['forecastHourly'] ?? null;
         $forecastUrl2 = $point['properties']['forecast'] ?? null;
-        
 
-        if (!$forecastUrl) {
-            return response()->json(['error' => 'Forecast URL not found'], 500);
+        if (! $forecastUrl) {
+            return response()->json([
+                'error' => 'Forecast unavailable for this venue right now.',
+            ], 503);
         }
 
-        // Step 2: Get forecast
-        $forecast = Http::withHeaders([
-            'User-Agent' => 'MyLaravelApp (me@example.com)',
-        ])->get($forecastUrl)->json();
-        $forecast2 = Http::withHeaders([
-            'User-Agent' => 'MyLaravelApp (me@example.com)',
-        ])->get($forecastUrl2)->json();
+        // A dome's answer is canned, so the two forecast calls below were
+        // fetched and then thrown away for all 11 of them. Only the point
+        // lookup is needed, and that is cached for a month.
+        if ((int) $team->dome === 1) {
+            $domePayload = [
+                'team'             => $team->team_name,
+                'city'             => $point['properties']['relativeLocation']['properties']['city'] ?? null,
+                'state'            => $point['properties']['relativeLocation']['properties']['state'] ?? null,
+                'weatherIcon'      => '/img/weather/dome.png',
+                'shortForecast'    => 'Controlled weather',
+                'detailedForecast' => 'Controlled weather',
+                'temperature'      => '68°F to 72°F',
+                'chanceofrain'     => '0%',
+                'windSpeed'        => 'Controlled weather',
+                'windDirection'    => 'Controlled weather',
+                'time'             => $fetchid->event_datetime_input,
+            ];
+
+            Cache::put($payloadKey, $domePayload, self::FORECAST_TTL);
+
+            return response()->json($domePayload);
+        }
+
+        // Step 2: the forecasts themselves.
+        $forecast = $this->wxGet($forecastUrl, self::FORECAST_TTL) ?? [];
+        $forecast2 = $forecastUrl2 ? ($this->wxGet($forecastUrl2, self::FORECAST_TTL) ?? []) : [];
 
         $periods = $forecast['properties']['periods'] ?? [];
         $periods2 = $forecast2['properties']['periods'] ?? [];
@@ -121,12 +235,26 @@ class WeatherForecast extends Controller
         })->values();
     }
 
-    // Daily forecast: match the period whose day contains the game date
-    $periods2 = collect($periods2)->filter(function ($period2) use ($startOfDay) {
-        $pStart2 = Carbon::parse($period2['startTime']);
-        $pEnd2   = Carbon::parse($period2['endTime']);
-        return $startOfDay->between($pStart2, $pEnd2);
+    // Daily forecast: the period containing kickoff. This used to match on
+    // midnight, and weather.gov's daily periods run 06:00-18:00 ("Today") and
+    // 18:00-06:00 ("Tonight") — midnight sits inside neither once the feed
+    // has rolled over, so detailedForecast came back null and the whole call
+    // was wasted. An evening kickoff wants "Tonight" anyway.
+    $daily = collect($periods2);
+    $periods2 = $daily->filter(function ($period2) use ($gameTime) {
+        return $gameTime->between(
+            Carbon::parse($period2['startTime']),
+            Carbon::parse($period2['endTime'])
+        );
     })->values();
+
+    // Kickoff outside the published window (game more than a week out):
+    // fall back to any period starting on the day of the game.
+    if ($periods2->isEmpty()) {
+        $periods2 = $daily->filter(
+            fn ($period2) => Carbon::parse($period2['startTime'])->isSameDay($startOfDay)
+        )->values();
+    }
     }
 
        $shortForecast = $periods[0]['shortForecast'] ?? null;
@@ -218,7 +346,7 @@ class WeatherForecast extends Controller
         ]);  
         }
         else{
-    return response()->json([
+    $payload = [
             'team'     => $team->team_name,
             'city'     => $point['properties']['relativeLocation']['properties']['city'] ?? null,
             'state'    => $point['properties']['relativeLocation']['properties']['state'] ?? null,
@@ -231,7 +359,11 @@ class WeatherForecast extends Controller
             'windDirection' => $windDirection,
              'time' => $time
 
-        ]);
+        ];
+
+        Cache::put($payloadKey, $payload, self::FORECAST_TTL);
+
+        return response()->json($payload);
         }
     
     }

@@ -60,12 +60,21 @@
   .sbz-ring-sub{font-size:.72rem;color:var(--sbz-muted);margin-top:.1rem;}
 
   .sbz-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;}
-  .sbz-tile{background:#f6f7fb;border-radius:14px;padding:.85rem .9rem;}
+  .sbz-tile{background:#f6f7fb;border-radius:14px;padding:.85rem .9rem;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:.6rem;}
   .sbz-tile.dark{background:var(--sbz-ink);color:#fff;}
-  .sbz-tile-k{font-size:.65rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sbz-muted);}
+  /* The dark tile spans all three columns, so right-aligning its value
+     would strand the percentage at the far edge of the block. Keep the
+     label and value together, centred. */
+  .sbz-tile.dark{grid-template-columns:auto auto;justify-content:center;}
+  .sbz-tile-k{grid-column:1;font-size:.65rem;font-weight:800;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--sbz-muted);line-height:1.2;}
   .sbz-tile.dark .sbz-tile-k{color:rgba(255,255,255,.65);}
-  .sbz-tile-v{font-size:1.45rem;font-weight:800;line-height:1.05;color:var(--sbz-ink);margin-top:.2rem;font-variant-numeric:tabular-nums;}
-  .sbz-tile-s{display:block;font-size:.66rem;line-height:1.25;color:var(--sbz-muted);margin-top:.25rem;}
+  .sbz-tile-v{grid-column:2;justify-self:end;text-align:right;white-space:nowrap;
+    font-size:1.45rem;font-weight:800;line-height:1.05;color:var(--sbz-ink);
+    font-variant-numeric:tabular-nums;}
+  .sbz-tile-s{grid-column:1/-1;display:block;font-size:.66rem;line-height:1.25;
+    color:var(--sbz-muted);margin-top:.25rem;}
   .sbz-tile.dark .sbz-tile-s{color:rgba(255,255,255,.6);}
   .sbz-sep{color:rgba(14,21,40,.3);font-weight:700;}
   .sbz-switch{display:flex;justify-content:center;gap:.3rem;margin:0 0 1.25rem;}
@@ -97,7 +106,7 @@
   .sbz-ext--cold .sbz-ext-v{color:#1e5f96;}
   .sbz-tile.dark .sbz-sep{color:rgba(255,255,255,.35);}
   .sbz-tile.dark .sbz-tile-v{color:#fff;}
-  .sbz-bar{height:7px;border-radius:999px;background:rgba(14,21,40,.1);overflow:hidden;margin-top:.55rem;}
+  .sbz-bar{grid-column:1/-1;height:7px;border-radius:999px;background:rgba(14,21,40,.1);overflow:hidden;margin-top:.55rem;}
   .sbz-bar>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sbz-warm),var(--sbz-accent));}
   .sbz-bar.green>span{background:linear-gradient(90deg,#48c98a,var(--sbz-win));}
 
