@@ -242,6 +242,18 @@ class RomperLobbyPageService
         $page = $this->marqueePage->build();
         $featured = is_array($page['featured'] ?? null) ? $page['featured'] : [];
         $result = strtolower(trim((string) ($featured['result'] ?? '')));
+        $resultTone = match ($result) {
+            'win' => 'won',
+            'loss' => 'lost',
+            'push' => 'push',
+            default => 'pending',
+        };
+        $resultLabel = match ($resultTone) {
+            'won' => 'Won',
+            'lost' => 'Lost',
+            'push' => 'Push',
+            default => 'Pending',
+        };
         $resultEmoji = match ($result) {
             'win' => '💰',
             'loss' => '❌',
@@ -252,6 +264,20 @@ class RomperLobbyPageService
 
         $away = is_array($featured['away'] ?? null) ? $featured['away'] : [];
         $home = is_array($featured['home'] ?? null) ? $featured['home'] : [];
+        $awayName = (string) ($away['name'] ?? 'Away');
+        $homeName = (string) ($home['name'] ?? 'Home');
+        $pickLine = strtolower((string) ($featured['pick_line'] ?? ''));
+        $pickSide = '';
+        if ($pickLine !== '') {
+            if ($awayName !== '' && str_contains($pickLine, strtolower($awayName))) {
+                $pickSide = 'away';
+            } elseif ($homeName !== '' && str_contains($pickLine, strtolower($homeName))) {
+                $pickSide = 'home';
+            }
+        }
+
+        $l10 = trim((string) ($featured['streak'] ?? ''));
+        $yday = trim((string) ($featured['yday'] ?? ''));
 
         return [
             'name' => (string) ($featured['name'] ?? 'Featured'),
@@ -260,14 +286,19 @@ class RomperLobbyPageService
             'risk' => (string) ($featured['risk'] ?? '100'),
             'result' => (string) ($featured['result'] ?? ''),
             'result_emoji' => $resultEmoji,
+            'result_tone' => $resultTone,
+            'result_label' => $resultLabel,
+            'yday' => $yday,
+            'l10' => $l10,
+            'pick_side' => $pickSide,
             'url' => (string) ($featured['url'] ?? '#'),
             'period' => (string) ($featured['period'] ?? 'yday') === 'last7' ? 'last7' : 'yday',
             'away' => [
-                'name' => (string) ($away['name'] ?? 'Away'),
+                'name' => $awayName,
                 'logo' => (string) ($away['logo'] ?? ''),
             ],
             'home' => [
-                'name' => (string) ($home['name'] ?? 'Home'),
+                'name' => $homeName,
                 'logo' => (string) ($home['logo'] ?? ''),
             ],
         ];

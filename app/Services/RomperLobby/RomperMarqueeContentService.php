@@ -99,7 +99,6 @@ class RomperMarqueeContentService
      */
     public function resolveLobbyHeroSlides(array $marquee): array
     {
-        $fallbackBody = $this->plainText($marquee['body'] ?? '');
         $globalHeadline = $this->plainText($marquee['score'] ?? $marquee['headline'] ?? '') ?: 'LIVE MARQUEE';
         $shuffle = (bool) ($marquee['shuffle_slides'] ?? false);
 
@@ -114,21 +113,21 @@ class RomperMarqueeContentService
             })->all();
         }
 
-        $slides = collect($heroSlidesRaw)->map(function ($slide) use ($fallbackBody, $globalHeadline) {
+        $slides = collect($heroSlidesRaw)->map(function ($slide) use ($globalHeadline) {
             $src = is_array($slide) ? trim((string) ($slide['url'] ?? '')) : trim((string) $slide);
             if ($src === '') {
                 return null;
             }
             $url = preg_match('#^https?://#i', $src) ? $src : asset(ltrim($src, '/'));
             $caption = is_array($slide) ? $this->plainText($slide['caption'] ?? '') : '';
-            if ($caption === '') {
-                $caption = $fallbackBody;
+            $tease = is_array($slide) ? $this->plainText($slide['tease'] ?? '') : '';
+            if ($tease === '' && $caption !== '') {
+                $tease = $this->teaseFromCaption($caption);
             }
             $headline = is_array($slide) ? $this->plainText($slide['headline'] ?? '') : '';
             if ($headline === '') {
                 $headline = $globalHeadline;
             }
-            $tease = $this->teaseFromCaption($caption);
 
             return [
                 'url' => $url,
@@ -144,8 +143,8 @@ class RomperMarqueeContentService
             $slides = [[
                 'url' => asset('img/romper-lobby/marquee-hero.jpg'),
                 'headline' => $globalHeadline,
-                'tease' => $this->teaseFromCaption($fallbackBody),
-                'caption' => $fallbackBody,
+                'tease' => '',
+                'caption' => '',
                 'focal' => self::FOCAL_DEFAULT,
                 'fit' => self::FIT_DEFAULT,
             ]];

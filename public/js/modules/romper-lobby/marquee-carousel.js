@@ -76,6 +76,14 @@
 
     if (headlineEl) headlineEl.textContent = headline;
 
+    if (copyLive) {
+      if (tease.trim() === '' && caption.trim() === '') {
+        copyLive.setAttribute('hidden', 'hidden');
+      } else {
+        copyLive.removeAttribute('hidden');
+      }
+    }
+
     if (teaseEl) {
       teaseEl.textContent = tease;
       if (tease.trim() === '') teaseEl.setAttribute('hidden', 'hidden');

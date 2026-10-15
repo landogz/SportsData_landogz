@@ -70,7 +70,10 @@
         @endforeach
       </div>
     @endif
-    <div class="rr-marquee-copy rr-marquee-copy--live" data-rr-marquee-copy-live>
+    @php
+      $firstHasCopy = $first && (($first['tease'] ?? '') !== '' || ($first['caption'] ?? '') !== '');
+    @endphp
+    <div class="rr-marquee-copy rr-marquee-copy--live" data-rr-marquee-copy-live @if(! $firstHasCopy) hidden @endif>
       <p class="rr-marquee-blurb">
         <span data-rr-marquee-tease @if(! $first || ($first['tease'] ?? '') === '') hidden @endif>{{ $first['tease'] ?? '' }}</span><span data-rr-marquee-full @if(! $first || ($first['caption'] ?? '') === '' || $firstHasMore) hidden @endif>{{ $first['caption'] ?? '' }}</span>
         <button type="button" class="rr-marquee-readmore" data-rr-marquee-readmore aria-expanded="false" @if(! $firstHasMore) hidden @endif>Read More</button>

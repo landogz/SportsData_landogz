@@ -127,6 +127,8 @@
                 @include('pages.romper-lobby.partials.marquee-carousel-stack', ['marquee' => $marquee, 'buzz' => $buzz])
               </div>
             </div>
+
+            @include('pages.homepage-v2._featured_marquee_section')
           </div>
         </div>
       </div>

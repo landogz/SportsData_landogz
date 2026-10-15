@@ -92,6 +92,7 @@ class RomperMarqueeExpertsService
             'url' => (string) ($main['url'] ?? '#'),
             'yday' => $this->cleanRecord((string) ($main['yday'] ?? '')),
             'streak' => $this->cleanRecord((string) ($main['streak'] ?? '')),
+            'pick_line' => $this->firstLine((string) ($featured['short_desc'] ?? '')),
             'away' => $this->teamSide($featured, 'away'),
             'home' => $this->teamSide($featured, 'home'),
         ];

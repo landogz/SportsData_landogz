@@ -2,7 +2,6 @@
 @php
   $L = $lobby ?? [];
   $marquee = $L['marquee_ui'] ?? [];
-  $fallbackBody = \App\Support\RomperLobby\LobbyText::plain($marquee['body'] ?? '');
   $heroSlidesRaw = $marquee['hero_slides'] ?? [];
   if (! is_array($heroSlidesRaw) || $heroSlidesRaw === []) {
     $heroImagesRaw = $marquee['hero_images'] ?? [];
@@ -14,16 +13,13 @@
     })->all();
   }
   $marqueeContent = app(\App\Services\RomperLobby\RomperMarqueeContentService::class);
-  $mqSlides = collect($heroSlidesRaw)->map(function ($slide) use ($fallbackBody, $marqueeContent) {
+  $mqSlides = collect($heroSlidesRaw)->map(function ($slide) use ($marqueeContent) {
     $src = is_array($slide) ? trim((string) ($slide['url'] ?? '')) : trim((string) $slide);
     if ($src === '') {
       return null;
     }
     $url = preg_match('#^https?://#i', $src) ? $src : asset(ltrim($src, '/'));
     $caption = is_array($slide) ? \App\Support\RomperLobby\LobbyText::plain($slide['caption'] ?? '') : '';
-    if ($caption === '') {
-      $caption = $fallbackBody;
-    }
 
     return [
       'url' => $url,
@@ -35,14 +31,14 @@
   if ($mqSlides === []) {
     $mqSlides = [[
       'url' => asset('img/romper-lobby/marquee-hero.jpg'),
-      'caption' => $fallbackBody,
+      'caption' => '',
       'focal' => \App\Services\RomperLobby\RomperMarqueeContentService::FOCAL_DEFAULT,
       'fit' => \App\Services\RomperLobby\RomperMarqueeContentService::FIT_DEFAULT,
     ]];
   }
   $mqHeadline = \App\Support\RomperLobby\LobbyText::plain($marquee['score'] ?? '') ?: 'LIVE MARQUEE';
   $mqBadge = \App\Support\RomperLobby\LobbyText::plain($marquee['badge'] ?? '');
-  $mqBody = $mqSlides[0]['caption'] ?? $fallbackBody;
+  $mqBody = $mqSlides[0]['caption'] ?? '';
   $mqLogo = asset('img/SportsData.png');
 @endphp
 
