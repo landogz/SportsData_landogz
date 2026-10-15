@@ -49,6 +49,15 @@ class ComputeTeamSituationalRecords extends Command
      */
     private const SAME_GAME_WINDOW_DAYS = 3;
 
+    /**
+     * Teams that must appear in a week before it counts as played. Thirty-two
+     * teams less at most six byes still leaves twenty-six.
+     */
+    private const FULL_SLATE_TEAMS = 26;
+
+    /** Rows per upsert. 260-odd columns each, so this stays far under 65,535. */
+    private const UPSERT_CHUNK = 100;
+
     private const LEAGUES = [1, 2];
 
     /**
@@ -110,6 +119,11 @@ class ComputeTeamSituationalRecords extends Command
 
         $ownConferenceRaw = DB::table('teams')->whereIn('team_id', $rows->pluck('team_id')->unique())
             ->pluck('team_information', 'team_id');
+
+        // Marc's second ask: bye weeks in the NFL rows. A bye is not stored
+        // anywhere — it is a week the team simply has no game — so it is
+        // derived from the schedule and hung on the game that follows it.
+        $byeBefore = $this->byeWeeks($league, $rows);
 
         // Index every team's own chronological game list once, reused for
         // both "this team's previous game" and "the opponent's previous
@@ -232,6 +246,17 @@ class ComputeTeamSituationalRecords extends Command
                         $playoffStats[$sameConf ? 'vsconf' : 'nonconf'][$key]++;
                     }
 
+                    // First game back from a bye. Independent of off-win /
+                    // off-loss: the team still won or lost whatever it played
+                    // before the bye, and both readings are worth having.
+                    //
+                    // Credited whatever the baseline says. This split is new,
+                    // so no seeded figure contains it and skipping games
+                    // behind a baseline would leave most teams on zero.
+                    if (isset($byeBefore[$teamId][substr((string) $game->game_date, 0, 10)])) {
+                        $stats['offbye'][$key]++;
+                    }
+
                     if ($prevSu === 'W') {
                         if ($creditSeeded) {
                             $stats['offwin'][$key]++;
@@ -297,6 +322,7 @@ class ComputeTeamSituationalRecords extends Command
                     'prevSite'   => $prevSite,
                     'foePrevSu'  => $this->findPrevSu($gamesByTeam, $game->opp_team_id, $game->game_date),
                     'revenge'    => $this->findPriorMeetingSu($games, $idx, $game->opp_team_id) === 'L',
+                    'offBye'     => isset($byeBefore[$teamId][substr((string) $game->game_date, 0, 10)]),
                 ];
 
                 $isPlayoffFoe = $league === 2
@@ -394,11 +420,17 @@ class ComputeTeamSituationalRecords extends Command
 
         // updated_at only moves when a stat moves; unchanged teams are a
         // no-op write. This runs every five minutes for the whole league.
-        DB::table('team_situational_records')->upsert(
-            $records,
-            ['team_id', 'league'],
-            UpsertTouch::updateList($dataColumns)
-        );
+        // One statement for 248 CFB teams at ~260 columns each ran into
+        // MySQL's 65,535 placeholder ceiling the moment another split was
+        // added. Chunked, the write stays well under it and is still a no-op
+        // for unchanged rows.
+        foreach (array_chunk($records, self::UPSERT_CHUNK) as $chunk) {
+            DB::table('team_situational_records')->upsert(
+                $chunk,
+                ['team_id', 'league'],
+                UpsertTouch::updateList($dataColumns)
+            );
+        }
 
         $this->info("✅ Situational records computed for league {$league} (" . count($records) . ' teams).');
     }
@@ -531,9 +563,93 @@ class ComputeTeamSituationalRecords extends Command
             return true;
         })->values();
     }
+    /**
+     * Bye weeks, as "the game that follows one".
+     *
+     * Nothing in the data marks a bye — it is a week the team has no game —
+     * so it is inferred from the schedule: bucket every game into its NFL
+     * week, and a team missing from a week that the rest of the league played
+     * was on a bye.
+     *
+     * The trap is the current week. A week the feed has only half filled in
+     * looks exactly like twenty byes, so only weeks with a real slate are
+     * considered. With 32 teams and at most six byes in a week, 26 is the
+     * floor for a complete one.
+     *
+     * NFL only. College byes are not a tradeable angle the same way, and
+     * CFB schedules have too many open dates for the inference to hold.
+     *
+     * @param  \Illuminate\Support\Collection<int, object>  $rows
+     * @return array<int, array<string, true>>  team_id => [game date => true]
+     */
+    private function byeWeeks(int $league, $rows): array
+    {
+        if ($league !== 1) {
+            return [];
+        }
+
+        // An NFL week runs Tuesday to Monday, so anchor each game on its Tuesday.
+        $weekOf = static function ($date): string {
+            $c = \Carbon\Carbon::parse($date)->startOfDay();
+            while ($c->dayOfWeek !== \Carbon\Carbon::TUESDAY) {
+                $c->subDay();
+            }
+
+            return $c->toDateString();
+        };
+
+        $played = [];   // team => [week => first game date that week]
+        $perWeek = [];  // week => teams playing
+
+        foreach ($rows as $row) {
+            $week = $weekOf($row->game_date);
+            $teamId = (int) $row->team_id;
+
+            if (! isset($played[$teamId][$week])) {
+                $played[$teamId][$week] = substr((string) $row->game_date, 0, 10);
+                $perWeek[$week] = ($perWeek[$week] ?? 0) + 1;
+            }
+        }
+
+        $full = array_keys(array_filter($perWeek, fn ($n) => $n >= self::FULL_SLATE_TEAMS));
+        sort($full);
+
+        if (count($full) < 2) {
+            return [];
+        }
+
+        $byes = [];
+
+        foreach ($played as $teamId => $weeks) {
+            // A team with barely any schedule on file is not a team on a bye
+            // every other week — it is a thin row. San Diego carries five
+            // games against a median of seventeen, being a duplicate of the
+            // Chargers, and every gap in it would read as a bye.
+            if (count($weeks) < count($full) / 2) {
+                continue;
+            }
+
+            foreach ($full as $i => $week) {
+                if (isset($weeks[$week]) || $i === 0) {
+                    continue;   // played it, or it is the opener with nothing before
+                }
+
+                // The bye is only interesting because of the game after it.
+                // Find this team's next played week and hang the flag there.
+                for ($j = $i + 1; $j < count($full); $j++) {
+                    if (isset($weeks[$full[$j]])) {
+                        $byes[$teamId][$weeks[$full[$j]]] = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        return $byes;
+    }
     private function blankStats(): array
     {
-        $categories = ['home', 'away', 'hfav', 'hdog', 'afav', 'adog', 'nfav', 'ndog', 'offwin', 'offloss', 'foeoffwin', 'foeoffloss', 'hrvng', 'arvng', 'hmoffaway', 'awoffhome', 'bbhome', 'bbaway'];
+        $categories = ['home', 'away', 'hfav', 'hdog', 'afav', 'adog', 'nfav', 'ndog', 'offwin', 'offloss', 'foeoffwin', 'foeoffloss', 'hrvng', 'arvng', 'hmoffaway', 'awoffhome', 'bbhome', 'bbaway', 'offbye'];
 
         return array_fill_keys($categories, ['w' => 0, 'l' => 0]);
     }
@@ -607,7 +723,7 @@ class ComputeTeamSituationalRecords extends Command
      * disagree about which bucket a game belongs in.
      *
      * @param  array<string,array{w:int,l:int}>  $stats
-     * @param  array{isNeutral:bool,isHome:bool,isFav:bool,prevSu:?string,prevSite:?string,foePrevSu:?string,revenge:bool}  $context
+     * @param  array{isNeutral:bool,isHome:bool,isFav:bool,prevSu:?string,prevSite:?string,foePrevSu:?string,revenge:bool,offBye?:bool}  $context
      */
     private function creditAll(array &$stats, string $key, array $context, bool $creditSeeded = true): void
     {
@@ -634,6 +750,15 @@ class ComputeTeamSituationalRecords extends Command
             } elseif ($context['prevSu'] === 'L') {
                 $stats['offloss'][$key]++;
             }
+
+        }
+
+        // First game back from a bye, counted alongside off-win/off-loss
+        // rather than instead of it — the team still won or lost whatever it
+        // played before the break. Outside the seeded branch with the other
+        // derived splits: nothing seeded ever carried this column.
+        if (! empty($context['offBye'])) {
+            $stats['offbye'][$key]++;
         }
 
         $transition = match (true) {
