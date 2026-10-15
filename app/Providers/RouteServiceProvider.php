@@ -65,6 +65,16 @@ class RouteServiceProvider extends ServiceProvider
                 return Limit::perMinute(600)->by('mlb-board:'.$userOrIp);
             }
 
+            // Weather: a board draws a card per team and each asks for its own
+            // forecast, so one view of /cfbplayoffs2026 is ~130 requests and
+            // the 60/minute default cut it off a third of the way down. That
+            // is the "Weather unavailable" on the cards — a 429 from us, not
+            // anything upstream. Responses are cached and cost ~50ms, so they
+            // can have the same generous bucket the MLB board gets.
+            if ($request->is('api/weather/*')) {
+                return Limit::perMinute(600)->by('weather:'.$userOrIp);
+            }
+
             return Limit::perMinute(60)->by($userOrIp);
         });
     }
