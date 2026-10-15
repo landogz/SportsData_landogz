@@ -57,7 +57,7 @@
     $gridCols = $showScoreCols
         ? ('minmax(0, 1fr)'
             .($showHt ? ' 36px' : '')
-            .($showFn ? ' 44px' : ''))
+            .($showFn ? ' 48px' : ''))
         : 'minmax(0, 1fr)';
 @endphp
 <article
