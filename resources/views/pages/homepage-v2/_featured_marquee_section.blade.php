@@ -52,9 +52,6 @@
                 <a class="hv2-featured-mq-cta" href="{{ url('romper-marquee') }}">
                   Open Marquee <i class="fa-duotone fa-arrow-right"></i>
                 </a>
-                <a class="hv2-featured-mq-lobby-link" href="{{ url('romper-lobby') }}">
-                  Open Lobby →
-                </a>
               </div>
             </div>
           </div>

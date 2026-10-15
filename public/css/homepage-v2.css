@@ -5636,22 +5636,6 @@ body.homepage-v2 .hv2-featured-mq-cta:focus-visible {
   color: #fff !important;
 }
 
-body.homepage-v2 .hv2-featured-mq-lobby-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: #0e1528;
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-body.homepage-v2 .hv2-featured-mq-lobby-link:hover,
-body.homepage-v2 .hv2-featured-mq-lobby-link:focus-visible {
-  color: #ff4400;
-  text-decoration: underline;
-}
-
 body.homepage-v2 .hv2-featured-mq-empty {
   margin: 0;
   padding: 1.5rem 1.1rem;
