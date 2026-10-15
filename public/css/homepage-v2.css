@@ -4115,12 +4115,13 @@ body.homepage-v2 .hv2-live-bar .hv2-sc {
   flex-direction: column;
   gap: 0;
   min-height: 220px;
-  border: 1px solid var(--hv2-border);
+  border: 1px solid rgba(14, 21, 40, 0.14);
   border-radius: 16px;
-  background: var(--hv2-card);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-  padding: 16px;
-  color: var(--hv2-text);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(14, 21, 40, 0.12);
+  padding: 0 16px;
+  color: #0e1528;
   cursor: default;
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
@@ -4144,19 +4145,24 @@ body.homepage-v2 .hv2-live-bar .hv2-sc__head {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid var(--hv2-border);
-  margin-bottom: 0.35rem;
+  margin: 0 -16px 0.4rem;
+  padding: 10px 16px;
+  min-height: 44px;
+  background: #1b365d;
+  border-bottom: 0;
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__when {
   margin: 0;
-  color: var(--hv2-muted);
+  color: #fff;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.3;
   min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__status {
@@ -4180,8 +4186,8 @@ body.homepage-v2 .hv2-live-bar .hv2-sc__status.is-live {
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__status.is-final {
-  background: #1f2937;
-  border: 1px solid var(--hv2-border);
+  background: #0d1b33;
+  border: 1px solid rgba(255, 255, 255, 0.28);
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__status.is-gameday {
@@ -4190,14 +4196,14 @@ body.homepage-v2 .hv2-live-bar .hv2-sc__status.is-gameday {
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__cols {
   display: grid;
-  grid-template-columns: var(--hv2-sc-cols, minmax(0, 1fr) 36px 44px);
+  grid-template-columns: var(--hv2-sc-cols, minmax(0, 1fr) 36px 48px);
   gap: 0.2rem;
   text-align: center;
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--hv2-muted);
+  color: #5a6675;
   padding: 0.15rem 0 0.2rem;
 }
 
@@ -4217,7 +4223,7 @@ body.homepage-v2 .hv2-live-bar .hv2-sc__teams {
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__row {
   display: grid;
-  grid-template-columns: var(--hv2-sc-cols, minmax(0, 1fr) 36px 44px);
+  grid-template-columns: var(--hv2-sc-cols, minmax(0, 1fr) 36px 48px);
   gap: 0.25rem;
   align-items: center;
   height: 44px;
@@ -4228,7 +4234,7 @@ body.homepage-v2 .hv2-live-bar .hv2-sc__row {
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__row + .hv2-sc__row {
-  border-top: 1px solid var(--hv2-border);
+  border-top: 1px solid rgba(14, 21, 40, 0.1);
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__row.is-winner::before {
@@ -4274,7 +4280,7 @@ body.homepage-v2 .hv2-live-bar .hv2-sc__logo {
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__name {
-  color: var(--hv2-text);
+  color: #0e1528;
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
@@ -4310,42 +4316,56 @@ body.homepage-v2 .hv2-live-bar .hv2-sc__su.is-under {
   border-left-color: #7c3aed;
 }
 
-body.homepage-v2 .hv2-live-bar .hv2-sc__row.is-loser .hv2-sc__name,
-body.homepage-v2 .hv2-live-bar .hv2-sc__row.is-loser .hv2-sc__stat {
-  color: var(--hv2-muted);
+body.homepage-v2 .hv2-live-bar .hv2-sc__row.is-loser .hv2-sc__name {
+  color: #5a6675;
   font-weight: 500;
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__row.is-winner .hv2-sc__name {
-  color: var(--hv2-text);
+  color: #0e1528;
   font-weight: 700;
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__stat {
   text-align: center;
   font-variant-numeric: tabular-nums;
-  color: var(--hv2-text);
+  color: #0e1528;
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__stat--ht {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--hv2-muted);
+  box-sizing: border-box;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  background: #0d1b33;
+  border: 1px solid rgba(61, 123, 217, 0.55);
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__stat--fnl {
-  font-size: 1rem;
-  font-weight: 700;
+  box-sizing: border-box;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+  background: #0d1b33;
+  border: 2px solid #3d7bd9;
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__stat--fnl.is-lead {
-  color: var(--hv2-text);
-  font-weight: 700;
+  color: #fff;
+  font-weight: 800;
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__stat--fnl.is-trail {
-  color: var(--hv2-muted);
-  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 700;
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__foot {
@@ -4353,9 +4373,11 @@ body.homepage-v2 .hv2-live-bar .hv2-sc__foot {
   flex-wrap: nowrap;
   align-items: center;
   gap: 0.5rem;
-  margin-top: auto;
-  padding-top: 0.65rem;
-  border-top: 1px solid var(--hv2-border);
+  margin: auto -16px 0;
+  padding: 8px 16px;
+  min-height: 44px;
+  background: #1b365d;
+  border-top: 0;
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__markets {
@@ -4381,13 +4403,13 @@ body.homepage-v2 .hv2-live-bar .hv2-sc__pill {
   min-height: 28px;
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--hv2-border);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   white-space: nowrap;
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__pill-label {
-  color: var(--hv2-muted);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -4395,14 +4417,14 @@ body.homepage-v2 .hv2-live-bar .hv2-sc__pill-label {
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__pill-val {
-  color: var(--hv2-text);
+  color: #fff;
   font-size: 0.8rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__markets-empty {
-  color: var(--hv2-muted);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.75rem;
   font-weight: 500;
 }
@@ -4457,7 +4479,7 @@ body.homepage-v2 .hv2-live-bar .hv2-sc--empty:hover {
 
 body.homepage-v2 .hv2-live-bar .hv2-sc__empty-copy {
   margin: 0;
-  color: var(--hv2-muted);
+  color: #0e1528;
   font-size: 0.9rem;
   text-align: center;
   padding: 0 0.75rem;
