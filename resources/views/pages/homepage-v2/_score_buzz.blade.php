@@ -81,8 +81,16 @@
   .sbz-switch .sbz-swbtn{appearance:none;border:0;cursor:pointer;background:#eef0f5;color:var(--sbz-muted);
     font:inherit;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
     padding:.45rem 1.15rem;border-radius:999px;transition:background .15s,color .15s;}
-  .sbz-switch .sbz-swbtn:hover{color:var(--sbz-ink);}
-  .sbz-switch .sbz-swbtn.on{background:var(--sbz-ink);color:#fff;}
+  .sbz-switch .sbz-swbtn:hover{color:var(--sbz-ink);background:#e6e9f0;}
+  /* The active tab takes the block's own accent — the same warm-to-red the
+     donut and the HIGHEST card use, and the orange the SCORE BUZZ heading
+     is set in. Flat ink read as a third colour against the navy score cards
+     above and the orange everywhere below. */
+  .sbz-switch .sbz-swbtn.on{
+    background:linear-gradient(135deg,var(--sbz-warm),var(--sbz-accent));
+    color:#fff;box-shadow:0 2px 8px rgba(232,58,44,.28);
+  }
+  .sbz-switch .sbz-swbtn.on:hover{background:linear-gradient(135deg,var(--sbz-warm),var(--sbz-accent));color:#fff;}
   .sbz-pulse[hidden]{display:none;}
   .sbz-extremes{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.25rem 0 0;}
   .sbz-ext{display:flex;align-items:center;gap:.85rem;padding:1.05rem 1.15rem;border-radius:16px;
@@ -155,8 +163,6 @@
   body.homepage-v2 .sbz-today.hv2-live-bar::after{content:none;display:none;}
   body.homepage-v2 .sbz-today.hv2-live-bar .hv2-sc{box-shadow:0 8px 22px rgba(14,21,40,.08);}
   .sbz-today{margin-bottom:clamp(1.75rem,4vw,2.75rem);}
-  .sbz-today-kicker{text-align:center;margin:0 0 1rem;font-weight:800;font-size:.8rem;letter-spacing:.08em;
-    text-transform:uppercase;color:var(--sbz-muted);}
   .sbz-today-grid{display:grid;grid-template-columns:repeat(var(--sbz-today-n),minmax(0,1fr));gap:14px;
     max-width:1040px;margin:0 auto;align-items:start;}
   .sbz-today-cell{position:relative;padding-top:10px;}
@@ -191,7 +197,6 @@
     @endphp
     @if (count($sbToday))
       <div class="sbz-today hv2-live-bar" aria-label="Today's games, one per sport">
-        <p class="sbz-today-kicker">Today's Games · one per sport</p>
         <div class="sbz-today-grid" style="--sbz-today-n: {{ count($sbToday) }};">
           @foreach ($sbToday as $i => $g)
             <div class="sbz-today-cell">
