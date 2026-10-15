@@ -5,6 +5,7 @@ namespace App\Services\RomperLobby;
 use App\Services\Email\ResultsCenterDataService;
 use App\Services\RomperMarquee\RomperMarqueePageService;
 use App\Services\TwoMinutes\TwoMinutesService;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 class RomperLobbyPageService
@@ -279,6 +280,12 @@ class RomperLobbyPageService
         $l10 = trim((string) ($featured['streak'] ?? ''));
         $yday = trim((string) ($featured['yday'] ?? ''));
 
+        $eventAt = trim((string) ($featured['event_at'] ?? ''));
+        $pickLoaded = ($featured['pick_loaded'] ?? true) !== false;
+        $graded = in_array($result, ['win', 'loss', 'push', 'rain', 'rain1'], true);
+        $started = $eventAt !== '' && Carbon::parse($eventAt)->lte(Carbon::now());
+        $seatState = ($pickLoaded && ! $graded && ! $started) ? 'open' : 'locked';
+
         return [
             'name' => (string) ($featured['name'] ?? 'Featured'),
             'photo' => (string) ($featured['photo'] ?? ''),
@@ -291,6 +298,8 @@ class RomperLobbyPageService
             'yday' => $yday,
             'l10' => $l10,
             'pick_side' => $pickSide,
+            'event_at' => $eventAt,
+            'seat_state' => $seatState,
             'url' => (string) ($featured['url'] ?? '#'),
             'period' => (string) ($featured['period'] ?? 'yday') === 'last7' ? 'last7' : 'yday',
             'away' => [

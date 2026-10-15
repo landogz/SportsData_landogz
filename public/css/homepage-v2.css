@@ -5693,6 +5693,15 @@ body.homepage-v2 .hv2-featured-mq-head .rr-pulse {
   box-shadow: 0 0 0 0 rgba(255, 68, 0, 0.5);
 }
 
+body.homepage-v2 .hv2-featured-mq-head .hv2-seat-tag {
+  white-space: nowrap;
+}
+
+body.homepage-v2 .hv2-featured-mq-head .hv2-seat-tag.is-locked {
+  background: #3b4558;
+  color: #e6e9f0;
+}
+
 body.homepage-v2 .hv2-featured-mq-card {
   margin: 0;
   width: 100%;

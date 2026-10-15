@@ -62,6 +62,7 @@ class RomperMarqueePageService
                 'result_icon' => (string) ($cfgFeatured['result_icon'] ?? ''),
                 'period' => (string) ($cfgFeatured['period'] ?? 'yday'),
                 'url' => '#',
+                'pick_loaded' => false,
                 'away' => ['name' => 'Away', 'logo' => '/img/nbalogo/noimage.png'],
                 'home' => ['name' => 'Home', 'logo' => '/img/nbalogo/noimage.png'],
             ];

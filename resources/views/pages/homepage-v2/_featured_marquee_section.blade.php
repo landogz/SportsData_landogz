@@ -11,29 +11,21 @@
     }
   }
 
-  $resultTone = strtolower((string) ($featuredMarquee['result_tone'] ?? ''));
+  $seatOpen = ($featuredMarquee['seat_state'] ?? 'locked') === 'open';
   $ny = now('America/New_York');
   $weekStart = $ny->copy()->startOfWeek(\Carbon\Carbon::MONDAY);
   $weekEnd = $ny->copy()->endOfWeek(\Carbon\Carbon::SUNDAY);
   $weekLabel = $weekStart->format('M j') . ' – ' . $weekEnd->format('M j, Y') . ' (ET)';
 
-  $lock = $ny->copy();
-  if ($ny->isSunday()) {
-    $lock->setTime(11, 0);
-  } else {
-    $lock->setTime(16, 20);
+  $footLabel = $weekLabel;
+  $eventAt = trim((string) ($featuredMarquee['event_at'] ?? ''));
+  if ($seatOpen && $eventAt !== '') {
+    $lock = \Carbon\Carbon::parse($eventAt)->setTimezone('America/New_York');
+    $mins = max(0, $ny->diffInMinutes($lock, false));
+    $footLabel = $mins >= 24 * 60
+      ? 'Locks ' . $lock->format('D g:i A') . ' ET'
+      : 'Locks in ' . intdiv($mins, 60) . ':' . str_pad((string) ($mins % 60), 2, '0', STR_PAD_LEFT);
   }
-  if ($ny->gte($lock)) {
-    $lock->addDay();
-    if ($lock->isSunday()) {
-      $lock->setTime(11, 0);
-    } else {
-      $lock->setTime(16, 20);
-    }
-  }
-  $mins = max(0, $ny->diffInMinutes($lock, false));
-  $lockLabel = 'Locks in ' . intdiv($mins, 60) . ':' . str_pad((string) ($mins % 60), 2, '0', STR_PAD_LEFT);
-  $footLabel = in_array($resultTone, ['won', 'lost', 'push'], true) ? $weekLabel : $lockLabel;
 @endphp
 
 <section class="about hv2-featured-mq" id="featured-marquee" aria-labelledby="hv2-featured-mq-title">
@@ -66,7 +58,11 @@
             <div class="rr-card rr-mood-live hv2-featured-mq-card">
               <div class="rr-card-head hv2-featured-mq-head">
                 <span class="rr-label">Spotlight</span>
-                <span class="rr-tag"><span class="rr-pulse"></span>Live</span>
+                @if($seatOpen)
+                  <span class="rr-tag hv2-seat-tag is-open"><span class="rr-pulse"></span>Open Seats 🚎</span>
+                @else
+                  <span class="rr-tag hv2-seat-tag is-locked">🔐 Locked</span>
+                @endif
               </div>
               <div class="rr-card-body hv2-featured-mq-body">
                 @include('pages.homepage-v2._featured_kpi_marquee_card', [
