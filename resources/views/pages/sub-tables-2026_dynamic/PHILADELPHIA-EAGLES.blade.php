@@ -804,6 +804,9 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>@auth<h6 data-nfl-mode-value data-val-su="{{ $situational["su_bbaway_w"] ?? 0 }}-{{ $situational["su_bbaway_l"] ?? 0 }}" data-val-ats="{{ $situational["bbaway_w"] ?? 0 }}-{{ $situational["bbaway_l"] ?? 0 }}" data-val-ou="{{ $situational["ou_bbaway_w"] ?? 0 }}-{{ $situational["ou_bbaway_l"] ?? 0 }}">{{ $situational["bbaway_w"] ?? 0 }}-{{ $situational["bbaway_l"] ?? 0 }}</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
             </div>
+            <div class="tendecies-dark-light-green-wrapper-table-between-inside">
+                <h6>Off Bye</h6>@auth<h6 data-nfl-mode-value data-val-su="{{ $situational["su_offbye_w"] ?? 0 }}-{{ $situational["su_offbye_l"] ?? 0 }}" data-val-ats="{{ $situational["offbye_w"] ?? 0 }}-{{ $situational["offbye_l"] ?? 0 }}" data-val-ou="{{ $situational["ou_offbye_w"] ?? 0 }}-{{ $situational["ou_offbye_l"] ?? 0 }}">{{ $situational["offbye_w"] ?? 0 }}-{{ $situational["offbye_l"] ?? 0 }}</h6>@else<h6 style="color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">🔒</h6>@endauth
+            </div>
         </div>
     </div>
 

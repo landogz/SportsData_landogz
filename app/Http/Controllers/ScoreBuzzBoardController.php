@@ -55,6 +55,11 @@ class ScoreBuzzBoardController extends Controller
             ->orderBy('game_date', 'desc')
             ->get();
 
+        // Who was at home. score_buzz_series does not record it, so it comes
+        // from the schedule, where a row's own team_name carries an "@" when
+        // the game was at their place.
+        $homeOn = $this->homeSides($league);
+
         // "This week" matches the ODDS page: a betting week runs Tuesday 2:00 AM
         // ET -> the next Tuesday 2:00 AM ET, so late Monday-night games stay in
         // the outgoing week. $weekAnchor is the most recent Tuesday 2 AM at or
@@ -88,9 +93,21 @@ class ScoreBuzzBoardController extends Controller
             // Weeks ago under the ODDS Tuesday-2 AM window (0 = this week).
             $weeksAgo = (int) (-floor(($r->game_date->getTimestamp() - $weekAnchor->getTimestamp()) / (7 * 86400)));
 
+            // H / A from whichever side the schedule marked home. Neither side
+            // marked means a neutral-site game (or one we hold no schedule row
+            // for), and it stays null rather than being guessed into "away" —
+            // a bowl or a kickoff classic has no home team to credit.
+            $site = null;
+            if (isset($homeOn[$date.'|'.$teamKey])) {
+                $site = 'H';
+            } elseif (isset($homeOn[$date.'|'.$foeKey])) {
+                $site = 'A';
+            }
+
             $games[] = [
                 'date'     => $date,
                 'week'     => $weeksAgo,   // 0 = this week, 1 = last week, ... (ODDS weeks)
+                'site'     => $site,
                 'team'     => $teamName,
                 'teamConf' => $confMap[(string) $r->team_id] ?? 'Ind',
                 'foe'      => $this->displayFoe($r->foe_name),
@@ -244,6 +261,35 @@ class ScoreBuzzBoardController extends Controller
             ['code' => 'Pac-10', 'label' => 'Pac-10', 'color' => '#2d6a4f'],
             ['code' => 'Ind', 'label' => 'Ind', 'color' => '#4a4a4a'],
         ];
+    }
+
+    /**
+     * The home side of every scheduled game, as "date|normalised team name".
+     *
+     * upcoming_events stores one row per team, and a row's own team_name wears
+     * an "@" when that team is the host. Keyed by name rather than id because
+     * the board only knows its opponent by name - score_buzz_series stores
+     * foe_name, not a foe id.
+     *
+     * @return array<string,true>
+     */
+    private function homeSides(int $league): array
+    {
+        $rows = DB::table('upcoming_events as ue')
+            ->join('teams as t', 't.team_id', '=', 'ue.team_id')
+            ->where('ue.league', $league)
+            ->where('ue.game_date', '>=', self::SEASON_START)
+            ->where('ue.team_name', 'like', '@%')
+            ->select(['t.team_name', 'ue.game_date'])
+            ->get();
+
+        $out = [];
+
+        foreach ($rows as $r) {
+            $out[substr((string) $r->game_date, 0, 10).'|'.$this->normKey($r->team_name)] = true;
+        }
+
+        return $out;
     }
 
     /** 3 -> "3rd". Used for the week tabs past "This Week" / "Last Week". */

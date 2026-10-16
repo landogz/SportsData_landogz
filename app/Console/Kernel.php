@@ -81,6 +81,23 @@ class Kernel extends ConsoleKernel
                     Log::error("Odds pipeline: twominutes4d:grade {$sport} failed", ['error' => $e->getMessage()]);
                 }
             }
+            // Score Buzz series, from the rows the sync just wrote. Until now
+            // this was run by hand, so the board sat a month behind whenever
+            // nobody remembered it.
+            //
+            // Same two rules as the rest of the pipeline: bounded to games that
+            // can still change, and it compares every row against what is on
+            // file before writing, so a tick with no new results reports
+            // "changed 0" and touches nothing. Ten runs in a row moved no
+            // updated_at at all. Roughly 0.3s per league, which keeps the
+            // "whole pipeline should take seconds" above honest.
+            foreach ([1, 2] as $league) {
+                try {
+                    Artisan::call('scorebuzz:generate', ['--league' => $league, '--days' => 10]);
+                } catch (\Throwable $e) {
+                    Log::error("Odds pipeline: scorebuzz:generate league {$league} failed", ['error' => $e->getMessage()]);
+                }
+            }
         })->everyFiveMinutes()
           ->name('odds-pipeline')
           // Overlap guard. This was left off while cron ran as root/ec2-user
