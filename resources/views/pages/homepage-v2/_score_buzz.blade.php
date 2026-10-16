@@ -165,11 +165,7 @@
   .sbz-today{margin-bottom:clamp(1.75rem,4vw,2.75rem);}
   .sbz-today-grid{display:grid;grid-template-columns:repeat(var(--sbz-today-n),minmax(0,1fr));gap:14px;
     max-width:1040px;margin:0 auto;align-items:start;}
-  .sbz-today-cell{position:relative;padding-top:10px;}
-  .sbz-today-badge{position:absolute;top:0;left:14px;z-index:3;font-weight:800;font-size:.66rem;letter-spacing:.05em;
-    text-transform:uppercase;color:#fff;background:var(--sbz-ink);border-radius:999px;padding:3px 11px;text-decoration:none;
-    box-shadow:0 4px 10px rgba(14,21,40,.2);}
-  .sbz-today-badge:hover{background:var(--sbz-accent);}
+  .sbz-today-cell{position:relative;}
   @media (max-width:720px){ .sbz-today-grid{grid-template-columns:1fr;max-width:420px;} }
 </style>
 
@@ -200,7 +196,6 @@
         <div class="sbz-today-grid" style="--sbz-today-n: {{ count($sbToday) }};">
           @foreach ($sbToday as $i => $g)
             <div class="sbz-today-cell">
-              <a class="sbz-today-badge" href="{{ $g['url'] }}" title="Go to {{ $g['sport'] }}">{{ $g['sport'] }}</a>
               @include('pages.homepage-v2._score_card', ['tile' => $g['tile'], 'index' => $i])
             </div>
           @endforeach
