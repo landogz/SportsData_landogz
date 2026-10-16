@@ -324,23 +324,6 @@ function inScope(g){
 // game is on the board once, under whichever side it was stored, so tallying
 // that row's own SU would just count one winner and one loser per game and say
 // nothing. Who covered and whether it went over are properties of the game.
-function ytdRecord(list){
-  let fw=0,fl=0,fp=0,ov=0,un=0,op=0,pts=0,n=0;
-  list.forEach(g=>{
-    pts += (g.ts|0)+(g.fs|0); n++;
-    const a=(g.ats||"").toUpperCase();
-    // line is the stored team's spread, so a negative one makes THEM the
-    // favourite and a positive one makes the foe it — flip the result with it.
-    if(a&&g.line!==null&&g.line!==undefined&&g.line!==0){
-      const favIsTeam=g.line<0;
-      const r = a==="W" ? (favIsTeam?"W":"L") : a==="L" ? (favIsTeam?"L":"W") : "P";
-      if(r==="W") fw++; else if(r==="L") fl++; else fp++;
-    }
-    const o=(g.ou||"").toUpperCase();
-    if(o==="O") ov++; else if(o==="U") un++; else if(o) op++;
-  });
-  return {fw,fl,fp,ov,un,op,ppg:n?(pts/n):0};
-}
 function recText(w,l,p){ return w+"-"+l+(p?"-"+p:""); }
 
 /* ---- Marc's CF_Games header ----
@@ -354,18 +337,31 @@ function recText(w,l,p){ return w+"-"+l+(p?"-"+p:""); }
    missing. The O/U line and the game count carry the actual reading. */
 function marcStats(list){
   let n=0, suW=0,suL=0,suT=0, aW=0,aL=0,aT=0, o=0,u=0,t=0;
+  let fw=0,fl=0,fp=0, ov=0,un=0,op=0, pts=0, games=0;
   list.forEach(g=>{
     n+=2;                                   // both sides, as his script counts
+    games++; pts += (g.ts|0)+(g.fs|0);
     const su=(g.su||"").toUpperCase();
     if(su==="W"||su==="L"){ suW++; suL++; } else if(su){ suT+=2; }
     const a=(g.ats||"").toUpperCase();
     if(a==="W"||a==="L"){ aW++; aL++; } else if(a){ aT+=2; }
     // Over and under read the same from either side, so they double.
     const ou=(g.ou||"").toUpperCase();
-    if(ou==="O") o+=2; else if(ou==="U") u+=2; else if(ou) t+=2;
+    if(ou==="O"){ o+=2; ov++; } else if(ou==="U"){ u+=2; un++; } else if(ou){ t+=2; op++; }
+    // The favourite, counted once per game. The stored row's line says which
+    // side was favoured, so the result flips with its sign; a pick 'em has no
+    // favourite and is left out. This is the one spread line that can come out
+    // lopsided, because it is not counting both sides of the same bet.
+    if(a&&g.line!==null&&g.line!==undefined&&g.line!==0){
+      const favIsTeam=g.line<0;
+      const r = a==="W" ? (favIsTeam?"W":"L") : a==="L" ? (favIsTeam?"L":"W") : "P";
+      if(r==="W") fw++; else if(r==="L") fl++; else fp++;
+    }
   });
-  const dec=aW+aL;
-  return {n,suW,suL,suT,aW,aL,aT,o,u,t,pct: dec?(aW/dec*100):null};
+  const favDec=fw+fl;
+  return {n,suW,suL,suT,aW,aL,aT,o,u,t,
+          fw,fl,fp,ov,un,op, ppg: games?(pts/games):0,
+          favPct: favDec?(fw/favDec*100):null};
 }
 function mstatsCell(html,now){ return `<td class="${now?'now':''}">${html}</td>`; }
 function renderMarcStats(list){
@@ -382,7 +378,7 @@ function renderMarcStats(list){
     :scope==="ytd"?"Season"
     :(document.querySelector('.scope.on')?.textContent.trim()||"This week");
   const v=s=>`<span class="mstats-v">${s}</span>`;
-  const pct=s=>s.pct===null?"":`<span class="mstats-pct">${s.pct.toFixed(1)}%</span>`;
+  const pct=s=>s.favPct===null?"":`<span class="mstats-pct">${s.favPct.toFixed(1)}%</span>`;
   const ouText=s=>`${v(s.o)}<span class="mstats-k">O</span> ${v(s.u)}<span class="mstats-k">U</span> ${v(s.t)}<span class="mstats-k">T</span>`;
   // On the YTD tab the scope IS the season, so there is nothing to compare it
   // against — one column rather than the same figures printed twice.
@@ -392,10 +388,11 @@ function renderMarcStats(list){
     `<thead><tr><th></th><th class="now">${scopeLab}</th>${solo?"":"<th>YTD</th>"}</tr></thead><tbody>`+
     row("Num. of Games", s=>v(s.n))+
     row("SU record",     s=>v(recText(s.suW,s.suL,s.suT)))+
-    row("ATS record",    s=>v(recText(s.aW,s.aL,s.aT))+pct(s))+
+    row("ATS record",    s=>v(recText(s.aW,s.aL,s.aT)))+
     row("OUATS record",  ouText)+
+    row("Favs ATS",      s=>v(recText(s.fw,s.fl,s.fp))+pct(s))+
     `</tbody></table>`+
-    `<p class="mstats-note">Both sides of every game are counted, as the CF_Games script does, so SU and ATS balance when a week is fully covered.</p>`;
+    `<p class="mstats-note">The first four lines count both sides of every game, as the CF_Games script does — so SU and ATS balance, and a week that does not balance is missing a game. Favs ATS counts each game once, from the favourite's side, and is the line that can run away from even.</p>`;
 }
 function current(){
   let list=GAMES.filter(inScope);
@@ -470,7 +467,7 @@ function render(){
   let info=list.length?`<span class="count">${list.length} game${list.length!==1?'s':''}</span><span class="sep">•</span>${scopeName}${conf!=="ALL"?' <span class="sep">•</span> '+conf:''}`:`<span class="count">No games</span>`;
   // YTD is a record, not just a pile of games — say how the season has run.
   if(scope==="ytd"&&list.length){
-    const r=ytdRecord(list);
+    const r=marcStats(list);
     info+=`<span class="sep">•</span><span class="stat">Favs ATS <b>${recText(r.fw,r.fl,r.fp)}</b></span>`+
           `<span class="sep">•</span><span class="stat">O/U <b>${recText(r.ov,r.un,r.op)}</b></span>`+
           `<span class="sep">•</span><span class="stat">Pts/game <b>${r.ppg.toFixed(1)}</b></span>`;
