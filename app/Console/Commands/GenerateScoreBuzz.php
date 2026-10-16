@@ -7,6 +7,7 @@ use App\Support\UpsertTouch;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Derive Score Buzz series rows for every team from the app's own game feed
@@ -131,7 +132,13 @@ class GenerateScoreBuzz extends Command
             count($out), $teams, $skipped, $league));
 
         if ($collisions > 0) {
-            $this->warn(sprintf('  %d schedule rows collided on an existing game; the later event_id won.', $collisions));
+            $msg = 'scorebuzz:generate: schedule rows collided on an existing game; the later event_id won.';
+            $this->warn(sprintf('  %d %s', $collisions, $msg));
+            // On the pipeline nobody reads this command's output - the
+            // Kernel calls it through Artisan::call(), which buffers and
+            // discards - so anything worth noticing has to reach the log
+            // itself. A collision means the feed is holding one game twice.
+            Log::warning($msg, ['league' => $league, 'rows' => $collisions]);
         }
 
         // What is already on file for exactly these games, fetched once. A
@@ -162,6 +169,15 @@ class GenerateScoreBuzz extends Command
         }
 
         $this->line(sprintf('  new %d / changed %d / unchanged %d', $new, $changed, $unchanged));
+
+        // Only when a run actually writes. A quiet tick is the normal case
+        // on a five-minute timer and has no business in the log; a run that
+        // writes every time is the thing worth being able to see.
+        if ($new + $changed > 0) {
+            Log::info('scorebuzz:generate wrote rows', [
+                'league' => $league, 'new' => $new, 'changed' => $changed, 'unchanged' => $unchanged,
+            ]);
+        }
 
         if ($dry) {
             $this->table(
