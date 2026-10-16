@@ -116,6 +116,20 @@ class ScoreBuzzBoardController extends Controller
             ->unique()->sort()->values()->all();
         $currentWeek = $weeks[0] ?? null;
 
+        // Tabs count back from the newest week that HAS games, not from today.
+        // The board is finals only, so whenever a slate has not been graded yet
+        // the newest week is already a week or more old — and labelling it by
+        // the calendar ("4 Wks Ago") made the latest football on the board look
+        // like stale history. Marc wants this week, last week, then nth.
+        $weekLabels = [];
+        foreach (array_keys($weeks) as $i) {
+            $weekLabels[] = match ($i) {
+                0 => 'This Week',
+                1 => 'Last Week',
+                default => $this->ordinal($i + 1).' Week',
+            };
+        }
+
         // Per-team Score Buzz board (Results / By foe / 2026 Slate) — same
         // component as the team cards, team chosen via ?team.
         $sbTeams = DB::table('score_buzz_series as s')
@@ -159,6 +173,7 @@ class ScoreBuzzBoardController extends Controller
         return view('pages.scorebuzz-board', [
             'games'       => $games,
             'weeks'       => $weeks,
+            'weekLabels'  => $weekLabels,
             'currentWeek' => $currentWeek,
             'latestDate'  => $rows->first()?->game_date?->toDateString(),
             'sbTeams'     => $sbTeams,
@@ -224,6 +239,16 @@ class ScoreBuzzBoardController extends Controller
             ['code' => 'Pac-10', 'label' => 'Pac-10', 'color' => '#2d6a4f'],
             ['code' => 'Ind', 'label' => 'Ind', 'color' => '#4a4a4a'],
         ];
+    }
+
+    /** 3 -> "3rd". Used for the week tabs past "This Week" / "Last Week". */
+    private function ordinal(int $n): string
+    {
+        if (in_array($n % 100, [11, 12, 13], true)) {
+            return $n.'th';
+        }
+
+        return $n.(['th', 'st', 'nd', 'rd'][$n % 10] ?? 'th');
     }
 
     private function json(string $file): array
