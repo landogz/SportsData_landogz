@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\ScoreBuzzSeries;
+use App\Support\UpsertTouch;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -28,9 +29,19 @@ class GenerateScoreBuzz extends Command
         {--league=2 : 1 = NFL, 2 = CFB}
         {--exclude=56 : Comma-separated team_ids to skip (curated feeds); blank to include all}
         {--upcoming : Also include scheduled games with no result yet (2026 slate)}
+        {--days= : Only games within this many days either side of today; omit for the whole history}
         {--dry : Parse and report only, write nothing}';
 
     protected $description = 'Generate Score Buzz series rows for all teams from upcoming_events';
+
+    /**
+     * The columns a run can actually change. Everything else on the row is
+     * either the key or a timestamp, and comparing against this list is what
+     * lets a repeat run write nothing.
+     */
+    private const DATA_COLUMNS = [
+        'line', 'team_score', 'foe_score', 'su', 'ats', 'ou_line', 'ou_ats', 'played',
+    ];
 
     public function handle(): int
     {
@@ -55,13 +66,25 @@ class GenerateScoreBuzz extends Command
             $q->whereNotIn('ue1.team_id', $exclude);
         }
 
-        $rows = $q->orderBy('ue1.game_date')->get([
+        // On a timer this must only look at games that can still change.
+        // Day bounds rather than whereDate(), which would stop the index
+        // being used on a table this size.
+        $days = $this->option('days');
+        if ($days !== null && $days !== '') {
+            $q->whereBetween('ue1.game_date', [
+                Carbon::today()->subDays((int) $days)->startOfDay(),
+                Carbon::today()->addDays((int) $days)->endOfDay(),
+            ]);
+        }
+
+        $rows = $q->orderBy('ue1.game_date')->orderBy('ue1.event_id')->get([
             'ue1.team_id', 'ue1.game_date', 'ue1.su', 'ue1.pf_pa', 'ue1.line',
             'ue1.role', 'ue1.ou', 'ue2.team_name as opp_name',
         ]);
 
         $out = [];
         $skipped = 0;
+        $collisions = 0;
         foreach ($rows as $r) {
             $foe = $this->cleanFoe($r->opp_name);
             $date = $r->game_date ? Carbon::parse($r->game_date)->toDateString() : null;
@@ -72,7 +95,19 @@ class GenerateScoreBuzz extends Command
             [$ts, $fs] = $this->parseScore($r->pf_pa);
             [$oul, $ouRes] = $this->parseOu($r->ou);
 
-            $out[] = [
+            // The feed holds a handful of games twice for the same team, date
+            // and opponent, with different lines and roles - NFL 2025 has 15 of
+            // them. Appended blindly they produced two rows with one unique key,
+            // each overwriting the other, so every run saw a change and wrote
+            // again: a command that could never settle. Keyed here, the later
+            // event_id wins and the same input always gives the same output.
+            $k = self::key((int) $r->team_id, $foe, $date);
+
+            if (isset($out[$k])) {
+                $collisions++;
+            }
+
+            $out[$k] = [
                 'team_id'    => (int) $r->team_id,
                 'league'     => $league,
                 'foe_name'   => $foe,
@@ -95,6 +130,39 @@ class GenerateScoreBuzz extends Command
         $this->info(sprintf('Built %d rows for %d teams (%d skipped) from league %d games.',
             count($out), $teams, $skipped, $league));
 
+        if ($collisions > 0) {
+            $this->warn(sprintf('  %d schedule rows collided on an existing game; the later event_id won.', $collisions));
+        }
+
+        // What is already on file for exactly these games, fetched once. A
+        // lookup per row would be thousands of queries on a five-minute timer.
+        $existing = $this->existingRows($league, $out);
+
+        $write = [];
+        $new = 0;
+        $changed = 0;
+        $unchanged = 0;
+
+        foreach ($out as $row) {
+            $have = $existing[self::key($row['team_id'], $row['foe_name'], $row['game_date'])] ?? null;
+
+            if ($have === null) {
+                $new++;
+                $write[] = $row;
+
+                continue;
+            }
+
+            if (self::differs($have, $row)) {
+                $changed++;
+                $write[] = $row;
+            } else {
+                $unchanged++;
+            }
+        }
+
+        $this->line(sprintf('  new %d / changed %d / unchanged %d', $new, $changed, $unchanged));
+
         if ($dry) {
             $this->table(
                 ['team', 'foe', 'date', 'line', 'score', 'su', 'ats', 'ou'],
@@ -107,11 +175,15 @@ class GenerateScoreBuzz extends Command
             return self::SUCCESS;
         }
 
-        foreach (array_chunk($out, 500) as $chunk) {
+        foreach (array_chunk($write, 500) as $chunk) {
             ScoreBuzzSeries::upsert(
                 $chunk,
                 ['team_id', 'league', 'foe_name', 'game_date'],
-                ['line', 'team_score', 'foe_score', 'su', 'ats', 'ou_line', 'ou_ats', 'played', 'updated_at']
+                // updated_at is bumped only when a data column really moves,
+                // so a repeat run writes nothing at all - the binlog growth
+                // in docs/incident-2026-09-21-binlog-growth.md started exactly
+                // here, with a timestamp assigned unconditionally.
+                UpsertTouch::updateList(self::DATA_COLUMNS)
             );
         }
 
@@ -120,6 +192,95 @@ class GenerateScoreBuzz extends Command
             .ScoreBuzzSeries::where('league', $league)->distinct('team_id')->count('team_id').' teams.');
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Has anything on this game actually moved?
+     *
+     * UpsertTouch::differs() compares as strings, which is right for text but
+     * wrong for this table: MySQL hands a decimal(5,1) back as "-7.0" while PHP
+     * casts the same -7.0 to "-7", and false casts to "" rather than "0".
+     * Compared as strings every whole-number line looks changed and the command
+     * rewrites the season on every run - the exact thing this is here to stop.
+     *
+     * @param  array<string,mixed>  $built
+     */
+    private static function differs(object $have, array $built): bool
+    {
+        foreach (self::DATA_COLUMNS as $c) {
+            $a = $have->{$c} ?? null;
+            $b = $built[$c] ?? null;
+
+            if (($a === null) !== ($b === null)) {
+                return true;
+            }
+            if ($a === null) {
+                continue;
+            }
+
+            if ($c === 'line' || $c === 'ou_line') {
+                // Stored to one decimal place, so anything finer than that is
+                // not a real difference.
+                if (abs((float) $a - (float) $b) >= 0.05) {
+                    return true;
+                }
+            } elseif ((int) $a !== (int) $b && ! is_string($b)) {
+                return true;
+            } elseif (is_string($b) && (string) $a !== (string) $b) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * The unique key, matched the way MySQL matches it.
+     *
+     * The table collates case- and accent-insensitively, so a stored
+     * "SAN JOSé STATE" and an incoming "SAN JOSE STATE" are one row to the
+     * unique index. Comparing the bytes in PHP instead reported four rows as
+     * new on every single run while the upsert quietly updated them, so the
+     * key is folded down to what the index actually compares.
+     */
+    private static function key(int $teamId, string $foe, string $date): string
+    {
+        $foe = (string) @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $foe);
+        $foe = preg_replace('/[^A-Z0-9]/', '', strtoupper($foe)) ?? $foe;
+
+        return $teamId.'|'.$foe.'|'.$date;
+    }
+
+    /**
+     * The rows already on file for exactly the games just built, in one query.
+     *
+     * Bounded by the dates actually in hand rather than by the whole table, so
+     * a five-minute run with --days reads a few hundred rows and not the season.
+     *
+     * @param  list<array<string,mixed>>  $out
+     * @return array<string,object>
+     */
+    private function existingRows(int $league, array $out): array
+    {
+        if ($out === []) {
+            return [];
+        }
+
+        $dates = array_unique(array_column($out, 'game_date'));
+
+        $rows = DB::table('score_buzz_series')
+            ->where('league', $league)
+            ->whereBetween('game_date', [min($dates), max($dates)])
+            ->whereIn('team_id', array_unique(array_column($out, 'team_id')))
+            ->get(array_merge(['team_id', 'foe_name', 'game_date'], self::DATA_COLUMNS));
+
+        $byKey = [];
+
+        foreach ($rows as $r) {
+            $byKey[self::key((int) $r->team_id, $r->foe_name, substr((string) $r->game_date, 0, 10))] = $r;
+        }
+
+        return $byKey;
     }
 
     /** Opponent display: drop the "@ "/"vs " site prefix and trailing bullet, uppercase. */
