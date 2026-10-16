@@ -337,7 +337,7 @@ function recText(w,l,p){ return w+"-"+l+(p?"-"+p:""); }
    missing. The O/U line and the game count carry the actual reading. */
 function marcStats(list){
   let n=0, suW=0,suL=0,suT=0, aW=0,aL=0,aT=0, o=0,u=0,t=0;
-  let fw=0,fl=0,fp=0, ov=0,un=0,op=0, pts=0, games=0;
+  let fw=0,fl=0,fp=0, hw=0,hl=0,hp=0, ov=0,un=0,op=0, pts=0, games=0;
   list.forEach(g=>{
     n+=2;                                   // both sides, as his script counts
     games++; pts += (g.ts|0)+(g.fs|0);
@@ -357,11 +357,20 @@ function marcStats(list){
       const r = a==="W" ? (favIsTeam?"W":"L") : a==="L" ? (favIsTeam?"L":"W") : "P";
       if(r==="W") fw++; else if(r==="L") fl++; else fp++;
     }
+    // The home team, likewise counted once. site is H when the stored side
+    // hosted and A when the foe did; a neutral-site game is neither, and is
+    // left out rather than credited to somebody's home record.
+    if(a&&(g.site==="H"||g.site==="A")){
+      const homeIsTeam=g.site==="H";
+      const r = a==="W" ? (homeIsTeam?"W":"L") : a==="L" ? (homeIsTeam?"L":"W") : "P";
+      if(r==="W") hw++; else if(r==="L") hl++; else hp++;
+    }
   });
-  const favDec=fw+fl;
+  const favDec=fw+fl, homeDec=hw+hl;
   return {n,suW,suL,suT,aW,aL,aT,o,u,t,
-          fw,fl,fp,ov,un,op, ppg: games?(pts/games):0,
-          favPct: favDec?(fw/favDec*100):null};
+          fw,fl,fp,hw,hl,hp,ov,un,op, ppg: games?(pts/games):0,
+          favPct: favDec?(fw/favDec*100):null,
+          homePct: homeDec?(hw/homeDec*100):null};
 }
 function mstatsCell(html,now){ return `<td class="${now?'now':''}">${html}</td>`; }
 function renderMarcStats(list){
@@ -378,7 +387,7 @@ function renderMarcStats(list){
     :scope==="ytd"?"Season"
     :(document.querySelector('.scope.on')?.textContent.trim()||"This week");
   const v=s=>`<span class="mstats-v">${s}</span>`;
-  const pct=s=>s.favPct===null?"":`<span class="mstats-pct">${s.favPct.toFixed(1)}%</span>`;
+  const pctOf=(p)=>p===null?"":`<span class="mstats-pct">${p.toFixed(1)}%</span>`;
   const ouText=s=>`${v(s.o)}<span class="mstats-k">O</span> ${v(s.u)}<span class="mstats-k">U</span> ${v(s.t)}<span class="mstats-k">T</span>`;
   // On the YTD tab the scope IS the season, so there is nothing to compare it
   // against — one column rather than the same figures printed twice.
@@ -390,9 +399,10 @@ function renderMarcStats(list){
     row("SU record",     s=>v(recText(s.suW,s.suL,s.suT)))+
     row("ATS record",    s=>v(recText(s.aW,s.aL,s.aT)))+
     row("OUATS record",  ouText)+
-    row("Favs ATS",      s=>v(recText(s.fw,s.fl,s.fp))+pct(s))+
+    row("Favs ATS",      s=>v(recText(s.fw,s.fl,s.fp))+pctOf(s.favPct))+
+    row("Home ATS",      s=>v(recText(s.hw,s.hl,s.hp))+pctOf(s.homePct))+
     `</tbody></table>`+
-    `<p class="mstats-note">The first four lines count both sides of every game, as the CF_Games script does — so SU and ATS balance, and a week that does not balance is missing a game. Favs ATS counts each game once, from the favourite's side, and is the line that can run away from even.</p>`;
+    `<p class="mstats-note">The first four lines count both sides of every game, as the CF_Games script does — so SU and ATS balance, and a week that does not balance is missing a game. Favs ATS and Home ATS count each game once, from the favourite's and the host's side, and are the lines that can run away from even. Neutral-site games have no host, so they sit out of Home ATS.</p>`;
 }
 function current(){
   let list=GAMES.filter(inScope);
