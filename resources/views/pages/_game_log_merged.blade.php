@@ -53,6 +53,21 @@
     };
 
     $glmPlayed = $glmRows->filter($glmIsPlayed)->values();
+    foreach ($glmPlayed as $s) {
+        $s->_d = \Carbon\Carbon::parse($s->created_at)->toDateString();
+    }
+
+    // Bye weeks ($byeWeeks, keyed by team_id and loaded page-wide like
+    // $matchupStrip). Marc asked for these to be rows: a week with nothing on
+    // the card reads as missing data, and the game after it ends up shown as
+    // if it were this week's. The date is the week's Tuesday, which sorts
+    // ahead of any game played inside the same week.
+    $glmByes = collect(($byeWeeks ?? [])[$teamId]['byes'] ?? [])
+        ->map(fn ($b, $week) => (object) [
+            '_d' => $week,
+            '_bye' => true,
+            'label' => $b['label'] ?? 'BYE',
+        ])->sortBy('_d')->values();
 
     // Next + schedule come from the schedule feed ($games), taken strictly
     // after the last completed game, so already-played games never reappear.
@@ -61,22 +76,37 @@
     // $games and only borrow that row's line/role when it is the same foe.
     $glmLastDate = null;
     foreach ($glmPlayed as $s) {
-        $d = \Carbon\Carbon::parse($s->created_at)->toDateString();
-        if ($glmLastDate === null || $d > $glmLastDate) { $glmLastDate = $d; }
+        if ($glmLastDate === null || $s->_d > $glmLastDate) { $glmLastDate = $s->_d; }
     }
     $glmUpcoming = collect($games ?? [])->map(function ($g) {
         $g->_d = \Carbon\Carbon::parse($g->event_datetime_input ?? $g->game_date)->toDateString();
         return $g;
     })->filter(fn ($g) => $glmLastDate === null || $g->_d > $glmLastDate)
       ->sortBy('_d')->values();
-    $glmNextGame = $glmUpcoming->first();
-    $glmAhead    = $glmUpcoming->slice(1)->values();
+
+    // A bye is behind us once its week has run out, which is not the same as
+    // "before the last graded result": grading lags, and splitting on the last
+    // result put Carolina's October bye in front of them as next up. The
+    // calendar is the authority on a week being over.
+    $glmToday    = \Carbon\Carbon::now()->toDateString();
+    $glmThisWeek = \App\Services\GameCard\ByeWeeks::weekOf($glmToday);
+    $glmByeDone  = fn ($b) => $b->_d < $glmThisWeek
+        || ($glmLastDate !== null && $b->_d <= $glmLastDate);
+
+    $glmResults = $glmPlayed->concat($glmByes->filter($glmByeDone))->sortBy('_d')->values();
+
+    $glmFuture   = $glmUpcoming
+        ->concat($glmByes->reject($glmByeDone))
+        ->sortBy('_d')->values();
+    $glmNextGame = $glmFuture->first();
+    $glmAhead    = $glmFuture->slice(1)->values();
+    $glmNextBye  = $glmNextGame && ! empty($glmNextGame->_bye);
 
     $glmNorm     = fn ($s) => preg_replace('/[^a-z0-9]/', '', strtolower((string) $s));
     $glmTsNext   = $glmRows->reject($glmIsPlayed)->first();
     $glmNextLine = null;
     $glmNextRole = '';
-    if ($glmNextGame && $glmTsNext) {
+    if ($glmNextGame && ! $glmNextBye && $glmTsNext) {
         [, $glmA] = $glmFoe($glmNextGame->team_name);
         [, $glmB] = $glmFoe($glmTsNext->team_name);
         if ($glmNorm($glmA) !== '' && $glmNorm($glmA) === $glmNorm($glmB)) {
@@ -103,9 +133,10 @@
     $atsRec = $glmTally($glmPlayed, fn ($s) => substr($glmRole($s), -1));
     $ouRec  = $glmTally($glmPlayed, $glmOuLetter);
 
-    // Last meeting vs the next opponent, from the Score Buzz series.
+    // Last meeting vs the next opponent, from the Score Buzz series. A bye has
+    // no opponent, so there is no meeting to look up.
     $glmLast = null;
-    if ($glmNextGame && Schema::hasTable('score_buzz_series')) {
+    if ($glmNextGame && ! $glmNextBye && Schema::hasTable('score_buzz_series')) {
         [, $nextClean] = $glmFoe($glmNextGame->team_name);
         $key = preg_replace('/[^a-z0-9]+/', '', strtolower($nextClean));
         if ($key !== '') {
@@ -207,6 +238,15 @@
   .glm-last .mchip.w,.glm-last .mchip.cov,.glm-last .mchip.ov{background:var(--glm-win-bg);color:var(--glm-win);}
   .glm-last .mchip.l,.glm-last .mchip.nocov,.glm-last .mchip.un{background:var(--glm-loss-bg);color:var(--glm-loss);}
 
+  /* BYE / OPEN week: a row, not a gap. Deliberately flat — no result to tint,
+     no line to grade — with the week's own hatching so it reads as a pause in
+     the season rather than a game we are missing data for. */
+  tr.glm-bye td{background:repeating-linear-gradient(135deg,#f4f6f9 0 6px,#eef1f6 6px 12px);
+    color:#7a8696;font-weight:800;}
+  tr.glm-bye .glm-foe .nm{letter-spacing:.1em;font-size:11px;color:#6b7788;}
+  tr.glm-bye .glm-bye-note{font-weight:700;letter-spacing:0;font-size:10px;color:#9aa4b2;margin-left:6px;
+    text-transform:none;}
+
   /* future rows: quiet, only date + revenge carry */
   tr.glm-future td{color:#8a95a3;font-weight:700;}
   tr.glm-future .glm-foe .nm{font-weight:700;color:#54606d;}
@@ -237,7 +277,19 @@
     <tbody>
 
       {{-- ---------- RESULTS ---------- --}}
-      @foreach ($glmPlayed as $s)
+      @foreach ($glmResults as $s)
+        @if (! empty($s->_bye))
+          <tr class="glm-bye">
+            <td>
+              <div class="glm-foe">
+                <span class="nm">{{ $s->label }}<span class="glm-bye-note">week off</span></span>
+              </div>
+            </td>
+            <td>{{ \Carbon\Carbon::parse($s->_d)->format('m/d') }}</td>
+            <td colspan="6"></td>
+          </tr>
+          @continue
+        @endif
         @php
           [$away, $clean, $disp] = $glmFoe($s->team_name);
           $role   = $glmRole($s);
@@ -271,7 +323,24 @@
       @endforeach
 
       {{-- ---------- NEXT ---------- --}}
-      @if ($glmNextGame)
+      @if ($glmNextBye)
+        {{-- The next thing on this team's card is a week off. Saying so is the
+             point: the heading used to sit over the game after it and read as
+             if that were this week's, and there is no opponent, no line and no
+             forecast behind it. The divider only claims "this week" when the
+             bye really is the current one. --}}
+        @php $glmByeIsNow = $glmNextGame->_d === $glmThisWeek; @endphp
+        <tr class="glm-div"><td colspan="8">Next · {{ $glmByeIsNow ? 'this week' : 'week off' }}</td></tr>
+        <tr class="glm-bye">
+          <td>
+            <div class="glm-foe">
+              <span class="nm">{{ $glmNextGame->label }}<span class="glm-bye-note">{{ $glmByeIsNow ? 'no game this week' : 'week off' }}</span></span>
+            </div>
+          </td>
+          <td>{{ \Carbon\Carbon::parse($glmNextGame->_d)->format('m/d') }}</td>
+          <td colspan="6"></td>
+        </tr>
+      @elseif ($glmNextGame)
         @php
           [$naway, $nclean, $ndisp] = $glmFoe($glmNextGame->team_name);
           $nrv = strtoupper(trim((string) ($glmNextGame->rvng ?? '')));
@@ -314,6 +383,18 @@
 
       {{-- ---------- SCHEDULE AHEAD (already excludes played games) ---------- --}}
       @foreach ($glmAhead as $g)
+        @if (! empty($g->_bye))
+          <tr class="glm-bye">
+            <td>
+              <div class="glm-foe">
+                <span class="nm">{{ $g->label }}<span class="glm-bye-note">week off</span></span>
+              </div>
+            </td>
+            <td>{{ \Carbon\Carbon::parse($g->_d)->format('m/d') }}</td>
+            <td colspan="6"></td>
+          </tr>
+          @continue
+        @endif
         @php
           [$away, $clean, $disp] = $glmFoe($g->team_name);
           $rv   = strtoupper(trim((string) ($g->rvng ?? '')));

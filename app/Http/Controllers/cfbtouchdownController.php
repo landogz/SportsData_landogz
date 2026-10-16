@@ -1056,11 +1056,17 @@ $teamStats[$teamName] = $baseQuery
     $matchupStrip = app(\App\Services\GameCard\MatchupStripService::class)
         ->forTeams(array_values($teamIds), 2, '2026');
 
+    // Open dates, keyed by team_id. College byes are not inferred from holes in
+    // the schedule - there are too many of them and no league-wide slate to
+    // measure a week against - so these are only the ones Marc labelled OPEN.
+    $byeWeeks = app(\App\Services\GameCard\ByeWeeks::class)
+        ->forTeams(array_values($teamIds), 2, '2026');
+
     // Plasma Phase D — Conf scoreboard strips (chunked ×4 per conference).
     $cfbConfScoreboards = app(\App\Services\CfbPlayoffs2026\CfbConferenceScoreboardService::class)
         ->chunksByConference('2026');
 
-    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','cfbConferenceWingsData','tendenciesData','liveOdds','quarterHeaders','top24Board','scoreBuzz','cfbConfScoreboards','matchupStrip'));
+    return view('pages.cfbplayoffs2026', compact('fourcorewinCount','games','teamStats','weatherData','injuriesData','marginsData','situational','fourcorelossCount','fourcorerecordDate','fourcoreprofit','cfbHeaderWingsData','cfbConferenceWingsData','tendenciesData','liveOdds','quarterHeaders','top24Board','scoreBuzz','cfbConfScoreboards','matchupStrip','byeWeeks'));
     }
 
     public function index2024(){

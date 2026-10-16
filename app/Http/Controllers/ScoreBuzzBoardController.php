@@ -116,6 +116,25 @@ class ScoreBuzzBoardController extends Controller
             ->unique()->sort()->values()->all();
         $currentWeek = $weeks[0] ?? null;
 
+        // The two newest weeks are named from where the reader stands - this
+        // week, last week - and everything behind them is named by its place in
+        // the season, counting up from the opener. So the oldest week on the
+        // board is 1st Week and the numbers run towards "Last Week", which is
+        // how Marc reads a season: forwards.
+        //
+        // Labelling by the calendar instead ("4 Wks Ago") made the newest
+        // football on the board look like history whenever a slate had not been
+        // graded yet, which is most of the time.
+        $weekCount = count($weeks);
+        $weekLabels = [];
+        foreach (array_keys($weeks) as $i) {
+            $weekLabels[] = match ($i) {
+                0 => 'This Week',
+                1 => 'Last Week',
+                default => $this->ordinal($weekCount - $i).' Week',
+            };
+        }
+
         // Per-team Score Buzz board (Results / By foe / 2026 Slate) — same
         // component as the team cards, team chosen via ?team.
         $sbTeams = DB::table('score_buzz_series as s')
@@ -159,6 +178,7 @@ class ScoreBuzzBoardController extends Controller
         return view('pages.scorebuzz-board', [
             'games'       => $games,
             'weeks'       => $weeks,
+            'weekLabels'  => $weekLabels,
             'currentWeek' => $currentWeek,
             'latestDate'  => $rows->first()?->game_date?->toDateString(),
             'sbTeams'     => $sbTeams,
@@ -224,6 +244,16 @@ class ScoreBuzzBoardController extends Controller
             ['code' => 'Pac-10', 'label' => 'Pac-10', 'color' => '#2d6a4f'],
             ['code' => 'Ind', 'label' => 'Ind', 'color' => '#4a4a4a'],
         ];
+    }
+
+    /** 3 -> "3rd". Used for the week tabs past "This Week" / "Last Week". */
+    private function ordinal(int $n): string
+    {
+        if (in_array($n % 100, [11, 12, 13], true)) {
+            return $n.'th';
+        }
+
+        return $n.(['th', 'st', 'nd', 'rd'][$n % 10] ?? 'th');
     }
 
     private function json(string $file): array
