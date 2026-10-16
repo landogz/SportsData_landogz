@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use Carbon\Carbon;
 use Illuminate\Console\Command;
+use App\Services\GameCard\ByeWeeks;
 use App\Services\MarcTeamResolver;
 use Illuminate\Support\Facades\DB;
 
@@ -44,6 +45,12 @@ class ImportMarcSchedule extends Command
         'TENN' => 27, 'WASH' => 1,
     ];
 
+    /**
+     * What Marc writes in the foe column for a week off. BYE is the pro
+     * word, OPEN the college one; he asked for both to be readable.
+     */
+    private const BYE_FOES = ['BYE', 'OPEN'];
+
     public function handle(): int
     {
         $write = (bool) $this->option('write');
@@ -73,6 +80,7 @@ class ImportMarcSchedule extends Command
         array_shift($lines);   // header
 
         $rows = [];
+        $byes = [];
         $unknown = [];
 
         foreach ($lines as $line) {
@@ -84,6 +92,32 @@ class ImportMarcSchedule extends Command
             [$team, $foe, $site, $rvng, $date] = $c;
 
             $teamId = self::TEAM_CODES[$team] ?? null;
+
+            // A bye row: the foe column carries his word for the week off
+            // rather than an opponent. It is not a game - there is nobody to
+            // pair it with and nothing to grade - so it never reaches
+            // upcoming_events. It is the authored half of team_bye_weeks.
+            if ($teamId && in_array(strtoupper($foe), self::BYE_FOES, true)) {
+                try {
+                    $when = Carbon::createFromFormat('m/d/y', $date)->startOfDay();
+                } catch (\Throwable $e) {
+                    $this->warn("  unparsable date '{$date}' on {$team} {$foe}");
+
+                    continue;
+                }
+
+                $week = ByeWeeks::weekOf($when);
+                $byes[$teamId.'|'.$week] = [
+                    'team_id' => $teamId,
+                    'week_start' => $week,
+                    'row_date' => $when->toDateString(),
+                    'label' => strtoupper($foe),
+                    'source' => 'marc',
+                ];
+
+                continue;
+            }
+
             $foeId = self::TEAM_CODES[$foe] ?? null;
             if (! $teamId || ! $foeId) {
                 $unknown[$teamId ? $foe : $team] = true;
@@ -118,6 +152,8 @@ class ImportMarcSchedule extends Command
             return self::FAILURE;
         }
 
+        $byes = $this->fillByeGaps($rows, $byes);
+
         $dist = [];
         foreach ($rows as $r) {
             $k = preg_replace('/\d+/', 'n', $r['rvng']);
@@ -127,6 +163,10 @@ class ImportMarcSchedule extends Command
 
         $this->line(sprintf('  parsed %d rows (%d games), RVNG %s',
             count($rows), intdiv(count($rows), 2), json_encode($dist)));
+        $this->line(sprintf('  %d bye weeks across %d teams (%d written on his rows, %d from the gaps)',
+            count($byes), count(array_unique(array_column($byes, 'team_id'))),
+            count(array_filter($byes, fn ($b) => $b['source'] === 'marc')),
+            count(array_filter($byes, fn ($b) => $b['source'] !== 'marc'))));
         $this->line(sprintf('  dates %s .. %s',
             collect($rows)->min('game_date')->toDateString(),
             collect($rows)->max('game_date')->toDateString()));
@@ -143,12 +183,29 @@ class ImportMarcSchedule extends Command
             return self::SUCCESS;
         }
 
-        DB::transaction(function () use ($rows, $season, $league) {
+        DB::transaction(function () use ($rows, $byes, $season, $league) {
             // Replace anything previously generated; never touch feed rows.
             DB::table('upcoming_events')
                 ->where('season', $season)->where('league', $league)
                 ->where('event_id', '<', 0)
                 ->delete();
+
+            // His file is the whole season, so it is also the whole truth
+            // about which weeks are off. Everything that came from it is
+            // replaced; rows bye-weeks:build derived stay where they are.
+            DB::table('team_bye_weeks')
+                ->where('season', $season)->where('league', $league)
+                ->where('source', 'like', 'marc%')
+                ->delete();
+
+            foreach (array_chunk(array_values($byes), 200) as $chunk) {
+                DB::table('team_bye_weeks')->insert(array_map(fn ($b) => $b + [
+                    'league' => $league,
+                    'season' => $season,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ], $chunk));
+            }
 
             foreach (array_chunk($rows, 200) as $chunk) {
                 DB::table('upcoming_events')->insert(array_map(fn ($r) => [
@@ -204,6 +261,64 @@ class ImportMarcSchedule extends Command
             $applied, $conflicts));
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Marc writes a bye row when he remembers to; the rest are the holes.
+     *
+     * His file is the complete season - all 32 teams, all 17 games - which
+     * is what makes this safe to infer. A week between a team's opener and
+     * their finale that they are not in is a bye, with nothing missing to
+     * mistake it for. The feed cannot say the same: it is short a fixture
+     * for most of the league, which is why ByeWeeks::derive() only reads a
+     * team whose schedule is whole.
+     *
+     * Rows he wrote himself win; these only fill what he left out.
+     *
+     * @param  array<int,array<string,mixed>>  $rows   parsed fixtures
+     * @param  array<string,array<string,mixed>>  $byes  his own bye rows
+     * @return array<string,array<string,mixed>>
+     */
+    private function fillByeGaps(array $rows, array $byes): array
+    {
+        $weeks = [];        // team => [week => true]
+        $slate = [];        // every week the league plays
+
+        foreach ($rows as $r) {
+            $week = ByeWeeks::weekOf($r['game_date']);
+            $weeks[$r['team_id']][$week] = true;
+            $slate[$week] = true;
+        }
+
+        $slate = array_keys($slate);
+        sort($slate);
+
+        foreach ($weeks as $teamId => $own) {
+            $first = null;
+            $last = null;
+            foreach ($slate as $week) {
+                if (isset($own[$week])) {
+                    $first ??= $week;
+                    $last = $week;
+                }
+            }
+
+            foreach ($slate as $week) {
+                if (isset($own[$week]) || $week < $first || $week > $last) {
+                    continue;
+                }
+
+                $byes[$teamId.'|'.$week] ??= [
+                    'team_id' => $teamId,
+                    'week_start' => $week,
+                    'row_date' => null,
+                    'label' => 'BYE',
+                    'source' => 'marc-gap',
+                ];
+            }
+        }
+
+        return $byes;
     }
 
     /**

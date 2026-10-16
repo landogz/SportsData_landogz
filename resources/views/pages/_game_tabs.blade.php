@@ -55,6 +55,14 @@
     // like $liveOdds; absent when there is neither, and then nothing is drawn.
     $mtg = ($matchupStrip ?? [])[$teamId] ?? ($matchupStrip ?? [])[(string) $teamId] ?? null;
 
+    // Is this team off this week? ($byeWeeks, loaded page-wide and keyed by
+    // team_id the same way.) A bye has no venue and no kickoff, so there is
+    // nothing to forecast — the Weather tab says so instead of asking the
+    // weather service about a stadium nobody is playing in.
+    $byeRow  = ($byeWeeks ?? [])[$teamId] ?? ($byeWeeks ?? [])[(string) $teamId] ?? null;
+    $onBye   = $byeRow['current'] ?? null;
+    $byeWord = $onBye ? ($onBye['label'] ?: 'BYE') : '';
+
     // Only surface the Score Buzz tab when this team carries a series.
     if ($sbBoard->isNotEmpty()) {
         $tabs['scorebuzz'] = 'Score Buzz';
@@ -335,6 +343,65 @@
         line-height: 1;
         opacity: .9;
         filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.12));
+    }
+
+    /* BYE / OPEN week. Takes the weather card's shape and its slot, but in the
+       team's own accent rather than the sky's — nothing here came from a
+       forecast, and it should not look like one that failed to load. */
+    .gt-bye {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        text-align: center;
+        padding: 18px 14px;
+        border-radius: 12px;
+        background:
+            radial-gradient(120% 140% at 12% 0%, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 50%),
+            linear-gradient(135deg, color-mix(in srgb, var(--gt-accent) 14%, #fff) 0%,
+                                    color-mix(in srgb, var(--gt-accent) 26%, #fff) 100%);
+        border: 1px solid rgba(16, 24, 40, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        box-sizing: border-box;
+        min-height: 120px;
+    }
+    /* color-mix is recent enough that a miss should still read as a card and
+       not as bare white on white. */
+    @supports not (background: color-mix(in srgb, red 10%, #fff)) {
+        .gt-bye { background: linear-gradient(135deg, #eef1f6 0%, #dde3ec 100%); }
+    }
+    .gt-bye-art {
+        width: 54px;
+        height: 54px;
+        color: var(--gt-accent);
+        opacity: .85;
+        object-fit: contain;
+        filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.12));
+    }
+    .gt-bye-word {
+        margin: 2px 0 0;
+        font-family: Inter, Arial, sans-serif;
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: .14em;
+        color: var(--gt-accent);
+    }
+    .gt-bye-msg {
+        margin: 0;
+        max-width: 22rem;
+        font-size: 12px;
+        font-weight: 600;
+        color: #4a5563;
+        line-height: 1.35;
+    }
+    .gt-bye-week {
+        margin: 0;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: #7a8696;
     }
     .gt-wx-empty-title {
         margin: 0;
@@ -1760,6 +1827,11 @@ function gtLoadWeather(wrap, force) {
     var box  = document.getElementById(wrap.getAttribute('data-gt-weather-box'));
     if (!id || !box) return;
 
+    // On a bye there is no venue and no kickoff, so there is nothing to ask
+    // the weather service about. The card is already in the box, server-side;
+    // leave it alone — a forced reload from the board poll included.
+    if (wrap.hasAttribute('data-gt-bye')) return;
+
     if (!force && wrap.getAttribute('data-gt-weather-loaded')) {
         // Odds attrs may have refreshed on board poll — keep meta current.
         gtApplyWxMeta(wrap, box);
@@ -2144,6 +2216,7 @@ function gtWeatherHtml(d, name, meta) {
      data-gt-team-id="{{ $teamId }}"
      data-gt-team-name="{{ $teamDisplayName }}"
      data-gt-weather-box="gt-weather-{{ $slug }}"
+     @if($onBye)data-gt-bye="{{ $byeWord }}"@endif
      data-gt-wx-team="{{ $wxMetaTeam }}"
      data-gt-wx-kickoff="{{ $wxMetaKick }}"
      data-gt-wx-line="{{ $wxMetaLine }}"
@@ -2253,11 +2326,35 @@ function gtWeatherHtml(d, name, meta) {
                 <p class="gt-empty">Sign in to view weather.</p>
             @else
                 <div id="gt-weather-{{ $slug }}">
-                    <div class="gt-wx-empty" role="status">
-                        <span class="gt-wx-empty-ico" aria-hidden="true">⛅</span>
-                        <p class="gt-wx-empty-title">Checking the sky…</p>
-                        <p class="gt-wx-empty-msg">Pulling the forecast for {{ $teamDisplayName }}.</p>
-                    </div>
+                    @if($onBye)
+                        {{-- Marc's bye-week card. Rendered here and not by the
+                             forecast script, which never runs for a bye: there
+                             is no venue to ask about. Drop a file at
+                             public/img/bye-week.png to replace the artwork
+                             without touching this. --}}
+                        @php $byeArt = public_path('img/bye-week.png'); @endphp
+                        <div class="gt-bye" role="status">
+                            @if(is_file($byeArt))
+                                <img class="gt-bye-art" src="{{ asset('img/bye-week.png') }}" alt="" aria-hidden="true">
+                            @else
+                                <svg class="gt-bye-art" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                    <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.55)"/>
+                                    <circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="2.5" opacity=".45"/>
+                                    <path d="M32 18v14l9 6" stroke="currentColor" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            @endif
+                            <p class="gt-bye-word">{{ $byeWord }}</p>
+                            <p class="gt-bye-msg">{{ $teamDisplayName }} are off this week — no game, no forecast.</p>
+                            <p class="gt-bye-week">Week of {{ \Carbon\Carbon::parse($onBye['week_start'])->format('M j') }}</p>
+                        </div>
+                    @else
+                        <div class="gt-wx-empty" role="status">
+                            <span class="gt-wx-empty-ico" aria-hidden="true">⛅</span>
+                            <p class="gt-wx-empty-title">Checking the sky…</p>
+                            <p class="gt-wx-empty-msg">Pulling the forecast for {{ $teamDisplayName }}.</p>
+                        </div>
+                    @endif
                 </div>
                 @if($mtg)
                     {{-- The weather card is rebuilt client-side from the

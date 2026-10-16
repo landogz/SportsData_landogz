@@ -1266,6 +1266,13 @@ $teamStats[$teamName] = $baseQuery
         $matchupStrip = app(\App\Services\GameCard\MatchupStripService::class)
             ->forTeams(array_values($teamIds), 1, '2026');
 
+        // Bye weeks, keyed by team_id. A card with no row for this week cannot
+        // tell a bye from a fixture the feed has not published yet: it shows
+        // next week's game under "this week" and asks for a forecast at a
+        // stadium nobody is playing in. Marc asked for the bye to be a row.
+        $byeWeeks = app(\App\Services\GameCard\ByeWeeks::class)
+            ->forTeams(array_values($teamIds), 1, '2026');
+
         return view('pages.nfltouchdown2026', compact(
             'fourcorewinCount',
             'weatherData',
@@ -1285,7 +1292,8 @@ $teamStats[$teamName] = $baseQuery
             'otTallies',
             'nflDivScoreboards',
             'scoreBuzz',
-            'matchupStrip'
+            'matchupStrip',
+            'byeWeeks'
         ));
     }
 
