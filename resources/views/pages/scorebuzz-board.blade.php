@@ -208,6 +208,7 @@
         @empty
           <button class="scope on" role="tab" data-scope="byconf" aria-selected="true">All games</button>
         @endforelse
+        <button class="scope" role="tab" data-scope="ytd" aria-selected="false">YTD</button>
         <button class="scope" role="tab" data-scope="byconf" aria-selected="false">{{ $isNfl ? 'By division' : 'By conf' }}</button>
         <label class="search-wrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -295,10 +296,32 @@ const confRow=document.getElementById("confRow");
 CONFS.forEach(c=>{const b=document.createElement("button");b.className="conf"+(c.code==="ALL"?" on":"");b.textContent=c.label;b.dataset.conf=c.code;b.setAttribute("role","tab");confRow.appendChild(b);});
 
 function inScope(g){
-  if(scope==="byconf") return true;
+  if(scope==="byconf"||scope==="ytd") return true;                 // whole season
   if(scope.slice(0,5)==="week-") return g.week===+scope.slice(5);   // one CFB week
   return true;
 }
+// Season record for the YTD tab. Only matchup-level answers are counted: each
+// game is on the board once, under whichever side it was stored, so tallying
+// that row's own SU would just count one winner and one loser per game and say
+// nothing. Who covered and whether it went over are properties of the game.
+function ytdRecord(list){
+  let fw=0,fl=0,fp=0,ov=0,un=0,op=0,pts=0,n=0;
+  list.forEach(g=>{
+    pts += (g.ts|0)+(g.fs|0); n++;
+    const a=(g.ats||"").toUpperCase();
+    // line is the stored team's spread, so a negative one makes THEM the
+    // favourite and a positive one makes the foe it — flip the result with it.
+    if(a&&g.line!==null&&g.line!==undefined&&g.line!==0){
+      const favIsTeam=g.line<0;
+      const r = a==="W" ? (favIsTeam?"W":"L") : a==="L" ? (favIsTeam?"L":"W") : "P";
+      if(r==="W") fw++; else if(r==="L") fl++; else fp++;
+    }
+    const o=(g.ou||"").toUpperCase();
+    if(o==="O") ov++; else if(o==="U") un++; else if(o) op++;
+  });
+  return {fw,fl,fp,ov,un,op,ppg:n?(pts/n):0};
+}
+function recText(w,l,p){ return w+"-"+l+(p?"-"+p:""); }
 function current(){
   let list=GAMES.filter(inScope);
   if(conf!=="ALL") list=list.filter(g=>g.teamConf===conf||g.foeConf===conf);
@@ -366,8 +389,17 @@ function viewToggle(){
 function render(){
   const list=current();
   const sum=document.getElementById("summary"), board=document.getElementById("board");
-  const scopeName=scope==="byconf"?("Season by "+CONF_WORD):(document.querySelector('.scope.on')?.textContent.trim()||"This week");
-  const info=list.length?`<span class="count">${list.length} game${list.length!==1?'s':''}</span><span class="sep">•</span>${scopeName}${conf!=="ALL"?' <span class="sep">•</span> '+conf:''}`:`<span class="count">No games</span>`;
+  const scopeName=scope==="byconf"?("Season by "+CONF_WORD)
+    :scope==="ytd"?"Season to date"
+    :(document.querySelector('.scope.on')?.textContent.trim()||"This week");
+  let info=list.length?`<span class="count">${list.length} game${list.length!==1?'s':''}</span><span class="sep">•</span>${scopeName}${conf!=="ALL"?' <span class="sep">•</span> '+conf:''}`:`<span class="count">No games</span>`;
+  // YTD is a record, not just a pile of games — say how the season has run.
+  if(scope==="ytd"&&list.length){
+    const r=ytdRecord(list);
+    info+=`<span class="sep">•</span><span class="stat">Favs ATS <b>${recText(r.fw,r.fl,r.fp)}</b></span>`+
+          `<span class="sep">•</span><span class="stat">O/U <b>${recText(r.ov,r.un,r.op)}</b></span>`+
+          `<span class="sep">•</span><span class="stat">Pts/game <b>${r.ppg.toFixed(1)}</b></span>`;
+  }
   sum.innerHTML=info+viewToggle();
   if(!list.length){board.innerHTML=`<div class="empty"><div class="big">Nothing on the board</div><div>No finals match this filter. Try “All”, another view, or clear the search.</div></div>`;return;}
   if(scope==="byconf"){
