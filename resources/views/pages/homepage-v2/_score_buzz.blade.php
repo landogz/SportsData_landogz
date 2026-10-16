@@ -76,6 +76,22 @@
   .sbz-tile-s{grid-column:1/-1;display:block;font-size:.66rem;line-height:1.25;
     color:var(--sbz-muted);margin-top:.25rem;}
   .sbz-tile.dark .sbz-tile-s{color:rgba(255,255,255,.6);}
+  /* The season, under this slate's number. Ruled off and quieter, so the tile
+     still reads as one figure with a reference beside it rather than two
+     figures competing. */
+  .sbz-tile-ytd{grid-column:1/-1;display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap;
+    margin-top:.4rem;padding-top:.35rem;border-top:1px solid #e4e7ee;
+    font-size:.64rem;line-height:1.2;color:#8d95a6;}
+  /* A record is one word. Left to wrap, the two-up phone layout broke
+     "32-39-7" across lines as if it were three numbers. */
+  .sbz-tile-ytd b{font-weight:800;color:#4a5365;font-size:.72rem;letter-spacing:-.01em;
+    white-space:nowrap;}
+  .sbz-tile-ytd span:last-child{min-width:0;}
+  .sbz-tile-ytd .sbz-ytd-k{font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:#aab1be;font-size:.58rem;}
+  .sbz-tile.dark .sbz-tile-ytd{border-top-color:rgba(255,255,255,.18);color:rgba(255,255,255,.6);}
+  .sbz-tile.dark .sbz-tile-ytd b{color:#fff;}
+  .sbz-tile.dark .sbz-tile-ytd .sbz-ytd-k{color:rgba(255,255,255,.45);}
   .sbz-sep{color:rgba(14,21,40,.3);font-weight:700;}
   .sbz-switch{display:flex;justify-content:center;gap:.3rem;margin:0 0 1.25rem;}
   .sbz-switch .sbz-swbtn{appearance:none;border:0;cursor:pointer;background:#eef0f5;color:var(--sbz-muted);
@@ -229,6 +245,19 @@
         $mLow   = $pulse['low']    ?? null;
         $mStrk  = $pulse['streak'] ?? null;
 
+        // The season beside the slate. Every tile carries the same figure for
+        // the year so "38% covered" can be read against what is normal; a
+        // pulse cached before this shipped has no 'ytd' and simply omits it.
+        $y = $pulse['ytd'] ?? null;
+        $ytd = function ($value, $sub = null) {
+            if ($value === null || $value === '') { return ''; }
+            return new \Illuminate\Support\HtmlString(
+                '<span class="sbz-tile-ytd"><span class="sbz-ytd-k">YTD</span><b>'
+                . e($value) . '</b>' . ($sub !== null && $sub !== '' ? '<span>' . e($sub) . '</span>' : '')
+                . '</span>'
+            );
+        };
+
         $coverPct = (int) ($mAts['pct'] ?? 0);
         $overPct  = (int) ($mOu['pct'] ?? 0);
         $gCount   = (int) ($pulse['games'] ?? 0);
@@ -258,41 +287,49 @@
             <span class="sbz-tile-k">Games graded</span>
             <span class="sbz-tile-v">{{ $gCount }}</span>
             <span class="sbz-tile-s">most recent finals</span>
+            @if($y){!! $ytd($y['games'], 'games this season') !!}@endif
           </div>
           <div class="sbz-tile">
             <span class="sbz-tile-k">Favorites ATS</span>
             <span class="sbz-tile-v">{!! $rec($mAts['record']) !!}</span>
             <span class="sbz-tile-s">{{ $mAts['pct'] }}% covered</span>
+            @if($y){!! $ytd($y['ats']['record'], $y['ats']['pct'].'% covered') !!}@endif
           </div>
           <div class="sbz-tile">
             <span class="sbz-tile-k">Favorites SU</span>
             <span class="sbz-tile-v">{!! $rec($mSu['record']) !!}</span>
             <span class="sbz-tile-s">{{ $mSu['upsets'] }} dog{{ $mSu['upsets'] == 1 ? '' : 's' }} won outright</span>
+            @if($y){!! $ytd($y['su']['record'], $y['su']['upsets'].' dogs outright') !!}@endif
           </div>
           <div class="sbz-tile">
             <span class="sbz-tile-k">Home teams ATS</span>
             <span class="sbz-tile-v">{!! $rec($mHome['record']) !!}</span>
             <span class="sbz-tile-s">{{ $mHome['pct'] }}% covered at home</span>
+            @if($y){!! $ytd($y['home']['record'], $y['home']['pct'].'% at home') !!}@endif
           </div>
           <div class="sbz-tile">
             <span class="sbz-tile-k">Over / Under</span>
             <span class="sbz-tile-v">{!! $rec($mOu['record']) !!}</span>
             <span class="sbz-tile-s">{{ $mOu['pct'] }}% over</span>
+            @if($y){!! $ytd($y['ou']['record'], $y['ou']['pct'].'% over') !!}@endif
           </div>
           <div class="sbz-tile">
             <span class="sbz-tile-k">Points / game</span>
             <span class="sbz-tile-v">{{ number_format((float) $mScore['avgPoints'], 1) }}</span>
             <span class="sbz-tile-s">{{ $signed($mScore['edge']) }} {{ $signed($mScore['edge']) === 'even' ? 'with' : 'vs' }} the {{ number_format((float) $mScore['avgTotal'], 1) }} total</span>
+            @if($y){!! $ytd(number_format((float) $y['scoring']['avgPoints'], 1), 'vs the '.number_format((float) $y['scoring']['avgTotal'], 1).' total') !!}@endif
           </div>
           <div class="sbz-tile">
             <span class="sbz-tile-k">Cover margin</span>
             <span class="sbz-tile-v">{{ $signed($mSprd['edge']) }}</span>
             <span class="sbz-tile-s">won by {{ number_format((float) $mSprd['avgMargin'], 1) }}, laid {{ number_format((float) $mSprd['avgLine'], 1) }}</span>
+            @if($y){!! $ytd($signed($y['spread']['edge']), 'won by '.number_format((float) $y['spread']['avgMargin'], 1)) !!}@endif
           </div>
           <div class="sbz-tile">
             <span class="sbz-tile-k">One-score games</span>
             <span class="sbz-tile-v">{{ $mOne['n'] }}</span>
             <span class="sbz-tile-s">{{ $mOne['pct'] }}% decided by 8 or less</span>
+            @if($y){!! $ytd($y['oneScore']['n'], $y['oneScore']['pct'].'% by 8 or less') !!}@endif
           </div>
           @if ($mStrk)
           <div class="sbz-tile">
@@ -305,6 +342,7 @@
             <span class="sbz-tile-k">Over the total</span>
             <span class="sbz-tile-v">{{ $overPct }}%</span>
             <div class="sbz-bar green"><span style="width:{{ $overPct }}%"></span></div>
+            @if($y){!! $ytd($y['ou']['pct'].'%', 'over the total this season') !!}@endif
           </div>
           @if ($mHigh && $mLow)
           {{-- Pulled out of the stats grid and sized to survive being shrunk
