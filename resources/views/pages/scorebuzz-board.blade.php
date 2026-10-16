@@ -189,6 +189,23 @@
       #sbz-root .sbb-lhead span:nth-child(5){ display:none; }
       #sbz-root .sbb-ltot{ display:none; }
     }
+
+    /* Marc's CF_Games header panel: SU / ATS / OUATS for the chosen week
+       beside the same lines for the season. Ruled like his screen so the two
+       columns read across rather than down. */
+    #sbz-root .mstats{ background:var(--surface); border-bottom:1px solid var(--line); padding:12px 18px 14px; }
+    #sbz-root .mstats-tbl{ width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+    #sbz-root .mstats-tbl th,#sbz-root .mstats-tbl td{ padding:5px 8px; text-align:right; white-space:nowrap; }
+    #sbz-root .mstats-tbl th:first-child,#sbz-root .mstats-tbl td:first-child{ text-align:left; padding-left:0; font-weight:600; color:var(--muted); font-size:12.5px; }
+    #sbz-root .mstats-tbl thead th{ font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:12px; letter-spacing:.5px; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--line); }
+    #sbz-root .mstats-tbl thead th.now{ color:var(--ink); }
+    #sbz-root .mstats-tbl tbody tr+tr td{ border-top:1px solid var(--line-2); }
+    #sbz-root .mstats-v{ font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:17px; color:var(--ink-2); }
+    #sbz-root .mstats-tbl td.now .mstats-v{ color:var(--ink); }
+    #sbz-root .mstats-k{ font-size:11px; font-weight:700; color:var(--faint); margin-left:3px; }
+    #sbz-root .mstats-pct{ font-size:12px; font-weight:700; color:var(--muted); margin-left:6px; }
+    #sbz-root .mstats-note{ margin:8px 0 0; font-size:11px; color:var(--faint); line-height:1.4; }
+    @media (max-width:520px){ #sbz-root .mstats{ padding:10px 12px 12px; } #sbz-root .mstats-v{ font-size:15px; } }
 </style>
 @endpush
 
@@ -218,6 +235,9 @@
       <div class="conf-row" id="confRow" role="tablist" aria-label="Conference"></div>
     </div>
     <div class="summary" id="summary"></div>
+    {{-- Marc's CF_Games header, rebuilt here: the week beside the season, so
+         a glance says whether the week is fully covered and how it compares. --}}
+    <div class="mstats" id="mstats"></div>
     <div class="body"><div id="board"></div></div>
   </div>
   <p class="foot-note">Score Buzz — {{ $leagueLabel ?? 'CFB' }} 2026 season, live from score_buzz_series.@if($latestDate) Latest games {{ \Carbon\Carbon::parse($latestDate)->format('M j') }}.@endif</p>
@@ -322,6 +342,61 @@ function ytdRecord(list){
   return {fw,fl,fp,ov,un,op,ppg:n?(pts/n):0};
 }
 function recText(w,l,p){ return w+"-"+l+(p?"-"+p:""); }
+
+/* ---- Marc's CF_Games header ----
+   His script lists both sides of every game — N DAKOTA ST and JACKSONVILLE ST
+   each get a row — so a 448-game week reads as 896, SU as 448-448-0 and ATS as
+   329-329-10. Our board stores one row per matchup, so each one is counted from
+   both perspectives here and his totals reconcile with ours exactly.
+
+   That symmetry is the point rather than a flaw: SU and ATS balancing is how
+   you see the week is completely covered, and a lopsided one says a game is
+   missing. The O/U line and the game count carry the actual reading. */
+function marcStats(list){
+  let n=0, suW=0,suL=0,suT=0, aW=0,aL=0,aT=0, o=0,u=0,t=0;
+  list.forEach(g=>{
+    n+=2;                                   // both sides, as his script counts
+    const su=(g.su||"").toUpperCase();
+    if(su==="W"||su==="L"){ suW++; suL++; } else if(su){ suT+=2; }
+    const a=(g.ats||"").toUpperCase();
+    if(a==="W"||a==="L"){ aW++; aL++; } else if(a){ aT+=2; }
+    // Over and under read the same from either side, so they double.
+    const ou=(g.ou||"").toUpperCase();
+    if(ou==="O") o+=2; else if(ou==="U") u+=2; else if(ou) t+=2;
+  });
+  const dec=aW+aL;
+  return {n,suW,suL,suT,aW,aL,aT,o,u,t,pct: dec?(aW/dec*100):null};
+}
+function mstatsCell(html,now){ return `<td class="${now?'now':''}">${html}</td>`; }
+function renderMarcStats(list){
+  const box=document.getElementById("mstats");
+  if(!box) return;
+  const now=marcStats(list);
+  // YTD under the same conference filter, so the two columns compare like
+  // with like — SEC this week against SEC all season, not against everyone.
+  let season=GAMES;
+  if(conf!=="ALL") season=season.filter(g=>g.teamConf===conf||g.foeConf===conf);
+  const ytd=marcStats(season);
+  if(!now.n&&!ytd.n){ box.innerHTML=""; return; }
+  const scopeLab=scope==="byconf"?("By "+CONF_WORD)
+    :scope==="ytd"?"Season"
+    :(document.querySelector('.scope.on')?.textContent.trim()||"This week");
+  const v=s=>`<span class="mstats-v">${s}</span>`;
+  const pct=s=>s.pct===null?"":`<span class="mstats-pct">${s.pct.toFixed(1)}%</span>`;
+  const ouText=s=>`${v(s.o)}<span class="mstats-k">O</span> ${v(s.u)}<span class="mstats-k">U</span> ${v(s.t)}<span class="mstats-k">T</span>`;
+  // On the YTD tab the scope IS the season, so there is nothing to compare it
+  // against — one column rather than the same figures printed twice.
+  const solo=scope==="ytd";
+  const row=(label,fn)=>`<tr><td>${label}</td>${mstatsCell(fn(now),true)}${solo?"":mstatsCell(fn(ytd),false)}</tr>`;
+  box.innerHTML=`<table class="mstats-tbl">`+
+    `<thead><tr><th></th><th class="now">${scopeLab}</th>${solo?"":"<th>YTD</th>"}</tr></thead><tbody>`+
+    row("Num. of Games", s=>v(s.n))+
+    row("SU record",     s=>v(recText(s.suW,s.suL,s.suT)))+
+    row("ATS record",    s=>v(recText(s.aW,s.aL,s.aT))+pct(s))+
+    row("OUATS record",  ouText)+
+    `</tbody></table>`+
+    `<p class="mstats-note">Both sides of every game are counted, as the CF_Games script does, so SU and ATS balance when a week is fully covered.</p>`;
+}
 function current(){
   let list=GAMES.filter(inScope);
   if(conf!=="ALL") list=list.filter(g=>g.teamConf===conf||g.foeConf===conf);
@@ -401,6 +476,7 @@ function render(){
           `<span class="sep">•</span><span class="stat">Pts/game <b>${r.ppg.toFixed(1)}</b></span>`;
   }
   sum.innerHTML=info+viewToggle();
+  renderMarcStats(list);
   if(!list.length){board.innerHTML=`<div class="empty"><div class="big">Nothing on the board</div><div>No finals match this filter. Try “All”, another view, or clear the search.</div></div>`;return;}
   if(scope==="byconf"){
     let html="";
