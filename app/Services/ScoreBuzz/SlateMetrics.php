@@ -26,6 +26,9 @@ class SlateMetrics
     /** Default look-back, in games, for the homepage pulse. */
     public const DEFAULT_SLATE = 40;
 
+    /** Where the season starts, for the YTD figures beside the slate. */
+    public const SEASON_START = '2026-08-01';
+
     /**
      * A one-score game in Marc's terms: a touchdown and a two-point try still
      * ties it, so eight points is the ceiling.
@@ -59,12 +62,25 @@ class SlateMetrics
     }
 
     /**
+     * The same metric set over the whole season, to sit beside the slate.
+     *
+     * No streak: the longest run of the season is not a comparison against
+     * this week, it is the same number read twice.
+     *
+     * @return array<string,mixed>
+     */
+    public function forSeason(int $league, string $since = self::SEASON_START): array
+    {
+        return $this->fromRows($this->slate($league, PHP_INT_MAX, $since));
+    }
+
+    /**
      * The most recent graded games for a league, one row per matchup, each
      * carrying a display name for its team and which side was at home.
      *
      * @return array<int,object>
      */
-    public function slate(int $league, int $games = self::DEFAULT_SLATE): array
+    public function slate(int $league, int $games = self::DEFAULT_SLATE, ?string $since = null): array
     {
         if (! DB::getSchemaBuilder()->hasTable('score_buzz_series')) {
             return [];
@@ -78,7 +94,11 @@ class SlateMetrics
             ->whereNotNull('game_date')
             ->orderByDesc('game_date')
             ->orderBy('row_order')
-            ->limit(max($games, 1) * 4) // headroom: most games are in here twice
+            // A season read takes everything from its start; a slate read
+            // takes the last N games, with headroom because most games are
+            // in this table twice, once per side.
+            ->when($since !== null, fn ($q) => $q->where('game_date', '>=', $since))
+            ->when($since === null, fn ($q) => $q->limit(max($games, 1) * 4))
             ->get();
 
         $seen = [];

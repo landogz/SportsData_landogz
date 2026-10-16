@@ -76,13 +76,25 @@ class HomepageV2PageController extends Controller
      */
     private function scoreBuzzBlock(): array
     {
+        // Each pulse carries the season beside it, so every tile can say how
+        // this slate compares with the year. The key is versioned because the
+        // shape changed; a cached pulse without 'ytd' would render blank
+        // comparisons for ten minutes after a deploy.
         $pulses = Cache::remember(
-            'homepage_v2:score_buzz_pulses',
+            'homepage_v2:score_buzz_pulses:v2',
             now()->addMinutes(10),
-            static fn () => [
-                'CFB' => app(SlateMetrics::class)->forLeague(2, SlateMetrics::DEFAULT_SLATE),
-                'NFL' => app(SlateMetrics::class)->forLeague(1, SlateMetrics::DEFAULT_SLATE),
-            ]
+            static function () {
+                $metrics = app(SlateMetrics::class);
+
+                $out = [];
+
+                foreach (['CFB' => 2, 'NFL' => 1] as $label => $league) {
+                    $out[$label] = $metrics->forLeague($league, SlateMetrics::DEFAULT_SLATE)
+                        + ['ytd' => $metrics->forSeason($league)];
+                }
+
+                return $out;
+            }
         );
 
         return [
