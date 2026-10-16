@@ -580,6 +580,7 @@
   .rr-marquee-copy--live{
     flex:0 0 auto;display:flex;flex-direction:column;gap:8px;min-width:0;
   }
+  .rr-marquee-copy--live[hidden]{display:none !important;}
 
   /* Legacy vertical stack (unused; kept for reference) */
   .rr-marquee.rr-marquee--stack{

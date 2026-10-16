@@ -17,7 +17,7 @@
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/modal-video.min.css') }}">
         <link href="{{ asset('peredion/assets/css/aos.css') }}" rel="stylesheet">
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=137">
+    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=151">
     </head>
 <body class="homepage-v2">
         <!-- preloader begin -->
@@ -128,10 +128,6 @@
         @include('pages.homepage-v2._live_scoreboard_bar')
 
         @include('pages.homepage-v2._romper_lobby_mirror')
-
-        <!-- featured marquee (spotlight pick) -->
-        @include('pages.homepage-v2._featured_marquee_section')
-
 
         <!-- score buzz (recent finals from score_buzz_series) -->
         @include('pages.homepage-v2._score_buzz')
@@ -425,7 +421,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="{{ asset('js/modules/homepage-v2/kpi-tabs.js') }}?v=1"></script>
     <script src="{{ asset('js/modules/homepage-v2/live-scoreboard-bar.js') }}?v=3"></script>
-    <script src="{{ asset('js/modules/romper-lobby/marquee-carousel.js') }}?v=4"></script>
+    <script src="{{ asset('js/modules/romper-lobby/marquee-carousel.js') }}?v=7"></script>
     <script src="{{ asset('js/modules/romper-lobby/game-odds-carousel.js') }}?v=2"></script>
     <script>
         (function () {

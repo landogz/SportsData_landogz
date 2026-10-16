@@ -40,7 +40,7 @@
       style="--rr-hue-h:{{ $daypartHue }};--rr-hue-next-h:{{ $daypartNextHue }};"
     >
       <div class="rr-lobby hv2-lobby__grid">
-        {{-- Left rail: weather + nav feeds + odds + picks --}}
+        {{-- First section: weather + nav feeds | Sports Marquee --}}
         <div class="rr-col rr-col--skinny">
           <div class="rr-stack">
             <div class="rr-card rr-mood-recap rr-hue-exempt hv2-lobby-weather-card">
@@ -86,7 +86,30 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
 
+        {{-- Right: Sports Marquee + What's Buzzing --}}
+        <div class="rr-col rr-col--fat">
+          <div class="rr-col-label">Overview · Recap</div>
+          <div class="rr-stack">
+            <div class="rr-card rr-mood-live rr-card--overview">
+              <div class="rr-card-head">
+                <span class="rr-label">Sports Marquee</span>
+                <span class="rr-tag"><span class="rr-pulse"></span>Live</span>
+              </div>
+              <div class="rr-card-body">
+                @include('pages.romper-lobby.partials.marquee-carousel-stack', ['marquee' => $marquee, 'buzz' => $buzz])
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {{-- Second section: odds + picks | featured pick --}}
+      <div class="rr-lobby hv2-lobby__grid hv2-lobby__grid--capped">
+        <div class="rr-col rr-col--skinny">
+          <div class="rr-stack">
             @include('pages.romper-lobby.partials.game-odds-card', ['gameOdds' => $gameOdds])
 
             <div class="rr-card rr-mood-neutral rr-card--live-picks">
@@ -114,19 +137,9 @@
           </div>
         </div>
 
-        {{-- Right: Sports Marquee + What's Buzzing --}}
         <div class="rr-col rr-col--fat">
-          <div class="rr-col-label">Overview · Recap</div>
           <div class="rr-stack">
-            <div class="rr-card rr-mood-live rr-card--overview">
-              <div class="rr-card-head">
-                <span class="rr-label">Sports Marquee</span>
-                <span class="rr-tag"><span class="rr-pulse"></span>Live</span>
-              </div>
-              <div class="rr-card-body">
-                @include('pages.romper-lobby.partials.marquee-carousel-stack', ['marquee' => $marquee, 'buzz' => $buzz])
-              </div>
-            </div>
+            @include('pages.homepage-v2._featured_marquee_section')
           </div>
         </div>
       </div>

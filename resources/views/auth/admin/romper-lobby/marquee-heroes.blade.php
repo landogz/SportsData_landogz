@@ -483,7 +483,7 @@
     </nav>
     <h1>Romper Lobby</h1>
     <p class="admin-page-header-sub">
-      Sports Marquee copy + photos, and Marquee Indications (Risk / ROI / Potential / Actual) for <code>/romper-lobby</code>.
+      What’s Buzzing, per-slide marquee photos, and Marquee Indications (Risk / ROI / Potential / Actual) for <code>/romper-lobby</code>.
     </p>
   </div>
 </div>
@@ -570,43 +570,6 @@
   </div>
 
   <div class="rmh-card">
-    <div class="rmh-card-title">Sports Marquee copy</div>
-    <div class="rmh-toolbar">
-      <div class="rmh-field" style="flex:1 1 240px;">
-        <label for="rmh-badge">Red band (top)</label>
-        <input type="text" id="rmh-badge" data-rmh-badge maxlength="160" value="{{ $badge }}" placeholder="e.g. Rocketman Pirates Implode">
-      </div>
-      <div class="rmh-field" style="flex:1 1 240px;">
-        <label for="rmh-score">Score line (bottom)</label>
-        <input type="text" id="rmh-score" data-rmh-score maxlength="160" value="{{ $score }}" placeholder="e.g. Reds Win 8-7">
-      </div>
-    </div>
-    <div class="rmh-toolbar" style="margin-top:.85rem;">
-      <div class="rmh-field" style="flex:1 1 100%;">
-        <label for="rmh-body">Middle blurb fallback (serif)</label>
-        <textarea id="rmh-body" data-rmh-body maxlength="2000" rows="5" placeholder="Used when a photo has no per-slide caption…">{{ $body }}</textarea>
-      </div>
-    </div>
-    <div class="rmh-toolbar" style="margin-top:.85rem;align-items:center;">
-      <label class="rmh-auto-toggle" for="rmh-auto-copy">
-        <input type="checkbox" id="rmh-auto-copy" data-rmh-auto-copy {{ $autoCopy ? 'checked' : '' }}>
-        <span>Auto-fill from ESPN (last night’s headlines / finals)</span>
-      </label>
-      <label class="rmh-auto-toggle" for="rmh-shuffle-slides" style="margin-left:1rem;">
-        <input type="checkbox" id="rmh-shuffle-slides" data-rmh-shuffle-slides {{ $shuffleSlides ? 'checked' : '' }}>
-        <span>Shuffle carousel order for return visitors (daily)</span>
-      </label>
-      <div class="rmh-actions">
-        <button type="button" class="rmh-btn rmh-btn-ghost" data-rmh-fill-auto>Preview auto fill</button>
-      </div>
-    </div>
-    <p class="rmh-meta">
-      Tip: tap a <strong>game pill</strong> to fill the score line, or tap <strong>Use as band</strong> on a photo to fill the red band.
-      Per-photo captions in <strong>Selected</strong> override this middle blurb on the lobby carousel.
-      Uncheck auto if you want custom text to stick. The top <strong>Save to Lobby</strong> bar publishes Buzz, copy, and photos together.
-    </p>
-  </div>
-  <div class="rmh-card">
     <div class="rmh-card-title">Night &amp; filters</div>
     <div class="rmh-toolbar">
       <div class="rmh-field">
@@ -639,7 +602,7 @@
   <div class="rmh-card">
     <div class="rmh-card-title">Selected for lobby <span data-rmh-count>(0)</span></div>
     <p class="rmh-meta" style="margin-top:0;margin-bottom:.65rem;">
-      Write a caption per photo — the lobby marquee mid text follows the active carousel slide (falls back to Middle blurb).
+      Headline, tease, and full copy per photo — the lobby carousel uses the active slide.
       Set how each photo fills the lobby box and, when it crops, which part to keep; the thumbnail previews both.
     </p>
     <div class="rmh-selected" data-rmh-selected>
@@ -747,7 +710,7 @@
     window.axios.defaults.headers.common['Accept'] = 'application/json';
   }
 </script>
-<script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=11"></script>
+<script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=12"></script>
 <script src="{{ asset('js/modules/romper-lobby/marquee-indications.js') }}?v=1"></script>
 <script>
 (function () {

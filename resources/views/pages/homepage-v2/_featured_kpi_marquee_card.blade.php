@@ -1,4 +1,4 @@
-{{-- Spotlight pick marquee card (hero or Featured Marquee section) --}}
+{{-- Spotlight pick marquee card (Featured Marquee section) --}}
 @php
   $featured = is_array($featured ?? null) ? $featured : [];
   $teamLogoSrc = $teamLogoSrc ?? static function (string $logo): string {
@@ -29,7 +29,15 @@
   $awayLogo = $teamLogoSrc((string) ($away['logo'] ?? ''));
   $homeLogo = $teamLogoSrc((string) ($home['logo'] ?? ''));
   $showWheel = ! empty($showWheel);
+  $hideInnerHead = ! empty($hideInnerHead);
   $cardMod = trim((string) ($cardMod ?? ''));
+  $resultTone = strtolower((string) ($featured['result_tone'] ?? 'pending'));
+  $resultLabel = (string) ($featured['result_label'] ?? 'Pending');
+  $l10 = trim((string) ($featured['l10'] ?? ''));
+  $yday = trim((string) ($featured['yday'] ?? ''));
+  $recordBit = $l10 !== '' ? $l10 . ' L10' : ($yday !== '' ? $yday . " Y'D" : '');
+  $subtitle = $recordBit !== '' ? 'SportsData Expert · ' . $recordBit : 'SportsData Expert';
+  $pickSide = strtolower((string) ($featured['pick_side'] ?? ''));
 @endphp
 
 @if($showWheel)
@@ -46,10 +54,12 @@
 @endif
 
 <div class="hv2-hero-kpi-marquee-card {{ $cardMod }}" aria-label="SportsData Marquee">
-  <div class="hv2-hero-kpi-marquee-card-head">
-    <span class="hv2-hero-kpi-marquee-energy">Spotlight</span>
-    <span class="hv2-hero-kpi-marquee-feature">pick</span>
-  </div>
+  @unless($hideInnerHead)
+    <div class="hv2-hero-kpi-marquee-card-head">
+      <span class="hv2-hero-kpi-marquee-energy">Spotlight</span>
+      <span class="hv2-hero-kpi-marquee-feature">pick</span>
+    </div>
+  @endunless
 
   @if($featuredHasLink)
     <a class="hv2-hero-kpi-marquee-profile" href="{{ $featuredUrl }}" target="_blank" rel="noopener" aria-label="{{ $featuredName }}">
@@ -74,11 +84,12 @@
   @else
     <div class="hv2-hero-kpi-marquee-name">{{ $featuredName }}</div>
   @endif
+  <p class="hv2-hero-kpi-marquee-sub">{{ $subtitle }}</p>
 
   <div class="hv2-hero-kpi-marquee-stats" role="list">
-    <div class="hv2-hero-kpi-marquee-stat" role="listitem">
+    <div class="hv2-hero-kpi-marquee-stat hv2-hero-kpi-marquee-stat--odds" role="listitem">
       <span class="hv2-hero-kpi-marquee-k">Odds</span>
-      <span class="hv2-hero-kpi-marquee-v">{{ $featured['odds'] ?? '+0' }}</span>
+      <span class="hv2-hero-kpi-marquee-v hv2-hero-kpi-marquee-v--odds">{{ $featured['odds'] ?? '+0' }}</span>
     </div>
     <div class="hv2-hero-kpi-marquee-stat" role="listitem">
       <span class="hv2-hero-kpi-marquee-k">Risk</span>
@@ -86,12 +97,12 @@
     </div>
     <div class="hv2-hero-kpi-marquee-stat" role="listitem">
       <span class="hv2-hero-kpi-marquee-k">Result</span>
-      <span class="hv2-hero-kpi-marquee-v hv2-hero-kpi-marquee-v--emoji" title="{{ strtoupper((string) ($featured['result'] ?? 'WIN')) }}">{{ $featured['result_emoji'] ?? '🏆' }}</span>
+      <span class="hv2-hero-kpi-marquee-v hv2-hero-kpi-marquee-v--emoji" title="{{ $resultLabel }}">{{ $featured['result_emoji'] ?? '🏆' }}</span>
     </div>
   </div>
 
-  <div class="hv2-hero-kpi-marquee-matchup">
-    <div class="hv2-hero-kpi-marquee-team">
+  <div class="hv2-hero-kpi-marquee-matchup" aria-label="{{ $awayName }} vs {{ $homeName }}">
+    <div class="hv2-hero-kpi-marquee-team{{ $pickSide === 'away' ? ' is-pick' : '' }}">
       <img
         class="hv2-hero-kpi-marquee-team-logo"
         src="{{ $awayLogo }}"
@@ -103,12 +114,8 @@
       >
       <span class="hv2-hero-kpi-marquee-team-name">{{ $awayName }}</span>
     </div>
-    @if($featuredHasLink)
-      <a class="hv2-hero-kpi-marquee-ticket" href="{{ $featuredUrl }}" target="_blank" rel="noopener">View Pick</a>
-    @else
-      <span class="hv2-hero-kpi-marquee-ticket">View Pick</span>
-    @endif
-    <div class="hv2-hero-kpi-marquee-team">
+    <span class="hv2-hero-kpi-marquee-vs" aria-hidden="true">vs</span>
+    <div class="hv2-hero-kpi-marquee-team{{ $pickSide === 'home' ? ' is-pick' : '' }}">
       <img
         class="hv2-hero-kpi-marquee-team-logo"
         src="{{ $homeLogo }}"
@@ -121,4 +128,9 @@
       <span class="hv2-hero-kpi-marquee-team-name">{{ $homeName }}</span>
     </div>
   </div>
+  @if($featuredHasLink)
+    <a class="hv2-hero-kpi-marquee-ticket" href="{{ $featuredUrl }}" target="_blank" rel="noopener">View Pick</a>
+  @else
+    <span class="hv2-hero-kpi-marquee-ticket">View Pick</span>
+  @endif
 </div>

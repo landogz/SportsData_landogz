@@ -1,4 +1,4 @@
-{{-- Split: left = What's Buzzing; right = title + photo + tease/Read More + band --}}
+{{-- Split: left = What's Buzzing; right = title + photo + tease/Read More --}}
 @php
   $marquee = $marquee ?? [];
   $buzz = $buzz ?? null;
@@ -6,7 +6,6 @@
   $heroSlides = $resolved['slides'] ?? [];
   $shuffleSlides = (bool) ($resolved['shuffle'] ?? false);
   $slideCount = count($heroSlides);
-  $marqueeBadge = \App\Support\RomperLobby\LobbyText::plain($marquee['badge'] ?? '');
   $first = $heroSlides[0] ?? null;
   $firstHasMore = false;
   if ($first) {
@@ -71,10 +70,10 @@
         @endforeach
       </div>
     @endif
-    @if($marqueeBadge !== '')
-      <div class="rr-marquee-band">{{ $marqueeBadge }}</div>
-    @endif
-    <div class="rr-marquee-copy rr-marquee-copy--live" data-rr-marquee-copy-live>
+    @php
+      $firstHasCopy = $first && (($first['tease'] ?? '') !== '' || ($first['caption'] ?? '') !== '');
+    @endphp
+    <div class="rr-marquee-copy rr-marquee-copy--live" data-rr-marquee-copy-live @if(! $firstHasCopy) hidden @endif>
       <p class="rr-marquee-blurb">
         <span data-rr-marquee-tease @if(! $first || ($first['tease'] ?? '') === '') hidden @endif>{{ $first['tease'] ?? '' }}</span><span data-rr-marquee-full @if(! $first || ($first['caption'] ?? '') === '' || $firstHasMore) hidden @endif>{{ $first['caption'] ?? '' }}</span>
         <button type="button" class="rr-marquee-readmore" data-rr-marquee-readmore aria-expanded="false" @if(! $firstHasMore) hidden @endif>Read More</button>

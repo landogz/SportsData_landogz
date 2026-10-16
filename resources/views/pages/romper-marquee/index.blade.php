@@ -199,19 +199,9 @@
       @include('pages.romper-marquee.partials.risk-return-panel')
 
       <section class="rm-experts" aria-label="SDXperts">
-        @php
-          $capperList = array_slice(array_values($experts), 0, 4);
-          $capperCount = count($capperList);
-        @endphp
-        <div class="rm-experts-box" data-rm-capper-count="{{ $capperCount }}">
+        <div class="rm-experts-box">
           <div class="rm-experts-head">SDXPERTS · Y'DAY</div>
-          @if($capperCount === 2)
-            <div class="rm-capper-badge" aria-hidden="true">
-              <img src="{{ asset('img/romper-marquee/mlogo.png') }}" alt="">
-            </div>
-          @endif
-          <div class="rm-experts-grid">
-          @foreach($capperList as $expert)
+          @foreach(array_slice(array_values($experts), 0, 4) as $expert)
             @php
               $expPhoto = trim((string) ($expert['photo'] ?? ''));
               $expPhotoPublic = $expPhoto !== '' ? public_path(ltrim(parse_url($expPhoto, PHP_URL_PATH) ?: $expPhoto, '/')) : '';
@@ -223,7 +213,7 @@
               $expUrl = (string) ($expert['url'] ?? '#');
               $yday = (string) ($expert['yday'] ?? '0-0');
             @endphp
-            <a class="rm-expert{{ $capperCount === 1 ? ' rm-expert--hero' : '' }}" href="{{ $expUrl }}" @if($expUrl !== '#' && $expUrl !== '') target="_blank" rel="noopener" @endif>
+            <a class="rm-expert" href="{{ $expUrl }}" @if($expUrl !== '#' && $expUrl !== '') target="_blank" rel="noopener" @endif>
               @if($expPhotoOk)
                 <img class="rm-avatar rm-avatar-img" src="{{ str_starts_with($expPhoto, 'http') ? $expPhoto : asset(ltrim($expPhoto, '/')) }}" alt="{{ $expert['name'] ?? '' }}">
               @else
@@ -236,7 +226,6 @@
               <span class="rm-l10"><span class="rm-l10-num">{{ $expert['l10'] ?? '0-0' }}</span></span>
             </a>
           @endforeach
-          </div>
         </div>
       </section>
     </div>

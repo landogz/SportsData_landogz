@@ -2,6 +2,7 @@
 
 namespace App\Services\RomperMarquee;
 
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 
@@ -92,6 +93,8 @@ class RomperMarqueeExpertsService
             'url' => (string) ($main['url'] ?? '#'),
             'yday' => $this->cleanRecord((string) ($main['yday'] ?? '')),
             'streak' => $this->cleanRecord((string) ($main['streak'] ?? '')),
+            'pick_line' => $this->firstLine((string) ($featured['short_desc'] ?? '')),
+            'event_at' => $this->eventAt((string) ($featured['eventdate'] ?? '')),
             'away' => $this->teamSide($featured, 'away'),
             'home' => $this->teamSide($featured, 'home'),
         ];
@@ -168,6 +171,21 @@ class RomperMarqueeExpertsService
         }
 
         return trim($away.' @ '.$home, ' @');
+    }
+
+    /** eventdate is UTC ("2026-10-14 23:30:00" = 7:30 PM EDT per the feed's NYTime fields). */
+    private function eventAt(string $raw): ?string
+    {
+        $raw = trim($raw);
+        if ($raw === '' || str_starts_with($raw, '0000')) {
+            return null;
+        }
+
+        try {
+            return Carbon::parse($raw, 'UTC')->toIso8601String();
+        } catch (\Throwable $e) {
+            return null;
+        }
     }
 
     /** short_desc arrives as HTML paragraphs; take the first meaningful line. */

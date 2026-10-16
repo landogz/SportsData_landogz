@@ -421,7 +421,6 @@
               '<div class="rmh-card-photo-league">' + escapeHtml(c.league || '') +
                 (c.kind === 'logo' ? ' · logo' : '') + '</div>' +
               '<div class="rmh-card-photo-label">' + escapeHtml(label) + '</div>' +
-              '<button type="button" class="rmh-use-band" data-rmh-use-band="' + escapeHtml(label) + '">Use as band</button>' +
             '</div>' +
           '</div>'
         );
@@ -546,11 +545,11 @@
     function saveHeroesRequest() {
       syncCaptionsFromDom();
       var payload = {
-        badge: badgeInput ? String(badgeInput.value || '').trim() : '',
-        body: bodyInput ? String(bodyInput.value || '').trim() : '',
-        score: scoreInput ? String(scoreInput.value || '').trim() : '',
-        auto_copy: !!(autoCopyInput && autoCopyInput.checked),
-        shuffle_slides: !!(shuffleSlidesInput && shuffleSlidesInput.checked),
+        badge: badgeInput ? String(badgeInput.value || '').trim() : String(cfg.badge || ''),
+        body: bodyInput ? String(bodyInput.value || '').trim() : String(cfg.body || ''),
+        score: scoreInput ? String(scoreInput.value || '').trim() : String(cfg.score || ''),
+        auto_copy: autoCopyInput ? !!autoCopyInput.checked : !!cfg.autoCopy,
+        shuffle_slides: shuffleSlidesInput ? !!shuffleSlidesInput.checked : !!cfg.shuffleSlides,
       };
       if (state.selected.length) {
         payload.hero_slides = state.selected.map(function (s) {
