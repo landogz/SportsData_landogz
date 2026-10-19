@@ -60,7 +60,12 @@
   .sbz-ring-sub{font-size:.72rem;color:var(--sbz-muted);margin-top:.1rem;}
 
   .sbz-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;}
-  .sbz-tile{background:#f6f7fb;border-radius:14px;padding:.85rem .9rem;
+  /* Two tones per tile: this slate on the lighter upper half, the season on
+     a tinted band beneath it. The band is the whole point of the pairing -
+     a hairline rule left both figures looking like one list. overflow:hidden
+     so the band's corners follow the tile's. */
+  .sbz-tile{background:#fbfcfe;border:1px solid #e8ecf3;border-radius:14px;
+    padding:.85rem .9rem;overflow:hidden;
     display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:.6rem;}
   .sbz-tile.dark{background:var(--sbz-ink);color:#fff;}
   /* The dark tile spans all three columns, so right-aligning its value
@@ -80,8 +85,9 @@
      still reads as one figure with a reference beside it rather than two
      figures competing. */
   .sbz-tile-ytd{grid-column:1/-1;display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap;
-    margin-top:.4rem;padding-top:.35rem;border-top:1px solid #e4e7ee;
-    font-size:.64rem;line-height:1.2;color:#8d95a6;}
+    background:#eef1f7;border-top:1px solid #e3e8f1;
+    margin:.7rem -.9rem -.85rem;padding:.45rem .9rem;
+    font-size:.64rem;line-height:1.2;color:#7f889a;}
   /* A record is one word. Left to wrap, the two-up phone layout broke
      "32-39-7" across lines as if it were three numbers. */
   .sbz-tile-ytd b{font-weight:800;color:#4a5365;font-size:.72rem;letter-spacing:-.01em;
@@ -89,7 +95,8 @@
   .sbz-tile-ytd span:last-child{min-width:0;}
   .sbz-tile-ytd .sbz-ytd-k{font-weight:800;letter-spacing:.06em;text-transform:uppercase;
     color:#aab1be;font-size:.58rem;}
-  .sbz-tile.dark .sbz-tile-ytd{border-top-color:rgba(255,255,255,.18);color:rgba(255,255,255,.6);}
+  .sbz-tile.dark .sbz-tile-ytd{background:rgba(255,255,255,.07);
+    border-top-color:rgba(255,255,255,.14);color:rgba(255,255,255,.62);justify-content:center;}
   .sbz-tile.dark .sbz-tile-ytd b{color:#fff;}
   .sbz-tile.dark .sbz-tile-ytd .sbz-ytd-k{color:rgba(255,255,255,.45);}
   .sbz-sep{color:rgba(14,21,40,.3);font-weight:700;}
@@ -250,10 +257,16 @@
         // pulse cached before this shipped has no 'ytd' and simply omits it.
         $y = $pulse['ytd'] ?? null;
         $ytd = function ($value, $sub = null) {
-            if ($value === null || $value === '') { return ''; }
+            if (($value === null || $value === '') && ($sub === null || $sub === '')) { return ''; }
+
+            // A band with no figure, only a note: the longest streak is
+            // already a season-long number, so it has nothing to compare
+            // against - but the tile still needs the second tone or it is
+            // the one square in the grid missing its footer.
             return new \Illuminate\Support\HtmlString(
-                '<span class="sbz-tile-ytd"><span class="sbz-ytd-k">YTD</span><b>'
-                . e($value) . '</b>' . ($sub !== null && $sub !== '' ? '<span>' . e($sub) . '</span>' : '')
+                '<span class="sbz-tile-ytd"><span class="sbz-ytd-k">YTD</span>'
+                . ($value !== null && $value !== '' ? '<b>' . e($value) . '</b>' : '')
+                . ($sub !== null && $sub !== '' ? '<span>' . e($sub) . '</span>' : '')
                 . '</span>'
             );
         };
@@ -336,6 +349,7 @@
             <span class="sbz-tile-k">Longest win streak</span>
             <span class="sbz-tile-v">{{ $mStrk['n'] }}</span>
             <span class="sbz-tile-s">{{ $mStrk['team'] }}, still alive</span>
+            @if($y){!! $ytd(null, 'still the longest this season') !!}@endif
           </div>
           @endif
           <div class="sbz-tile dark" style="grid-column:1/-1">
