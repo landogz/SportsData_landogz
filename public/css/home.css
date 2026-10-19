@@ -2079,3 +2079,43 @@
     width: 211px;
   }
 }
+/* ---------------------------------------------------------------------------
+   SDXperts matchup cards: one box for every team crest.
+
+   The two sides were sized independently - the markup declares 60x60, the
+   first pair declares nothing and rendered at 80, and a script grew whichever
+   side had no location label to 100x100. On the Bills / Raiders card that
+   showed Buffalo at 60 beside Las Vegas at 100.
+
+   Targeted by id because .logo-team-img-fluid is shared with the result badge
+   and the ad slots, which are not square. The ".logo img" variants are carried
+   so this outranks a phone-width rule in the page itself that sets those two
+   back to width:auto - without them the hero pair goes uneven again under
+   480px. object-fit keeps a wider or taller crest inside the same footprint
+   rather than stretching it.
+--------------------------------------------------------------------------- */
+[id^="teamaway"],
+[id^="teamhome"],
+.logo img[id^="teamaway"],
+.logo img[id^="teamhome"] {
+    /* 72, not 80: the repeated cards sit in a column that measures ~77px, and
+       a wider box would be squeezed back by max-width and lose the uniformity
+       this rule exists for. */
+    width: 72px !important;
+    height: 72px !important;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+    margin: 10px auto !important;
+    display: block;
+}
+
+@media (max-width: 767px) {
+    [id^="teamaway"],
+    [id^="teamhome"],
+    .logo img[id^="teamaway"],
+    .logo img[id^="teamhome"] {
+        width: 64px !important;
+        height: 64px !important;
+    }
+}
