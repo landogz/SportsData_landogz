@@ -11738,7 +11738,15 @@ public function updateHomeSettings(Request $request)
             'hero_scoreboard_logo_library' => 'nullable|string|max:500',
             'hero_scoreboard_logo_position' => 'nullable|in:top,bottom',
             'hero_scoreboard_logo_hidden' => 'nullable|boolean',
+            'hero_jumbotron_fit' => 'nullable|string|in:cover,contain,fill,scale-down',
+            'hero_jumbotron_focal' => 'nullable|string|max:20',
         ]);
+
+        $marqueeContent = app(\App\Services\RomperLobby\RomperMarqueeContentService::class);
+        $fitModes = \App\Services\RomperLobby\RomperMarqueeContentService::FIT_MODES;
+        $rawFit = strtolower(trim((string) $request->input('hero_jumbotron_fit', 'cover')));
+        $jumbotronFit = isset($fitModes[$rawFit]) ? $rawFit : 'cover';
+        $jumbotronFocal = $marqueeContent->sanitizeFocal($request->input('hero_jumbotron_focal', 'center'));
 
         $updateData = [
             'Title' => $request->title,
@@ -11746,6 +11754,8 @@ public function updateHomeSettings(Request $request)
             'Team_ID' => $request->team_id ?? 0,
             'Hero_Scoreboard_Logo_Position' => $request->input('hero_scoreboard_logo_position', 'bottom') === 'top' ? 'top' : 'bottom',
             'Hero_Scoreboard_Logo_Hidden' => $request->boolean('hero_scoreboard_logo_hidden'),
+            'Hero_Jumbotron_Fit' => $jumbotronFit,
+            'Hero_Jumbotron_Focal' => $jumbotronFocal,
             'updated_at' => now(),
         ];
 

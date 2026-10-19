@@ -34,6 +34,12 @@ class HomepageV2PageController extends Controller
             : 'bottom';
         $heroScoreboardLogoHidden = (bool) ($homeSettings->Hero_Scoreboard_Logo_Hidden ?? false);
 
+        $fitModes = \App\Services\RomperLobby\RomperMarqueeContentService::FIT_MODES;
+        $rawFit = strtolower(trim((string) ($homeSettings->Hero_Jumbotron_Fit ?? '')));
+        $heroJumbotronFit = isset($fitModes[$rawFit]) ? $rawFit : 'cover';
+        $heroJumbotronFocal = app(\App\Services\RomperLobby\RomperMarqueeContentService::class)
+            ->sanitizeFocal($homeSettings->Hero_Jumbotron_Focal ?? 'center');
+
         return view('pages.homepage-v2.index', [
             'lobby' => $lobby,
             'buzz' => $lobby['buzz'] ?? [],
@@ -50,6 +56,8 @@ class HomepageV2PageController extends Controller
                 $heroJumbotron,
                 'img/homepage-v2/jumbotron-underside.jpg'
             ),
+            'heroJumbotronFit' => $heroJumbotronFit,
+            'heroJumbotronFocal' => $heroJumbotronFocal,
             'heroScoreboardLogoUrl' => HomeSettingsHeroPhotoLibrary::url(
                 $heroScoreboardLogo,
                 'img/SportsData_NFL.png'

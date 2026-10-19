@@ -1013,9 +1013,9 @@ body.homepage-v2 .banner-9 .part-img.hv2-hero__visual img.hv2-hero-jumbotron-bg 
   width: 100% !important;
   max-width: none !important;
   height: 100% !important;
+  /* Fit / focus come from home-settings (inline object-fit / object-position). */
   object-fit: cover;
-  /* Bias crop toward the flat underside plate (hang point) */
-  object-position: center 72%;
+  object-position: center;
   z-index: 1;
   filter: saturate(1.05) contrast(1.05);
   transform: none;
