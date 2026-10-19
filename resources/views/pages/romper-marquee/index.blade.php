@@ -212,6 +212,7 @@
               );
               $expUrl = (string) ($expert['url'] ?? '#');
               $yday = (string) ($expert['yday'] ?? '0-0');
+              $isTrophy = !empty($expert['is_trophy']);
             @endphp
             <a class="rm-expert" href="{{ $expUrl }}" @if($expUrl !== '#' && $expUrl !== '') target="_blank" rel="noopener" @endif>
               @if($expPhotoOk)
@@ -221,7 +222,7 @@
               @endif
               <div class="rm-expert-meta">
                 <div class="rm-expert-name">{{ $expert['name'] ?? '' }}</div>
-                <div class="rm-expert-yday">{{ $yday }} Y'D</div>
+                <div class="rm-expert-yday">{{ $yday }} Y&apos;D @if($isTrophy)<span class="rm-expert-trophy" aria-hidden="true">🏆</span>@endif</div>
               </div>
               <span class="rm-l10"><span class="rm-l10-num">{{ $expert['l10'] ?? '0-0' }}</span></span>
             </a>
