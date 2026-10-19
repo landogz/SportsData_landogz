@@ -297,22 +297,24 @@
   .rm-risk .rm-dash-mo-net{font-size:11px;margin-top:1px;}
 
   .rm-experts{
-    background-image:var(--rm-band);
-    background-size:200% 100%;
-    background-position:100% 0;
+    /* Cherry wood → deep wine outer band (experts card only) */
+    background-image:linear-gradient(145deg,#c45a28 0%,#a03a2a 28%,#7a1f3d 58%,#4a1230 100%);
+    background-size:100% 100%;
+    background-position:0 0;
     background-repeat:no-repeat;
     border:0;border-radius:var(--rm-radius);
     padding:10px;
     display:flex;flex-direction:column;min-height:100%;height:100%;
     min-width:0;
+    box-shadow:inset 0 1px 0 rgba(255,200,140,.22),0 2px 10px rgba(40,8,20,.35);
   }
   .rm-experts-box{
-    background:#0a1a31;
+    background:linear-gradient(165deg,#2a1228 0%,#1a0c1e 42%,#120814 100%);
     border:0;
     border-radius:10px;
     padding:16px 14px 14px;
     display:flex;flex-direction:column;flex:1;min-height:0;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+    box-shadow:inset 0 0 0 1px rgba(233,194,133,.18),inset 0 1px 0 rgba(255,220,180,.08);
   }
   .rm-experts-head{
     font-family:Oswald,Arial,sans-serif;font-size:16px;font-weight:700;letter-spacing:.06em;
@@ -324,7 +326,7 @@
     flex:1;min-width:0;min-height:44px;
   }
   .rm-expert + .rm-expert{margin-top:0;}
-  a.rm-expert:hover{background:rgba(255,255,255,.05);}
+  a.rm-expert:hover{background:rgba(233,194,133,.08);}
   .rm-avatar{
     width:56px;height:56px;border-radius:50%;flex:0 0 56px;
     display:inline-flex;align-items:center;justify-content:center;
@@ -337,7 +339,7 @@
   .rm-expert-meta{flex:1;min-width:0;}
   .rm-expert-name{
     font-family:'Source Serif 4',Georgia,serif;
-    font-size:17px;font-weight:700;line-height:1.2;color:#fff;
+    font-size:20px;font-weight:700;line-height:1.2;color:#fff;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
   .rm-expert-yday{

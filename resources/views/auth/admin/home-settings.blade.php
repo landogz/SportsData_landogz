@@ -191,6 +191,49 @@
         object-fit: contain;
         display: block;
     }
+    .hs-jumbotron-opts {
+        display: flex;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+        margin-top: 0.85rem;
+    }
+    .hs-jumbotron-opt {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        flex: 1 1 200px;
+        min-width: 0;
+    }
+    .hs-jumbotron-opt label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #64748b;
+        margin: 0;
+    }
+    .hs-jumbotron-opt select {
+        width: 100%;
+        min-height: 44px;
+        border: 1px solid #d0d5dd;
+        border-radius: 10px;
+        padding: 0.5rem 0.75rem;
+        font-weight: 600;
+        color: #0b2545;
+        background: #f8fafc;
+    }
+    .hs-jumbotron-opt select:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+    .hs-jumbotron-opt-hint {
+        flex: 1 1 100%;
+        min-width: 0;
+        font-size: 11px;
+        line-height: 1.35;
+        color: #64748b;
+        margin: 0;
+    }
     .hs-photo-tile span {
         font-size: 9px;
         line-height: 1.1;
@@ -313,6 +356,18 @@
                     $logoHidden = (bool) ($homeSettings->Hero_Scoreboard_Logo_Hidden ?? false);
                     $heroJumbotronLibrary = $heroJumbotronLibrary ?? [];
                     $heroLogoLibrary = $heroLogoLibrary ?? [];
+                    $jumbotronFitModes = \App\Services\RomperLobby\RomperMarqueeContentService::FIT_MODES;
+                    $jumbotronFocalPoints = \App\Services\RomperLobby\RomperMarqueeContentService::FOCAL_POINTS;
+                    $marqueeContent = app(\App\Services\RomperLobby\RomperMarqueeContentService::class);
+                    // House default for the underside plate is cover (marquee default is contain).
+                    $rawJumbotronFit = strtolower(trim((string) ($homeSettings->Hero_Jumbotron_Fit ?? '')));
+                    $jumbotronFit = isset($jumbotronFitModes[$rawJumbotronFit]) ? $rawJumbotronFit : 'cover';
+                    $jumbotronFocal = $marqueeContent->sanitizeFocal($homeSettings->Hero_Jumbotron_Focal ?? 'center');
+                    $jumbotronFitHint = match ($jumbotronFit) {
+                        'fill' => 'Stretch fills the whole box, so focus does not apply — the photo may look squashed.',
+                        'contain', 'scale-down' => 'The whole photo shows, so focus decides where it sits inside the box.',
+                        default => 'Focus keeps this part of the photo when the hero crops it.',
+                    };
                 @endphp
                 <div class="row">
                     <div class="col-md-6 mb-3">
@@ -320,13 +375,32 @@
                         <input type="file" class="form-control" id="hero_jumbotron" name="hero_jumbotron" accept="image/*">
                         <input type="hidden" name="hero_jumbotron_library" id="hero_jumbotron_library" value="">
                         <small class="text-muted">Arena scoreboard / underside photo behind the hero KPI hang. Upload a new file or pick from the library (e.g. <code>img/homepage-v2/jumbotron-underside.jpg</code>).</small>
+                        <div class="hs-jumbotron-opts" data-hs-jumbotron-opts>
+                            <div class="hs-jumbotron-opt">
+                                <label for="hero_jumbotron_fit">Fill</label>
+                                <select id="hero_jumbotron_fit" name="hero_jumbotron_fit" data-hs-jumbotron-fit>
+                                    @foreach($jumbotronFitModes as $fitValue => $fitLabel)
+                                        <option value="{{ $fitValue }}" @selected($jumbotronFit === $fitValue)>{{ $fitLabel }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="hs-jumbotron-opt">
+                                <label for="hero_jumbotron_focal">Focus</label>
+                                <select id="hero_jumbotron_focal" name="hero_jumbotron_focal" data-hs-jumbotron-focal @disabled($jumbotronFit === 'fill')>
+                                    @foreach($jumbotronFocalPoints as $focalValue => $focalLabel)
+                                        <option value="{{ $focalValue }}" @selected($jumbotronFocal === $focalValue)>{{ $focalLabel }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <p class="hs-jumbotron-opt-hint" data-hs-jumbotron-hint>{{ $jumbotronFitHint }}</p>
+                        </div>
                         <div class="mt-2">
                             <p class="text-muted mb-1">Current:</p>
-                            <img src="{{ $jumbotronUrl }}" alt="Jumbotron underside" class="image-preview" id="hero_jumbotron_current_img" data-hs-current-path="{{ $jumbotronPath }}">
+                            <img src="{{ $jumbotronUrl }}" alt="Jumbotron underside" class="image-preview" id="hero_jumbotron_current_img" data-hs-current-path="{{ $jumbotronPath }}" style="object-fit:{{ $jumbotronFit }};object-position:{{ $jumbotronFocal }};">
                         </div>
                         <div id="hero_jumbotron_preview" class="mt-2" style="display: none;">
                             <p class="text-muted mb-1">New Preview:</p>
-                            <img src="" alt="Jumbotron preview" class="image-preview" id="hero_jumbotron_preview_img">
+                            <img src="" alt="Jumbotron preview" class="image-preview" id="hero_jumbotron_preview_img" style="object-fit:{{ $jumbotronFit }};object-position:{{ $jumbotronFocal }};">
                         </div>
                         @if(count($heroJumbotronLibrary))
                             <div class="hs-photo-library" data-hs-library="jumbotron">
@@ -507,6 +581,41 @@ document.addEventListener('DOMContentLoaded', function() {
         bindFilePreview('hero_jumbotron', 'hero_jumbotron_preview', 'hero_jumbotron_preview_img');
         bindFilePreview('hero_scoreboard_logo', 'hero_scoreboard_logo_preview', 'hero_scoreboard_logo_preview_img');
 
+        // Same Fill / Focus pairing as /romper-lobby-marquee-photos.
+        (function jumbotronFitFocus() {
+            var fitEl = document.querySelector('[data-hs-jumbotron-fit]');
+            var focalEl = document.querySelector('[data-hs-jumbotron-focal]');
+            var hintEl = document.querySelector('[data-hs-jumbotron-hint]');
+            if (!fitEl || !focalEl) return;
+
+            function hintFor(fit) {
+                if (fit === 'fill') {
+                    return 'Stretch fills the whole box, so focus does not apply — the photo may look squashed.';
+                }
+                if (fit === 'contain' || fit === 'scale-down') {
+                    return 'The whole photo shows, so focus decides where it sits inside the box.';
+                }
+                return 'Focus keeps this part of the photo when the hero crops it.';
+            }
+
+            function sync() {
+                var fit = String(fitEl.value || 'cover');
+                var focal = String(focalEl.value || 'center');
+                focalEl.disabled = fit === 'fill';
+                if (hintEl) hintEl.textContent = hintFor(fit);
+                ['#hero_jumbotron_current_img', '#hero_jumbotron_preview_img'].forEach(function (sel) {
+                    var img = document.querySelector(sel);
+                    if (!img) return;
+                    img.style.objectFit = fit;
+                    img.style.objectPosition = focal;
+                });
+            }
+
+            fitEl.addEventListener('change', sync);
+            focalEl.addEventListener('change', sync);
+            sync();
+        })();
+
         // File upload clears library pick; library pick clears the file input.
         $('#hero_jumbotron').on('change', function() {
             if (this.files && this.files.length) {
@@ -561,8 +670,13 @@ document.addEventListener('DOMContentLoaded', function() {
         // Form submission
         $('#homeSettingsForm').on('submit', function(e) {
             e.preventDefault();
-            
+
+            // Disabled Focus is skipped by FormData; re-enable so Stretch still keeps the saved value.
+            var focalSel = document.querySelector('[data-hs-jumbotron-focal]');
+            var focalWasDisabled = focalSel && focalSel.disabled;
+            if (focalWasDisabled) focalSel.disabled = false;
             var formData = new FormData(this);
+            if (focalWasDisabled) focalSel.disabled = true;
             
             $.ajax({
                 url: '{{ route("home.settings.update") }}',

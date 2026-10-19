@@ -26,11 +26,16 @@ class RomperMarqueeExpertsService
     public function get(): array
     {
         $featured = $this->fetchFeatured();
-        $yesterdayById = $this->fetchYesterdayById();
+        $yesterdayRows = $this->fetchYesterdayRows();
 
         if ($featured === null) {
+            $experts = $this->expertsFromYesterday($yesterdayRows, []);
+            if ($experts === []) {
+                $experts = array_values(config('romper_marquee.experts', []));
+            }
+
             return [
-                'experts' => config('romper_marquee.experts', []),
+                'experts' => $experts,
                 'featured' => null,
             ];
         }
@@ -54,30 +59,10 @@ class RomperMarqueeExpertsService
             $this->slotFromFeatured($featured, 4),
         ];
 
-        $experts = [];
-        foreach ($slots as $slot) {
-            if ($this->isAdsOrEmpty($slot)) {
-                continue;
-            }
-
-            $id = strtolower(trim((string) ($slot['ecapper_id'] ?? '')));
-            $ydayApi = $id !== '' ? ($yesterdayById[$id] ?? null) : null;
-
-            $yday = $this->cleanRecord($ydayApi['yday'] ?? ($slot['yday'] ?? ''));
-            if ($yday === '') {
-                $yday = $this->cleanRecord((string) ($slot['streak'] ?? ''));
-            }
-
-            $l10 = $this->cleanRecord($ydayApi['l10'] ?? ($slot['streak'] ?? ''));
-
-            $experts[] = [
-                'name' => $this->displayName($slot),
-                'initials' => $this->initials($slot),
-                'photo' => $this->headshotPath((string) ($slot['avatar'] ?? '')),
-                'yday' => $yday !== '' ? $yday : '0-0',
-                'l10' => $l10 !== '' ? $l10 : '0-0',
-                'url' => (string) ($slot['url'] ?? '#'),
-            ];
+        $marqueeIds = $this->marqueeIdsFromSlots($slots);
+        $experts = $this->expertsFromYesterday($yesterdayRows, $marqueeIds);
+        if ($experts === []) {
+            $experts = $this->expertsFromFeaturedSlots($slots, $yesterdayRows);
         }
 
         $main = $slots[0];
@@ -103,6 +88,187 @@ class RomperMarqueeExpertsService
             'experts' => $experts,
             'featured' => $featuredPanel,
         ];
+    }
+
+    /**
+     * Y'DAY rail: yesterday winners ranked by W then L, skipping Marquee cappers.
+     *
+     * @param  list<array{id:string,name:string,photo:string,W:int,L:int,yday:string,l10:string}>  $yesterdayRows
+     * @param  list<string>  $excludeIds
+     * @return list<array{name:string,initials:string,photo:string,yday:string,l10:string,url:string,is_trophy:bool}>
+     */
+    private function expertsFromYesterday(array $yesterdayRows, array $excludeIds): array
+    {
+        $exclude = array_fill_keys(array_filter($excludeIds), true);
+        $ranked = [];
+        foreach ($yesterdayRows as $row) {
+            $id = (string) ($row['id'] ?? '');
+            if ($id === '' || isset($exclude[$id])) {
+                continue;
+            }
+            $ranked[] = $row;
+        }
+
+        usort($ranked, static function (array $a, array $b): int {
+            $w = ((int) ($b['W'] ?? 0)) <=> ((int) ($a['W'] ?? 0));
+            if ($w !== 0) {
+                return $w;
+            }
+
+            return ((int) ($a['L'] ?? 0)) <=> ((int) ($b['L'] ?? 0));
+        });
+
+        $experts = [];
+        foreach (array_slice($ranked, 0, 4) as $row) {
+            $w = (int) ($row['W'] ?? 0);
+            $l = (int) ($row['L'] ?? 0);
+            $full = (string) ($row['name'] ?? '');
+            $slot = $this->slotFromFullName($full);
+            $experts[] = [
+                'name' => $this->railDisplayName($full, $slot),
+                'initials' => $this->initials($slot),
+                'photo' => (string) ($row['photo'] ?? ''),
+                'yday' => (string) (($row['yday'] ?? '') !== '' ? $row['yday'] : '0-0'),
+                'l10' => (string) (($row['l10'] ?? '') !== '' ? $row['l10'] : '0-0'),
+                'url' => $this->capperUrlFromId((string) ($row['id'] ?? '')),
+                'is_trophy' => $w > 0 && $l === 0,
+            ];
+        }
+
+        return $experts;
+    }
+
+    /**
+     * Fallback when yesterday feed is empty: featured slots with y'day records overlaid.
+     *
+     * @param  list<array<string, mixed>>  $slots
+     * @param  list<array{id:string,name:string,photo:string,W:int,L:int,yday:string,l10:string}>  $yesterdayRows
+     * @return list<array{name:string,initials:string,photo:string,yday:string,l10:string,url:string,is_trophy:bool}>
+     */
+    private function expertsFromFeaturedSlots(array $slots, array $yesterdayRows): array
+    {
+        $byId = [];
+        foreach ($yesterdayRows as $row) {
+            $id = (string) ($row['id'] ?? '');
+            if ($id !== '') {
+                $byId[$id] = $row;
+            }
+        }
+
+        $experts = [];
+        foreach ($slots as $slot) {
+            if ($this->isAdsOrEmpty($slot)) {
+                continue;
+            }
+
+            $id = strtolower(trim((string) ($slot['ecapper_id'] ?? '')));
+            $ydayApi = $id !== '' ? ($byId[$id] ?? null) : null;
+
+            $yday = $this->cleanRecord((string) ($ydayApi['yday'] ?? ($slot['yday'] ?? '')));
+            if ($yday === '') {
+                $yday = $this->cleanRecord((string) ($slot['streak'] ?? ''));
+            }
+
+            $l10 = $this->cleanRecord((string) ($ydayApi['l10'] ?? ($slot['streak'] ?? '')));
+            $w = (int) ($ydayApi['W'] ?? 0);
+            $l = (int) ($ydayApi['L'] ?? 0);
+            if ($ydayApi === null && preg_match('/^(\d+)-(\d+)$/', $yday, $m)) {
+                $w = (int) $m[1];
+                $l = (int) $m[2];
+            }
+
+            $experts[] = [
+                'name' => $this->displayName($slot),
+                'initials' => $this->initials($slot),
+                'photo' => $this->headshotPath((string) ($slot['avatar'] ?? '')),
+                'yday' => $yday !== '' ? $yday : '0-0',
+                'l10' => $l10 !== '' ? $l10 : '0-0',
+                'url' => (string) ($slot['url'] ?? '#'),
+                'is_trophy' => $w > 0 && $l === 0,
+            ];
+        }
+
+        return array_slice($experts, 0, 4);
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $slots
+     * @return list<string>
+     */
+    private function marqueeIdsFromSlots(array $slots): array
+    {
+        $ids = [];
+        foreach ($slots as $slot) {
+            if ($this->isAdsOrEmpty($slot)) {
+                continue;
+            }
+            $id = strtolower(trim((string) ($slot['ecapper_id'] ?? '')));
+            if ($id !== '') {
+                $ids[] = $id;
+            }
+        }
+
+        return array_values(array_unique($ids));
+    }
+
+    /** @return array{first:string,last:string,full:string} */
+    private function slotFromFullName(string $full): array
+    {
+        $full = trim($full);
+        $parts = preg_split('/\s+/', $full) ?: [];
+        if (count($parts) >= 2) {
+            return [
+                'first' => $parts[0],
+                'last' => implode(' ', array_slice($parts, 1)),
+                'full' => $full,
+            ];
+        }
+
+        return ['first' => $full, 'last' => '', 'full' => $full];
+    }
+
+    /**
+     * Prefer a short brand-style first token (Docs, Brian, CD) when scannable;
+     * otherwise the existing J. Last rail format.
+     */
+    private function railDisplayName(string $full, array $slot): string
+    {
+        $first = trim((string) ($slot['first'] ?? ''));
+        $last = trim((string) ($slot['last'] ?? ''));
+
+        // Brand / nickname first names that read better alone on the rail.
+        $brandFirst = ['docs', 'doc', 'nelly', 'nellie', 'brian', 'cd', 'mf', 'rocky'];
+        if ($first !== '' && in_array(strtolower($first), $brandFirst, true)) {
+            if (strcasecmp($first, 'docs') === 0 || strcasecmp($first, 'doc') === 0) {
+                return 'Doc';
+            }
+            if (strcasecmp($first, 'nelly') === 0 || strcasecmp($first, 'nellie') === 0) {
+                return 'Nelly';
+            }
+
+            return $first;
+        }
+
+        // "Docs Sports" / "CD Sports" style brands — keep both tokens.
+        if ($last !== '' && preg_match('/^(sports|sport)$/i', $last) === 1) {
+            if (strcasecmp($first, 'docs') === 0 || strcasecmp($first, 'doc') === 0) {
+                return 'Doc';
+            }
+
+            return $this->displayName($slot);
+        }
+
+        return $this->displayName($slot);
+    }
+
+    private function capperUrlFromId(string $id): string
+    {
+        $id = strtolower(trim($id));
+        if ($id === '') {
+            return '#';
+        }
+
+        return 'https://www.playbooksports.com/picks?ecapper_id=' . rawurlencode($id);
     }
 
     /**
@@ -229,9 +395,11 @@ class RomperMarqueeExpertsService
     }
 
     /**
-     * @return array<string, array{yday:string,l10:string}>
+     * Yesterday winners from playbooksports (W / L / photo / records).
+     *
+     * @return list<array{id:string,name:string,photo:string,W:int,L:int,yday:string,l10:string}>
      */
-    private function fetchYesterdayById(): array
+    private function fetchYesterdayRows(): array
     {
         try {
             $response = Http::timeout(12)->get(self::YESTERDAY_URL, ['timeframe' => 'yesterday']);
@@ -243,25 +411,47 @@ class RomperMarqueeExpertsService
                 return [];
             }
 
-            $map = [];
+            $out = [];
             foreach ($rows as $row) {
                 if (! is_array($row)) {
                     continue;
                 }
                 $id = strtolower(trim((string) ($row['ecapper_id'] ?? '')));
-                if ($id === '') {
+                $name = trim((string) ($row['ecapper_name'] ?? ''));
+                if ($id === '' || $name === '' || $this->looksLikeAds($name)) {
                     continue;
                 }
-                $map[$id] = [
+                $out[] = [
+                    'id' => $id,
+                    'name' => $name,
+                    'photo' => $this->yesterdayPhotoUrl((string) ($row['photo_lrg'] ?? '')),
+                    'W' => (int) ($row['W'] ?? 0),
+                    'L' => (int) ($row['L'] ?? 0),
                     'yday' => $this->cleanRecord((string) ($row['total_record'] ?? '')),
                     'l10' => $this->cleanRecord((string) ($row['total_record_10'] ?? '')),
                 ];
             }
 
-            return $map;
+            return $out;
         } catch (\Throwable $e) {
             return [];
         }
+    }
+
+    private function yesterdayPhotoUrl(string $photo): string
+    {
+        $photo = trim($photo);
+        if ($photo === '') {
+            return '';
+        }
+        if (str_starts_with($photo, 'http://') || str_starts_with($photo, 'https://')) {
+            return $photo;
+        }
+        if (str_starts_with($photo, '/')) {
+            return 'https://www.playbooksports.com' . $photo;
+        }
+
+        return 'https://www.playbooksports.com/' . ltrim($photo, '/');
     }
 
     private function slotFromFeatured(array $data, int $n): array
