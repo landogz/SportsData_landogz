@@ -52,15 +52,33 @@
   .sbz-pulse{display:grid;grid-template-columns:auto 1fr;gap:clamp(1rem,3vw,2.5rem);align-items:center;
     background:#fff;border:1px solid rgba(14,21,40,.08);border-radius:20px;
     box-shadow:0 16px 40px rgba(14,21,40,.08);padding:clamp(1.25rem,3vw,2rem);}
-  .sbz-ring{position:relative;width:150px;height:150px;flex:0 0 auto;margin:0 auto;}
+  /* Two arcs, not one: the outer is this slate, the inner the season behind
+     it. A single arc repeated the Favorites ATS tile exactly; the pair is
+     the one picture that answers whether this week is normal. */
+  .sbz-ringwrap{display:flex;flex-direction:column;align-items:center;}
+  .sbz-ring{position:relative;width:158px;height:158px;flex:0 0 auto;margin:0 auto;}
   .sbz-ring svg{width:100%;height:100%;transform:rotate(-90deg);}
   .sbz-ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
-  .sbz-ring-pct{font-size:2.5rem;font-weight:800;line-height:1;color:var(--sbz-ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+  .sbz-ring-pct{font-size:2.05rem;font-weight:800;line-height:1;color:var(--sbz-ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
   .sbz-ring-lab{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sbz-accent);margin-top:.35rem;}
-  .sbz-ring-sub{font-size:.72rem;color:var(--sbz-muted);margin-top:.1rem;}
+  .sbz-ring-sub{font-size:.68rem;color:var(--sbz-muted);margin-top:.1rem;}
+  .sbz-ring-legend{width:100%;max-width:196px;margin-top:.8rem;display:flex;flex-direction:column;gap:.3rem;}
+  .sbz-ring-leg{display:flex;align-items:center;gap:.45rem;font-size:.6rem;line-height:1.2;
+    font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--sbz-muted);}
+  .sbz-ring-leg i{width:9px;height:9px;border-radius:50%;flex:0 0 9px;}
+  .sbz-ring-leg i.now{background:var(--sbz-accent);}
+  .sbz-ring-leg i.season{background:#95a2bb;}
+  .sbz-ring-leg b{margin-left:auto;font-size:.76rem;letter-spacing:-.01em;text-transform:none;
+    color:var(--sbz-ink);font-variant-numeric:tabular-nums;}
+  .sbz-ring-leg .pc{font-size:.66rem;color:#8d95a6;letter-spacing:0;text-transform:none;margin-left:.35rem;}
 
   .sbz-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;}
-  .sbz-tile{background:#f6f7fb;border-radius:14px;padding:.85rem .9rem;
+  /* Two tones per tile: this slate on the lighter upper half, the season on
+     a tinted band beneath it. The band is the whole point of the pairing -
+     a hairline rule left both figures looking like one list. overflow:hidden
+     so the band's corners follow the tile's. */
+  .sbz-tile{background:#fbfcfe;border:1px solid #e8ecf3;border-radius:14px;
+    padding:.85rem .9rem;overflow:hidden;
     display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:.6rem;}
   .sbz-tile.dark{background:var(--sbz-ink);color:#fff;}
   /* The dark tile spans all three columns, so right-aligning its value
@@ -80,8 +98,9 @@
      still reads as one figure with a reference beside it rather than two
      figures competing. */
   .sbz-tile-ytd{grid-column:1/-1;display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap;
-    margin-top:.4rem;padding-top:.35rem;border-top:1px solid #e4e7ee;
-    font-size:.64rem;line-height:1.2;color:#8d95a6;}
+    background:#eef1f7;border-top:1px solid #e3e8f1;
+    margin:.7rem -.9rem -.85rem;padding:.45rem .9rem;
+    font-size:.64rem;line-height:1.2;color:#7f889a;}
   /* A record is one word. Left to wrap, the two-up phone layout broke
      "32-39-7" across lines as if it were three numbers. */
   .sbz-tile-ytd b{font-weight:800;color:#4a5365;font-size:.72rem;letter-spacing:-.01em;
@@ -89,7 +108,8 @@
   .sbz-tile-ytd span:last-child{min-width:0;}
   .sbz-tile-ytd .sbz-ytd-k{font-weight:800;letter-spacing:.06em;text-transform:uppercase;
     color:#aab1be;font-size:.58rem;}
-  .sbz-tile.dark .sbz-tile-ytd{border-top-color:rgba(255,255,255,.18);color:rgba(255,255,255,.6);}
+  .sbz-tile.dark .sbz-tile-ytd{background:rgba(255,255,255,.07);
+    border-top-color:rgba(255,255,255,.14);color:rgba(255,255,255,.62);justify-content:center;}
   .sbz-tile.dark .sbz-tile-ytd b{color:#fff;}
   .sbz-tile.dark .sbz-tile-ytd .sbz-ytd-k{color:rgba(255,255,255,.45);}
   .sbz-sep{color:rgba(14,21,40,.3);font-weight:700;}
@@ -250,10 +270,16 @@
         // pulse cached before this shipped has no 'ytd' and simply omits it.
         $y = $pulse['ytd'] ?? null;
         $ytd = function ($value, $sub = null) {
-            if ($value === null || $value === '') { return ''; }
+            if (($value === null || $value === '') && ($sub === null || $sub === '')) { return ''; }
+
+            // A band with no figure, only a note: the longest streak is
+            // already a season-long number, so it has nothing to compare
+            // against - but the tile still needs the second tone or it is
+            // the one square in the grid missing its footer.
             return new \Illuminate\Support\HtmlString(
-                '<span class="sbz-tile-ytd"><span class="sbz-ytd-k">YTD</span><b>'
-                . e($value) . '</b>' . ($sub !== null && $sub !== '' ? '<span>' . e($sub) . '</span>' : '')
+                '<span class="sbz-tile-ytd"><span class="sbz-ytd-k">YTD</span>'
+                . ($value !== null && $value !== '' ? '<b>' . e($value) . '</b>' : '')
+                . ($sub !== null && $sub !== '' ? '<span>' . e($sub) . '</span>' : '')
                 . '</span>'
             );
         };
@@ -261,25 +287,46 @@
         $coverPct = (int) ($mAts['pct'] ?? 0);
         $overPct  = (int) ($mOu['pct'] ?? 0);
         $gCount   = (int) ($pulse['games'] ?? 0);
-        $r = 56; $circ = 2 * M_PI * $r; $arc = $circ * $coverPct / 100;
+        // Outer arc = this slate, inner = the season. Each gets its own
+        // circumference because the radii differ.
+        $seasonPct = $y ? (int) ($y['ats']['pct'] ?? 0) : null;
+        $rOut = 60; $circOut = 2 * M_PI * $rOut; $arcOut = $circOut * $coverPct / 100;
+        $rIn  = 46; $circIn  = 2 * M_PI * $rIn;  $arcIn  = $circIn * ($seasonPct ?? 0) / 100;
       @endphp
       <div class="sbz-pulse" data-sbz-panel="{{ $sport }}" @if(! $loop->first) hidden @endif>
-        <div class="sbz-ring" role="img" aria-label="Favorites covered {{ $coverPct }} percent">
+        <div class="sbz-ringwrap">
+        <div class="sbz-ring" role="img"
+             aria-label="Favorites covered {{ $coverPct }} percent on this slate@if($seasonPct !== null), {{ $seasonPct }} percent on the season@endif">
           <svg viewBox="0 0 140 140" aria-hidden="true">
             <defs>
               <linearGradient id="sbzGrad-{{ $sport }}" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#e83a2c"/>
               </linearGradient>
             </defs>
-            <circle cx="70" cy="70" r="{{ $r }}" fill="none" stroke="#eef0f5" stroke-width="15"/>
-            <circle cx="70" cy="70" r="{{ $r }}" fill="none" stroke="url(#sbzGrad-{{ $sport }})" stroke-width="15"
-                    stroke-linecap="round" stroke-dasharray="{{ round($arc,1) }} {{ round($circ,1) }}"/>
+            {{-- outer: this slate --}}
+            <circle cx="70" cy="70" r="{{ $rOut }}" fill="none" stroke="#eef0f5" stroke-width="11"/>
+            <circle cx="70" cy="70" r="{{ $rOut }}" fill="none" stroke="url(#sbzGrad-{{ $sport }})" stroke-width="11"
+                    stroke-linecap="round" stroke-dasharray="{{ round($arcOut,1) }} {{ round($circOut,1) }}"/>
+            @if ($seasonPct !== null)
+              {{-- inner: the season, quieter, so the gap between the two rings
+                   is the reading rather than either number on its own --}}
+              <circle cx="70" cy="70" r="{{ $rIn }}" fill="none" stroke="#eceff5" stroke-width="8"/>
+              <circle cx="70" cy="70" r="{{ $rIn }}" fill="none" stroke="#95a2bb" stroke-width="8"
+                      stroke-linecap="round" stroke-dasharray="{{ round($arcIn,1) }} {{ round($circIn,1) }}"/>
+            @endif
           </svg>
           <div class="sbz-ring-c">
             <span class="sbz-ring-pct">{{ $coverPct }}%</span>
             <span class="sbz-ring-lab">Favorites</span>
             <span class="sbz-ring-sub">covered ATS</span>
           </div>
+        </div>
+        @if ($seasonPct !== null)
+          <div class="sbz-ring-legend">
+            <span class="sbz-ring-leg"><i class="now"></i>This slate<b>{{ $mAts['record'] }}</b><span class="pc">{{ $coverPct }}%</span></span>
+            <span class="sbz-ring-leg"><i class="season"></i>Season<b>{{ $y['ats']['record'] }}</b><span class="pc">{{ $seasonPct }}%</span></span>
+          </div>
+        @endif
         </div>
 
         <div class="sbz-tiles">
@@ -336,6 +383,7 @@
             <span class="sbz-tile-k">Longest win streak</span>
             <span class="sbz-tile-v">{{ $mStrk['n'] }}</span>
             <span class="sbz-tile-s">{{ $mStrk['team'] }}, still alive</span>
+            @if($y){!! $ytd(null, 'still the longest this season') !!}@endif
           </div>
           @endif
           <div class="sbz-tile dark" style="grid-column:1/-1">

@@ -193,19 +193,38 @@
     /* Marc's CF_Games header panel: SU / ATS / OUATS for the chosen week
        beside the same lines for the season. Ruled like his screen so the two
        columns read across rather than down. */
-    #sbz-root .mstats{ background:var(--surface); border-bottom:1px solid var(--line); padding:12px 18px 14px; }
-    #sbz-root .mstats-tbl{ width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
-    #sbz-root .mstats-tbl th,#sbz-root .mstats-tbl td{ padding:5px 8px; text-align:right; white-space:nowrap; }
+    #sbz-root .mstats{ background:var(--surface); border-bottom:1px solid var(--line); padding:14px 18px 16px; }
+    #sbz-root .mstats-tbl{ width:100%; max-width:640px; margin:0 auto; border-collapse:separate; border-spacing:0;
+        table-layout:fixed; font-variant-numeric:tabular-nums; }
+    #sbz-root .mstats-tbl th,#sbz-root .mstats-tbl td{ padding:6px 12px; text-align:right; white-space:nowrap; }
+    #sbz-root .mstats-tbl th:nth-child(2),#sbz-root .mstats-tbl td:nth-child(2),
+    #sbz-root .mstats-tbl th:nth-child(3),#sbz-root .mstats-tbl td:nth-child(3){ width:31%; }
+    #sbz-root .mstats-tbl th:nth-child(3),#sbz-root .mstats-tbl td:nth-child(3){ background:#f1f4f9; }
+    #sbz-root .mstats-tbl thead th:nth-child(3){ border-radius:8px 8px 0 0; }
+    #sbz-root .mstats-tbl tbody tr:last-child td:nth-child(3){ border-radius:0 0 8px 8px; }
     #sbz-root .mstats-tbl th:first-child,#sbz-root .mstats-tbl td:first-child{ text-align:left; padding-left:0; font-weight:600; color:var(--muted); font-size:12.5px; }
     #sbz-root .mstats-tbl thead th{ font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:12px; letter-spacing:.5px; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--line); }
     #sbz-root .mstats-tbl thead th.now{ color:var(--ink); }
     #sbz-root .mstats-tbl tbody tr+tr td{ border-top:1px solid var(--line-2); }
+    #sbz-root .mstats-tbl tbody tr.mstats-split td{ border-top:2px solid var(--line); }
+    #sbz-root .mstats-tbl tbody tr.mstats-split td:first-child{ color:var(--ink-2); }
     #sbz-root .mstats-v{ font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:17px; color:var(--ink-2); }
     #sbz-root .mstats-tbl td.now .mstats-v{ color:var(--ink); }
     #sbz-root .mstats-k{ font-size:11px; font-weight:700; color:var(--faint); margin-left:3px; }
     #sbz-root .mstats-pct{ font-size:12px; font-weight:700; color:var(--muted); margin-left:6px; }
-    #sbz-root .mstats-note{ margin:8px 0 0; font-size:11px; color:var(--faint); line-height:1.4; }
-    @media (max-width:520px){ #sbz-root .mstats{ padding:10px 12px 12px; } #sbz-root .mstats-v{ font-size:15px; } }
+    #sbz-root .mstats-note{ max-width:640px; margin:10px auto 0; font-size:11px; color:var(--faint); line-height:1.45; }
+    #sbz-root .mstats-note b{ color:var(--muted); font-weight:700; }
+    /* On a phone the two columns met in the middle - "58 O 56 U 0 T" ran
+       straight into the season's "538 O 512 U 0 T". Smaller figures, tighter
+       cells, and the percentage drops under its record rather than beside it. */
+    @media (max-width:560px){
+        #sbz-root .mstats{ padding:10px 10px 12px; }
+        #sbz-root .mstats-tbl th,#sbz-root .mstats-tbl td{ padding:6px 6px; }
+        #sbz-root .mstats-tbl th:first-child,#sbz-root .mstats-tbl td:first-child{ font-size:11px; }
+        #sbz-root .mstats-v{ font-size:14px; }
+        #sbz-root .mstats-k{ font-size:9.5px; margin-left:2px; }
+        #sbz-root .mstats-pct{ display:block; margin-left:0; font-size:10px; }
+    }
 </style>
 @endpush
 
@@ -392,17 +411,17 @@ function renderMarcStats(list){
   // On the YTD tab the scope IS the season, so there is nothing to compare it
   // against — one column rather than the same figures printed twice.
   const solo=scope==="ytd";
-  const row=(label,fn)=>`<tr><td>${label}</td>${mstatsCell(fn(now),true)}${solo?"":mstatsCell(fn(ytd),false)}</tr>`;
+  const row=(label,fn,cls)=>`<tr class="${cls||''}"><td>${label}</td>${mstatsCell(fn(now),true)}${solo?"":mstatsCell(fn(ytd),false)}</tr>`;
   box.innerHTML=`<table class="mstats-tbl">`+
     `<thead><tr><th></th><th class="now">${scopeLab}</th>${solo?"":"<th>YTD</th>"}</tr></thead><tbody>`+
     row("Num. of Games", s=>v(s.n))+
     row("SU record",     s=>v(recText(s.suW,s.suL,s.suT)))+
     row("ATS record",    s=>v(recText(s.aW,s.aL,s.aT)))+
     row("OUATS record",  ouText)+
-    row("Favs ATS",      s=>v(recText(s.fw,s.fl,s.fp))+pctOf(s.favPct))+
+    row("Favs ATS",      s=>v(recText(s.fw,s.fl,s.fp))+pctOf(s.favPct), "mstats-split")+
     row("Home ATS",      s=>v(recText(s.hw,s.hl,s.hp))+pctOf(s.homePct))+
     `</tbody></table>`+
-    `<p class="mstats-note">The first four lines count both sides of every game, as the CF_Games script does — so SU and ATS balance, and a week that does not balance is missing a game. Favs ATS and Home ATS count each game once, from the favourite's and the host's side, and are the lines that can run away from even. Neutral-site games have no host, so they sit out of Home ATS.</p>`;
+    `<p class="mstats-note"><b>Above the line</b> every game is counted from both sides, as the CF_Games script does, so SU and ATS balance — a week that does not balance is missing a game. <b>Below it</b> each game is counted once, from the favourite's and the host's side, which is why those two can run away from even. Neutral-site games have no host and sit out of Home ATS.</p>`;
 }
 function current(){
   let list=GAMES.filter(inScope);
