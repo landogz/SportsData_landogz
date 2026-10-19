@@ -1,7 +1,7 @@
 @unless(!empty($skipHomeSlider))
 @include('layouts.slider')
 @endunless
-<link rel="stylesheet" href="{{ asset('css/home.css') }}">
+<link rel="stylesheet" href="{{ asset('css/home.css') }}?v={{ @filemtime(public_path('css/home.css')) ?: 1 }}">
 <style type="text/css">
 	/* @font-face {
   font-family: myFirstFont;
