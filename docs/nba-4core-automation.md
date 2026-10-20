@@ -117,6 +117,38 @@ A trailing apostrophe is a half point: `+5'` is +5½. Handled already by
 
 ---
 
+## 3a. What the 4D window already gives us
+
+Each `[NBA_Games]` query result carries a header panel above the grid. Read off
+three of Marc's screenshots:
+
+| Team | Num. of Games | SU record | ATS record | OUATS record | **ATS W/L %** |
+|---|---|---|---|---|---|
+| Detroit | 20 | 12-7-0 | 11-6-2 | 11O 8U 0T | 64.7 |
+| San Antonio | 24 | 17-6-0 | 15-8-0 | 12O 13U 0T | 65.2 |
+| New York | 20 | 16-3-0 | 14-6-0 | 12O 9U 0T | **73.6** |
+
+**`ATS W/L %` is the qualifier readout.** New York's 73.6 clears Marc's 72.3;
+Detroit and San Antonio do not. That is the elimination step he describes,
+performed by eye today — run the four queries, read the percentage, keep the
+teams that clear.
+
+### The grid is the raw-games table
+
+The columns under that header are:
+
+```
+Team | Foe | Date | Site | Line | OULine | Team(score) | Foe(score) | SU | ATS | OUATS
+```
+
+That is, one row per team per game, with the line, the total, both scores and
+all three graded results. It maps almost exactly onto `wnba_raw_games`, and it
+is the richest thing in this whole picture: **it is not a report, it is the
+source data.** `Site` carries `H1…H11` / `A1…A11`, so it encodes both the site
+and the game number the `GameNum between 1 and 20` filter uses.
+
+This matters because it changes what we should ask Marc for.
+
 ## 4. Where the records come from — the one real blocker
 
 The admin screen at `/nba4` (`AdminController@nba4`) is where `Home 12-1`,
@@ -160,12 +192,31 @@ stays in 4D rather than in code.
 **(c) Both.** Import for history, accumulate for the live season — which is what
 `ImportMarcSchedule` plus the odds pipeline already does on the football side.
 
-Recommendation: **(c)**, starting with (b), because it is the only path that
-makes the board correct on day one.
-## 5. Build plan
+**(d) Import the 4D grid once, then accumulate.** Marc exports `[NBA_Games]`
+itself — the Team/Foe/Date/Site/Line/OULine/scores/SU/ATS/OUATS grid — for
+2024 onward. We load it into `nba_raw_games` and compute the four Cores, the
+elimination and the Play On side in our own code. From then on the nightly odds
+sync keeps it current, exactly as WNBA does.
 
-1. **`nba_raw_games`** — migration mirroring `wnba_raw_games`, plus `game_num`.
-   Unique on (team, season, game_date).
+Recommendation: **(d)**, and it is clearly better than (b).
+
+Importing his *qualifier output* leaves the elimination step inside 4D, so the
+board can only ever be as fresh as his last manual export, and we could never
+recompute a different window — Q2, or a different sample — without asking him
+again. Importing his *raw grid* gives us the same data his queries run against,
+so every one of the four Cores, the inverse, the 4-series tier and any future
+window is computable here. Marc's own instruction was that the elimination
+happens "before final display"; (d) is the only option that puts it in code.
+
+It is also a smaller ask of him: one export of a table he already has, rather
+than an ongoing feed of derived results.## 5. Build plan
+
+1. **`nba_raw_games`** — migration mirroring `wnba_raw_games`, plus the fields
+   the 4D grid carries that WNBA's does not: `game_num`, `line` and `ou_line`
+   as decimals, and `su` / `ats` / `ou_ats` as graded letters. Unique on
+   (team, season, game_date). The 4D column order is the import contract:
+   `Team | Foe | Date | Site | Line | OULine | TeamScore | FoeScore | SU | ATS | OUATS`.
+   `Site` gives both the home/away flag (`H`/`A` prefix) and the game number.
 2. **Ingest** — populate it. Source to confirm: the existing `nba:fetch-games`
    command (already on the Kernel every minute) or the odds feed, as
    `WnbaRawGameController::syncFromOdds` does for WNBA.
