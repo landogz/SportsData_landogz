@@ -117,24 +117,51 @@ A trailing apostrophe is a half point: `+5'` is +5½. Handled already by
 
 ---
 
-## 4. The gap
+## 4. Where the records come from — the one real blocker
 
-**There is no NBA game table.** `wnba_raw_games` holds 2,169 rows and is the
-model; the NBA equivalent does not exist. `nba4s` stores only today's and
-yesterday's board, so there is no history to compute a Core from.
+The admin screen at `/nba4` (`AdminController@nba4`) is where `Home 12-1`,
+`Away 7-2` and the rest are typed today. Automating it means computing those
+records, and **we cannot, because we hold no NBA history.**
 
-```
-wnba_raw_games: team, season, game_date, month, opponent, score,
-                ats, ats_result, ou, is_home, is_favorite
-```
+What we actually have:
 
-That shape already carries both of Marc's roles: `is_home` is the Site test and
-`is_favorite` is the Line test. An `nba_raw_games` of the same shape, plus a
-`game_num` column for the `GameNum between 1 and 20` window, is the first build
-item.
+| Source | NBA content |
+|---|---|
+| `upcoming_events` | **none** — only league 1 (NFL) and 2 (CFB) |
+| `odds` | 66 rows, 2026-10-16 → 2026-12-25 — a rolling feed window, not an archive |
+| `scores` | 24 NBA games joined to odds |
+| `nba4s` | today's and yesterday's board only |
 
----
+Marc's sample lives in his 4D `[NBA_Games]` file — 90,776 records — not in our
+MySQL. A record like `Home 12-1` over `Date between 8/1/24 and 10/20/26` needs
+two seasons of games with lines and results, and none of that is here.
 
+### How WNBA solved it
+
+`wnba_raw_games` holds 2,169 rows, accumulated **one date at a time** from the
+odds feed: `WnbaRawGameController::syncFromOdds` takes a single `date` and calls
+`WnbaInmateExchangeSyncService::syncForDate()`. The history was built up day by
+day as the season ran. Nothing back-fills it.
+
+### So there are two paths, and they are a product decision, not a technical one
+
+**(a) Accumulate going forward.** Add `nba_raw_games` mirroring
+`wnba_raw_games`, sync it nightly from `odds` + `scores`, and compute the Cores
+from it. Everything else in this brief then applies unchanged.
+*Cost:* the board shows nothing meaningful until enough of the season has
+accrued, and Marc's "Since 2024" window is never reachable retroactively.
+
+**(b) Import Marc's 4D output.** He exports the qualifier set — team, core,
+record, line, foe, play-on — and a command ingests it, exactly as
+`import:marc-schedule` does for NFL and CFB. The repo already has that pattern.
+*Cost:* the board is only as fresh as his last export, and the elimination step
+stays in 4D rather than in code.
+
+**(c) Both.** Import for history, accumulate for the live season — which is what
+`ImportMarcSchedule` plus the odds pipeline already does on the football side.
+
+Recommendation: **(c)**, starting with (b), because it is the only path that
+makes the board correct on day one.
 ## 5. Build plan
 
 1. **`nba_raw_games`** — migration mirroring `wnba_raw_games`, plus `game_num`.
@@ -160,24 +187,36 @@ item.
 
 ---
 
-## 6. Open questions for Marc — do not guess these
+## 6. What the `/nba4` admin screen settled
 
-1. **Which window?** The four queries use `GameNum 1–20`, which is the first
-   fifth of an 82-game season, but the board banner says `Q5 · Playoffs Round 4`.
-   Does the window advance per quarter (1–20, 21–41, 42–61, 62–82, then
-   postseason), and does the board show the current one?
-2. **Which date range?** The queries say `8/1/24 – 10/20/26`, about two seasons.
-   The banner says `Since 2000`. Which is the sample the records are drawn from?
-3. **Does NBA use the `4series` tier?** The WNBA code qualifies 4-0 and 4-1 as a
-   weaker `4series`. Marc's message mentions only the min-5 rule.
-4. **Series vs Round.** Rows carry `series = 'Series 5'` while the banner says
-   `Playoffs Round 4`. Two numbering schemes on one screen — which is which?
-5. **What is the MRT count?** Marc pairs this work with *"how to count MRTs
-   (2 Mins)"* and says *"MRT is the upfront data"*. The MRT definition is not in
-   this codebase and is needed before that half can be built.
+Its header editor reads **`Q1 • Since 2024` / `Games 1 thru 20`**, which answers
+three of the questions this brief previously left open:
 
----
+1. **The window is the banner.** `Q1 = games 1 thru 20` — so NBA quarters are
+   game-number ranges of roughly 20, matching the `GameNum between 1 and 20` in
+   the 4D queries. The `Q5 · Playoffs Round 4` on the public board is a stale
+   header left over from last season's playoffs, not a different scheme.
+2. **The sample is "Since 2024"**, matching the queries' `8/1/24` start. The
+   `Since 2000` on the public board is likewise stale.
+3. **"Series" is the qualifier tier, not a playoff round.** Every qualifying row
+   on the admin screen carries `Series 5`, and each one passes the min-5 test:
+   New York `Home 12-1`, Philadelphia `Away 7-2`, Detroit `Home 6-2`. That maps
+   to `Wnba4CoreQualificationHelper`'s `'5series'` / `'4series'` return values,
+   and to the controller's `$series5Teams` / `$series4Teams` grouping. So NBA
+   **does** use the 4-series tier.
 
+The admin screen is also the output contract: the command must fill `Active`,
+`Line`, `Foe`, `Home`, `Favs`, `Away`, `Dogs`, `Play On`, `Series` and leave
+`Status` to a human, since Ghost and the result icons are editorial.
+
+### Still open
+
+1. **What is an MRT?** Marc pairs this with *"how to count MRTs (2 Mins)"* and
+   calls it *"the upfront data"*. The definition is not in this codebase.
+2. **Which quarter does the board show, and when does it advance?** Q1 is games
+   1-20; nothing currently moves the banner to Q2 at game 21.
+3. **Does `Day` matter?** The admin has a `Day` column the public board does not
+   render.
 ## 7. Acceptance
 
 - `/nba4core` and `/nba4corey` render from computed data, no hand entry.
