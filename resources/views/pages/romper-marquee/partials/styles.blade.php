@@ -479,12 +479,12 @@
   .rm-marquee::before{
     content:"";
     position:absolute;inset:10px;z-index:0;border-radius:10px;
-    background-color:var(--rm-panel-solid);
+    background-color:#6a3a22;
     background-image:
-      linear-gradient(180deg,rgba(8,12,22,.62) 0%,rgba(8,12,22,.78) 100%),
+      linear-gradient(180deg,rgba(62,32,16,.42) 0%,rgba(90,48,22,.22) 55%,rgba(120,72,32,.12) 100%),
       url('{{ asset('img/backgroundmarquee.jpeg') }}');
     background-size:cover;
-    background-position:center;
+    background-position:center bottom;
     background-repeat:no-repeat;
     pointer-events:none;
   }
