@@ -39,6 +39,7 @@ class NbaFetchGames extends Command
                 'od1.event_id',
                 't1.team_name',
                 'od1.team_id',
+                't1.id as board_team_id',
                 'od1.side',
                 'sc.home_score',
                 'sc.away_score',
@@ -138,6 +139,7 @@ class NbaFetchGames extends Command
                 'od1.event_id',
                 't1.team_name',
                 'od1.team_id',
+                't1.id as board_team_id',
                 'od1.side',
 
                 DB::raw("
@@ -196,6 +198,7 @@ class NbaFetchGames extends Command
                 'od1.event_id',
                 't1.team_name',
                 'od1.team_id',
+                't1.id as board_team_id',
                 'od1.side',
 
                 DB::raw("
@@ -242,8 +245,19 @@ class NbaFetchGames extends Command
      */
     private function storeGame($record, string $column)
     {
-        $teamId  = (int) $record->team_id;
+        // nba4s.team_id holds teams.id - every reader joins it that way.
+        // This stored odds.team_id, which is teams.team_id, so rows landed
+        // on whichever team owned that primary key instead: Brooklyn's games
+        // were filed under Wagner, New York's under Murray St. Nothing
+        // surfaced it because the admin filters to league 3.
+        $teamId  = (int) ($record->board_team_id ?? 0);
         $eventId = (string) $record->event_id;
+
+        // A team the teams table does not carry has no board row, and 0 is
+        // the banner row - writing there would overwrite the header.
+        if ($teamId === 0) {
+            return;
+        }
 
         $game = [
             'team_name'          => $record->team_name,
@@ -302,8 +316,14 @@ class NbaFetchGames extends Command
      */
 private function storeSingleGame($record)
 {
-    $teamId  = (int) $record->team_id;
+    // See storeGame(): the board is keyed by teams.id.
+    $teamId  = (int) ($record->board_team_id ?? 0);
     $eventId = (string) $record->event_id;
+
+    // Same guard as storeGame(): 0 is the banner row.
+    if ($teamId === 0) {
+        return;
+    }
 
     $game = [
         'team_name'      => $record->team_name,
