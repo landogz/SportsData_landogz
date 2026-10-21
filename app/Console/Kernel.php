@@ -128,6 +128,14 @@ class Kernel extends ConsoleKernel
             ->everyTenMinutes()
             ->withoutOverlapping(8)
             ->runInBackground();
+        // The qualifying Core records, from what compute:situational-records
+        // worked out on the pipeline above. Same ten minutes and the same rule
+        // about empty cells; records only move when a game finishes, so most
+        // ticks write nothing.
+        $schedule->command('nba4core:records', ['--write' => true])
+            ->everyTenMinutes()
+            ->withoutOverlapping(8)
+            ->runInBackground();
 
         // MLB 2026 pipeline
         $schedule->command('mlb:update-results')->dailyAt('06:00')->runInBackground();
