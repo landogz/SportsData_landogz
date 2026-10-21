@@ -36,8 +36,12 @@ class NbaFourCoreRecords extends Command
     private const CORES = [
         'home' => ['home_w', 'home_l'],
         'away' => ['away_w', 'away_l'],
-        'favs' => [['hfav_w', 'afav_w'], ['hfav_l', 'afav_l']],
-        'dogs' => [['hdog_w', 'adog_w'], ['hdog_l', 'adog_l']],
+        // Marc's Favs is "Line < 0" and Dogs is "Line >= 0" - the site does
+        // not come into it, so the neutral buckets belong here too. They are
+        // empty for NBA today, but the league plays in Paris, Mexico City and
+        // Abu Dhabi, and those games would otherwise fall out of both columns.
+        'favs' => [['hfav_w', 'afav_w', 'nfav_w'], ['hfav_l', 'afav_l', 'nfav_l']],
+        'dogs' => [['hdog_w', 'adog_w', 'ndog_w'], ['hdog_l', 'adog_l', 'ndog_l']],
     ];
 
     public function handle(Wnba4CoreQualificationHelper $qualifier): int
