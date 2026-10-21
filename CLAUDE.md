@@ -72,6 +72,12 @@ A card should answer in ~3s: edge/even → key rhythm live? → where do they co
 - Every scheduled command prints counts (`graded / unchanged / skipped`) so a repeat run visibly does no writes.
 - When adding a command to the `odds-pipeline` closure, re-read and re-verify the comment on it (run time, write pattern) — it went stale once already.
 
+## NBA 4 Core
+
+- **Automation brief:** `docs/nba-4core-automation.md` — port of the WNBA 4 Core services; Marc's qualifier rule is already live in `Wnba4CoreQualificationHelper`
+- Board: `/nba4core` (today) · `/nba4corey` (yesterday), hand-fed from `nba4s`
+- Open questions for Marc are listed in the brief; do not guess the game-number window or the sample range
+
 ## Romper (related)
 
 - Lobby: `/romper-lobby`
