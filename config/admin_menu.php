@@ -61,8 +61,11 @@ return [
             'label' => 'NBA',
             'icon' => 'bi-layout-text-window-reverse',
             'items' => [
-                // NBA2Mins / NBA2MinsSou / CBB2Mins / CBB2MinsSou retired —
-                // all four now live in 2 Mins Admin.
+                // Legacy admin forms restored as Old / Reference (teaching / manual filter).
+                ['label' => 'NBA 2 mins (Old / Reference)', 'route' => 'nba2mins.index', 'icon' => 'bi-clock-history', 'keywords' => ['nba', '2mins', 'old', 'reference', 'ats']],
+                ['label' => 'NBA 2 minsou (Old / Reference)', 'route' => 'sousettings', 'icon' => 'bi-clock-history', 'keywords' => ['nba', '2mins', 'old', 'reference', 'ou']],
+                ['label' => 'CBB 2 mins (Old / Reference)', 'route' => 'cbbsettings', 'icon' => 'bi-clock-history', 'keywords' => ['cbb', '2mins', 'old', 'reference', 'ats']],
+                ['label' => 'CBB 2 minsou (Old / Reference)', 'route' => 'cbbsousettings', 'icon' => 'bi-clock-history', 'keywords' => ['cbb', '2mins', 'old', 'reference', 'ou']],
                 ['label' => 'NBA 4 Core', 'route' => 'nba4', 'icon' => 'bi-card-list', 'keywords' => ['nba', '4core', '4 core']],
                 ['label' => 'WBA 4 Core', 'route' => 'wnba4', 'icon' => 'bi-card-list', 'keywords' => ['wnba', 'wba', '4core']],
                 ['label' => 'CBB 4 Core', 'route' => 'cbb4', 'icon' => 'bi-card-list', 'keywords' => ['cbb', '4core']],
