@@ -273,8 +273,8 @@ class NFLmins extends Controller
             'Tennessee' => 'Titans',
             'Denver' => 'Broncos',
             'Kansas City' => 'Chiefs',
-            'LA Chargers' => 'Chargers',
-            'Raiders' => 'Raiders'
+            'LA Chargers' => 'Los Angeles Chargers',
+            'Raiders' => 'Las Vegas Raiders'
         ];
 
         // Arrange teams in the same order as /nfl4 admin
