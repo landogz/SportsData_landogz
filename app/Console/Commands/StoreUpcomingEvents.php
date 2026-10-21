@@ -25,7 +25,21 @@ class StoreUpcomingEvents extends Command
     /**
      * Leagues this sync covers (NFL, NCAAF).
      */
-    private const LEAGUES = [1, 2];
+    /**
+     * 1 = NFL, 2 = CFB, 3 = NBA.
+     *
+     * Basketball rides the same ingest because it is the same problem: the
+     * 4 Core board needs home / away / favs / dogs records, which is what
+     * compute:situational-records already works out for football from these
+     * rows. Nothing here is sport-specific - the season rule (month >= 8)
+     * happens to put an October-to-June season in the right year too.
+     *
+     * Checked before switching it on: no NBA team_id collides with an NFL
+     * or CFB one, and every surface reading this table constrains by an
+     * explicit team_id list or an explicit league, so football sees nothing
+     * new. See docs/nba-4core-automation.md.
+     */
+    private const LEAGUES = [1, 2, 3];
 
     /**
      * Rows per upsert round-trip.

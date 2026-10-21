@@ -58,7 +58,10 @@ class ComputeTeamSituationalRecords extends Command
     /** Rows per upsert. 260-odd columns each, so this stays far under 65,535. */
     private const UPSERT_CHUNK = 100;
 
-    private const LEAGUES = [1, 2];
+    /** 1 = NFL, 2 = CFB, 3 = NBA. The football-only branches below all
+     *  guard on league already, so basketball takes the generic path:
+     *  home / away / fav / dog, which is exactly what the 4 Core board wants. */
+    private const LEAGUES = [1, 2, 3];
 
     /**
      * "vs CFB Playoff Teams 2014" roster (CFB/league=2 only) — the same
