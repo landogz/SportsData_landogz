@@ -187,6 +187,8 @@ class RomperMarqueeRiskReturnService
                 'monthly_ledger_sub' => 'winning vs losing months',
                 'profit_days' => (string) $profitDays,
                 'profit_days_sub' => 'vs ' . $lossDays . ' loss days',
+                'loss_days' => (string) $lossDays,
+                'loss_days_sub' => 'days finished down',
                 'best_day' => $best ? $this->formatUnits($best['units']) : '+0u',
                 'best_day_sub' => $best['label'] ?? '—',
                 'worst_day' => $worst ? $this->formatUnits($worst['units']) : '+0u',

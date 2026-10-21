@@ -11,7 +11,6 @@
   $purchasePack = $purchase['pack'] ?? $purchaseCfg['pack'] ?? [];
   $purchaseRetail = (string) ($purchase['retail'] ?? $purchaseCfg['retail'] ?? '');
   $purchasePrepaid = (string) ($purchase['prepaid'] ?? $purchaseCfg['prepaid'] ?? '');
-  $purchasePrepaidNote = (string) ($purchase['prepaid_note'] ?? $purchaseCfg['prepaid_note'] ?? '');
   $purchaseVip = (string) ($purchase['vip_line'] ?? $purchaseCfg['vip_line'] ?? 'Marquee included');
   $purchaseButton = (string) ($purchase['button'] ?? $purchaseCfg['button'] ?? 'Join VIP');
   $purchaseSave = (string) ($purchase['save'] ?? $purchaseCfg['save'] ?? '');
@@ -47,27 +46,44 @@
       </div>
       <ul class="rm-purchase-pack">
         @foreach($purchasePack as $row)
-          <li>
+          <li @if(!empty($row['title'])) title="{{ $row['title'] }}" @endif>
             <span class="rm-purchase-pack-name">{{ $row['name'] ?? '' }}</span>
             <span class="rm-purchase-pack-price">{{ $row['price'] ?? '' }}</span>
           </li>
         @endforeach
       </ul>
+      <details class="rm-purchase-included">
+        <summary>
+          <svg class="rm-purchase-info" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M8 7.2v4.2M8 5.1v.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          What's included?
+        </summary>
+        <ul>
+          @foreach($purchasePack as $row)
+            <li><span>{{ $row['name'] ?? '' }}</span> {{ $row['title'] ?? '' }}</li>
+          @endforeach
+        </ul>
+      </details>
       <div class="rm-purchase-offer">
-        @if($purchasePrepaid !== '')
-          <div class="rm-purchase-hero">
+        <div class="rm-purchase-hero">
+          @if($purchaseRetail !== '')
+            <span class="rm-purchase-retail"><s>{{ $purchaseRetail }}</s></span>
+          @endif
+          @if($purchasePrepaid !== '')
             <span class="rm-purchase-hero-price">{{ $purchasePrepaid }}</span>
-            @if($purchasePrepaidNote !== '')
-              <span class="rm-purchase-badge">{{ $purchasePrepaidNote }}</span>
-            @endif
-          </div>
-        @endif
-        @if($purchaseRetail !== '')
-          <div class="rm-purchase-retail"><s>{{ $purchaseRetail }}</s></div>
-        @endif
+          @endif
+        </div>
       </div>
       @if($purchaseVip !== '')
-        <p class="rm-purchase-vip"><span aria-hidden="true">✓</span> {{ $purchaseVip }}</p>
+        <p class="rm-purchase-vip">
+          <svg class="rm-purchase-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M5 8.1l2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          {{ $purchaseVip }}
+        </p>
       @endif
       <a class="rm-purchase-join" href="{{ route('register') }}">{{ $purchaseButton }} <span aria-hidden="true">→</span></a>
     </div>

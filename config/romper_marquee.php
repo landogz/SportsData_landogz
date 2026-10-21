@@ -91,16 +91,16 @@ return [
     // Static until Ian connects devexperts VIP assignment. No charge on this page.
     'purchase_special' => [
         'title' => '5-Pack',
-        'subtitle' => 'Save 30% on 5 picks',
+        'subtitle' => '',
         'vip_line' => 'Marquee included',
         'button' => 'Join VIP · $98',
         'save' => 'Save $42',
         'pack' => [
-            ['name' => 'JP', 'price' => '$20'],
-            ['name' => 'RV', 'price' => '$20'],
-            ['name' => 'CD', 'price' => '$35'],
-            ['name' => 'MF', 'price' => '$30'],
-            ['name' => 'DD', 'price' => '$35'],
+            ['name' => 'JP', 'price' => '$20', 'title' => 'James Patrick'],
+            ['name' => 'RV', 'price' => '$20', 'title' => 'Rob Vinciletti'],
+            ['name' => 'CD', 'price' => '$35', 'title' => 'CD Sports'],
+            ['name' => 'MF', 'price' => '$30', 'title' => 'Matt Fargo'],
+            ['name' => 'DD', 'price' => '$35', 'title' => "Dionne D'Amico"],
         ],
         'retail' => '$140',
         'prepaid' => '$98',

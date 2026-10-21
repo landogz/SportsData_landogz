@@ -72,7 +72,8 @@
       grid.innerHTML = '<p class="rm-dash-status">No spotlight records for this filter.</p>';
       return;
     }
-    grid.innerHTML = months.map(function (mo) {
+    var shown = months.length > 12 ? months.slice(months.length - 12) : months;
+    grid.innerHTML = shown.map(function (mo) {
       var winClass = mo.win ? 'is-win' : 'is-lose';
       var netClass = mo.win ? 'is-pos' : 'is-neg';
       return (
@@ -103,6 +104,8 @@
     setText(root, 'monthly_ledger_sub', kpis.monthly_ledger_sub);
     setText(root, 'profit_days', kpis.profit_days);
     setText(root, 'profit_days_sub', kpis.profit_days_sub);
+    setText(root, 'loss_days', kpis.loss_days);
+    setText(root, 'loss_days_sub', kpis.loss_days_sub);
     setText(root, 'best_day', kpis.best_day);
     setText(root, 'best_day_sub', kpis.best_day_sub);
     setText(root, 'worst_day', kpis.worst_day);
@@ -110,6 +113,7 @@
 
     applySignedClass(root.querySelector('[data-rm-kpi="net_units"]'), kpis.net_units_raw);
     applySignedClass(root.querySelector('[data-rm-kpi="roi"]'), kpis.roi_raw);
+    applySignedClass(root.querySelector('[data-rm-kpi="loss_days"]'), parseInt(kpis.loss_days, 10) > 0 ? -1 : 0);
     applySignedClass(root.querySelector('[data-rm-kpi="best_day"]'), 1);
     applySignedClass(root.querySelector('[data-rm-kpi="worst_day"]'), -1);
 
@@ -127,20 +131,46 @@
     ensureChart(data.chart || { labels: [], data: [] });
   }
 
+  function barStyle(values) {
+    var max = null;
+    var min = null;
+    values.forEach(function (v) {
+      var n = Number(v) || 0;
+      if (max === null || n > max) max = n;
+      if (min === null || n < min) min = n;
+    });
+    return {
+      backgroundColor: values.map(function (v) {
+        var n = Number(v) || 0;
+        if (max !== min && n === max) return '#0b7a3b';
+        if (max !== min && n === min) return '#a32020';
+        return n >= 0 ? WIN : LOSS;
+      }),
+      borderColor: values.map(function (v) {
+        var n = Number(v) || 0;
+        return max !== min && (n === max || n === min) ? '#0b2545' : 'transparent';
+      }),
+      borderWidth: values.map(function (v) {
+        var n = Number(v) || 0;
+        return max !== min && (n === max || n === min) ? 2 : 0;
+      }),
+    };
+  }
+
   function ensureChart(chart) {
     var canvas = document.getElementById('rm-dash-bar-chart');
     if (!canvas || typeof Chart === 'undefined') return;
 
     var labels = chart.labels || [];
     var values = chart.data || [];
-    var colors = values.map(function (v) {
-      return v >= 0 ? WIN : LOSS;
-    });
+    var style = barStyle(values);
 
     if (chartInstance) {
       chartInstance.data.labels = labels;
       chartInstance.data.datasets[0].data = values;
-      chartInstance.data.datasets[0].backgroundColor = colors;
+      chartInstance.data.datasets[0].backgroundColor = style.backgroundColor;
+      chartInstance.data.datasets[0].borderColor = style.borderColor;
+      chartInstance.data.datasets[0].borderWidth = style.borderWidth;
       chartInstance.update();
       chartInstance.resize();
       return;
@@ -152,7 +182,9 @@
         labels: labels,
         datasets: [{
           data: values,
-          backgroundColor: colors,
+          backgroundColor: style.backgroundColor,
+          borderColor: style.borderColor,
+          borderWidth: style.borderWidth,
           borderRadius: 4,
           maxBarThickness: 20,
         }],
@@ -173,22 +205,32 @@
         scales: {
           x: {
             ticks: {
-              color: '#6b7686',
-              font: { size: 10, family: 'Inter, system-ui, sans-serif' },
-              maxRotation: 45,
+              color: '#3a4658',
+              font: { size: 12, family: 'Inter, system-ui, sans-serif' },
+              maxRotation: 0,
               autoSkip: false,
+              callback: function (value, index) {
+                return index % 2 === 0 ? this.getLabelForValue(value) : '';
+              },
             },
             grid: { display: false },
           },
           y: {
             ticks: {
-              color: '#6b7686',
+              color: '#3a4658',
               font: { size: 11, family: 'Inter, system-ui, sans-serif' },
               callback: function (v) {
                 return (v >= 0 ? '+' : '') + v + 'u';
               },
             },
-            grid: { color: 'rgba(11,37,69,.12)' },
+            grid: {
+              color: function (ctx) {
+                return ctx.tick && ctx.tick.value === 0 ? '#0b2545' : 'rgba(11,37,69,.1)';
+              },
+              lineWidth: function (ctx) {
+                return ctx.tick && ctx.tick.value === 0 ? 2 : 1;
+              },
+            },
           },
         },
       },
