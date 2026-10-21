@@ -413,34 +413,23 @@ Route::get('/dashboard', [\App\Http\Controllers\AdminHome\AdminHomePageControlle
     ->name('dashboard')
     ->middleware(['auth', 'admin']);
 /*
-| Retired: the legacy 2 Mins admin forms, replaced by /twomins-admin.
-|
-| Off by default, so these URLs 404. The blades stay on disk and the routes come
-| back by setting TWOMINS_LEGACY_FORMS=true if a manual fallback is ever needed.
-| /twominutes_overall is deliberately NOT gated -- it remains the public,
-| searchable confirmation of the win-loss ledger.
-|
-| CFB and NFL ATS/OU forms stay always-on as Old / Reference for Marc's teaching /
-| manual filter workflow.
+| Old / Reference 2 Mins admin forms. /twomins-admin is the current board.
+| These stay always-on for Marc's teaching / manual filter workflow:
+| NFL, CFB, NBA, and CBB — ATS and OU.
 */
 Route::controller('AuthLoginRegisterController')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/cfbsettings', 'cfbsettings')->name('cfbsettings');
     Route::get('/cfbsousettings', 'cfbsousettings')->name('cfbsousettings');
     Route::get('/nflsettings', 'nflsettings')->name('nflsettings');
     Route::get('/nflsousettings', 'nflsousettings')->name('nflsousettings');
+    Route::get('/sousettings', 'sousettings')->name('sousettings');
+    Route::get('/cbbsettings', 'cbbsettings')->name('cbbsettings');
+    Route::get('/cbbsousettings', 'cbbsousettings')->name('cbbsousettings');
 });
 
-if (config('twomins_admin.legacy_forms_enabled')) {
-    Route::get('/nba2mins-admin', [\App\Http\Controllers\Nba2mins\Nba2minsPageController::class, 'index'])
-        ->name('nba2mins.index')
-        ->middleware(['auth', 'admin']);
-
-    Route::controller('AuthLoginRegisterController')->middleware(['auth', 'admin'])->group(function () {
-        Route::get('/sousettings', 'sousettings')->name('sousettings');
-        Route::get('/cbbsettings', 'cbbsettings')->name('cbbsettings');
-        Route::get('/cbbsousettings', 'cbbsousettings')->name('cbbsousettings');
-    });
-}
+Route::get('/nba2mins-admin', [\App\Http\Controllers\Nba2mins\Nba2minsPageController::class, 'index'])
+    ->name('nba2mins.index')
+    ->middleware(['auth', 'admin']);
 
 	Route::controller('AuthLoginRegisterController')->group(function() {
 	Route::get('/register', 'register')->name('register');

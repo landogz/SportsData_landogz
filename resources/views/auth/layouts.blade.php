@@ -490,7 +490,31 @@
           <i class="bi bi-layout-text-window-reverse"></i><span>NBA</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
         <ul id="tables-nba" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
-          {{-- NBA and CBB board forms retired — use 2 Mins Admin. --}}
+          {{-- Legacy admin forms restored as Old / Reference (teaching / manual filter). --}}
+          <li>
+            <a class="nav-link collapsed" href="{{ route('nba2mins.index') }}">
+              <i class="bi bi-clock-history"></i>
+              <span>NBA 2 mins (Old / Reference)</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('sousettings') }}">
+              <i class="bi bi-clock-history"></i>
+              <span>NBA 2 minsou (Old / Reference)</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('cbbsettings') }}">
+              <i class="bi bi-clock-history"></i>
+              <span>CBB 2 mins (Old / Reference)</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('cbbsousettings') }}">
+              <i class="bi bi-clock-history"></i>
+              <span>CBB 2 minsou (Old / Reference)</span>
+            </a>
+          </li>
           <li>
             <a class="nav-link collapsed" href="{{ route('nba4') }}">
               <i class="bi bi-card-list"></i>
