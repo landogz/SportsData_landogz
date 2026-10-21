@@ -91,8 +91,10 @@ return [
     // Static until Ian connects devexperts VIP assignment. No charge on this page.
     'purchase_special' => [
         'title' => '5-Pack',
-        'vip_line' => 'Join the VIP. Marquee included.',
-        'button' => 'Join the VIP',
+        'subtitle' => 'Save 30% on 5 picks',
+        'vip_line' => 'Marquee included',
+        'button' => 'Join VIP · $98',
+        'save' => 'Save $42',
         'pack' => [
             ['name' => 'JP', 'price' => '$20'],
             ['name' => 'RV', 'price' => '$20'],

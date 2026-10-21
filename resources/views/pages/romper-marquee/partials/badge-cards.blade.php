@@ -7,12 +7,14 @@
     $purchase = $purchaseCfg;
   }
   $purchaseTitle = (string) ($purchase['title'] ?? $purchaseCfg['title'] ?? '5-Pack');
+  $purchaseSubtitle = (string) ($purchase['subtitle'] ?? $purchaseCfg['subtitle'] ?? '');
   $purchasePack = $purchase['pack'] ?? $purchaseCfg['pack'] ?? [];
   $purchaseRetail = (string) ($purchase['retail'] ?? $purchaseCfg['retail'] ?? '');
   $purchasePrepaid = (string) ($purchase['prepaid'] ?? $purchaseCfg['prepaid'] ?? '');
   $purchasePrepaidNote = (string) ($purchase['prepaid_note'] ?? $purchaseCfg['prepaid_note'] ?? '');
-  $purchaseVip = (string) ($purchase['vip_line'] ?? $purchaseCfg['vip_line'] ?? 'Join the VIP. Marquee included.');
-  $purchaseButton = (string) ($purchase['button'] ?? $purchaseCfg['button'] ?? 'Join the VIP');
+  $purchaseVip = (string) ($purchase['vip_line'] ?? $purchaseCfg['vip_line'] ?? 'Marquee included');
+  $purchaseButton = (string) ($purchase['button'] ?? $purchaseCfg['button'] ?? 'Join VIP');
+  $purchaseSave = (string) ($purchase['save'] ?? $purchaseCfg['save'] ?? '');
 @endphp
 
 <div class="rm-mid-left">
@@ -34,27 +36,40 @@
 
   <section class="rm-foot-card rm-foot-flex rm-foot-purchase" aria-label="5-Pack">
     <div class="rm-purchase">
-      <div class="rm-purchase-copy">
+      @if($purchaseSave !== '')
+        <span class="rm-purchase-save">{{ $purchaseSave }}</span>
+      @endif
+      <div class="rm-purchase-head">
         <div class="rm-purchase-title">{{ $purchaseTitle }}</div>
-        <ul class="rm-purchase-pack">
-          @foreach($purchasePack as $row)
-            <li>
-              <span>{{ $row['name'] ?? '' }}</span>
-              <span>{{ $row['price'] ?? '' }}</span>
-            </li>
-          @endforeach
-        </ul>
-        <div class="rm-purchase-totals">
-          @if($purchaseRetail !== '')
-            <div>Retail {{ $purchaseRetail }}</div>
-          @endif
-          @if($purchasePrepaid !== '')
-            <div class="rm-purchase-prepaid">Prepaid {{ $purchasePrepaid }}@if($purchasePrepaidNote !== '') <span>{{ $purchasePrepaidNote }}</span>@endif</div>
-          @endif
-        </div>
-        <p class="rm-purchase-vip">{{ $purchaseVip }}</p>
-        <a class="rm-purchase-join" href="{{ route('register') }}">{{ $purchaseButton }}</a>
+        @if($purchaseSubtitle !== '')
+          <p class="rm-purchase-sub">{{ $purchaseSubtitle }}</p>
+        @endif
       </div>
+      <ul class="rm-purchase-pack">
+        @foreach($purchasePack as $row)
+          <li>
+            <span class="rm-purchase-pack-name">{{ $row['name'] ?? '' }}</span>
+            <span class="rm-purchase-pack-price">{{ $row['price'] ?? '' }}</span>
+          </li>
+        @endforeach
+      </ul>
+      <div class="rm-purchase-offer">
+        @if($purchasePrepaid !== '')
+          <div class="rm-purchase-hero">
+            <span class="rm-purchase-hero-price">{{ $purchasePrepaid }}</span>
+            @if($purchasePrepaidNote !== '')
+              <span class="rm-purchase-badge">{{ $purchasePrepaidNote }}</span>
+            @endif
+          </div>
+        @endif
+        @if($purchaseRetail !== '')
+          <div class="rm-purchase-retail"><s>{{ $purchaseRetail }}</s></div>
+        @endif
+      </div>
+      @if($purchaseVip !== '')
+        <p class="rm-purchase-vip"><span aria-hidden="true">✓</span> {{ $purchaseVip }}</p>
+      @endif
+      <a class="rm-purchase-join" href="{{ route('register') }}">{{ $purchaseButton }} <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </div>
