@@ -119,6 +119,15 @@ class Kernel extends ConsoleKernel
           ->withoutOverlapping(10);
         $schedule->command('sunfl:test')->hourly()->everyFiveMinutes()->runInBackground();
         $schedule->command('nba:fetch-games')->everyMinute()->withoutOverlapping()->runInBackground();
+        // Tonight's line and foe onto the 4 Core board, from the same feed.
+        // Ten minutes rather than one: a line moves slowly and the board is an
+        // editing surface. It only fills empty cells, so it can never tread on
+        // something Marc typed, and a tick with nothing new writes no rows at
+        // all - the second run of the day reports "fill 0".
+        $schedule->command('nba4core:fill', ['--write' => true])
+            ->everyTenMinutes()
+            ->withoutOverlapping(8)
+            ->runInBackground();
 
         // MLB 2026 pipeline
         $schedule->command('mlb:update-results')->dailyAt('06:00')->runInBackground();
