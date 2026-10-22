@@ -260,6 +260,28 @@ The admin screen is also the output contract: the command must fill `Active`,
 `Line`, `Foe`, `Home`, `Favs`, `Away`, `Dogs`, `Play On`, `Series` and leave
 `Status` to a human, since Ghost and the result icons are editorial.
 
+### Answered since — Marc, 20 Oct
+
+**What an MRT is.** *"Most Recent Trend. We start from the most recent entry
+(in the 4D at the bottom) and count up — hoping to find a bunch of W's in a
+string or a bunch of L's."*
+
+So an MRT is the current run: take the latest game and walk backwards while
+the result holds. A streak with a direction, not a record. The machinery
+exists already — `SlateMetrics::longestStreak()` and the streak counting in
+`compute:revenge-flags` walk a game log the same way for football.
+
+**The quarters advance themselves, and he wants that automated.** *"YES —
+exactly. Just like the Qx panel you and Ian built... it would be nifty if you
+can move these from Q1 to Q2 when each team reaches 21 games. This is tedious
+for a human because it's staggered over 5-7 days and the board has the Q1-Q2
+designations intermixed."* The model he points at is `/nfl-quarterly-stats`.
+
+**NBA quarters are 20 / 20 / 20 / 22.** Eighty-two does not quarter evenly, so
+the last twenty-two are lumped into Q4 rather than split: by the closing ten
+days three quarters of the league is resting. Now in `SeasonQuarters`, and
+corroborated by his own stored window, `Q4 ATS RESULTS GAMES 61-82`.
+
 ### Still open
 
 1. **What is an MRT?** Marc pairs this with *"how to count MRTs (2 Mins)"* and
