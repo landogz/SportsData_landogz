@@ -119,6 +119,31 @@ class Kernel extends ConsoleKernel
           ->withoutOverlapping(10);
         $schedule->command('sunfl:test')->hourly()->everyFiveMinutes()->runInBackground();
         $schedule->command('nba:fetch-games')->everyMinute()->withoutOverlapping()->runInBackground();
+        // The NBA 4 Core day, in order. Tip-offs run to about 10:40pm ET, so
+        // the last game is final by 1:15am.
+        //
+        //   2:00  grade      settle Win/Loss/Push while the games are still
+        //                    on the today board
+        //   5:55  rollover   today becomes yesterday; a clean today opens
+        //   6:00  fill       tonight's line and foe land on it
+        //   6:05  records    the qualifying splits
+        //
+        // The order matters: the fill writes into whatever is labelled today,
+        // so without the rollover ahead of it tonight's lines would land on
+        // last night's games.
+        $schedule->command('nba4core:grade', ['--write' => true])
+            ->dailyAt('02:00')
+            ->timezone('America/New_York')
+            ->withoutOverlapping(10)
+            ->runInBackground();
+        // Refuses to run twice in a day on its own: rolling a second time
+        // would discard a real board, and a scheduler that fires late or
+        // twice must not be able to do that.
+        $schedule->command('nba4core:rollover', ['--write' => true])
+            ->dailyAt('05:55')
+            ->timezone('America/New_York')
+            ->withoutOverlapping(10)
+            ->runInBackground();
         // Tonight's line and foe onto the 4 Core board, once a morning.
         // 6am ET because the feed publishes a night's games the afternoon
         // before, so the board is ready before anyone opens it. The app runs
