@@ -1464,12 +1464,12 @@ body.homepage-v2 .hv2-hero-kpi-marquee-card {
   padding: 0.45rem 0.5rem 0.55rem;
   text-align: center;
   color: #f4f6fb;
-  background-color: #121a2e;
+  background-color: #6a3a22;
   background-image:
-    linear-gradient(180deg, rgba(8, 12, 22, 0.55) 0%, rgba(8, 12, 22, 0.72) 100%),
+    linear-gradient(180deg, rgba(62, 32, 16, 0.42) 0%, rgba(90, 48, 22, 0.22) 55%, rgba(120, 72, 32, 0.12) 100%),
     url("../img/backgroundmarquee.jpeg");
   background-size: cover;
-  background-position: center;
+  background-position: center bottom;
   background-repeat: no-repeat;
   display: flex;
   flex-direction: column;
@@ -5721,7 +5721,12 @@ body.homepage-v2 .hv2-featured-mq-body {
   align-items: stretch;
   gap: 0.4rem;
   padding: 0.55rem 0.75rem 0.65rem !important;
-  background: #0b1528;
+  background-color: #8a5a32;
+  background-image:
+    linear-gradient(180deg, rgba(48, 24, 12, 0.28) 0%, rgba(90, 50, 22, 0.12) 100%),
+    url("../img/backgroundmarquee.jpeg");
+  background-size: cover;
+  background-position: center bottom;
 }
 
 body.homepage-v2 .hv2-featured-mq-body .hv2-hero-kpi-wheel--marquee {
@@ -5743,10 +5748,13 @@ body.homepage-v2 .hv2-hero-kpi-marquee-card--section {
   min-height: 0;
   padding: 0.55rem 0.7rem 0.6rem;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 214, 160, 0.28);
+  background-color: #6a3a22;
   background-image:
-    linear-gradient(180deg, rgba(6, 10, 20, 0.78) 0%, rgba(6, 10, 20, 0.88) 100%),
+    linear-gradient(180deg, rgba(48, 24, 12, 0.28) 0%, rgba(72, 36, 16, 0.12) 48%, rgba(110, 64, 28, 0.04) 100%),
     url("../img/backgroundmarquee.jpeg");
+  background-size: cover;
+  background-position: center bottom;
   box-shadow: none;
 }
 
@@ -5783,8 +5791,8 @@ body.homepage-v2 .hv2-hero-kpi-marquee-card--section .hv2-hero-kpi-marquee-stats
 body.homepage-v2 .hv2-hero-kpi-marquee-card--section .hv2-hero-kpi-marquee-stat {
   padding: 0.28rem 0.22rem;
   border-radius: 8px;
-  background: #0a1224;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(42, 22, 12, 0.42);
+  border: 1px solid rgba(255, 214, 160, 0.28);
   box-shadow: none;
 }
 
@@ -5897,7 +5905,8 @@ body.homepage-v2 .hv2-featured-mq-week {
   width: 100%;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #f4f6fb;
+  color: #fff8ee;
+  text-shadow: 0 1px 2px rgba(40, 16, 8, 0.45);
   text-align: center;
   letter-spacing: 0.02em;
   line-height: 1.25;

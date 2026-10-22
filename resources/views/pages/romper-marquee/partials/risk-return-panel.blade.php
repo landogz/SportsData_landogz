@@ -69,6 +69,11 @@
             <div class="rm-dash-kpi-sub" data-rm-kpi="profit_days_sub">—</div>
           </div>
           <div class="rm-dash-kpi">
+            <div class="rm-dash-kpi-label">Loss days</div>
+            <div class="rm-dash-kpi-val" data-rm-kpi="loss_days">—</div>
+            <div class="rm-dash-kpi-sub" data-rm-kpi="loss_days_sub">—</div>
+          </div>
+          <div class="rm-dash-kpi">
             <div class="rm-dash-kpi-label">Best day</div>
             <div class="rm-dash-kpi-val" data-rm-kpi="best_day">—</div>
             <div class="rm-dash-kpi-sub" data-rm-kpi="best_day_sub">—</div>

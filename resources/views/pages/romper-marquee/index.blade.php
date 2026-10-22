@@ -200,8 +200,24 @@
 
       <section class="rm-experts" aria-label="SDXperts">
         <div class="rm-experts-box">
-          <div class="rm-experts-head">SDXPERTS · Y'DAY</div>
-          @foreach(array_slice(array_values($experts), 0, 4) as $expert)
+          <div class="rm-experts-head">
+            <div class="rm-experts-title">SDXPERTS · Y'DAY</div>
+            <p class="rm-experts-sub">Yesterday's results</p>
+          </div>
+          @php
+            $ydayRail = array_slice(array_values($experts), 0, 4);
+            $ydayWins = 0;
+            $ydayLosses = 0;
+            foreach ($ydayRail as $ydayRow) {
+              if (preg_match('/^(\d+)\s*-\s*(\d+)/', (string) ($ydayRow['yday'] ?? ''), $ydayMatch)) {
+                $ydayWins += (int) $ydayMatch[1];
+                $ydayLosses += (int) $ydayMatch[2];
+              }
+            }
+            $ydayTotal = $ydayWins + $ydayLosses;
+            $ydayRate = $ydayTotal > 0 ? (int) round(($ydayWins / $ydayTotal) * 100) : 0;
+          @endphp
+          @foreach($ydayRail as $rank => $expert)
             @php
               $expPhoto = trim((string) ($expert['photo'] ?? ''));
               $expPhotoPublic = $expPhoto !== '' ? public_path(ltrim(parse_url($expPhoto, PHP_URL_PATH) ?: $expPhoto, '/')) : '';
@@ -212,9 +228,17 @@
               );
               $expUrl = (string) ($expert['url'] ?? '#');
               $yday = (string) ($expert['yday'] ?? '0-0');
+              $l10 = (string) ($expert['l10'] ?? '0-0');
               $isTrophy = !empty($expert['is_trophy']);
+              $l10Tone = 'push';
+              if (preg_match('/^(\d+)\s*-\s*(\d+)/', $l10, $l10Match)) {
+                $l10Wins = (int) $l10Match[1];
+                $l10Losses = (int) $l10Match[2];
+                $l10Tone = $l10Wins > $l10Losses ? 'win' : ($l10Wins === $l10Losses ? 'push' : 'loss');
+              }
             @endphp
             <a class="rm-expert" href="{{ $expUrl }}" @if($expUrl !== '#' && $expUrl !== '') target="_blank" rel="noopener" @endif>
+              <span class="rm-expert-rank">{{ $rank + 1 }}</span>
               @if($expPhotoOk)
                 <img class="rm-avatar rm-avatar-img" src="{{ str_starts_with($expPhoto, 'http') ? $expPhoto : asset(ltrim($expPhoto, '/')) }}" alt="{{ $expert['name'] ?? '' }}">
               @else
@@ -222,11 +246,35 @@
               @endif
               <div class="rm-expert-meta">
                 <div class="rm-expert-name">{{ $expert['name'] ?? '' }}</div>
-                <div class="rm-expert-yday">{{ $yday }} Y&apos;D @if($isTrophy)<span class="rm-expert-trophy" aria-hidden="true">🏆</span>@endif</div>
+                <div class="rm-expert-yday">
+                  <span class="rm-expert-tag">Y'day</span> {{ $yday }}
+                  @if($isTrophy)
+                    <span class="rm-expert-trophy" title="Undefeated" aria-hidden="true">🏆</span>
+                  @endif
+                </div>
               </div>
-              <span class="rm-l10"><span class="rm-l10-num">{{ $expert['l10'] ?? '0-0' }}</span></span>
+              <span class="rm-l10 rm-l10--{{ $l10Tone }}">
+                <span class="rm-l10-k">L10</span>
+                <span class="rm-l10-num">{{ $l10 }}</span>
+              </span>
             </a>
           @endforeach
+          <div class="rm-experts-summary">
+            <div class="rm-experts-summary-k">Combined Y'day</div>
+            <div class="rm-experts-summary-v">{{ $ydayWins }}-{{ $ydayLosses }}</div>
+            <div class="rm-experts-summary-rate">{{ $ydayTotal > 0 ? $ydayRate . '% win rate' : 'No results yet' }}</div>
+            @if($ydayTotal > 0)
+              <div class="rm-experts-bar" role="img" aria-label="{{ $ydayWins }} wins, {{ $ydayLosses }} losses">
+                <span class="rm-experts-bar-win" style="width: {{ $ydayRate }}%"></span>
+                <span class="rm-experts-bar-loss" style="width: {{ 100 - $ydayRate }}%"></span>
+              </div>
+              <div class="rm-experts-bar-key">
+                <span>{{ $ydayWins }} wins</span>
+                <span>{{ $ydayLosses }} losses</span>
+              </div>
+            @endif
+          </div>
+          <a class="rm-experts-all" href="https://www.playbooksports.com/sdexperts/" target="_blank" rel="noopener noreferrer">See all <span aria-hidden="true">→</span></a>
         </div>
       </section>
     </div>
@@ -257,5 +305,5 @@
 <script src="{{ asset('js/modules/romper-marquee/buzz-expand.js') }}?v=1" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/marquee-period.js') }}?v=1" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/foot-period-stats.js') }}?v=8" defer></script>
-<script src="{{ asset('js/modules/romper-marquee/qualifications-modal.js') }}?v=5" defer></script>
+<script src="{{ asset('js/modules/romper-marquee/qualifications-modal.js') }}?v=7" defer></script>
 @endsection
