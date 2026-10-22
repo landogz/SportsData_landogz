@@ -829,6 +829,12 @@
             </a>
           </li>
           <li>
+            <a class="nav-link collapsed" href="{{ route('romper-lobby.marquee-heroes') }}?tab=marquee">
+              <i class="bi bi-megaphone"></i>
+              <span>Marquee</span>
+            </a>
+          </li>
+          <li>
             <a class="nav-link collapsed" href="{{ route('teams.index') }}">
               <i class="bi bi-shield-shaded"></i>
               <span>Edit Teams</span>
