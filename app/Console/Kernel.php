@@ -119,21 +119,26 @@ class Kernel extends ConsoleKernel
           ->withoutOverlapping(10);
         $schedule->command('sunfl:test')->hourly()->everyFiveMinutes()->runInBackground();
         $schedule->command('nba:fetch-games')->everyMinute()->withoutOverlapping()->runInBackground();
-        // Tonight's line and foe onto the 4 Core board, from the same feed.
-        // Ten minutes rather than one: a line moves slowly and the board is an
-        // editing surface. It only fills empty cells, so it can never tread on
-        // something Marc typed, and a tick with nothing new writes no rows at
-        // all - the second run of the day reports "fill 0".
+        // Tonight's line and foe onto the 4 Core board, once a morning.
+        // 6am ET because the feed publishes a night's games the afternoon
+        // before, so the board is ready before anyone opens it. The app runs
+        // on New York time already; the timezone is named anyway so this does
+        // not move if that ever changes.
+        //
+        // One run a day means the board holds the morning line. Lines move,
+        // and nothing here will follow them - see the note on nba4core:records.
         $schedule->command('nba4core:fill', ['--write' => true])
-            ->everyTenMinutes()
+            ->dailyAt('06:00')
+            ->timezone('America/New_York')
             ->withoutOverlapping(8)
             ->runInBackground();
         // The qualifying Core records, from what compute:situational-records
-        // worked out on the pipeline above. Same ten minutes and the same rule
-        // about empty cells; records only move when a game finishes, so most
-        // ticks write nothing.
+        // worked out on the pipeline above. Records only move when a game
+        // finishes, and those finish overnight, so a morning run is the right
+        // shape for this one - it is the fill above that pays for being daily.
         $schedule->command('nba4core:records', ['--write' => true])
-            ->everyTenMinutes()
+            ->dailyAt('06:05')
+            ->timezone('America/New_York')
             ->withoutOverlapping(8)
             ->runInBackground();
 
