@@ -321,9 +321,12 @@ public function nba4update(Request $request)
                 ->where('game', 'today')
                 ->update(['foe' => $value]);
             
-            if ($updated === 0) {
-                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
-            }
+            // A value set to what it already held changes no rows, and MySQL
+            // reports 0 affected. Treating that as a failure is what made
+            // Marc touch every dropdown twice: choosing "Select" while the
+            // cell was already empty wrote nothing, so he got an error, had
+            // to pick a real option to make it dirty, then pick Select again.
+            // The record was checked above; nothing more is needed here.
             
             return response()->json(['success' => true, 'message' => 'Foe updated successfully']);
                 
@@ -347,9 +350,12 @@ public function nba4update(Request $request)
                 ->where('game', 'today')
                 ->update(['foe_play' => $value]);
             
-            if ($updated === 0) {
-                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
-            }
+            // A value set to what it already held changes no rows, and MySQL
+            // reports 0 affected. Treating that as a failure is what made
+            // Marc touch every dropdown twice: choosing "Select" while the
+            // cell was already empty wrote nothing, so he got an error, had
+            // to pick a real option to make it dirty, then pick Select again.
+            // The record was checked above; nothing more is needed here.
                 
         } elseif ($validated['column'] === 'status') {
             // Convert empty string to null for status field
@@ -371,9 +377,12 @@ public function nba4update(Request $request)
                 ->where('game', 'today')
                 ->update(['status' => $value]);
             
-            if ($updated === 0) {
-                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
-            }
+            // A value set to what it already held changes no rows, and MySQL
+            // reports 0 affected. Treating that as a failure is what made
+            // Marc touch every dropdown twice: choosing "Select" while the
+            // cell was already empty wrote nothing, so he got an error, had
+            // to pick a real option to make it dirty, then pick Select again.
+            // The record was checked above; nothing more is needed here.
 
         } elseif ($validated['column'] === 'series') {
             // Convert empty string to null for series field
@@ -395,9 +404,12 @@ public function nba4update(Request $request)
                 ->where('game', 'today')
                 ->update(['series' => $value]);
             
-            if ($updated === 0) {
-                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
-            }
+            // A value set to what it already held changes no rows, and MySQL
+            // reports 0 affected. Treating that as a failure is what made
+            // Marc touch every dropdown twice: choosing "Select" while the
+            // cell was already empty wrote nothing, so he got an error, had
+            // to pick a real option to make it dirty, then pick Select again.
+            // The record was checked above; nothing more is needed here.
         } elseif ($validated['column'] === 'Active') {
             // Handle Active column updates using primary key id
             $value = empty($validated['value']) ? 'no' : $validated['value'];
@@ -416,9 +428,12 @@ public function nba4update(Request $request)
                 ->where('game', 'today')
                 ->update(['Active' => $value]);
 
-            if ($updated === 0) {
-                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
-            }
+            // A value set to what it already held changes no rows, and MySQL
+            // reports 0 affected. Treating that as a failure is what made
+            // Marc touch every dropdown twice: choosing "Select" while the
+            // cell was already empty wrote nothing, so he got an error, had
+            // to pick a real option to make it dirty, then pick Select again.
+            // The record was checked above; nothing more is needed here.
         } else {
             // For other columns, use the nba4s.id (primary key) to update
             // The id being sent is nba4s_id, not team_id
@@ -438,9 +453,12 @@ public function nba4update(Request $request)
                 ->where('game', 'today')
                 ->update([$validated['column'] => $validated['value']]);
             
-            if ($updated === 0) {
-                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
-            }
+            // A value set to what it already held changes no rows, and MySQL
+            // reports 0 affected. Treating that as a failure is what made
+            // Marc touch every dropdown twice: choosing "Select" while the
+            // cell was already empty wrote nothing, so he got an error, had
+            // to pick a real option to make it dirty, then pick Select again.
+            // The record was checked above; nothing more is needed here.
         }
 
         // Return a success response
@@ -1088,9 +1106,12 @@ public function cbb4update(Request $request)
                 ->where('game', 'today')
                 ->update(['foe' => $value]);
             
-            if ($updated === 0) {
-                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
-            }
+            // A value set to what it already held changes no rows, and MySQL
+            // reports 0 affected. Treating that as a failure is what made
+            // Marc touch every dropdown twice: choosing "Select" while the
+            // cell was already empty wrote nothing, so he got an error, had
+            // to pick a real option to make it dirty, then pick Select again.
+            // The record was checked above; nothing more is needed here.
             
             return response()->json(['success' => true, 'message' => 'Foe updated successfully']);
                 
@@ -1114,9 +1135,12 @@ public function cbb4update(Request $request)
                 ->where('game', 'today')
                 ->update(['foe_play' => $value]);
             
-            if ($updated === 0) {
-                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
-            }
+            // A value set to what it already held changes no rows, and MySQL
+            // reports 0 affected. Treating that as a failure is what made
+            // Marc touch every dropdown twice: choosing "Select" while the
+            // cell was already empty wrote nothing, so he got an error, had
+            // to pick a real option to make it dirty, then pick Select again.
+            // The record was checked above; nothing more is needed here.
                 
         } elseif ($validated['column'] === 'status') {
             // Convert empty string to null for status field
@@ -1138,9 +1162,12 @@ public function cbb4update(Request $request)
                 ->where('game', 'today')
                 ->update(['status' => $value]);
             
-            if ($updated === 0) {
-                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
-            }
+            // A value set to what it already held changes no rows, and MySQL
+            // reports 0 affected. Treating that as a failure is what made
+            // Marc touch every dropdown twice: choosing "Select" while the
+            // cell was already empty wrote nothing, so he got an error, had
+            // to pick a real option to make it dirty, then pick Select again.
+            // The record was checked above; nothing more is needed here.
 
         } elseif ($validated['column'] === 'series') {
             // Convert empty string to null for series field
@@ -1162,9 +1189,12 @@ public function cbb4update(Request $request)
                 ->where('game', 'today')
                 ->update(['series' => $value]);
             
-            if ($updated === 0) {
-                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
-            }
+            // A value set to what it already held changes no rows, and MySQL
+            // reports 0 affected. Treating that as a failure is what made
+            // Marc touch every dropdown twice: choosing "Select" while the
+            // cell was already empty wrote nothing, so he got an error, had
+            // to pick a real option to make it dirty, then pick Select again.
+            // The record was checked above; nothing more is needed here.
         } elseif ($validated['column'] === 'Active') {
             // Handle Active column updates using primary key id
             $value = empty($validated['value']) ? 'no' : $validated['value'];
@@ -1183,9 +1213,12 @@ public function cbb4update(Request $request)
                 ->where('game', 'today')
                 ->update(['Active' => $value]);
 
-            if ($updated === 0) {
-                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
-            }
+            // A value set to what it already held changes no rows, and MySQL
+            // reports 0 affected. Treating that as a failure is what made
+            // Marc touch every dropdown twice: choosing "Select" while the
+            // cell was already empty wrote nothing, so he got an error, had
+            // to pick a real option to make it dirty, then pick Select again.
+            // The record was checked above; nothing more is needed here.
         } else {
             // For other columns, use the cbb4s.id (primary key) to update
             // The id being sent is cbb4s_id, not team_id
@@ -1206,9 +1239,12 @@ public function cbb4update(Request $request)
                 ->where('game', 'today')
                 ->update($updateData);
 
-            if ($updated === 0) {
-                return response()->json(['success' => false, 'message' => 'No records were updated'], 400);
-            }
+            // A value set to what it already held changes no rows, and MySQL
+            // reports 0 affected. Treating that as a failure is what made
+            // Marc touch every dropdown twice: choosing "Select" while the
+            // cell was already empty wrote nothing, so he got an error, had
+            // to pick a real option to make it dirty, then pick Select again.
+            // The record was checked above; nothing more is needed here.
         }
 
         return response()->json(['success' => true, 'message' => 'Data updated successfully']);
