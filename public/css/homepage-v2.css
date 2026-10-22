@@ -986,6 +986,7 @@ body.homepage-v2 .banner-9 .hv2-hero-visual-stack {
   align-items: center;
   width: 100%;
   max-width: 420px;
+  margin-top: 44px;
   margin-left: auto;
   margin-right: 0;
 }
@@ -1815,7 +1816,7 @@ body.homepage-v2 .hv2-hero-kpi-l {
   }
 
   body.homepage-v2 .banner-9 .banner-content {
-    margin-top: 0 !important;
+    margin-top: 44px !important;
     padding: 0.5rem 0 1rem;
     max-width: none;
     text-align: left;
@@ -1858,6 +1859,7 @@ body.homepage-v2 .hv2-hero-kpi-l {
 
   body.homepage-v2 .banner-9 .hv2-hero-visual-stack {
     max-width: 100%;
+    margin-top: 0;
     margin-left: auto;
     margin-right: auto;
   }
@@ -1918,10 +1920,19 @@ body.homepage-v2 .hv2-hero-kpi-l {
     font-size: 0.65rem;
   }
 
+  body.homepage-v2 .hv2-hero-kpi-tablist {
+    max-width: 100%;
+    min-width: 0;
+    gap: 0;
+  }
+
   body.homepage-v2 .hv2-hero-kpi-tab {
-    padding: 0.35rem 0.45rem;
-    font-size: 0.75rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0.35rem 0.2rem;
+    font-size: 0.68rem;
     min-height: 44px;
+    text-align: center;
   }
 
   body.homepage-v2 .hv2-hero-kpi-body {

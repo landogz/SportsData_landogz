@@ -2,7 +2,6 @@
 
 namespace App\Services\RomperMarquee;
 
-use App\Services\RomperLobby\RomperBuzzContentService;
 use App\Services\RomperLobby\RomperMarqueeContentService;
 use App\Services\Weather\WeatherApiService;
 use Carbon\Carbon;
@@ -11,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 class RomperMarqueePageService
 {
     public function __construct(
-        private RomperBuzzContentService $buzzContent,
+        private RomperMarqueeBuzzContentService $buzzContent,
         private RomperMarqueeContentService $marqueeContent,
         private RomperMarqueeExpertsService $expertsService,
         private WeatherApiService $weatherApi

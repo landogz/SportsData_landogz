@@ -203,6 +203,82 @@
   .rmh-buzz-card textarea {
     min-height: 160px;
   }
+  .rmh-marquee-buzz textarea {
+    min-height: 280px;
+  }
+  .rmh-buzz-file {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    font-size: .9rem;
+  }
+  .rmh-buzz-photo-preview {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 220px;
+    margin-top: .65rem;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    object-fit: contain;
+    background: #fff;
+  }
+  .rmh-move-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+    margin-top: 1rem;
+  }
+  .rmh-move-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    padding: .9rem 1rem;
+    min-width: 0;
+  }
+  .rmh-move-card h3 {
+    margin: 0 0 .35rem;
+    font-size: .95rem;
+    font-weight: 800;
+    color: #0b2545;
+  }
+  .rmh-move-card p {
+    margin: 0;
+    font-size: .85rem;
+    line-height: 1.45;
+    color: #475569;
+  }
+  .rmh-move-card a {
+    color: #055498;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  #rmq-save,
+  #rmq-open {
+    min-height: 44px;
+  }
+  .rmh-move-card a:focus-visible,
+  .rmh-page-tab:focus-visible,
+  #rmq-save:focus-visible,
+  #rmq-buzz-greeting:focus-visible,
+  #rmq-buzz-body:focus-visible,
+  #rmq-buzz-image-href:focus-visible,
+  #rmq-buzz-link:focus-visible,
+  #rmq-buzz-link-label:focus-visible {
+    outline: 2px solid #0b2545;
+    outline-offset: 2px;
+  }
+  #rmq-buzz-image-href,
+  #rmq-buzz-link,
+  #rmq-buzz-link-label {
+    min-height: 44px;
+    width: 100%;
+  }
   .rmh-actions {
     display: flex;
     flex-wrap: wrap;
@@ -469,6 +545,7 @@
     .rmh-card-photo img { height: 100px; }
     .rmi-kpi-row{grid-template-columns:1fr 1fr;}
     .rmi-modal-grid{grid-template-columns:1fr;}
+    .rmh-move-grid{grid-template-columns:1fr;}
   }
 </style>
 
@@ -483,7 +560,8 @@
     </nav>
     <h1>Romper Lobby</h1>
     <p class="admin-page-header-sub">
-      What’s Buzzing, per-slide marquee photos, and Marquee Indications (Risk / ROI / Potential / Actual) for <code>/romper-lobby</code>.
+      Lobby What’s Buzzing, per-slide photos, and Indications (Risk / ROI / Potential / Actual) for <code>/romper-lobby</code>.
+      The Marquee tab is What’s Buzzing for <code>/romper-marquee</code>.
     </p>
   </div>
 </div>
@@ -498,6 +576,7 @@
   <div class="rmh-page-tabs" role="tablist" aria-label="Marquee admin sections" data-rmh-page-tabs>
     <button type="button" class="rmh-page-tab is-active" role="tab" aria-selected="true" data-rmh-page-tab="indications">Indications</button>
     <button type="button" class="rmh-page-tab" role="tab" aria-selected="false" data-rmh-page-tab="photos">Photos &amp; copy</button>
+    <button type="button" class="rmh-page-tab" role="tab" aria-selected="false" data-rmh-page-tab="marquee">Marquee</button>
   </div>
 
   <div class="rmh-page-panel is-active" data-rmh-page-panel="indications" role="tabpanel">
@@ -563,8 +642,9 @@
       </div>
     </div>
     <p class="rmh-meta">
-      Publishes to <strong>/romper-lobby</strong> What’s Buzzing. Email Custom edits the same store —
+      Publishes to <strong>/romper-lobby</strong> What’s Buzzing. Email Custom edits this same Lobby store —
       <a href="{{ url('/email-custom') }}" target="_blank" rel="noopener">open Email Custom</a> if you prefer that editor.
+      <strong>/romper-marquee</strong> uses the Marquee tab, not this box.
       Use the orange <strong>Save to Lobby</strong> bar at the top of this tab to publish everything.
     </p>
   </div>
@@ -620,6 +700,89 @@
     <div class="rmh-status" data-rmh-status>Loading…</div>
     <div class="rmh-grid" data-rmh-grid hidden></div>
   </div>
+  </div>
+
+  <div class="rmh-page-panel" data-rmh-page-panel="marquee" role="tabpanel" hidden>
+    <div class="rmh-card rmh-buzz-card rmh-marquee-buzz">
+      <div class="rmh-card-title">What’s Buzzing</div>
+      <div class="rmh-toolbar">
+        <div class="rmh-field" style="flex:1 1 100%;">
+          <label for="rmq-buzz-greeting">Greeting</label>
+          <input type="text" id="rmq-buzz-greeting" maxlength="4000" value="{{ $marqueeBuzzGreeting ?? '' }}" placeholder="Shiftng Guards">
+        </div>
+      </div>
+      <div class="rmh-toolbar" style="margin-top:.85rem;">
+        <div class="rmh-field" style="flex:1 1 100%;">
+          <label for="rmq-buzz-body">Body (paragraphs + emojis OK)</label>
+          <textarea id="rmq-buzz-body" rows="16" placeholder="Paste the day’s Marquee What’s Buzzing copy…">{{ $marqueeBuzzBody ?? '' }}</textarea>
+        </div>
+      </div>
+      <div class="rmh-toolbar" style="margin-top:.85rem;">
+        <div class="rmh-field" style="flex:1 1 100%;">
+          <label for="rmq-buzz-image">Photo</label>
+          <input class="rmh-buzz-file" type="file" id="rmq-buzz-image" accept="image/jpeg,image/png,image/gif,image/webp">
+          <img
+            id="rmq-buzz-preview"
+            class="rmh-buzz-photo-preview"
+            alt="Buzz photo preview"
+            @if(empty($marqueeBuzzImage)) hidden @endif
+            @if(!empty($marqueeBuzzImage)) src="{{ $marqueeBuzzImage }}" @endif
+          >
+          <button type="button" class="rmh-btn rmh-btn-ghost" id="rmq-buzz-remove" @if(empty($marqueeBuzzImage)) hidden @endif style="margin-top:.65rem;">Remove photo</button>
+          <label for="rmq-buzz-image-href" style="margin-top:.85rem;">Or image URL / path</label>
+          <input type="text" id="rmq-buzz-image-href" maxlength="2000" value="{{ $marqueeBuzzImageHref ?? '' }}" placeholder="https://… or /img/photo.jpg" inputmode="url" autocomplete="off">
+          <p class="rmh-meta">Upload a file, or paste an https URL or a path that starts with /. A file wins if both are set.</p>
+        </div>
+      </div>
+      <div class="rmh-toolbar" style="margin-top:.85rem;">
+        <div class="rmh-field" style="flex:1 1 100%;">
+          <label for="rmq-buzz-link">Button URL</label>
+          <input type="text" id="rmq-buzz-link" maxlength="2000" value="{{ $marqueeBuzzLinkUrl ?? '' }}" placeholder="https://…" inputmode="url" autocomplete="off">
+        </div>
+        <div class="rmh-field" style="flex:1 1 16rem;">
+          <label for="rmq-buzz-link-label">Button label</label>
+          <input type="text" id="rmq-buzz-link-label" maxlength="80" value="{{ $marqueeBuzzLinkLabel ?? '' }}" placeholder="Button text">
+        </div>
+      </div>
+      <p class="rmh-meta">The story stays text. The button shows on /romper-marquee only when both fields are filled.</p>
+      <div class="rmh-actions" style="margin-top:.85rem;">
+        <button type="button" class="rmh-btn rmh-btn-primary" id="rmq-save">Save to Marquee</button>
+        <a class="rmh-btn rmh-btn-ghost" id="rmq-open" href="{{ url('/romper-marquee') }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;">Open Marquee</a>
+      </div>
+      <p class="rmh-meta">Publishes to <strong>/romper-marquee</strong> only. Lobby and email keep their own buzz.</p>
+    </div>
+
+    <div class="rmh-move-grid">
+      <div class="rmh-move-card">
+        <h3>Email setup</h3>
+        <p>
+          <a href="{{ route('email-custom') }}">Custom Email Preview</a>
+          <span aria-hidden="true"> · </span>
+          <a href="{{ route('email-sender.index') }}">Email Sender</a>
+        </p>
+      </div>
+      <div class="rmh-move-card">
+        <h3>Member access</h3>
+        <p>
+          <a href="{{ route('users.index') }}">User Accounts</a>
+          <span aria-hidden="true"> · </span>
+          <a href="{{ route('inmate-accounts.index') }}">Inmate Accounts</a>
+        </p>
+        <p style="margin-top:.35rem;">Free trial and extend on the user. Inmate Accounts is the profile: expiry, renew, and payment.</p>
+      </div>
+      <div class="rmh-move-card">
+        <h3>Plays after they buy</h3>
+        <p>
+          <a href="https://www.picksite.com/picks" target="_blank" rel="noopener">Playbook</a>
+        </p>
+      </div>
+      <div class="rmh-move-card">
+        <h3>Sales</h3>
+        <p>
+          <a href="https://www.playbooksports.com/index_store.php" target="_blank" rel="noopener">Playbook store</a>
+        </p>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -740,6 +903,113 @@
       activate(t.getAttribute('data-rmh-page-tab'));
     });
   });
+  var initialTab = new URLSearchParams(window.location.search).get('tab');
+  if (initialTab && tabsRoot.querySelector('[data-rmh-page-tab="' + initialTab + '"]')) {
+    activate(initialTab);
+  }
+
+  var marqueeSave = document.getElementById('rmq-save');
+  var marqueeGreeting = document.getElementById('rmq-buzz-greeting');
+  var marqueeBody = document.getElementById('rmq-buzz-body');
+  var marqueeImage = document.getElementById('rmq-buzz-image');
+  var marqueeImageHref = document.getElementById('rmq-buzz-image-href');
+  var marqueeLink = document.getElementById('rmq-buzz-link');
+  var marqueeLinkLabel = document.getElementById('rmq-buzz-link-label');
+  var marqueePreview = document.getElementById('rmq-buzz-preview');
+  var marqueeRemove = document.getElementById('rmq-buzz-remove');
+  var marqueeBuzzUrl = @json(url('/api/v1/romper-marquee/buzz'));
+  var removeImage = false;
+
+  function showBuzzPreview(src) {
+    if (!marqueePreview) return;
+    if (src) {
+      marqueePreview.src = src;
+      marqueePreview.hidden = false;
+      if (marqueeRemove) marqueeRemove.hidden = false;
+    } else {
+      marqueePreview.removeAttribute('src');
+      marqueePreview.hidden = true;
+      if (marqueeRemove) marqueeRemove.hidden = true;
+    }
+  }
+
+  if (marqueeImage) {
+    marqueeImage.addEventListener('change', function () {
+      var file = marqueeImage.files && marqueeImage.files[0];
+      removeImage = false;
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () { showBuzzPreview(String(reader.result || '')); };
+      reader.readAsDataURL(file);
+    });
+  }
+  if (marqueeRemove) {
+    marqueeRemove.addEventListener('click', function () {
+      removeImage = true;
+      if (marqueeImage) marqueeImage.value = '';
+      if (marqueeImageHref) marqueeImageHref.value = '';
+      showBuzzPreview('');
+    });
+  }
+  if (marqueeImageHref) {
+    marqueeImageHref.addEventListener('input', function () {
+      var href = String(marqueeImageHref.value || '').trim();
+      var hasFile = marqueeImage && marqueeImage.files && marqueeImage.files[0];
+      if (hasFile || href === '') return;
+      removeImage = false;
+      showBuzzPreview(href);
+    });
+  }
+
+  if (marqueeSave) {
+    marqueeSave.addEventListener('click', function () {
+      var greeting = marqueeGreeting ? String(marqueeGreeting.value || '').trim() : '';
+      var body = marqueeBody ? String(marqueeBody.value || '').trim() : '';
+      if (!greeting && !body) {
+        if (typeof Swal !== 'undefined') {
+          Swal.fire({ toast: true, position: 'top-end', icon: 'error', title: 'Add a greeting or body.', showConfirmButton: false, timer: 2800 });
+        }
+        return;
+      }
+      var form = new FormData();
+      form.append('buzz_greeting', greeting);
+      form.append('buzz_body', body);
+      form.append('remove_image', removeImage ? '1' : '0');
+      form.append('image_href', marqueeImageHref ? String(marqueeImageHref.value || '').trim() : '');
+      form.append('link_url', marqueeLink ? String(marqueeLink.value || '').trim() : '');
+      form.append('link_label', marqueeLinkLabel ? String(marqueeLinkLabel.value || '').trim() : '');
+      if (marqueeImage && marqueeImage.files && marqueeImage.files[0]) {
+        form.append('image', marqueeImage.files[0]);
+      }
+      marqueeSave.disabled = true;
+      marqueeSave.textContent = 'Saving…';
+      axios.post(marqueeBuzzUrl, form).then(function (res) {
+        if (!res.data || !res.data.status) {
+          throw new Error((res.data && res.data.message) || 'Buzz save failed');
+        }
+        var data = res.data.data || {};
+        if (marqueeGreeting && data.greeting != null) marqueeGreeting.value = data.greeting;
+        if (marqueeBody && data.body != null) marqueeBody.value = data.body;
+        removeImage = false;
+        if (marqueeImage) marqueeImage.value = '';
+        if (marqueeImageHref && data.image_href != null) marqueeImageHref.value = data.image_href;
+        if (marqueeLink && data.link_url != null) marqueeLink.value = data.link_url;
+        if (marqueeLinkLabel && data.link_label != null) marqueeLinkLabel.value = data.link_label;
+        showBuzzPreview(data.image_url || '');
+        if (typeof Swal !== 'undefined') {
+          Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Saved to Romper Marquee', showConfirmButton: false, timer: 2200 });
+        }
+      }).catch(function (err) {
+        var msg = (err.response && err.response.data && err.response.data.message) || err.message || 'Unable to save';
+        if (typeof Swal !== 'undefined') {
+          Swal.fire({ toast: true, position: 'top-end', icon: 'error', title: msg, showConfirmButton: false, timer: 3200 });
+        }
+      }).finally(function () {
+        marqueeSave.disabled = false;
+        marqueeSave.textContent = 'Save to Marquee';
+      });
+    });
+  }
 })();
 </script>
 @endpush

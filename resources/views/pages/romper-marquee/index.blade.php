@@ -93,27 +93,47 @@
 
       <section class="rm-buzz rm-buzz--compact" data-rm-buzz-root aria-label="What's Buzzing">
         <div class="rm-buzz-head">
-          <span class="rm-label">Whats Buzzing</span>
+          <span class="rm-label">What's Buzzing</span>
           <span class="rm-buzz-head-right">
             <span class="rm-date">{{ $P['buzz_date'] ?? now()->format('D · M j') }}</span>
             <span class="rm-bee" aria-hidden="true">🐝</span>
           </span>
         </div>
         <div class="rm-buzz-body">
-          @if(!empty($buzz['greeting']))
-            <p class="rm-buzz-greeting">{{ $buzz['greeting'] }}</p>
-          @endif
-          <div class="rm-buzz-copy" data-rm-buzz-copy>
-            @foreach(preg_split("/\n{2,}/", (string) ($buzz['body'] ?? '')) ?: [] as $para)
-              @if(trim($para) !== '')
-                <p>{!! nl2br(e(trim($para))) !!}</p>
-              @endif
-            @endforeach
+          <div class="rm-buzz-main">
+            @if(!empty($buzz['greeting']))
+              <p class="rm-buzz-greeting">{{ $buzz['greeting'] }}</p>
+            @endif
+            <div class="rm-buzz-copy" id="rm-buzz-copy" data-rm-buzz-copy>
+              @foreach(preg_split("/\n{2,}/", (string) ($buzz['body'] ?? '')) ?: [] as $para)
+                @if(trim($para) !== '')
+                  <p>{!! nl2br(e(trim($para))) !!}</p>
+                @endif
+              @endforeach
+            </div>
           </div>
+          @php
+            $buzzImage = trim((string) ($buzz['image_url'] ?? ''));
+            $buzzLink = trim((string) ($buzz['link_url'] ?? ''));
+            $buzzLinkLabel = trim((string) ($buzz['link_label'] ?? ''));
+            $buzzHasLink = $buzzLink !== '' && $buzzLinkLabel !== '';
+            $buzzHasCopy = trim((string) ($buzz['body'] ?? '')) !== '' || $buzzImage !== '';
+          @endphp
+          @if($buzzImage !== '')
+            <img class="rm-buzz-photo" src="{{ $buzzImage }}" alt="{{ $buzz['greeting'] ?? "What's Buzzing" }}">
+          @endif
         </div>
-        @if(trim((string) ($buzz['body'] ?? '')) !== '')
+        @if($buzzHasLink || $buzzHasCopy)
           <div class="rm-buzz-foot">
-            <button type="button" class="rm-buzz-more" data-rm-buzz-toggle aria-expanded="false">Read More</button>
+            @if($buzzHasLink)
+              <a class="rm-buzz-link" href="{{ $buzzLink }}" @if(str_starts_with($buzzLink, 'http')) target="_blank" rel="noopener noreferrer" @endif>{{ $buzzLinkLabel }}</a>
+            @endif
+            @if($buzzHasCopy)
+              <button type="button" class="rm-buzz-more" data-rm-buzz-toggle aria-expanded="false" aria-controls="rm-buzz-copy">
+                <span data-rm-buzz-label>Read More</span>
+                <span class="rm-buzz-chevron" aria-hidden="true">▾</span>
+              </button>
+            @endif
           </div>
         @endif
       </section>
@@ -302,7 +322,7 @@
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js" defer></script>
-<script src="{{ asset('js/modules/romper-marquee/buzz-expand.js') }}?v=1" defer></script>
+<script src="{{ asset('js/modules/romper-marquee/buzz-expand.js') }}?v=2" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/marquee-period.js') }}?v=1" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/foot-period-stats.js') }}?v=8" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/qualifications-modal.js') }}?v=7" defer></script>

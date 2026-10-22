@@ -5,17 +5,20 @@ namespace App\Http\Controllers\RomperLobby;
 use App\Http\Controllers\Controller;
 use App\Services\RomperLobby\RomperBuzzContentService;
 use App\Services\RomperLobby\RomperMarqueeContentService;
+use App\Services\RomperMarquee\RomperMarqueeBuzzContentService;
 use Illuminate\Contracts\View\View;
 
 class RomperMarqueeHeroSettingsController extends Controller
 {
     public function index(
         RomperMarqueeContentService $marquee,
-        RomperBuzzContentService $buzz
+        RomperBuzzContentService $buzz,
+        RomperMarqueeBuzzContentService $marqueeBuzz
     ): View {
         // Editable fields come from storage (not live ESPN overlay).
         $content = $marquee->getStored();
         $buzzContent = $buzz->get();
+        $marqueeBuzzContent = $marqueeBuzz->get();
 
         return view('auth.admin.romper-lobby.marquee-heroes', [
             'selected' => $content['hero_images'] ?? [],
@@ -28,6 +31,12 @@ class RomperMarqueeHeroSettingsController extends Controller
             'shuffleSlides' => (bool) ($content['shuffle_slides'] ?? false),
             'buzzGreeting' => $buzzContent['greeting'] ?? '',
             'buzzBody' => $buzzContent['body'] ?? '',
+            'marqueeBuzzGreeting' => $marqueeBuzzContent['greeting'] ?? '',
+            'marqueeBuzzBody' => $marqueeBuzzContent['body'] ?? '',
+            'marqueeBuzzImage' => $marqueeBuzzContent['image_url'] ?? '',
+            'marqueeBuzzImageHref' => $marqueeBuzzContent['image_href'] ?? '',
+            'marqueeBuzzLinkUrl' => $marqueeBuzzContent['link_url'] ?? '',
+            'marqueeBuzzLinkLabel' => $marqueeBuzzContent['link_label'] ?? '',
         ]);
     }
 }
