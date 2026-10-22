@@ -34,26 +34,48 @@ class RomperMarqueeBuzzContentService
         return $this->normalize($data);
     }
 
-    public function save(?string $greeting, ?string $body, ?UploadedFile $image = null, bool $removeImage = false): array
-    {
+    public function save(
+        ?string $greeting,
+        ?string $body,
+        ?UploadedFile $image = null,
+        bool $removeImage = false,
+        ?string $imageHref = null,
+        ?string $linkUrl = null,
+        ?string $linkLabel = null
+    ): array {
         $current = $this->get();
         $greeting = LobbyText::plain($greeting);
         $body = LobbyText::plain($body);
         $imagePath = (string) ($current['image'] ?? '');
+        $imageHref = $this->normalizeHref($imageHref);
+        $linkUrl = $this->normalizeHref($linkUrl);
+        $linkLabel = LobbyText::plain($linkLabel);
 
         if ($image instanceof UploadedFile) {
             $this->deleteStoredImage($imagePath);
             $imagePath = $image->store('romper-marquee-buzz', 'public') ?: '';
+            $imageHref = '';
         } elseif ($removeImage) {
             $this->deleteStoredImage($imagePath);
             $imagePath = '';
+            $imageHref = '';
+        } elseif ($imageHref !== '') {
+            $this->deleteStoredImage($imagePath);
+            $imagePath = '';
+        } elseif ((string) ($current['image_href'] ?? '') !== '') {
+            $imageHref = '';
+        } else {
+            $imageHref = '';
         }
 
         $payload = [
             'greeting' => $greeting !== '' ? $greeting : $current['greeting'],
             'body' => $body !== '' ? $body : $current['body'],
             'image' => $imagePath,
-            'image_url' => $this->imageUrl($imagePath),
+            'image_href' => $imageHref,
+            'image_url' => $this->imageUrl($imagePath, $imageHref),
+            'link_url' => $linkUrl,
+            'link_label' => $linkLabel,
             'icon' => $current['icon'] ?? '⚡',
             'ticker_left' => $current['ticker_left'],
             'ticker_right' => $current['ticker_right'],
@@ -90,12 +112,16 @@ class RomperMarqueeBuzzContentService
         $body = LobbyText::plain($data['body'] ?? '');
 
         $image = $this->storedImagePath($data['image'] ?? '');
+        $imageHref = $image !== '' ? '' : $this->normalizeHref($data['image_href'] ?? '');
 
         return [
             'greeting' => $greeting,
             'body' => $body,
             'image' => $image,
-            'image_url' => $this->imageUrl($image),
+            'image_href' => $imageHref,
+            'image_url' => $this->imageUrl($image, $imageHref),
+            'link_url' => $this->normalizeHref($data['link_url'] ?? ''),
+            'link_label' => LobbyText::plain($data['link_label'] ?? ''),
             'icon' => (string) ($data['icon'] ?? '⚡'),
             'ticker_left' => (string) ($data['ticker_left'] ?? 'Real-Time Overview'),
             'ticker_right' => (string) ($data['ticker_right'] ?? 'Today · Tomorrow'),
@@ -116,13 +142,29 @@ class RomperMarqueeBuzzContentService
         return $path;
     }
 
-    private function imageUrl(string $path): string
+    public function normalizeHref(mixed $value): string
     {
-        if ($path === '') {
+        $value = trim((string) $value);
+        if ($value === '' || str_contains($value, '..') || preg_match('/[\s<>"\'\\\\]/', $value)) {
             return '';
         }
+        if (preg_match('#^https?://#i', $value)) {
+            return $value;
+        }
+        if (str_starts_with($value, '/') && ! str_starts_with($value, '//')) {
+            return $value;
+        }
 
-        return '/storage/'.ltrim($path, '/');
+        return '';
+    }
+
+    private function imageUrl(string $path, string $href = ''): string
+    {
+        if ($path !== '') {
+            return '/storage/'.ltrim($path, '/');
+        }
+
+        return $href;
     }
 
     private function deleteStoredImage(string $path): void

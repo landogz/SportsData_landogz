@@ -27,6 +27,9 @@ class RomperMarqueeBuzzController extends Controller
             'body' => 'nullable|string|max:50000',
             'image' => 'nullable|image|mimes:jpeg,jpg,png,gif,webp|max:5120',
             'remove_image' => 'nullable|boolean',
+            'image_href' => 'nullable|string|max:2000',
+            'link_url' => 'nullable|string|max:2000',
+            'link_label' => 'nullable|string|max:80',
         ]);
 
         $greeting = $validated['buzz_greeting'] ?? $validated['greeting'] ?? '';
@@ -42,11 +45,31 @@ class RomperMarqueeBuzzController extends Controller
             ], 422);
         }
 
+        $errors = [];
+        $imageHref = trim((string) ($validated['image_href'] ?? ''));
+        $linkUrl = trim((string) ($validated['link_url'] ?? ''));
+        if ($imageHref !== '' && $buzz->normalizeHref($imageHref) === '') {
+            $errors['image_href'] = ['Use an https URL or a site path that starts with /.'];
+        }
+        if ($linkUrl !== '' && $buzz->normalizeHref($linkUrl) === '') {
+            $errors['link_url'] = ['Use an https URL or a site path that starts with /.'];
+        }
+        if ($errors !== []) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Check the URL. Use https:// or a path that starts with /.',
+                'errors' => $errors,
+            ], 422);
+        }
+
         $data = $buzz->save(
             $greeting,
             $body,
             $request->file('image'),
-            $request->boolean('remove_image')
+            $request->boolean('remove_image'),
+            $imageHref,
+            $linkUrl,
+            $validated['link_label'] ?? ''
         );
 
         return response()->json([

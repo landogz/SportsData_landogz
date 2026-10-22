@@ -451,9 +451,18 @@
     border-radius:var(--rm-radius);background:transparent;
   }
   .rm-buzz-foot{
-    display:flex;align-items:stretch;justify-content:stretch;
+    display:flex;flex-direction:column;align-items:stretch;justify-content:stretch;gap:4px;
     padding:12px 12px 4px;
   }
+  .rm-buzz .rm-buzz-link{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;min-height:44px;padding:8px 14px;box-sizing:border-box;
+    border-radius:999px;background:#0b2545;color:#fff;text-decoration:none;
+    font-family:Oswald,Arial,sans-serif;font-size:15px;font-weight:700;letter-spacing:.04em;
+    text-align:center;white-space:normal;line-height:1.2;overflow-wrap:anywhere;
+  }
+  .rm-buzz .rm-buzz-link:hover{color:#fff;background:#16345f;}
+  .rm-buzz .rm-buzz-link:focus-visible{outline:2px solid #0b2545;outline-offset:2px;}
   .rm-buzz-more{
     appearance:none;border:0;background:transparent;cursor:pointer;
     width:100%;min-height:44px;padding:8px 4px;

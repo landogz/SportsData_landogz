@@ -34,6 +34,9 @@ class RomperMarqueeHeroSettingsController extends Controller
             'marqueeBuzzGreeting' => $marqueeBuzzContent['greeting'] ?? '',
             'marqueeBuzzBody' => $marqueeBuzzContent['body'] ?? '',
             'marqueeBuzzImage' => $marqueeBuzzContent['image_url'] ?? '',
+            'marqueeBuzzImageHref' => $marqueeBuzzContent['image_href'] ?? '',
+            'marqueeBuzzLinkUrl' => $marqueeBuzzContent['link_url'] ?? '',
+            'marqueeBuzzLinkLabel' => $marqueeBuzzContent['link_label'] ?? '',
         ]);
     }
 }

@@ -112,17 +112,28 @@
               @endforeach
             </div>
           </div>
-          @php $buzzImage = trim((string) ($buzz['image_url'] ?? '')); @endphp
+          @php
+            $buzzImage = trim((string) ($buzz['image_url'] ?? ''));
+            $buzzLink = trim((string) ($buzz['link_url'] ?? ''));
+            $buzzLinkLabel = trim((string) ($buzz['link_label'] ?? ''));
+            $buzzHasLink = $buzzLink !== '' && $buzzLinkLabel !== '';
+            $buzzHasCopy = trim((string) ($buzz['body'] ?? '')) !== '' || $buzzImage !== '';
+          @endphp
           @if($buzzImage !== '')
             <img class="rm-buzz-photo" src="{{ $buzzImage }}" alt="{{ $buzz['greeting'] ?? "What's Buzzing" }}">
           @endif
         </div>
-        @if(trim((string) ($buzz['body'] ?? '')) !== '' || $buzzImage !== '')
+        @if($buzzHasLink || $buzzHasCopy)
           <div class="rm-buzz-foot">
-            <button type="button" class="rm-buzz-more" data-rm-buzz-toggle aria-expanded="false" aria-controls="rm-buzz-copy">
-              <span data-rm-buzz-label>Read More</span>
-              <span class="rm-buzz-chevron" aria-hidden="true">▾</span>
-            </button>
+            @if($buzzHasLink)
+              <a class="rm-buzz-link" href="{{ $buzzLink }}" @if(str_starts_with($buzzLink, 'http')) target="_blank" rel="noopener noreferrer" @endif>{{ $buzzLinkLabel }}</a>
+            @endif
+            @if($buzzHasCopy)
+              <button type="button" class="rm-buzz-more" data-rm-buzz-toggle aria-expanded="false" aria-controls="rm-buzz-copy">
+                <span data-rm-buzz-label>Read More</span>
+                <span class="rm-buzz-chevron" aria-hidden="true">▾</span>
+              </button>
+            @endif
           </div>
         @endif
       </section>

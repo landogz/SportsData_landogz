@@ -266,9 +266,18 @@
   .rmh-page-tab:focus-visible,
   #rmq-save:focus-visible,
   #rmq-buzz-greeting:focus-visible,
-  #rmq-buzz-body:focus-visible {
+  #rmq-buzz-body:focus-visible,
+  #rmq-buzz-image-href:focus-visible,
+  #rmq-buzz-link:focus-visible,
+  #rmq-buzz-link-label:focus-visible {
     outline: 2px solid #0b2545;
     outline-offset: 2px;
+  }
+  #rmq-buzz-image-href,
+  #rmq-buzz-link,
+  #rmq-buzz-link-label {
+    min-height: 44px;
+    width: 100%;
   }
   .rmh-actions {
     display: flex;
@@ -720,8 +729,22 @@
             @if(!empty($marqueeBuzzImage)) src="{{ $marqueeBuzzImage }}" @endif
           >
           <button type="button" class="rmh-btn rmh-btn-ghost" id="rmq-buzz-remove" @if(empty($marqueeBuzzImage)) hidden @endif style="margin-top:.65rem;">Remove photo</button>
+          <label for="rmq-buzz-image-href" style="margin-top:.85rem;">Or image URL / path</label>
+          <input type="text" id="rmq-buzz-image-href" maxlength="2000" value="{{ $marqueeBuzzImageHref ?? '' }}" placeholder="https://… or /img/photo.jpg" inputmode="url" autocomplete="off">
+          <p class="rmh-meta">Upload a file, or paste an https URL or a path that starts with /. A file wins if both are set.</p>
         </div>
       </div>
+      <div class="rmh-toolbar" style="margin-top:.85rem;">
+        <div class="rmh-field" style="flex:1 1 100%;">
+          <label for="rmq-buzz-link">Button URL</label>
+          <input type="text" id="rmq-buzz-link" maxlength="2000" value="{{ $marqueeBuzzLinkUrl ?? '' }}" placeholder="https://…" inputmode="url" autocomplete="off">
+        </div>
+        <div class="rmh-field" style="flex:1 1 16rem;">
+          <label for="rmq-buzz-link-label">Button label</label>
+          <input type="text" id="rmq-buzz-link-label" maxlength="80" value="{{ $marqueeBuzzLinkLabel ?? '' }}" placeholder="Button text">
+        </div>
+      </div>
+      <p class="rmh-meta">The story stays text. The button shows on /romper-marquee only when both fields are filled.</p>
       <div class="rmh-actions" style="margin-top:.85rem;">
         <button type="button" class="rmh-btn rmh-btn-primary" id="rmq-save">Save to Marquee</button>
         <a class="rmh-btn rmh-btn-ghost" id="rmq-open" href="{{ url('/romper-marquee') }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;">Open Marquee</a>
@@ -889,6 +912,9 @@
   var marqueeGreeting = document.getElementById('rmq-buzz-greeting');
   var marqueeBody = document.getElementById('rmq-buzz-body');
   var marqueeImage = document.getElementById('rmq-buzz-image');
+  var marqueeImageHref = document.getElementById('rmq-buzz-image-href');
+  var marqueeLink = document.getElementById('rmq-buzz-link');
+  var marqueeLinkLabel = document.getElementById('rmq-buzz-link-label');
   var marqueePreview = document.getElementById('rmq-buzz-preview');
   var marqueeRemove = document.getElementById('rmq-buzz-remove');
   var marqueeBuzzUrl = @json(url('/api/v1/romper-marquee/buzz'));
@@ -921,7 +947,17 @@
     marqueeRemove.addEventListener('click', function () {
       removeImage = true;
       if (marqueeImage) marqueeImage.value = '';
+      if (marqueeImageHref) marqueeImageHref.value = '';
       showBuzzPreview('');
+    });
+  }
+  if (marqueeImageHref) {
+    marqueeImageHref.addEventListener('input', function () {
+      var href = String(marqueeImageHref.value || '').trim();
+      var hasFile = marqueeImage && marqueeImage.files && marqueeImage.files[0];
+      if (hasFile || href === '') return;
+      removeImage = false;
+      showBuzzPreview(href);
     });
   }
 
@@ -939,6 +975,9 @@
       form.append('buzz_greeting', greeting);
       form.append('buzz_body', body);
       form.append('remove_image', removeImage ? '1' : '0');
+      form.append('image_href', marqueeImageHref ? String(marqueeImageHref.value || '').trim() : '');
+      form.append('link_url', marqueeLink ? String(marqueeLink.value || '').trim() : '');
+      form.append('link_label', marqueeLinkLabel ? String(marqueeLinkLabel.value || '').trim() : '');
       if (marqueeImage && marqueeImage.files && marqueeImage.files[0]) {
         form.append('image', marqueeImage.files[0]);
       }
@@ -953,6 +992,9 @@
         if (marqueeBody && data.body != null) marqueeBody.value = data.body;
         removeImage = false;
         if (marqueeImage) marqueeImage.value = '';
+        if (marqueeImageHref && data.image_href != null) marqueeImageHref.value = data.image_href;
+        if (marqueeLink && data.link_url != null) marqueeLink.value = data.link_url;
+        if (marqueeLinkLabel && data.link_label != null) marqueeLinkLabel.value = data.link_label;
         showBuzzPreview(data.image_url || '');
         if (typeof Swal !== 'undefined') {
           Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Saved to Romper Marquee', showConfirmButton: false, timer: 2200 });
