@@ -185,8 +185,14 @@ class Kernel extends ConsoleKernel
             ->everyTenMinutes()
             ->withoutOverlapping(8)
             ->runInBackground();
-        // One full pass on the previous calendar day (including finals) for history, Y’Day, admin
-        $schedule->command('mlb:qualify', ['--yesterday' => true])
+        // One full pass on the previous calendar day (including finals) for history, Y’Day, admin.
+        // Bare flag, not ['--yesterday' => true] - see the note on the NBA block
+        // above. Keyed, it rendered as --yesterday=1 and Symfony rejected the
+        // value, so this pass had never once run. Caught 2026-10-23 while
+        // chasing the same bug on nba4core; the every-ten-minutes pass above
+        // takes no parameters, which is why only this one was affected and
+        // why today's board always looked fine.
+        $schedule->command('mlb:qualify', ['--yesterday'])
             ->dailyAt('10:00')
             ->withoutOverlapping(60)
             ->runInBackground();
