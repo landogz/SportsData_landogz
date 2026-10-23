@@ -356,8 +356,12 @@
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
   .rm-expert-tag{color:#e9c285;font-weight:700;}
+  .rm-expert-trophy-col{
+    flex:0 0 36px;width:36px;align-self:stretch;
+    display:flex;align-items:center;justify-content:center;
+  }
   .rm-expert-trophy{
-    flex:0 0 auto;font-size:14px;line-height:1;
+    font-size:28px;line-height:1;
   }
   .rm-l10{
     display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -440,9 +444,8 @@
   .rm-buzz-main{min-width:0;}
   .rm-buzz-greeting{
     font-weight:700;margin:0 0 8px;font-size:17px;line-height:1.25;color:#141820;
-    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
   }
-  .rm-buzz-copy{position:relative;overflow:hidden;}
+  .rm-buzz-copy{position:relative;}
   .rm-buzz-copy p{margin:0 0 12px;color:#141820;}
   .rm-buzz-copy p:last-child{margin-bottom:0;}
   .rm-buzz-photo{
