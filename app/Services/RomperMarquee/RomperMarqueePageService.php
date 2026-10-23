@@ -106,6 +106,7 @@ class RomperMarqueePageService
             'locked_label' => $nowNy->format('g:i A') . ' — ' . (string) ($cfg['locked_label'] ?? 'Marquee locked'),
             'weather' => $weather,
             'experts' => $experts,
+            'experts_today' => array_values($live['experts_today'] ?? []),
             'buzz' => $buzz,
             'buzz_date' => $nowNy->format('D · M j'),
             'buzz_footer' => $titleWord . ' Text *',
