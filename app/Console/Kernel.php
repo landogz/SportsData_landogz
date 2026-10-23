@@ -122,8 +122,10 @@ class Kernel extends ConsoleKernel
         // The NBA 4 Core day, in order. Tip-offs run to about 10:40pm ET, so
         // the last game is final by 1:15am.
         //
-        //   2:00  grade      settle Win/Loss/Push while the games are still
-        //                    on the today board
+        //   2:30  grade      settle Win/Loss/Push while the games are still
+        //                    on the today board. --yesterday because at
+        //                    2:30am the board holds games that carry
+        //                    yesterday's date; without it it graded nothing.
         //   5:55  rollover   today becomes yesterday; a clean today opens
         //   6:00  fill       tonight's line and foe land on it
         //   6:05  records    the qualifying splits
@@ -131,15 +133,24 @@ class Kernel extends ConsoleKernel
         // The order matters: the fill writes into whatever is labelled today,
         // so without the rollover ahead of it tonight's lines would land on
         // last night's games.
-        $schedule->command('nba4core:grade', ['--write' => true])
-            ->dailyAt('02:00')
+        //
+        // Flags are passed as bare positional values, NOT ['--write' => true].
+        // Laravel 8's Schedule::compileParameters() has no is_bool branch (it
+        // arrived in 9), so a keyed true renders as --write=1 and Symfony
+        // rejects a value on a flag: the command dies with "The --write option
+        // does not accept a value" before it does anything. All four of these
+        // failed that way, every night, until 2026-10-23. A keyed true leaves
+        // no trace on the board, so the only symptom is a board that silently
+        // never updates - check schedule:list renders the flag bare.
+        $schedule->command('nba4core:grade', ['--write', '--yesterday'])
+            ->dailyAt('02:30')
             ->timezone('America/New_York')
             ->withoutOverlapping(10)
             ->runInBackground();
         // Refuses to run twice in a day on its own: rolling a second time
         // would discard a real board, and a scheduler that fires late or
         // twice must not be able to do that.
-        $schedule->command('nba4core:rollover', ['--write' => true])
+        $schedule->command('nba4core:rollover', ['--write'])
             ->dailyAt('05:55')
             ->timezone('America/New_York')
             ->withoutOverlapping(10)
@@ -152,7 +163,7 @@ class Kernel extends ConsoleKernel
         //
         // One run a day means the board holds the morning line. Lines move,
         // and nothing here will follow them - see the note on nba4core:records.
-        $schedule->command('nba4core:fill', ['--write' => true])
+        $schedule->command('nba4core:fill', ['--write'])
             ->dailyAt('06:00')
             ->timezone('America/New_York')
             ->withoutOverlapping(8)
@@ -161,7 +172,7 @@ class Kernel extends ConsoleKernel
         // worked out on the pipeline above. Records only move when a game
         // finishes, and those finish overnight, so a morning run is the right
         // shape for this one - it is the fill above that pays for being daily.
-        $schedule->command('nba4core:records', ['--write' => true])
+        $schedule->command('nba4core:records', ['--write'])
             ->dailyAt('06:05')
             ->timezone('America/New_York')
             ->withoutOverlapping(8)
@@ -174,8 +185,14 @@ class Kernel extends ConsoleKernel
             ->everyTenMinutes()
             ->withoutOverlapping(8)
             ->runInBackground();
-        // One full pass on the previous calendar day (including finals) for history, Y’Day, admin
-        $schedule->command('mlb:qualify', ['--yesterday' => true])
+        // One full pass on the previous calendar day (including finals) for history, Y’Day, admin.
+        // Bare flag, not ['--yesterday' => true] - see the note on the NBA block
+        // above. Keyed, it rendered as --yesterday=1 and Symfony rejected the
+        // value, so this pass had never once run. Caught 2026-10-23 while
+        // chasing the same bug on nba4core; the every-ten-minutes pass above
+        // takes no parameters, which is why only this one was affected and
+        // why today's board always looked fine.
+        $schedule->command('mlb:qualify', ['--yesterday'])
             ->dailyAt('10:00')
             ->withoutOverlapping(60)
             ->runInBackground();

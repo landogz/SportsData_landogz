@@ -18,11 +18,20 @@ use Illuminate\Support\Facades\DB;
  * already carries a status is left exactly as it is.
  *
  * Runs before the rollover, while the games are still on the "today" board.
+ *
+ * Which slate that is depends on when you run it. The overnight run fires at
+ * 2:30am, by which time Carbon::today() is the date of games that have not
+ * been played yet - last night's games, the ones actually on the board, carry
+ * yesterday's date. So the scheduled run passes --yesterday. Without it the
+ * command looked for finals on a slate that had not started, found none, and
+ * reported "nothing final yet" every single night.
  */
 class NbaFourCoreGrade extends Command
 {
     protected $signature = 'nba4core:grade
         {--date= : The slate to grade, Y-m-d; defaults to today}
+        {--yesterday : Grade the previous day\'s slate - what an overnight run wants}
+        {--board=today : Which board to settle, today or yesterday; yesterday backfills a night the 2:30 run missed}
         {--write : Apply; without it the command only reports}';
 
     protected $description = 'Settle Win / Loss / Push on the NBA 4 Core board from the final score';
@@ -31,7 +40,23 @@ class NbaFourCoreGrade extends Command
 
     public function handle(): int
     {
-        $date = $this->option('date') ? Carbon::parse($this->option('date')) : Carbon::today();
+        $board = (string) $this->option('board');
+
+        if (! in_array($board, ['today', 'yesterday'], true)) {
+            $this->error("  --board must be today or yesterday, got \"{$board}\"");
+
+            return self::FAILURE;
+        }
+
+        // The yesterday board holds yesterday's slate, so grading it without
+        // naming a date means that one - not today's, which is the default
+        // the scheduled run on the today board wants.
+        $date = match (true) {
+            (bool) $this->option('date') => Carbon::parse($this->option('date')),
+            (bool) $this->option('yesterday') => Carbon::yesterday(),
+            $board === 'yesterday' => Carbon::yesterday(),
+            default => Carbon::today(),
+        };
         $write = (bool) $this->option('write');
 
         // The board keys teams by teams.id; upcoming_events by teams.team_id.
@@ -54,7 +79,7 @@ class NbaFourCoreGrade extends Command
             return self::SUCCESS;
         }
 
-        $rows = DB::table('nba4s')->where('game', 'today')->get();
+        $rows = DB::table('nba4s')->where('game', $board)->get();
 
         $updates = [];
         $graded = ['Win' => 0, 'Loss' => 0, 'Push' => 0];
@@ -113,7 +138,8 @@ class NbaFourCoreGrade extends Command
             $graded[$verdict]++;
         }
 
-        $this->line(sprintf('  %s: %d final on the feed', $date->toDateString(), $results->count()));
+        $this->line(sprintf('  %s board · %s: %d final on the feed',
+            $board, $date->toDateString(), $results->count()));
         $this->line(sprintf('  grade %d (W %d · L %d · P %d) / no play %d / already set %d / not final %d%s',
             count($updates), $graded['Win'], $graded['Loss'], $graded['Push'],
             $noPlay, $alreadySet, $notFinal,
