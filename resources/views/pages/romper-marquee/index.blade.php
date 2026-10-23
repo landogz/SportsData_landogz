@@ -272,7 +272,7 @@
                   $expUrl = (string) ($expert['url'] ?? '#');
                   $panelRecord = (string) ($expert[$panel['record']] ?? '0-0');
                   $l10 = (string) ($expert['l10'] ?? '0-0');
-                  $isTrophy = !empty($expert['is_trophy']);
+                  $isTrophy = $panelKey === 'yday' && !empty($expert['is_trophy']);
                   $l10Tone = 'push';
                   if (preg_match('/^(\d+)\s*-\s*(\d+)/', $l10, $l10Match)) {
                     $l10Wins = (int) $l10Match[1];

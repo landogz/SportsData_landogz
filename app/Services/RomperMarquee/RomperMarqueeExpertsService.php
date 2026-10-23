@@ -122,20 +122,12 @@ class RomperMarqueeExpertsService
             $streak = $this->cleanRecord((string) ($slot['streak'] ?? ''));
             if ($result === 'win') {
                 $record = '1-0';
-                $w = 1;
-                $l = 0;
             } elseif ($result === 'loss') {
                 $record = '0-1';
-                $w = 0;
-                $l = 1;
-            } elseif ($streak !== '' && preg_match('/^(\d+)-(\d+)$/', $streak, $m)) {
+            } elseif ($streak !== '' && preg_match('/^(\d+)-(\d+)$/', $streak)) {
                 $record = $streak;
-                $w = (int) $m[1];
-                $l = (int) $m[2];
             } else {
                 $record = '0-0';
-                $w = 0;
-                $l = 0;
             }
 
             $l10 = $this->cleanRecord((string) ($ydayApi['l10'] ?? ''));
@@ -152,7 +144,7 @@ class RomperMarqueeExpertsService
                 'record' => $record,
                 'l10' => $l10 !== '' ? $l10 : '0-0',
                 'url' => (string) ($slot['url'] ?? '#'),
-                'is_trophy' => $w > 0 && $l === 0,
+                'is_trophy' => false,
             ];
 
             if (count($extras) >= 4) {
