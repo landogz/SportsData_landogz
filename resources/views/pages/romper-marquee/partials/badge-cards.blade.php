@@ -46,9 +46,25 @@
       </div>
       <ul class="rm-purchase-pack">
         @foreach($purchasePack as $row)
-          <li @if(!empty($row['title'])) title="{{ $row['title'] }}" @endif>
-            <span class="rm-purchase-pack-name">{{ $row['name'] ?? '' }}</span>
-            <span class="rm-purchase-pack-price">{{ $row['price'] ?? '' }}</span>
+          @php
+            $packPhoto = trim((string) ($row['photo'] ?? ''));
+            $packPhotoUrl = $packPhoto !== ''
+              ? (str_starts_with($packPhoto, 'http') ? $packPhoto : asset(ltrim($packPhoto, '/')))
+              : '';
+          @endphp
+          <li
+            @if(!empty($row['title'])) title="{{ $row['title'] }}" @endif
+            aria-label="{{ trim(($row['title'] ?? $row['name'] ?? '').', '.($row['price'] ?? '')) }}"
+          >
+            @if($packPhotoUrl !== '')
+              <span class="rm-purchase-pack-photo">
+                <img src="{{ $packPhotoUrl }}" alt="" width="96" height="48" loading="lazy">
+              </span>
+            @endif
+            <span class="rm-purchase-pack-label">
+              <span class="rm-purchase-pack-name">{{ $row['name'] ?? '' }}</span>
+              <span class="rm-purchase-pack-price">{{ $row['price'] ?? '' }}</span>
+            </span>
           </li>
         @endforeach
       </ul>
@@ -58,7 +74,7 @@
             <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/>
             <path d="M8 7.2v4.2M8 5.1v.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
-          What's included?
+          5 tipsters included
         </summary>
         <ul>
           @foreach($purchasePack as $row)
@@ -69,7 +85,7 @@
       <div class="rm-purchase-offer">
         <div class="rm-purchase-hero">
           @if($purchaseRetail !== '')
-            <span class="rm-purchase-retail"><s>{{ $purchaseRetail }}</s></span>
+            <span class="rm-purchase-retail">Total <s>{{ $purchaseRetail }}</s></span>
           @endif
           @if($purchasePrepaid !== '')
             <span class="rm-purchase-hero-price">{{ $purchasePrepaid }}</span>
