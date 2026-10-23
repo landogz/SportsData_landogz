@@ -78,7 +78,7 @@
         </summary>
         <ul>
           @foreach($purchasePack as $row)
-            <li><span>{{ $row['name'] ?? '' }}</span> {{ $row['title'] ?? '' }}</li>
+            <li>{{ $row['title'] ?? ($row['name'] ?? '') }}</li>
           @endforeach
         </ul>
       </details>

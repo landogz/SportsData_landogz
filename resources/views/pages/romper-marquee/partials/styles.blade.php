@@ -313,13 +313,30 @@
     display:flex;flex-direction:column;flex:1;min-height:0;
     box-shadow:none;
   }
-  .rm-experts-head{margin:0 4px 8px;flex-shrink:0;}
-  .rm-experts-title{
-    font-family:Oswald,Arial,sans-serif;font-size:18px;font-weight:700;letter-spacing:.04em;
-    text-transform:uppercase;color:#fff;line-height:1.15;
+  .rm-experts-head{margin:0 4px 4px;flex-shrink:0;}
+  .rm-experts-switch{position:relative;}
+  .rm-experts-tabs{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
   }
+  .rm-experts-brand{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    font-family:Oswald,Arial,sans-serif;font-size:15px;font-weight:700;letter-spacing:.04em;
+    text-transform:uppercase;color:#fff;line-height:1;white-space:nowrap;pointer-events:none;
+  }
+  .rm-experts-tab{
+    appearance:none;-webkit-appearance:none;border:0;background:transparent;cursor:pointer;
+    min-height:44px;padding:8px 4px;
+    font-family:Oswald,Arial,sans-serif;font-size:18px;font-weight:700;letter-spacing:.04em;
+    text-transform:uppercase;color:rgba(255,255,255,.55);line-height:1.15;
+  }
+  .rm-experts-tab.is-active{
+    color:#fff;box-shadow:inset 0 -2px 0 #ffd84a;
+  }
+  .rm-experts-tab:last-child{padding-right:2px;}
+  .rm-experts-panel{display:flex;flex-direction:column;flex:1;min-height:0;}
+  .rm-experts-panel[hidden]{display:none;}
   .rm-experts-sub{
-    margin:2px 0 0;font-family:Inter,system-ui,sans-serif;
+    margin:0 4px 8px;font-family:Inter,system-ui,sans-serif;
     font-size:12px;font-weight:600;line-height:1.3;color:rgba(255,255,255,.78);
   }
   .rm-expert{
@@ -824,8 +841,8 @@
     min-height:32px;padding:4px 2px 5px;background:#140c10;
   }
   .rm-purchase-pack-name{
-    font-size:12px;font-weight:700;line-height:1.1;color:#fff;
-    overflow:hidden;text-overflow:ellipsis;max-width:100%;
+    font-size:11px;font-weight:700;line-height:1.1;color:#fff;
+    max-width:100%;white-space:nowrap;letter-spacing:-.02em;
   }
   .rm-purchase-pack-price{
     font-size:13px;font-weight:800;line-height:1.1;color:#ffd84a;

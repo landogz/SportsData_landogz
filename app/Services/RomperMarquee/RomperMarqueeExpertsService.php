@@ -36,6 +36,7 @@ class RomperMarqueeExpertsService
 
             return [
                 'experts' => $experts,
+                'experts_today' => [],
                 'featured' => null,
             ];
         }
@@ -64,6 +65,7 @@ class RomperMarqueeExpertsService
         if ($experts === []) {
             $experts = $this->expertsFromFeaturedSlots($slots, $yesterdayRows);
         }
+        $expertsToday = $this->todayExtrasFromSlots($slots, $yesterdayRows);
 
         $main = $slots[0];
         $featuredPanel = [
@@ -86,8 +88,79 @@ class RomperMarqueeExpertsService
 
         return [
             'experts' => $experts,
+            'experts_today' => $expertsToday,
             'featured' => $featuredPanel,
         ];
+    }
+
+    /**
+     * Today rail: the four extras on the locked Marquee (sdx1–4), not the main face.
+     *
+     * @param  list<array<string, mixed>>  $slots
+     * @param  list<array{id:string,name:string,photo:string,W:int,L:int,yday:string,l10:string}>  $yesterdayRows
+     * @return list<array{name:string,initials:string,photo:string,record:string,l10:string,url:string,is_trophy:bool}>
+     */
+    private function todayExtrasFromSlots(array $slots, array $yesterdayRows): array
+    {
+        $byId = [];
+        foreach ($yesterdayRows as $row) {
+            $id = (string) ($row['id'] ?? '');
+            if ($id !== '') {
+                $byId[$id] = $row;
+            }
+        }
+
+        $extras = [];
+        foreach ($slots as $slot) {
+            if (! empty($slot['is_main']) || $this->isAdsOrEmpty($slot)) {
+                continue;
+            }
+
+            $id = strtolower(trim((string) ($slot['ecapper_id'] ?? '')));
+            $ydayApi = $id !== '' ? ($byId[$id] ?? null) : null;
+            $result = strtolower(trim((string) ($slot['result'] ?? '')));
+            $streak = $this->cleanRecord((string) ($slot['streak'] ?? ''));
+            if ($result === 'win') {
+                $record = '1-0';
+                $w = 1;
+                $l = 0;
+            } elseif ($result === 'loss') {
+                $record = '0-1';
+                $w = 0;
+                $l = 1;
+            } elseif ($streak !== '' && preg_match('/^(\d+)-(\d+)$/', $streak, $m)) {
+                $record = $streak;
+                $w = (int) $m[1];
+                $l = (int) $m[2];
+            } else {
+                $record = '0-0';
+                $w = 0;
+                $l = 0;
+            }
+
+            $l10 = $this->cleanRecord((string) ($ydayApi['l10'] ?? ''));
+            $full = trim((string) ($slot['full'] ?? ''));
+            if ($full === '') {
+                $full = trim(((string) ($slot['first'] ?? '')).' '.((string) ($slot['last'] ?? '')));
+            }
+            $nameSlot = $this->slotFromFullName($full);
+
+            $extras[] = [
+                'name' => $this->railDisplayName($nameSlot['full'], $nameSlot),
+                'initials' => $this->initials($slot),
+                'photo' => $this->headshotPath((string) ($slot['avatar'] ?? '')),
+                'record' => $record,
+                'l10' => $l10 !== '' ? $l10 : '0-0',
+                'url' => (string) ($slot['url'] ?? '#'),
+                'is_trophy' => $w > 0 && $l === 0,
+            ];
+
+            if (count($extras) >= 4) {
+                break;
+            }
+        }
+
+        return $extras;
     }
 
     /**
@@ -238,11 +311,12 @@ class RomperMarqueeExpertsService
 
         // Brand / nickname first names that read better alone on the rail.
         $brandFirst = ['docs', 'doc', 'nelly', 'nellie', 'brian', 'cd', 'mf', 'rocky'];
-        if ($first !== '' && in_array(strtolower($first), $brandFirst, true)) {
-            if (strcasecmp($first, 'docs') === 0 || strcasecmp($first, 'doc') === 0) {
+        $firstKey = strtolower((string) preg_replace('/[^a-z]/i', '', $first));
+        if ($firstKey !== '' && in_array($firstKey, $brandFirst, true)) {
+            if ($firstKey === 'docs' || $firstKey === 'doc') {
                 return 'Doc';
             }
-            if (strcasecmp($first, 'nelly') === 0 || strcasecmp($first, 'nellie') === 0) {
+            if ($firstKey === 'nelly' || $firstKey === 'nellie') {
                 return 'Nelly';
             }
 
