@@ -216,6 +216,8 @@
             grid: { display: false },
           },
           y: {
+            min: -2000,
+            max: 2000,
             ticks: {
               color: '#3a4658',
               font: { size: 11, family: 'Inter, system-ui, sans-serif' },

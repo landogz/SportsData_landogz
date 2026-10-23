@@ -91,7 +91,7 @@
     <div class="rm-grid">
       @include('pages.romper-marquee.partials.badge-cards')
 
-      <section class="rm-buzz rm-buzz--compact" data-rm-buzz-root aria-label="What's Buzzing">
+      <section class="rm-buzz" aria-label="What's Buzzing">
         <div class="rm-buzz-head">
           <span class="rm-label">What's Buzzing</span>
           <span class="rm-buzz-head-right">
@@ -117,23 +117,14 @@
             $buzzLink = trim((string) ($buzz['link_url'] ?? ''));
             $buzzLinkLabel = trim((string) ($buzz['link_label'] ?? ''));
             $buzzHasLink = $buzzLink !== '' && $buzzLinkLabel !== '';
-            $buzzHasCopy = trim((string) ($buzz['body'] ?? '')) !== '' || $buzzImage !== '';
           @endphp
           @if($buzzImage !== '')
             <img class="rm-buzz-photo" src="{{ $buzzImage }}" alt="{{ $buzz['greeting'] ?? "What's Buzzing" }}">
           @endif
         </div>
-        @if($buzzHasLink || $buzzHasCopy)
+        @if($buzzHasLink)
           <div class="rm-buzz-foot">
-            @if($buzzHasLink)
-              <a class="rm-buzz-link" href="{{ $buzzLink }}" @if(str_starts_with($buzzLink, 'http')) target="_blank" rel="noopener noreferrer" @endif>{{ $buzzLinkLabel }}</a>
-            @endif
-            @if($buzzHasCopy)
-              <button type="button" class="rm-buzz-more" data-rm-buzz-toggle aria-expanded="false" aria-controls="rm-buzz-copy">
-                <span data-rm-buzz-label>Read More</span>
-                <span class="rm-buzz-chevron" aria-hidden="true">▾</span>
-              </button>
-            @endif
+            <a class="rm-buzz-link" href="{{ $buzzLink }}" @if(str_starts_with($buzzLink, 'http')) target="_blank" rel="noopener noreferrer" @endif>{{ $buzzLinkLabel }}</a>
           </div>
         @endif
       </section>
@@ -268,11 +259,13 @@
                 <div class="rm-expert-name">{{ $expert['name'] ?? '' }}</div>
                 <div class="rm-expert-yday">
                   <span class="rm-expert-tag">Y'day</span> {{ $yday }}
-                  @if($isTrophy)
-                    <span class="rm-expert-trophy" title="Undefeated" aria-hidden="true">🏆</span>
-                  @endif
                 </div>
               </div>
+              <span class="rm-expert-trophy-col">
+                @if($isTrophy)
+                  <span class="rm-expert-trophy" title="Undefeated" aria-label="Undefeated">🏆</span>
+                @endif
+              </span>
               <span class="rm-l10 rm-l10--{{ $l10Tone }}">
                 <span class="rm-l10-k">L10</span>
                 <span class="rm-l10-num">{{ $l10 }}</span>
@@ -322,8 +315,7 @@
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js" defer></script>
-<script src="{{ asset('js/modules/romper-marquee/buzz-expand.js') }}?v=2" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/marquee-period.js') }}?v=1" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/foot-period-stats.js') }}?v=8" defer></script>
-<script src="{{ asset('js/modules/romper-marquee/qualifications-modal.js') }}?v=7" defer></script>
+<script src="{{ asset('js/modules/romper-marquee/qualifications-modal.js') }}?v=9" defer></script>
 @endsection
