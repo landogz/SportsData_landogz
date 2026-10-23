@@ -461,6 +461,69 @@ class RomperMarqueeExpertsService
     }
 
     /**
+     * First rows of the yesterday feed, in feed order, for the ticket cards.
+     *
+     * @return list<array{name:string,photo:string,yday:string,l10:string,url:string}>
+     */
+    public function yesterdayTicketCards(int $limit = 4): array
+    {
+        $fallback = [
+            'bitler' => 'Brian Bitler',
+            'cdsports' => 'CD Sports',
+            'dasosh' => 'Damian Sosh',
+            'ddamico' => "Dionne D'Amico",
+            'docsport' => 'Docs Sports',
+            'pbjamesp' => 'James Patrick',
+            'mfsports' => 'Matt Fargo',
+            'rvinci' => 'Rob Vinciletti',
+        ];
+
+        try {
+            $response = Http::timeout(12)->get(self::YESTERDAY_URL, ['timeframe' => 'yesterday']);
+            if (! $response->successful()) {
+                return [];
+            }
+            $rows = $response->json();
+            if (! is_array($rows)) {
+                return [];
+            }
+        } catch (\Throwable $e) {
+            return [];
+        }
+
+        $cards = [];
+        foreach ($rows as $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+            $id = strtolower(trim((string) ($row['ecapper_id'] ?? '')));
+            $name = trim((string) ($row['ecapper_name'] ?? ''));
+            if ($name === '' && isset($fallback[$id])) {
+                $name = $fallback[$id];
+            }
+            if ($id === '' || $name === '' || $this->looksLikeAds($name)) {
+                continue;
+            }
+            $yday = trim((string) ($row['total_record'] ?? ''));
+            if ($yday === '') {
+                $yday = ((int) ($row['W'] ?? 0)).' - '.((int) ($row['L'] ?? 0))." = Y'Day";
+            }
+            $cards[] = [
+                'name' => $name,
+                'photo' => $this->yesterdayPhotoUrl((string) ($row['photo_lrg'] ?? '')),
+                'yday' => $yday,
+                'l10' => trim((string) ($row['total_record_10'] ?? '')),
+                'url' => 'https://www.picksite.com/picks?ECAPPER_ID='.rawurlencode($id),
+            ];
+            if (count($cards) >= $limit) {
+                break;
+            }
+        }
+
+        return $cards;
+    }
+
+    /**
      * Yesterday winners from playbooksports (W / L / photo / records).
      *
      * @return list<array{id:string,name:string,photo:string,W:int,L:int,yday:string,l10:string}>
