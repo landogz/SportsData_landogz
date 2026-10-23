@@ -317,5 +317,5 @@
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/marquee-period.js') }}?v=1" defer></script>
 <script src="{{ asset('js/modules/romper-marquee/foot-period-stats.js') }}?v=8" defer></script>
-<script src="{{ asset('js/modules/romper-marquee/qualifications-modal.js') }}?v=8" defer></script>
+<script src="{{ asset('js/modules/romper-marquee/qualifications-modal.js') }}?v=9" defer></script>
 @endsection
