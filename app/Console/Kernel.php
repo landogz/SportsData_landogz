@@ -122,10 +122,10 @@ class Kernel extends ConsoleKernel
         // The NBA 4 Core day, in order. Tip-offs run to about 10:40pm ET, so
         // the last game is final by 1:15am.
         //
-        //   2:00  grade      settle Win/Loss/Push while the games are still
-        //                    on the today board. --yesterday because at 2am
-        //                    the board holds games that carry yesterday's
-        //                    date; without it the command graded nothing.
+        //   2:30  grade      settle Win/Loss/Push while the games are still
+        //                    on the today board. --yesterday because at
+        //                    2:30am the board holds games that carry
+        //                    yesterday's date; without it it graded nothing.
         //   5:55  rollover   today becomes yesterday; a clean today opens
         //   6:00  fill       tonight's line and foe land on it
         //   6:05  records    the qualifying splits
@@ -143,7 +143,7 @@ class Kernel extends ConsoleKernel
         // no trace on the board, so the only symptom is a board that silently
         // never updates - check schedule:list renders the flag bare.
         $schedule->command('nba4core:grade', ['--write', '--yesterday'])
-            ->dailyAt('02:00')
+            ->dailyAt('02:30')
             ->timezone('America/New_York')
             ->withoutOverlapping(10)
             ->runInBackground();

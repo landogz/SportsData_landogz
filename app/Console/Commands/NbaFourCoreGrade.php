@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\DB;
  * Runs before the rollover, while the games are still on the "today" board.
  *
  * Which slate that is depends on when you run it. The overnight run fires at
- * 2am, by which time Carbon::today() is the date of the games that have not
+ * 2:30am, by which time Carbon::today() is the date of games that have not
  * been played yet - last night's games, the ones actually on the board, carry
  * yesterday's date. So the scheduled run passes --yesterday. Without it the
  * command looked for finals on a slate that had not started, found none, and
