@@ -11,6 +11,7 @@ use App\Services\RomperMarquee\RomperMarqueeRiskReturnService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Mail;
 
 class RomperMarqueeController extends Controller
@@ -44,6 +45,33 @@ class RomperMarqueeController extends Controller
         ));
     }
 
+    public function emailPreview(
+        RomperMarqueePageService $pageService,
+        RomperMarqueeExpertsService $expertsService,
+        RomperMarqueeRiskReturnService $riskReturn
+    ): Response {
+        return response($this->emailHtml($pageService, $expertsService, $riskReturn))
+            ->header('Content-Type', 'text/html; charset=UTF-8');
+    }
+
+    public function emailHtml(
+        ?RomperMarqueePageService $pageService = null,
+        ?RomperMarqueeExpertsService $expertsService = null,
+        ?RomperMarqueeRiskReturnService $riskReturn = null
+    ): string {
+        $html = view('emails.romper-marquee-mail', $this->emailViewData(
+            $pageService ?? app(RomperMarqueePageService::class),
+            $expertsService ?? app(RomperMarqueeExpertsService::class),
+            $riskReturn ?? app(RomperMarqueeRiskReturnService::class)
+        ))->render();
+
+        return preg_replace(
+            '#https?://(?:localhost|127\.0\.0\.1)(?::\d+)?#i',
+            'https://sportsdata.com',
+            $html
+        ) ?? $html;
+    }
+
     public function sendEmail(
         Request $request,
         RomperMarqueePageService $pageService,
@@ -71,12 +99,7 @@ class RomperMarqueeController extends Controller
             return back()->withInput()->withErrors(['to_ids' => 'Select at least one recipient.']);
         }
 
-        $html = view('emails.romper-marquee-mail', $this->emailViewData($pageService, $expertsService, $riskReturn))->render();
-        $html = preg_replace(
-            '#https?://(?:localhost|127\.0\.0\.1)(?::\d+)?#i',
-            'https://sportsdata.com',
-            $html
-        ) ?? $html;
+        $html = $this->emailHtml($pageService, $expertsService, $riskReturn);
 
         Mail::send(new BulkEmail(
             $emails,

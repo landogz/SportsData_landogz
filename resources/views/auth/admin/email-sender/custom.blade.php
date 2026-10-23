@@ -26,7 +26,10 @@
   .email-controls-google{display:none;}
   .email-controls-sportsdata{display:block;}
   .email-controls-romper{display:none;}
+  .email-controls-marquee{display:none;}
   .email-preview-inner.email-preview--romper{background:#d6d3ce;}
+  .email-preview-inner.email-preview--marquee{background:#0b1c2e;padding:0;}
+  .email-fragment-marquee-frame{display:block;width:100%;min-height:70vh;height:80vh;border:0;background:#0b1c2e;}
   .email-custom-hidden{display:none;}
   .email-google-section{border:1px solid #e5e7eb;border-radius:10px;margin-bottom:0.75rem;background:#fafafa;overflow:visible;}
   .email-google-section summary{
@@ -86,6 +89,7 @@
   @media(max-width:992px){
     .email-custom-grid{grid-template-columns:1fr;}
     .email-custom-card{position:static;top:auto;}
+    .email-fragment-marquee-frame{min-height:55vh;height:65vh;}
   }
   .email-phone-board-modal .modal-content{border-radius:10px;}
   .email-phone-board-modal-header{background:linear-gradient(90deg,#0f172a,#1e293b);color:#f8fafc;border-bottom:1px solid #334155;}
@@ -125,9 +129,10 @@
             <select name="template" id="emailTemplateSelect" class="form-select">
               <option value="blank" selected>SportsData (current)</option>
               <option value="romper_room">Romper Room (4-column Playbook)</option>
+              <option value="romper_marquee">SDXperts Marquee</option>
               <option value="google">Google-style</option>
             </select>
-            <div class="email-custom-hint">SportsData: classic blackbook layout. Romper Room: Marc 4-column mockup with LIVE SPORTS MARQUEE (PB-SDX /fetch-data). Google-style: three independent sections.</div>
+            <div class="email-custom-hint">SportsData: classic blackbook layout. Romper Room: Marc 4-column mockup with LIVE SPORTS MARQUEE (PB-SDX /fetch-data). SDXperts Marquee: live <a href="{{ url('/email-romper-marquee') }}">/email-romper-marquee</a> snapshot. Google-style: three independent sections.</div>
           </div>
           <div class="email-custom-field">
             <label>Recipients <small>(select email(s))</small></label>
@@ -179,6 +184,9 @@
           $rrMm = $rrCfg['magic_marquee'] ?? [];
           $savedMarquee = $romperMarquee ?? app(\App\Services\RomperLobby\RomperMarqueeContentService::class)->get();
         @endphp
+        <div id="emailControlsMarquee" class="email-controls-marquee">
+          <p class="email-custom-hint" style="margin-bottom:0.75rem;">Sends the live SDXperts Marquee snapshot (hero, What's Buzzing, 5-pack, tickets, Risk &amp; Return, Y'day rail). Recipients and subject still apply. Open the standalone send page at <a href="{{ url('/email-romper-marquee') }}">/email-romper-marquee</a>.</p>
+        </div>
         <div id="emailControlsRomper" class="email-controls-romper">
           <p class="email-custom-hint" style="margin-bottom:0.75rem;">LIVE SPORTS MARQUEE connects to Playbook SDXperts via <code>/fetch-data</code>. Edit headline and odds below, then Save Marquee to Lobby for <a href="{{ url('/romper-lobby') }}" target="_blank" rel="noopener">/romper-lobby</a>.</p>
           <div class="email-custom-field">
@@ -334,6 +342,9 @@
             </div>
             <div id="emailFragmentRomperRoom" class="email-fragment-panel" style="display:none;">
               {!! view('emails.romper-room.preview-fragment', ['resultsCenter' => $resultsCenter ?? null])->render() !!}
+            </div>
+            <div id="emailFragmentMarquee" class="email-fragment-panel" style="display:none;">
+              <iframe id="emailFragmentMarqueeFrame" class="email-fragment-marquee-frame" title="SDXperts Marquee email" src="about:blank" data-src="{{ route('email-romper-marquee.preview') }}"></iframe>
             </div>
         </div>
       </div>
@@ -1240,21 +1251,34 @@
       const panelSd = document.getElementById('emailFragmentSportsdata');
       const panelGo = document.getElementById('emailFragmentGoogle');
       const panelRr = document.getElementById('emailFragmentRomperRoom');
+      const panelMq = document.getElementById('emailFragmentMarquee');
       const ctrlSd = document.getElementById('emailControlsSportsdata');
       const ctrlGo = document.getElementById('emailControlsGoogle');
       const ctrlRr = document.getElementById('emailControlsRomper');
+      const ctrlMq = document.getElementById('emailControlsMarquee');
       if (!sel || !inner) return;
       const isGoogle = sel.value === 'google';
       const isRomper = sel.value === 'romper_room';
+      const isMarquee = sel.value === 'romper_marquee';
       const isBlank = sel.value === 'blank';
       inner.classList.toggle('email-preview--google', isGoogle);
       inner.classList.toggle('email-preview--romper', isRomper);
+      inner.classList.toggle('email-preview--marquee', isMarquee);
       if (panelSd) panelSd.style.display = isBlank ? 'block' : 'none';
       if (panelGo) panelGo.style.display = isGoogle ? 'block' : 'none';
       if (panelRr) panelRr.style.display = isRomper ? 'block' : 'none';
+      if (panelMq) panelMq.style.display = isMarquee ? 'block' : 'none';
       if (ctrlSd) ctrlSd.style.display = (isBlank || isRomper) ? 'block' : 'none';
       if (ctrlGo) ctrlGo.style.display = isGoogle ? 'block' : 'none';
       if (ctrlRr) ctrlRr.style.display = isRomper ? 'block' : 'none';
+      if (ctrlMq) ctrlMq.style.display = isMarquee ? 'block' : 'none';
+      if (isMarquee) {
+        const frame = document.getElementById('emailFragmentMarqueeFrame');
+        const src = frame ? frame.getAttribute('data-src') : '';
+        if (frame && src && frame.getAttribute('src') !== src) {
+          frame.setAttribute('src', src);
+        }
+      }
       if (isGoogle) syncGooglePreviewFromForm();
     };
 
@@ -1269,6 +1293,7 @@
       const tpl = sel ? sel.value : 'blank';
       const isGoogle = tpl === 'google';
       const isRomper = tpl === 'romper_room';
+      const isMarquee = tpl === 'romper_marquee';
       const panel = isGoogle
         ? document.getElementById('emailFragmentGoogle')
         : (isRomper
@@ -1276,7 +1301,7 @@
           : document.getElementById('emailFragmentSportsdata'));
       const bodyField = document.getElementById('customEmailBody');
       if (!bodyField) return;
-      if (isGoogle) {
+      if (isGoogle || isMarquee) {
         bodyField.value = '';
         return;
       }

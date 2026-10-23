@@ -190,6 +190,9 @@ Route::get('/romper-marquee', [RomperMarqueeController::class, 'index'])->name('
 Route::get('/email-romper-marquee', [RomperMarqueeController::class, 'email'])
     ->name('email-romper-marquee')
     ->middleware('auth');
+Route::get('/email-romper-marquee/preview', [RomperMarqueeController::class, 'emailPreview'])
+    ->name('email-romper-marquee.preview')
+    ->middleware('auth');
 Route::post('/email-romper-marquee', [RomperMarqueeController::class, 'sendEmail'])
     ->name('email-romper-marquee.send')
     ->middleware('auth');
