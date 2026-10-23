@@ -18,11 +18,19 @@ use Illuminate\Support\Facades\DB;
  * already carries a status is left exactly as it is.
  *
  * Runs before the rollover, while the games are still on the "today" board.
+ *
+ * Which slate that is depends on when you run it. The overnight run fires at
+ * 2am, by which time Carbon::today() is the date of the games that have not
+ * been played yet - last night's games, the ones actually on the board, carry
+ * yesterday's date. So the scheduled run passes --yesterday. Without it the
+ * command looked for finals on a slate that had not started, found none, and
+ * reported "nothing final yet" every single night.
  */
 class NbaFourCoreGrade extends Command
 {
     protected $signature = 'nba4core:grade
         {--date= : The slate to grade, Y-m-d; defaults to today}
+        {--yesterday : Grade the previous day\'s slate - what an overnight run wants}
         {--write : Apply; without it the command only reports}';
 
     protected $description = 'Settle Win / Loss / Push on the NBA 4 Core board from the final score';
@@ -31,7 +39,11 @@ class NbaFourCoreGrade extends Command
 
     public function handle(): int
     {
-        $date = $this->option('date') ? Carbon::parse($this->option('date')) : Carbon::today();
+        $date = match (true) {
+            (bool) $this->option('date') => Carbon::parse($this->option('date')),
+            (bool) $this->option('yesterday') => Carbon::yesterday(),
+            default => Carbon::today(),
+        };
         $write = (bool) $this->option('write');
 
         // The board keys teams by teams.id; upcoming_events by teams.team_id.
