@@ -32,9 +32,7 @@ class cfbtouchdownController extends Controller
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
     $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
-    $fourcorerecordDate = isset($fourcore->date_week) 
-    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
-    : 'Week 00';
+    $fourcorerecordDate = \App\Support\WeekLabel::from($fourcore->date_week ?? null);
 
 
 
@@ -601,9 +599,7 @@ $teamStats[$teamName] = $baseQuery
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
     $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
-    $fourcorerecordDate = isset($fourcore->date_week) 
-    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
-    : 'Week 00';
+    $fourcorerecordDate = \App\Support\WeekLabel::from($fourcore->date_week ?? null);
 
     // Get CFB header wings data (categories like First Four, Knockin On The Door, etc.)
     $seasonType = request()->input('season_type', 'regseason');
@@ -1000,9 +996,7 @@ $teamStats[$teamName] = $baseQuery
     $fourcorewinCount = $fourcore->win ?? 0;
     $fourcorelossCount = $fourcore->loss ?? 0;
     $fourcoreprofit = $fourcore->profit ?? 0;
-    $fourcorerecordDate = isset($fourcore->date_week)
-    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek
-    : 'Week 00';
+    $fourcorerecordDate = \App\Support\WeekLabel::from($fourcore->date_week ?? null);
 
     $seasonType = request()->input('season_type', 'regseason');
     $top24Board = app(\App\Services\CfbPlayoffs2026\CfbTop24Service::class)->publicBoard();
@@ -1082,9 +1076,7 @@ $teamStats[$teamName] = $baseQuery
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
     $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
-    $fourcorerecordDate = isset($fourcore->date_week) 
-    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
-    : 'Week 00';
+    $fourcorerecordDate = \App\Support\WeekLabel::from($fourcore->date_week ?? null);
 
 
 
@@ -1107,9 +1099,7 @@ $teamStats[$teamName] = $baseQuery
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
     $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
-    $fourcorerecordDate = isset($fourcore->date_week) 
-    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
-    : 'Week 00';
+    $fourcorerecordDate = \App\Support\WeekLabel::from($fourcore->date_week ?? null);
 
 
 
