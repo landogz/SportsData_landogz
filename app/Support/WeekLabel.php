@@ -19,6 +19,44 @@ use Carbon\Carbon;
 class WeekLabel
 {
     /**
+     * A date_week value on its way INTO the table, in canonical "2026-W51".
+     *
+     * The Four Core admin forms use <input type="week">, which Safari and
+     * Firefox do not support - both quietly render a plain text box, so what
+     * arrives is whatever the admin typed. That is where "2026-51" came from.
+     * The control cannot be relied on, so the shape is settled here instead.
+     *
+     * Canonical form is "o-\WW", matching what FourCoreRepository already
+     * writes, so hand-entered rows and generated ones agree.
+     *
+     * @return string|null  null when there is nothing usable to store
+     */
+    public static function normalize($value): ?string
+    {
+        $raw = trim((string) $value);
+
+        if ($raw === '') {
+            return null;
+        }
+
+        if (preg_match('/^(\d{4})-W?(\d{1,2})$/i', $raw, $m)) {
+            $week = (int) $m[2];
+
+            return $week >= 1 && $week <= 53
+                ? sprintf('%04d-W%02d', (int) $m[1], $week)
+                : null;
+        }
+
+        // A full date is acceptable too - the column is a week, so store the
+        // week it falls in rather than the date itself.
+        try {
+            return Carbon::parse($raw)->format('o-\WW');
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
+    /**
      * @param  mixed  $value  a date_week cell, in any of the shapes above
      */
     public static function from($value): string

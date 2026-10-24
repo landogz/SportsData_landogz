@@ -96,7 +96,7 @@
           <div class="row mb-4">
             <div class="col-lg">
               <label for="fname">Date</label>
-               <input type="week" name="date" class="form-control" placeholder="date">
+               <input type="week" name="date" class="form-control" placeholder="2026-W43" pattern="\d{4}-W\d{2}" title="Year and ISO week, e.g. 2026-W43">
             </div>
             <div class="col-lg">
               <label for="one_loss">Win</label>
@@ -189,7 +189,7 @@
           <div class="row mb-4">
                 <div class="col-lg">
                     <label for="fname">Date</label>
-                    <input type="week" name="date_update" id="date_update" class="form-control" placeholder="date">
+                    <input type="week" name="date_update" id="date_update" class="form-control" placeholder="2026-W43" pattern="\d{4}-W\d{2}" title="Year and ISO week, e.g. 2026-W43">
                 </div>
                 <div class="col-lg">
                     <label for="one_loss">Win</label>
