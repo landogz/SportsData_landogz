@@ -187,6 +187,15 @@ Route::get('/nba4corey', 'NBAmins@nba4corey');
 Route::get('/brand', [BrandController::class, 'index'])->name('brand');
 Route::get('/romper-lobby', [RomperLobbyController::class, 'index'])->name('romper-lobby');
 Route::get('/romper-marquee', [RomperMarqueeController::class, 'index'])->name('romper-marquee');
+Route::get('/email-romper-marquee', [RomperMarqueeController::class, 'email'])
+    ->name('email-romper-marquee')
+    ->middleware('auth');
+Route::get('/email-romper-marquee/preview', [RomperMarqueeController::class, 'emailPreview'])
+    ->name('email-romper-marquee.preview')
+    ->middleware('auth');
+Route::post('/email-romper-marquee', [RomperMarqueeController::class, 'sendEmail'])
+    ->name('email-romper-marquee.send')
+    ->middleware('auth');
 Route::get('/2mins-complex', [\App\Http\Controllers\TwominutesComplex\TwominutesComplexPageController::class, 'index'])
     ->name('twominutes-complex');
 Route::get('/api/v1/twominutes-complex/board', [\App\Http\Controllers\Api\TwominutesComplex\TwominutesComplexController::class, 'board'])

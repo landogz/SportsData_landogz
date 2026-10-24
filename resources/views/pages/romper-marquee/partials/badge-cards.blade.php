@@ -28,8 +28,26 @@
         rel="noopener noreferrer"
       >See All</a>
     </div>
-    <div class="rm-sdx-grid" data-rm-foot-grid aria-live="polite">
-      <p class="rm-sdx-empty">Loading SDXperts…</p>
+    <div class="rm-sdx-grid" data-rm-foot-grid aria-live="polite" @if(!empty($ticketCards)) data-rm-capper-count="{{ count($ticketCards) }}" @endif>
+      @if(!empty($ticketCards))
+        @foreach($ticketCards as $card)
+          <a class="rm-sdx-card" href="{{ $card['url'] ?? '#' }}" target="_blank" rel="noopener">
+            <span class="rm-sdx-pic">
+              @if(!empty($card['photo']))
+                <img src="{{ $card['photo'] }}" alt="{{ $card['name'] ?? '' }}" width="48" height="48">
+              @else
+                <span class="rm-sdx-fallback">{{ strtoupper(substr((string) ($card['name'] ?? '?'), 0, 1)) }}</span>
+              @endif
+            </span>
+            <span class="rm-sdx-info">
+              <span class="rm-sdx-name">{{ $card['name'] ?? '' }}</span>
+              <span class="rm-sdx-record">{{ $card['yday'] ?? '' }}@if(!empty($card['l10']))<br>{{ $card['l10'] }}@endif</span>
+            </span>
+          </a>
+        @endforeach
+      @else
+        <p class="rm-sdx-empty">Loading SDXperts…</p>
+      @endif
     </div>
   </section>
 

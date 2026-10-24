@@ -52,6 +52,8 @@ class RedirectMemberFromAdmin
         'email-list',
         'email-sender',
         'email-custom',
+        'romper-marquee-email',
+        'email-romper-marquee',
         'bobos',
         'twominutes-4d',
         'romper-lobby-marquee-photos',

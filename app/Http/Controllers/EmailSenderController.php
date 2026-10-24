@@ -27,7 +27,7 @@ class EmailSenderController extends Controller
             'to_ids.*' => 'integer|exists:email_list,id',
             'cc'       => 'nullable|string|max:2000',
             'subject'  => 'required|string|max:255',
-            'template' => 'required|string|in:dark,blank,blackbook,google,romper_room',
+            'template' => 'required|string|in:dark,blank,blackbook,google,romper_room,romper_marquee',
             'buzz_greeting' => 'nullable|string|max:4000',
             'buzz_body' => 'nullable|string|max:50000',
             'attachments.*' => 'nullable|file|max:10240', // 10MB per file
@@ -35,7 +35,7 @@ class EmailSenderController extends Controller
                 'nullable',
                 'string',
                 Rule::requiredIf(function () use ($request) {
-                    return ! in_array($request->input('template'), ['blackbook', 'google'], true);
+                    return ! in_array($request->input('template'), ['blackbook', 'google', 'romper_marquee'], true);
                 }),
             ],
         ];
@@ -102,7 +102,7 @@ class EmailSenderController extends Controller
         $validated = $request->validate($rules);
 
         // Keep Romper Lobby / email preview buzz in sync whenever admin sends from custom templates.
-        if ($request->filled('buzz_greeting') || $request->filled('buzz_body')) {
+        if ($validated['template'] !== 'romper_marquee' && ($request->filled('buzz_greeting') || $request->filled('buzz_body'))) {
             app(\App\Services\RomperLobby\RomperBuzzContentService::class)->save(
                 $request->input('buzz_greeting'),
                 $request->input('buzz_body')
@@ -143,7 +143,9 @@ class EmailSenderController extends Controller
             }
         }
 
-        if (in_array($validated['template'], ['blank', 'romper_room'], true)) {
+        if ($validated['template'] === 'romper_marquee') {
+            $templateView = 'emails.raw-html';
+        } elseif (in_array($validated['template'], ['blank', 'romper_room'], true)) {
             $templateView = 'emails.bulk-email-blank';
         } elseif ($validated['template'] === 'google') {
             $templateView = 'emails.bulk-email-google';
@@ -214,7 +216,9 @@ class EmailSenderController extends Controller
             }
         }
 
-        if ($validated['template'] === 'google') {
+        if ($validated['template'] === 'romper_marquee') {
+            $emailBody = app(RomperMarqueeController::class)->emailHtml();
+        } elseif ($validated['template'] === 'google') {
             [$emailBody, $inlineImageMap] = $this->buildGoogleStyleEmailBody($request);
         } elseif ($validated['template'] === 'blackbook') {
             $emailBody = (string) ($validated['body'] ?? '');
