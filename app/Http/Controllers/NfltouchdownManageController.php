@@ -560,9 +560,7 @@ public function datatable(Request $request)
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
     $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
-    $fourcorerecordDate = isset($fourcore->date_week) 
-    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
-    : 'Week 00';
+    $fourcorerecordDate = \App\Support\WeekLabel::from($fourcore->date_week ?? null);
 
 
 
@@ -586,9 +584,7 @@ public function datatable(Request $request)
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
     $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
-    $fourcorerecordDate = isset($fourcore->date_week) 
-    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
-    : 'Week 00';
+    $fourcorerecordDate = \App\Support\WeekLabel::from($fourcore->date_week ?? null);
 
     return view('pages.nfltouchdown-2024', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    
@@ -610,9 +606,7 @@ public function datatable(Request $request)
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
     $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
-    $fourcorerecordDate = isset($fourcore->date_week) 
-    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
-    : 'Week 00';
+    $fourcorerecordDate = \App\Support\WeekLabel::from($fourcore->date_week ?? null);
 
     return view('pages.nfltouchdown-2025', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    
@@ -939,9 +933,7 @@ $teamStats[$teamName] = $baseQuery
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
     $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
-    $fourcorerecordDate = isset($fourcore->date_week) 
-    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
-    : 'Week 00';
+    $fourcorerecordDate = \App\Support\WeekLabel::from($fourcore->date_week ?? null);
 
     return view('pages.nfltouchdown-2025-dynamic', compact('fourcorewinCount','weatherData','games','teamStats','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    
@@ -1169,9 +1161,7 @@ $teamStats[$teamName] = $baseQuery
         $fourcorewinCount = $fourcore->win ?? 0;
         $fourcorelossCount = $fourcore->loss ?? 0;
         $fourcoreprofit = $fourcore->profit ?? 0;
-        $fourcorerecordDate = isset($fourcore->date_week)
-            ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek
-            : 'Week 00';
+        $fourcorerecordDate = \App\Support\WeekLabel::from($fourcore->date_week ?? null);
 
         $seasonType = request()->input('season_type', 'regseason');
         $year = request()->input('year', '2026');

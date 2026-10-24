@@ -872,9 +872,7 @@ $teamStats[$teamName] = $baseQuery
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
     $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
-    $fourcorerecordDate = isset($fourcore->date_week) 
-    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
-    : 'Week 00';
+    $fourcorerecordDate = \App\Support\WeekLabel::from($fourcore->date_week ?? null);
 
 
 
