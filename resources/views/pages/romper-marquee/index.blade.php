@@ -57,6 +57,12 @@
             <div class="rm-weather-when">{{ $weather['datetime'] }}</div>
           @endif
         </div>
+        <div class="rm-weather-hello">
+          <div class="rm-weather-hello-line">{{ $heroGreeting }}</div>
+          @if($heroName !== '')
+            <div class="rm-weather-hello-name">{{ $heroName }}</div>
+          @endif
+        </div>
       </div>
 
       <div class="rm-hero-welcome">

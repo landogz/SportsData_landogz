@@ -36,32 +36,28 @@ class RomperMarqueeController extends Controller
 
     public function email(
         RomperMarqueePageService $pageService,
-        RomperMarqueeExpertsService $expertsService,
         RomperMarqueeRiskReturnService $riskReturn
     ): View {
         return view('emails.romper-marquee-mail', array_merge(
-            $this->emailViewData($pageService, $expertsService, $riskReturn),
+            $this->emailViewData($pageService, $riskReturn),
             ['showSendForm' => true]
         ));
     }
 
     public function emailPreview(
         RomperMarqueePageService $pageService,
-        RomperMarqueeExpertsService $expertsService,
         RomperMarqueeRiskReturnService $riskReturn
     ): Response {
-        return response($this->emailHtml($pageService, $expertsService, $riskReturn))
+        return response($this->emailHtml($pageService, $riskReturn))
             ->header('Content-Type', 'text/html; charset=UTF-8');
     }
 
     public function emailHtml(
         ?RomperMarqueePageService $pageService = null,
-        ?RomperMarqueeExpertsService $expertsService = null,
         ?RomperMarqueeRiskReturnService $riskReturn = null
     ): string {
         $html = view('emails.romper-marquee-mail', $this->emailViewData(
             $pageService ?? app(RomperMarqueePageService::class),
-            $expertsService ?? app(RomperMarqueeExpertsService::class),
             $riskReturn ?? app(RomperMarqueeRiskReturnService::class)
         ))->render();
 
@@ -75,7 +71,6 @@ class RomperMarqueeController extends Controller
     public function sendEmail(
         Request $request,
         RomperMarqueePageService $pageService,
-        RomperMarqueeExpertsService $expertsService,
         RomperMarqueeRiskReturnService $riskReturn
     ): RedirectResponse {
         $validated = $request->validate([
@@ -99,7 +94,7 @@ class RomperMarqueeController extends Controller
             return back()->withInput()->withErrors(['to_ids' => 'Select at least one recipient.']);
         }
 
-        $html = $this->emailHtml($pageService, $expertsService, $riskReturn);
+        $html = $this->emailHtml($pageService, $riskReturn);
 
         Mail::send(new BulkEmail(
             $emails,
@@ -118,7 +113,6 @@ class RomperMarqueeController extends Controller
      */
     private function emailViewData(
         RomperMarqueePageService $pageService,
-        RomperMarqueeExpertsService $expertsService,
         RomperMarqueeRiskReturnService $riskReturn
     ): array {
         $risk = $riskReturn->build([]);
@@ -129,7 +123,6 @@ class RomperMarqueeController extends Controller
 
         return [
             'page' => $pageService->build(null),
-            'ticketCards' => $expertsService->yesterdayTicketCards(),
             'risk' => $risk,
             'riskMonths' => $months,
             'contacts' => EmailList::query()->select(['id', 'email', 'name'])->orderBy('id')->get(),

@@ -25,8 +25,7 @@
   $purchaseCfg = config('romper_marquee.purchase_special', []);
   $purchase = $P['purchase_special'] ?? $purchaseCfg;
   $purchasePack = $purchase['pack'] ?? $purchaseCfg['pack'] ?? [];
-  $ticketCards = array_values($ticketCards ?? []);
-  $ticketRows = array_chunk($ticketCards, 2);
+  $expertRows = array_chunk($experts, 2);
   $monthRows = array_chunk(array_values($riskMonths ?? []), 2);
 
   $featuredUrl = (string) ($featured['url'] ?? '');
@@ -76,6 +75,13 @@
   }
   $panelTotal = $panelWins + $panelLosses;
   $panelRate = $panelTotal > 0 ? (int) round(($panelWins / $panelTotal) * 100) : 0;
+  $formatRecord = static function (string $raw, string $label): string {
+      if (preg_match('/^(\d+)\s*-\s*(\d+)/', $raw, $match)) {
+          return $match[1].' - '.$match[2].' = '.$label;
+      }
+
+      return $raw !== '' ? $raw.' = '.$label : $label;
+  };
 
   $band = 'background-color:#e85a20;background-image:linear-gradient(90deg,#ffb02e 0%,#f9801d 18%,#e85a20 38%,#c2304a 58%,#8a1f4a 78%,#4a1230 100%);';
   $font = "font-family:Arial,Helvetica,sans-serif;";
@@ -201,6 +207,96 @@
 
         <tr><td style="height:14px;line-height:14px;font-size:14px;">&nbsp;</td></tr>
 
+        {{-- SDXPERTS Y'DAY --}}
+        <tr>
+          <td style="background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:12px 10px 8px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td width="28%" align="left" style="padding:0 4px 10px 0;">
+                  <div style="{{ $oswald }}font-size:12px;font-weight:700;color:#fff;background:#e85a20;border-radius:999px;padding:8px 10px;text-transform:uppercase;">Y'day</div>
+                </td>
+                <td width="44%" align="center" style="padding:0 4px 10px;">
+                  <div style="{{ $oswald }}font-size:12px;font-weight:700;color:#fff;background:#1a0c1e;border-radius:999px;padding:8px 10px;letter-spacing:.04em;">SDXPERTS</div>
+                </td>
+                <td width="28%" align="right" style="padding:0 0 10px 4px;">
+                  <div style="{{ $oswald }}font-size:12px;font-weight:700;color:#3d4a5c;background:#eef1f4;border-radius:999px;padding:8px 10px;text-transform:uppercase;">Today</div>
+                </td>
+              </tr>
+            </table>
+            @php $expertRank = 0; @endphp
+            @forelse($expertRows as $row)
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  @foreach($row as $expert)
+                    @php
+                      $rank = $expertRank++;
+                      $expPhoto = $abs($expert['photo'] ?? '');
+                      $expUrl = (string) ($expert['url'] ?? '#');
+                      $expUrl = ($expUrl === '' || $expUrl === '#') ? $seeAllUrl : $abs($expUrl);
+                      $panelRecord = (string) ($expert['yday'] ?? '0-0');
+                      $l10 = (string) ($expert['l10'] ?? '0-0');
+                      $isTrophy = !empty($expert['is_trophy']);
+                    @endphp
+                    <td width="50%" valign="top" style="width:50%;padding:4px;">
+                      <a href="{{ $expUrl }}" style="text-decoration:none;color:#1a1640;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                          <tr>
+                            <td align="center" style="padding:0;">
+                              @if($expPhoto !== '')
+                                <img src="{{ $expPhoto }}" alt="{{ $expert['name'] ?? '' }}" width="48" height="48" style="display:block;width:48px;height:48px;border-radius:50%;border:0;">
+                              @else
+                                <div style="width:48px;height:48px;line-height:48px;text-align:center;border-radius:50%;background:#243556;color:#fff;{{ $oswald }}font-size:14px;">{{ $expert['initials'] ?? '?' }}</div>
+                              @endif
+                            </td>
+                          </tr>
+                          <tr>
+                            <td align="center" style="padding:8px 6px;background:#fff;border:1px solid #e8c9ce;border-radius:10px;{{ $font }}">
+                              <div style="font-size:13px;font-weight:800;color:#1a1640;line-height:1.2;">{{ $rank + 1 }}. {{ $expert['name'] ?? '' }}{{ $isTrophy ? ' 🏆' : '' }}</div>
+                              <div style="font-size:11px;font-weight:600;color:#3f9b4a;line-height:1.35;">{{ $formatRecord($panelRecord, "Y'Day") }}</div>
+                              @if($l10 !== '')
+                                <div style="font-size:11px;font-weight:600;color:#3f9b4a;line-height:1.35;">{{ $formatRecord($l10, 'L10') }}</div>
+                              @endif
+                            </td>
+                          </tr>
+                        </table>
+                      </a>
+                    </td>
+                  @endforeach
+                  @if(count($row) === 1)
+                    <td width="50%" style="width:50%;">&nbsp;</td>
+                  @endif
+                </tr>
+              </table>
+            @empty
+              <p style="margin:0;padding:12px;text-align:center;{{ $font }}font-size:12px;color:#5b647a;">No Y'day results yet.</p>
+            @endforelse
+            <div style="background:#f7f4ef;border-radius:10px;padding:12px;margin-top:8px;">
+              <div style="{{ $oswald }}font-size:12px;font-weight:700;letter-spacing:.04em;color:#e85a20;text-transform:uppercase;">Combined Y'day</div>
+              <div style="{{ $oswald }}font-size:24px;font-weight:700;color:#1a1640;line-height:1.1;">{{ $panelWins }}-{{ $panelLosses }}</div>
+              <div style="{{ $font }}font-size:13px;color:#5b647a;">{{ $panelTotal > 0 ? $panelRate.'% win rate' : 'No results yet' }}</div>
+              @if($panelTotal > 0)
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;">
+                  <tr>
+                    <td width="{{ max($panelRate, 1) }}%" style="height:8px;background:#1e9e5b;font-size:8px;line-height:8px;">&nbsp;</td>
+                    <td width="{{ max(100 - $panelRate, 1) }}%" style="height:8px;background:#d64545;font-size:8px;line-height:8px;">&nbsp;</td>
+                  </tr>
+                </table>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td style="{{ $font }}font-size:11px;color:#5b647a;padding-top:4px;">{{ $panelWins }} wins</td>
+                    <td align="right" style="{{ $font }}font-size:11px;color:#5b647a;padding-top:4px;">{{ $panelLosses }} losses</td>
+                  </tr>
+                </table>
+              @endif
+            </div>
+            <div style="text-align:center;padding:8px 0 4px;">
+              <a href="{{ $seeAllUrl }}" style="display:inline-block;min-height:44px;line-height:44px;{{ $font }}font-size:12px;font-weight:700;color:#1f4e8c;text-decoration:underline;">See All</a>
+            </div>
+          </td>
+        </tr>
+
+        <tr><td style="height:14px;line-height:14px;font-size:14px;">&nbsp;</td></tr>
+
         {{-- BUZZ | 5-PACK --}}
         <tr>
           <td>
@@ -291,62 +387,6 @@
                 </td>
               </tr>
             </table>
-          </td>
-        </tr>
-
-        <tr><td style="height:14px;line-height:14px;font-size:14px;">&nbsp;</td></tr>
-
-        {{-- YESTERDAY TICKETS --}}
-        <tr>
-          <td style="padding:12px;border-radius:12px;background:#fff;border:1px solid #e4e7ec;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td width="38%" align="center" style="padding:0 4px 10px 0;">
-                  <div style="{{ $font }}font-size:11px;font-weight:700;color:#fff;background:#e85a20;border-radius:999px;padding:8px 6px;">Yesterday Tickets</div>
-                </td>
-                <td width="32%" align="center" style="padding:0 4px 10px;">
-                  <div style="{{ $font }}font-size:11px;font-weight:700;color:#3d4a5c;background:#eef1f4;border-radius:999px;padding:8px 6px;">Quick Look</div>
-                </td>
-                <td width="30%" align="center" style="padding:0 0 10px 4px;">
-                  <a href="{{ $seeAllUrl }}" style="{{ $font }}font-size:12px;font-weight:700;color:#1f4e8c;text-decoration:underline;">See All</a>
-                </td>
-              </tr>
-            </table>
-            @forelse($ticketRows as $row)
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  @foreach($row as $card)
-                    <td width="50%" valign="top" style="padding:4px;">
-                      <a href="{{ $abs($card['url'] ?? $seeAllUrl) }}" style="text-decoration:none;color:#1a1640;">
-                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                          <tr>
-                            <td align="center" style="padding:0;">
-                              @if(!empty($card['photo']))
-                                <img src="{{ $abs($card['photo']) }}" alt="{{ $card['name'] ?? '' }}" width="48" height="48" style="display:block;width:48px;height:48px;border-radius:50%;border:0;">
-                              @endif
-                            </td>
-                          </tr>
-                          <tr>
-                            <td align="center" style="padding:8px 6px;background:#fff;border:1px solid #e8c9ce;border-radius:10px;{{ $font }}">
-                              <div style="font-size:13px;font-weight:800;color:#1a1640;line-height:1.2;">{{ $card['name'] ?? '' }}</div>
-                              <div style="font-size:11px;font-weight:600;color:#3f9b4a;line-height:1.35;">{{ $card['yday'] ?? '' }}</div>
-                              @if(!empty($card['l10']))
-                                <div style="font-size:11px;font-weight:600;color:#3f9b4a;line-height:1.35;">{{ $card['l10'] }}</div>
-                              @endif
-                            </td>
-                          </tr>
-                        </table>
-                      </a>
-                    </td>
-                  @endforeach
-                  @if(count($row) === 1)
-                    <td width="50%">&nbsp;</td>
-                  @endif
-                </tr>
-              </table>
-            @empty
-              <p style="margin:0;padding:12px;text-align:center;{{ $font }}font-size:12px;color:#5b647a;">No Y'day tickets yet.</p>
-            @endforelse
           </td>
         </tr>
 
@@ -487,94 +527,6 @@
             @endforeach
           </td>
         </tr>
-
-        <tr><td style="height:14px;line-height:14px;font-size:14px;">&nbsp;</td></tr>
-
-        {{-- SDXPERTS Y'DAY --}}
-        <tr>
-          <td style="background:#1a0c1e;border:2px solid #f58220;border-radius:14px;padding:12px 10px 8px;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td width="28%" style="{{ $oswald }}font-size:16px;font-weight:700;color:#ffd84a;text-transform:uppercase;padding:6px;">Y'day</td>
-                <td width="44%" align="center" style="{{ $oswald }}font-size:16px;font-weight:700;color:#fff;letter-spacing:.04em;">SDXPERTS</td>
-                <td width="28%" align="right" style="{{ $oswald }}font-size:16px;font-weight:700;color:rgba(255,255,255,.55);text-transform:uppercase;padding:6px;">Today</td>
-              </tr>
-            </table>
-            <div style="{{ $font }}font-size:12px;color:rgba(255,255,255,.7);padding:0 6px 8px;">Yesterday's results</div>
-            @foreach($experts as $rank => $expert)
-              @php
-                $expPhoto = $abs($expert['photo'] ?? '');
-                $expUrl = (string) ($expert['url'] ?? '#');
-                $expUrl = ($expUrl === '' || $expUrl === '#') ? $seeAllUrl : $abs($expUrl);
-                $panelRecord = (string) ($expert['yday'] ?? '0-0');
-                $l10 = (string) ($expert['l10'] ?? '0-0');
-                $isTrophy = !empty($expert['is_trophy']);
-                $l10Bg = '#e7ebf0';
-                $l10Color = '#3d4a5c';
-                if (preg_match('/^(\d+)\s*-\s*(\d+)/', $l10, $l10Match)) {
-                    $l10Wins = (int) $l10Match[1];
-                    $l10Losses = (int) $l10Match[2];
-                    if ($l10Wins > $l10Losses) {
-                        $l10Bg = '#1e9e5b';
-                        $l10Color = '#fff';
-                    } elseif ($l10Wins < $l10Losses) {
-                        $l10Bg = '#f4d6d6';
-                        $l10Color = '#8d2d2d';
-                    }
-                }
-              @endphp
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-bottom:1px solid rgba(255,255,255,.08);">
-                <tr>
-                  <td width="24" valign="middle" style="padding:8px 4px;{{ $oswald }}font-size:14px;font-weight:700;color:#ffd84a;">{{ $rank + 1 }}</td>
-                  <td width="52" valign="middle" style="padding:8px 4px;">
-                    @if($expPhoto !== '')
-                      <img src="{{ $expPhoto }}" alt="{{ $expert['name'] ?? '' }}" width="44" height="44" style="display:block;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.25);">
-                    @else
-                      <div style="width:44px;height:44px;line-height:44px;text-align:center;border-radius:50%;background:#243556;color:#fff;{{ $oswald }}font-size:14px;">{{ $expert['initials'] ?? '?' }}</div>
-                    @endif
-                  </td>
-                  <td valign="middle" style="padding:8px 4px;">
-                    <a href="{{ $expUrl }}" style="text-decoration:none;">
-                      <div style="{{ $oswald }}font-size:16px;font-weight:700;color:#fff;line-height:1.15;">{{ $expert['name'] ?? '' }}</div>
-                      <div style="{{ $font }}font-size:12px;font-weight:600;color:rgba(255,255,255,.86);">Y'day {{ $panelRecord }}</div>
-                    </a>
-                  </td>
-                  <td width="28" align="center" valign="middle" style="font-size:18px;">{{ $isTrophy ? '🏆' : '' }}</td>
-                  <td width="58" valign="middle" style="padding:8px 4px;">
-                    <div style="background:{{ $l10Bg }};color:{{ $l10Color }};border-radius:8px;padding:6px 4px;text-align:center;">
-                      <div style="{{ $font }}font-size:9px;font-weight:700;letter-spacing:.04em;">L10</div>
-                      <div style="{{ $font }}font-size:13px;font-weight:800;">{{ $l10 }}</div>
-                    </div>
-                  </td>
-                </tr>
-              </table>
-            @endforeach
-            <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:12px;margin-top:10px;">
-              <div style="{{ $oswald }}font-size:12px;font-weight:700;letter-spacing:.04em;color:#ffd84a;text-transform:uppercase;">Combined Y'day</div>
-              <div style="{{ $oswald }}font-size:28px;font-weight:700;color:#fff;line-height:1.1;">{{ $panelWins }}-{{ $panelLosses }}</div>
-              <div style="{{ $font }}font-size:13px;color:rgba(255,255,255,.8);">{{ $panelTotal > 0 ? $panelRate.'% win rate' : 'No results yet' }}</div>
-              @if($panelTotal > 0)
-                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;">
-                  <tr>
-                    <td width="{{ max($panelRate, 1) }}%" style="height:8px;background:#1e9e5b;font-size:8px;line-height:8px;">&nbsp;</td>
-                    <td width="{{ max(100 - $panelRate, 1) }}%" style="height:8px;background:#d64545;font-size:8px;line-height:8px;">&nbsp;</td>
-                  </tr>
-                </table>
-                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                  <tr>
-                    <td style="{{ $font }}font-size:11px;color:rgba(255,255,255,.75);padding-top:4px;">{{ $panelWins }} wins</td>
-                    <td align="right" style="{{ $font }}font-size:11px;color:rgba(255,255,255,.75);padding-top:4px;">{{ $panelLosses }} losses</td>
-                  </tr>
-                </table>
-              @endif
-            </div>
-            <div style="text-align:center;padding:12px 0 4px;">
-              <a href="{{ $seeAllUrl }}" style="{{ $oswald }}font-size:14px;font-weight:700;color:#fff;text-decoration:underline;">See all →</a>
-            </div>
-          </td>
-        </tr>
-
-        <tr><td style="height:14px;line-height:14px;font-size:14px;">&nbsp;</td></tr>
 
         {{-- FOOTER --}}
         <tr>
