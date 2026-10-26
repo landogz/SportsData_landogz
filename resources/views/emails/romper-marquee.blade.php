@@ -211,8 +211,8 @@
 
       <section class="rm-marquee" aria-label="SportsData Marquee" data-period="yday">
         <div class="rm-marquee-nav">
-          <span class="rm-side is-active">Y'Day</span>
           <span class="rm-center">SportsData Marquee</span>
+          <span class="rm-side is-active">Y'Day</span>
           <span class="rm-side">Last 7</span>
         </div>
 
@@ -268,7 +268,9 @@
             >
             <span class="rm-team-name">{{ $awayName }}</span>
           </div>
-          <a class="rm-buy-ticket" href="{{ $featuredUrl }}">BUY TICKET</a>
+          <div class="rm-matchup-cta">
+            <a class="rm-buy-ticket" href="{{ $featuredUrl }}">BUY TICKET</a>
+          </div>
           <div class="rm-team-card">
             <img
               class="rm-team-logo"
@@ -277,6 +279,9 @@
             >
             <span class="rm-team-name">{{ $homeName }}</span>
           </div>
+          @if(trim((string) ($featured['event_when'] ?? '')) !== '')
+            <div class="rm-event-when">{{ $featured['event_when'] }}</div>
+          @endif
         </div>
       </section>
     </div>

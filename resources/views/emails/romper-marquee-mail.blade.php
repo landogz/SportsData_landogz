@@ -357,9 +357,11 @@
           <td style="padding:18px 14px 20px;border-radius:14px;text-align:center;{{ $band }}">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
-                <td width="22%" style="{{ $font }}font-size:13px;font-weight:700;color:#ffb02e;text-align:left;">Y'Day</td>
-                <td width="56%" style="{{ $oswald }}font-size:14px;font-weight:700;color:#fff;text-align:center;">SportsData Marquee</td>
-                <td width="22%" style="{{ $font }}font-size:13px;font-weight:700;color:rgba(255,255,255,.75);text-align:right;">Last 7</td>
+                <td colspan="2" style="{{ $oswald }}font-size:16px;font-weight:700;color:#fff;text-align:center;padding-bottom:8px;border-bottom:2px solid rgba(255,255,255,.55);">SportsData Marquee</td>
+              </tr>
+              <tr>
+                <td width="50%" style="{{ $font }}font-size:13px;font-weight:700;color:#ffb02e;text-align:left;padding-top:8px;">Y'Day</td>
+                <td width="50%" style="{{ $font }}font-size:13px;font-weight:700;color:rgba(255,255,255,.75);text-align:right;padding-top:8px;">Last 7</td>
               </tr>
             </table>
             <div style="padding:12px 0 8px;">
@@ -404,6 +406,11 @@
                   <div style="{{ $font }}font-size:10px;font-weight:700;color:#1a2230;">{{ $homeName }}</div>
                 </td>
               </tr>
+              @if(trim((string) ($featured['event_when'] ?? '')) !== '')
+              <tr>
+                <td colspan="3" align="center" style="padding:10px 6px 2px;{{ $font }}font-size:14px;font-weight:800;color:#fff;line-height:1.2;white-space:normal;">{{ $featured['event_when'] }}</td>
+              </tr>
+              @endif
             </table>
           </td>
         </tr>

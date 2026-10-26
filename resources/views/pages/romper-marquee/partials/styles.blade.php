@@ -557,20 +557,21 @@
   }
   .rm-marquee > *{position:relative;z-index:1;}
   .rm-marquee-nav{
-    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;
+    display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px 12px;
     margin-bottom:16px;width:100%;
   }
   .rm-marquee-nav .rm-side{
     appearance:none;-webkit-appearance:none;border:0;background:transparent;cursor:pointer;
     font:inherit;font-size:14px;font-weight:700;color:rgba(255,255,255,.75);text-align:center;
-    padding:4px 0;
+    padding:4px 0;min-height:44px;
   }
   .rm-marquee-nav .rm-side.is-active{color:var(--rm-sky-1);}
-  .rm-marquee-nav .rm-side:first-child{text-align:left;}
-  .rm-marquee-nav .rm-side:last-child{text-align:right;}
+  .rm-marquee-nav .rm-side:nth-child(2){text-align:left;justify-self:start;}
+  .rm-marquee-nav .rm-side:nth-child(3){text-align:right;justify-self:end;}
   .rm-marquee-nav .rm-center{
-    font-family:Oswald,Arial,sans-serif;font-size:17px;font-weight:700;
-    border-bottom:2px solid rgba(255,255,255,.55);padding-bottom:2px;text-align:center;
+    grid-column:1 / -1;justify-self:center;width:100%;
+    font-family:Oswald,Arial,sans-serif;font-size:clamp(18px,2.8vw,22px);font-weight:700;
+    border-bottom:2px solid rgba(255,255,255,.55);padding-bottom:4px;text-align:center;
   }
   .rm-marquee-profile{
     display:flex;align-items:center;justify-content:center;gap:18px;
@@ -633,15 +634,27 @@
     font-size:10px;font-weight:700;color:#1a2230;line-height:1.15;
     text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
+  .rm-matchup-cta{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:6px;min-width:0;width:100%;
+  }
   .rm-buy-ticket{
     display:inline-flex;align-items:center;justify-content:center;
     background:#ff4400;color:#fff !important;
     font-family:Oswald,Arial,sans-serif;font-size:15px;font-weight:700;
     letter-spacing:.04em;text-transform:uppercase;
-    border-radius:8px;padding:14px 10px;min-height:52px;
+    border-radius:8px;padding:14px 10px;min-height:52px;width:100%;
     box-shadow:0 4px 12px rgba(255,68,0,.35);
   }
   .rm-buy-ticket:hover{background:#e63d00;color:#fff;}
+  .rm-event-when{
+    grid-column:1 / -1;justify-self:center;width:100%;
+    font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:800;
+    line-height:1.2;color:#fff;text-align:center;
+    text-shadow:0 1px 4px rgba(0,0,0,.45);
+    white-space:normal;overflow-wrap:anywhere;max-width:100%;
+    padding-top:2px;
+  }
 
   .rm-foot-card{
     border:1px solid rgba(255,255,255,.12);border-radius:var(--rm-radius);

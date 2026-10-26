@@ -68,6 +68,7 @@ class RomperMarqueePageService
         }
 
         $featured = $this->featuredLine->overlay($featured);
+        $featured['event_when'] = $this->eventWhen((string) ($featured['event_at'] ?? ''));
         if (empty($featured['badge'])) {
             $featured['badge'] = (string) ($cfgFeatured['badge'] ?? 'M');
         }
@@ -459,6 +460,22 @@ class RomperMarqueePageService
         }
 
         return $candidate;
+    }
+
+    private function eventWhen(string $eventAt): string
+    {
+        $eventAt = trim($eventAt);
+        if ($eventAt === '') {
+            return '';
+        }
+
+        try {
+            $dt = Carbon::parse($eventAt)->setTimezone('America/New_York');
+
+            return strtolower($dt->format('g:ia')).' • '.$dt->format('n/j');
+        } catch (\Throwable $e) {
+            return '';
+        }
     }
 
     private function formatHourRange(int $startHour, int $endHour): string

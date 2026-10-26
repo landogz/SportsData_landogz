@@ -133,8 +133,8 @@
 
       <section class="rm-marquee" aria-label="SportsData Marquee" data-period="{{ $featuredPeriod === 'last7' ? 'last7' : 'yday' }}">
         <div class="rm-marquee-nav">
-          <button type="button" class="rm-side {{ $featuredPeriod !== 'last7' ? 'is-active' : '' }}" data-rm-period="yday">Y'Day</button>
           <span class="rm-center">SportsData Marquee</span>
+          <button type="button" class="rm-side {{ $featuredPeriod !== 'last7' ? 'is-active' : '' }}" data-rm-period="yday">Y'Day</button>
           <button type="button" class="rm-side {{ $featuredPeriod === 'last7' ? 'is-active' : '' }}" data-rm-period="last7">Last 7</button>
         </div>
 
@@ -194,7 +194,9 @@
             >
             <span class="rm-team-name">{{ $awayName }}</span>
           </div>
-          <a class="rm-buy-ticket" href="{{ $featuredUrl }}" @if($featuredUrl !== '#' && $featuredUrl !== '') target="_blank" rel="noopener" @endif>BUY TICKET</a>
+          <div class="rm-matchup-cta">
+            <a class="rm-buy-ticket" href="{{ $featuredUrl }}" @if($featuredUrl !== '#' && $featuredUrl !== '') target="_blank" rel="noopener" @endif>BUY TICKET</a>
+          </div>
           <div class="rm-team-card">
             <img
               class="rm-team-logo"
@@ -204,6 +206,9 @@
             >
             <span class="rm-team-name">{{ $homeName }}</span>
           </div>
+          @if(trim((string) ($featured['event_when'] ?? '')) !== '')
+            <div class="rm-event-when">{{ $featured['event_when'] }}</div>
+          @endif
         </div>
       </section>
     </div>

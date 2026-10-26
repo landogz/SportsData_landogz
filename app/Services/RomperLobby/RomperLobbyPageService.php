@@ -305,6 +305,7 @@ class RomperLobbyPageService
             'l10' => $l10,
             'pick_side' => $pickSide,
             'event_at' => $eventAt,
+            'event_when' => (string) ($featured['event_when'] ?? ''),
             'seat_state' => $seatState,
             'url' => (string) ($featured['url'] ?? '#'),
             'period' => (string) ($featured['period'] ?? 'yday') === 'last7' ? 'last7' : 'yday',
