@@ -6,13 +6,20 @@
       }
       $url = preg_replace('#https?://(?:localhost|127\.0\.0\.1)(?::\d+)?#i', 'https://sportsdata.com', $url) ?? $url;
       if (str_starts_with($url, '//')) {
-          return 'https:'.$url;
-      }
-      if (preg_match('#^https?://#i', $url)) {
-          return $url;
+          $url = 'https:'.$url;
+      } elseif (! preg_match('#^https?://#i', $url)) {
+          $url = 'https://sportsdata.com/'.ltrim($url, '/');
       }
 
-      return 'https://sportsdata.com/'.ltrim($url, '/');
+      if (preg_match('#^(https?://[^/]+)(/[^?]*)?(\?.*)?$#i', $url, $m)) {
+          $encodedPath = implode('/', array_map(static function (string $part): string {
+              return $part === '' ? '' : rawurlencode(rawurldecode(str_replace('+', ' ', $part)));
+          }, explode('/', (string) ($m[2] ?? ''))));
+
+          return $m[1].$encodedPath.($m[3] ?? '');
+      }
+
+      return str_replace(' ', '%20', $url);
   };
 
   $P = $page ?? [];
