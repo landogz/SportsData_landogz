@@ -70,6 +70,7 @@
   $buzzLink = trim((string) ($buzz['link_url'] ?? ''));
   $buzzLinkLabel = trim((string) ($buzz['link_label'] ?? ''));
   $mlbLogo = $abs('img/MLBGroupOrange.png');
+  $marqueeBg = $abs('img/backgroundmarquee.jpeg');
 
   $panelWins = 0;
   $panelLosses = 0;
@@ -254,7 +255,7 @@
 
         {{-- MARQUEE --}}
         <tr>
-          <td style="padding:18px 14px 20px;border-radius:14px;text-align:center;{{ $band }}">
+          <td background="{{ $marqueeBg }}" bgcolor="#2c1810" style="padding:18px 14px 20px;border-radius:14px;text-align:center;background-color:#2c1810;background-image:url('{{ $marqueeBg }}');background-size:cover;background-position:center bottom;background-repeat:no-repeat;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td style="{{ $oswald }}font-size:16px;font-weight:700;color:#fff;text-align:center;padding-bottom:8px;border-bottom:2px solid rgba(255,255,255,.55);">SportsData Marquee</td>
