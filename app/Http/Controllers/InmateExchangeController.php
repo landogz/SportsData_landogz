@@ -21,7 +21,14 @@ class InmateExchangeController extends Controller
                 : [strtoupper($generatedLeague)];
         }
         $generatedDate = session('generated_date');
-        return view('auth.admin.insidescore.inmate-exchange.index', compact('generatedText', 'generatedLeague', 'generatedLeagues', 'generatedDate'));
+        $generatedSwoop = session('generated_swoop');
+        return view('auth.admin.insidescore.inmate-exchange.index', compact(
+            'generatedText',
+            'generatedLeague',
+            'generatedLeagues',
+            'generatedDate',
+            'generatedSwoop'
+        ));
     }
 
     protected static function allLeagues(): array
@@ -152,6 +159,111 @@ class InmateExchangeController extends Controller
         return count($nonBlank) > 1;
     }
 
+    /**
+     * @return list<string>
+     */
+    protected function cfbUpcomingWeekDates(): array
+    {
+        $today = Carbon::now('America/New_York')->startOfDay();
+        if ($today->isMonday()) {
+            $start = $today->copy()->addDay();
+        } elseif ($today->isTuesday()) {
+            $start = $today->copy();
+        } else {
+            $start = $today->copy()->next('Tuesday');
+        }
+
+        $dates = [];
+        for ($i = 0; $i < 7; $i++) {
+            $dates[] = $start->copy()->addDays($i)->toDateString();
+        }
+
+        return $dates;
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function cfbBowlDates(): array
+    {
+        $now = Carbon::now('America/New_York');
+        if ((int) $now->month >= 8) {
+            $start = Carbon::create($now->year, 12, 15, 0, 0, 0, 'America/New_York')->toDateString();
+            $end = Carbon::create($now->year + 1, 1, 20, 0, 0, 0, 'America/New_York')->toDateString();
+        } else {
+            $start = Carbon::create($now->year - 1, 12, 15, 0, 0, 0, 'America/New_York')->toDateString();
+            $end = Carbon::create($now->year, 1, 20, 0, 0, 0, 'America/New_York')->toDateString();
+        }
+
+        $out = [];
+        foreach (array_keys($this->availableOddsDatesForLeague('NCAAFB')) as $d) {
+            if ($d >= $start && $d <= $end) {
+                $out[] = $d;
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * @param  list<string>  $dates
+     */
+    protected function stackCfbDates(array $dates): string
+    {
+        $oddsController = app(OddsController::class);
+        $parts = [];
+        foreach ($dates as $date) {
+            $gen = $this->generateLeagueText($oddsController, 'NCAAFB', $date, true);
+            if ($gen['text'] !== '') {
+                $parts[] = $gen['text'];
+            }
+        }
+
+        if ($parts === []) {
+            return '';
+        }
+
+        return "MSG\n\n".implode("\n\n", $parts)."\n\nthanks and be safe";
+    }
+
+    protected function resolveSwoop(Request $request): ?string
+    {
+        $swoop = strtolower(trim((string) $request->input('swoop', '')));
+
+        return in_array($swoop, ['weekly', 'bowl'], true) ? $swoop : null;
+    }
+
+    /**
+     * @return array{text: string, leagues: list<string>, date: string, swoop: string, notice: string|null}
+     */
+    protected function buildCfbSwoop(string $swoop): array
+    {
+        $dates = $swoop === 'bowl' ? $this->cfbBowlDates() : $this->cfbUpcomingWeekDates();
+        $text = $this->stackCfbDates($dates);
+        $labelDate = $dates[0] ?? Carbon::now('America/New_York')->toDateString();
+        $notice = null;
+        if ($text === '') {
+            if ($swoop === 'bowl') {
+                $notice = 'No CFB bowl dates are loaded (Dec 15–Jan 20). Import odds via /odds first.';
+            } else {
+                $end = $dates[6] ?? $labelDate;
+                $notice = 'No CFB odds for the upcoming week ('.
+                    Carbon::parse($labelDate)->format('m/d/Y').
+                    '–'.
+                    Carbon::parse($end)->format('m/d/Y').
+                    ').';
+            }
+        }
+
+        return [
+            'text' => $text,
+            'leagues' => ['NCAAFB'],
+            'date' => $labelDate,
+            'swoop' => $swoop,
+            'notice' => $notice,
+        ];
+    }
+
     /** Resolve list of league keys from request (supports single league, ALL, or leagues[] array). */
     protected function resolveLeagues(Request $request): array
     {
@@ -181,8 +293,25 @@ class InmateExchangeController extends Controller
             'leagues' => 'nullable|array',
             'leagues.*' => 'string|in:NFL,NBA,NCAAB,NCAAFB,MLB,NHL,CFL,WNBA,SOCCER,GOLF',
             'date'    => 'required|date',
+            'swoop'   => 'nullable|string|in:weekly,bowl',
             'feed_wnba4core' => 'nullable|boolean',
         ]);
+        $swoop = $this->resolveSwoop($request);
+        if ($swoop !== null) {
+            $built = $this->buildCfbSwoop($swoop);
+            $flash = [
+                'generated_text'    => $built['text'],
+                'generated_league'  => 'NCAAFB',
+                'generated_leagues' => $built['leagues'],
+                'generated_date'    => $built['date'],
+                'generated_swoop'   => $built['swoop'],
+            ];
+            if ($built['notice'] !== null) {
+                $flash['ie_notice'] = $built['notice'];
+            }
+
+            return redirect()->route('inmate-exchange.index')->withInput()->with($flash);
+        }
         $leagues = $this->resolveLeagues($request);
         if (count($leagues) === 0) {
             return redirect()->route('inmate-exchange.index')->withInput()->withErrors(['league' => 'Please select at least one league.']);
@@ -195,7 +324,8 @@ class InmateExchangeController extends Controller
         $selectedDate = Carbon::parse($date, 'America/New_York')->startOfDay();
         $today = $now->copy()->startOfDay();
         $isEarlyMorning = $now->hour >= 1 && $now->hour < 6;
-        $includeFinalScore = $isEarlyMorning || $selectedDate->lt($today);
+        // Old MAIN always prints finals (FScore). Do not hide finished Today games.
+        $includeFinalScore = true;
         // Overnight "Today" runs still need last night's finals. Do not prepend
         // when the operator already picked Yesterday (or any past day).
         $prependPriorDay = $isEarlyMorning
@@ -233,6 +363,7 @@ class InmateExchangeController extends Controller
             'generated_league'  => $displayLeague,
             'generated_leagues' => $leagues,
             'generated_date'    => $date,
+            'generated_swoop'   => null,
             'wnba4core_sync'    => $wnbaSyncStats,
             'feed_wnba4core'    => $feedWnba4Core,
         ];
@@ -253,17 +384,32 @@ class InmateExchangeController extends Controller
             'leagues' => 'nullable|array',
             'leagues.*' => 'string|in:NFL,NBA,NCAAB,NCAAFB,MLB,NHL,CFL,WNBA,SOCCER,GOLF',
             'date'    => 'required|date',
+            'swoop'   => 'nullable|string|in:weekly,bowl',
         ]);
+        $swoop = $this->resolveSwoop($request);
+        if ($swoop !== null) {
+            $built = $this->buildCfbSwoop($swoop);
+            if ($built['text'] === '') {
+                return redirect()->route('inmate-exchange.index')
+                    ->withInput()
+                    ->with('ie_notice', $built['notice']);
+            }
+            $filename = $swoop === 'bowl'
+                ? 'odds-ncaafb-bowl.txt'
+                : 'odds-ncaafb-weekly-'.str_replace('-', '', $built['date']).'.txt';
+
+            return Response::make($built['text'], 200, [
+                'Content-Type'        => 'text/plain; charset=UTF-8',
+                'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+            ]);
+        }
         $leagues = $this->resolveLeagues($request);
         if (count($leagues) === 0) {
             return redirect()->route('inmate-exchange.index')->withErrors(['league' => 'Please select at least one league.']);
         }
         $date = $validated['date'];
         $oddsController = app(OddsController::class);
-        $now = Carbon::now('America/New_York');
-        $selectedDate = Carbon::parse($date, 'America/New_York')->startOfDay();
-        $today = $now->copy()->startOfDay();
-        $includeFinalScore = ($now->hour >= 1 && $now->hour < 6) || $selectedDate->lt($today);
+        $includeFinalScore = true;
 
         $parts = [];
         foreach ($leagues as $l) {

@@ -1178,6 +1178,11 @@ Route::prefix('api/v1/romper-lobby')->middleware('auth')->name('api.v1.romper-lo
     Route::delete('marquee-indications/{uuid}', [\App\Http\Controllers\Api\RomperLobby\MarqueeIndicationsController::class, 'destroy'])->name('marquee-indications.destroy');
 });
 
+Route::prefix('api/v1/insidescore')->middleware('auth')->name('api.v1.insidescore.')->group(function () {
+    Route::get('corrlinks-accounts', [\App\Http\Controllers\Api\Insidescore\CorrlinksAccountsController::class, 'index'])
+        ->name('corrlinks-accounts.index');
+});
+
 // Insidescore (admin)
 Route::get('/insidescore/corrlinks-accounts', [CorrlinksAccountsController::class, 'index'])->name('corrlinks-accounts.index')->middleware('auth');
 Route::get('/insidescore/corrlinks-accounts/create', [CorrlinksAccountsController::class, 'create'])->name('corrlinks-accounts.create')->middleware('auth');
