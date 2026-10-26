@@ -152,6 +152,7 @@
     .ie-chip-date strong { color: #2563eb; }
     .ie-btn-generate {
         padding: 0.75rem 1.75rem;
+        min-height: 44px;
         font-size: 1rem;
         font-weight: 600;
         border-radius: 12px;
@@ -162,6 +163,28 @@
         transition: transform 0.15s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
     }
     .ie-btn-generate:hover { background: #c2410c; border-color: #c2410c; color: #fff; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4); }
+    .ie-swoop-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 0;
+    }
+    .ie-btn-swoop {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0.75rem 1.25rem;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        border-radius: 12px;
+        background: #0f172a;
+        border: 1px solid #0f172a;
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+    }
+    .ie-btn-swoop:hover { background: #1e293b; border-color: #1e293b; color: #fff; }
+    @media (max-width: 767px) {
+        .ie-btn-generate, .ie-btn-swoop { width: 100%; }
+    }
     .ie-output-card-header {
         display: flex;
         flex-wrap: wrap;
@@ -221,6 +244,7 @@
         <form action="{{ route('inmate-exchange.preview') }}" method="POST" id="inmate-exchange-form">
             @csrf
             <div id="input-leagues-container"></div>
+            <input type="hidden" name="swoop" id="ie-swoop" value="">
 
             <div class="row g-4 align-items-stretch ie-row-cards">
                 <div class="col-lg-8">
@@ -228,6 +252,13 @@
                         <div class="ie-card-title">League</div>
                         <p class="ie-date-hint mb-2">Select one or more leagues to include (click to toggle).</p>
                         <div class="script-options-wrap">
+                            <div class="ie-league-group w-100">
+                                <div class="ie-league-group-label">CFB</div>
+                                <div class="ie-swoop-wrap">
+                                    <button type="submit" class="btn ie-btn-swoop" id="btn-cfb-weekly" data-swoop="weekly">Weekly Update</button>
+                                    <button type="submit" class="btn ie-btn-swoop" id="btn-cfb-bowl" data-swoop="bowl">Bowl Update</button>
+                                </div>
+                            </div>
                             <div class="ie-league-group w-100">
                                 <div class="ie-league-group-label">All</div>
                                 <button type="button" class="script-option-btn" id="league-btn-all" data-value="ALL">All</button>
@@ -305,6 +336,9 @@
                             <input type="hidden" name="leagues[]" value="{{ $g }}">
                             @endforeach
                             <input type="hidden" name="date" value="{{ $generatedDate }}">
+                            @if(!empty($generatedSwoop))
+                            <input type="hidden" name="swoop" value="{{ $generatedSwoop }}">
+                            @endif
                             <button type="submit" class="btn btn-success" title="Download text file">
                                 <i class="bi bi-download me-1"></i> Download
                             </button>
@@ -457,13 +491,21 @@ $(function() {
         updateWnbaSyncVisibility();
     }
 
+    $('#btn-generate').on('click', function() {
+        $('#ie-swoop').val('');
+    });
+    $('.ie-btn-swoop').on('click', function() {
+        $('#ie-swoop').val($(this).data('swoop') || '');
+    });
+
     $('#inmate-exchange-form').on('submit', function() {
-        if (selected.leagues.length === 0) {
+        var swoop = $('#ie-swoop').val();
+        if (!swoop && selected.leagues.length === 0) {
             alert('Please select at least one league.');
             return false;
         }
         syncHiddenInputs();
-        var $btn = $('#btn-generate');
+        var $btn = swoop ? $('.ie-btn-swoop[data-swoop="' + swoop + '"]') : $('#btn-generate');
         $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Loading...');
     });
 
