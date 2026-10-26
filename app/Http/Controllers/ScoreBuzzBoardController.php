@@ -236,7 +236,7 @@ class ScoreBuzzBoardController extends Controller
         // Relocated franchises the division roster still lists under their old
         // city (Chargers = San Diego, Raiders = Oakland) but Score Buzz seeded
         // under modern team_ids / names — pin both to AFC West.
-        foreach ([14369 => 'LAChargers', 21835 => 'Las Vegas'] as $tid => $nm) {
+        foreach ([14369 => 'LAChargers', 21835 => 'Raiders'] as $tid => $nm) {
             $confMap[(string) $tid] = 'AFC West';
             $foeConf[$this->normKey($nm)] = 'AFC West';
         }
