@@ -1852,7 +1852,7 @@ public function nfl4(){
          'AFC East' => ['Buffalo', 'Miami', 'New England', 'NY Jets'],
          'AFC North' => ['Baltimore', 'Cincinnati', 'Cleveland', 'Pittsburgh'],
          'AFC South' => ['Houston', 'Indianapolis', 'Jacksonville', 'Tennessee'],
-         'AFC West' => ['Denver', 'Kansas City', 'LAChargers', 'Las Vegas']
+         'AFC West' => ['Denver', 'Kansas City', 'LAChargers', 'Raiders']
      ];
 
      // Perform the INNER JOIN between nfl4s and teams based on team_id and id
@@ -1920,7 +1920,7 @@ public function  e(){
          'AFC East' => ['Buffalo', 'Miami', 'New England', 'NY Jets'],
          'AFC North' => ['Baltimore', 'Cincinnati', 'Cleveland', 'Pittsburgh'],
          'AFC South' => ['Houston', 'Indianapolis', 'Jacksonville', 'Tennessee'],
-         'AFC West' => ['Denver', 'Kansas City', 'LAChargers', 'Las Vegas']
+         'AFC West' => ['Denver', 'Kansas City', 'LAChargers', 'Raiders']
      ];
 
      // Perform the INNER JOIN between nfl4s and teams based on team_id and id
@@ -3483,7 +3483,7 @@ public function getAllNfl4Boxes()
             'AFC East' => ['Buffalo', 'Miami', 'New England', 'NY Jets'],
             'AFC North' => ['Baltimore', 'Cincinnati', 'Cleveland', 'Pittsburgh'],
             'AFC South' => ['Houston', 'Indianapolis', 'Jacksonville', 'Tennessee'],
-            'AFC West' => ['Denver', 'Kansas City', 'LAChargers', 'Las Vegas']
+            'AFC West' => ['Denver', 'Kansas City', 'LAChargers', 'Raiders']
         ];
         
         // Get all NFL teams with their boxes data
