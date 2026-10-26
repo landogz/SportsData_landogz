@@ -905,7 +905,7 @@ public function store_fourcore(Request $request) {
         : $liveSeason;
 
     alltime::create([
-        'date_week' => $request->date,
+        'date_week' => \App\Support\WeekLabel::normalize($request->date),
         'win' => $request->win,
         'loss' => $request->loss,
         'profit' => $request->profit,
@@ -942,7 +942,7 @@ public function updateSettings_fourcore(Request $request) {
     $emp = alltime::find($request->header_id);
 
     $empDatas =[
-    'date_week' => $request->date_update,
+    'date_week' => \App\Support\WeekLabel::normalize($request->date_update),
     'win' => $request->win_update,
     'loss' => $request->loss_update,
     'profit' => $request->profit_update,

@@ -209,9 +209,7 @@ class cbbmadnessController extends Controller
         $fourcorewinCount = $fourcore->win ?? 0;
         $fourcorelossCount = $fourcore->loss ?? 0;
         $fourcoreprofit = $fourcore->profit ?? 0;
-        $fourcorerecordDate = isset($fourcore->date_week) 
-            ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
-            : 'Week 00';
+        $fourcorerecordDate = \App\Support\WeekLabel::from($fourcore->date_week ?? null);
 
         // Static division data for Atlantic Division
         $headerWingsData = [

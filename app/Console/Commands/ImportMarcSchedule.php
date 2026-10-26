@@ -34,14 +34,25 @@ class ImportMarcSchedule extends Command
 
     protected $description = "Import Marc's authored schedule and RVNG codes into upcoming_events";
 
-    /** Marc's four-letter codes. Several are legacy cities, matching teams.team_name. */
+    /**
+     * Marc's four-letter codes. Several are legacy cities - he still writes
+     * OAKL and SDGO - and that is fine: the code is his shorthand, the value
+     * is the live teams.team_id we resolve it to.
+     *
+     * OAKL and SDGO used to point at teams 31 and 29, rows the odds feed never
+     * writes to, so every import put his schedule on an orphan id while the
+     * feed put the played games on another. Both franchises ran at half a
+     * season each, which quietly starved the situational and Four Core splits.
+     * SLOU is the pattern to copy: an equally legacy code pointing at the live
+     * Rams row, which is why the Rams were the one franchise never split.
+     */
     private const TEAM_CODES = [
         'ARIZ' => 16, 'ATLA' => 11, 'BALT' => 22, 'BUFF' => 20, 'CARO' => 10,
         'CHIC' => 5,  'CINC' => 24, 'CLEV' => 21, 'DALL' => 3,  'DENV' => 32,
         'DETR' => 7,  'GBAY' => 6,  'HOUS' => 26, 'INDY' => 25, 'JACK' => 28,
         'KCTY' => 30, 'MIAM' => 17, 'MINN' => 8,  'NENG' => 18, 'NORL' => 9,
-        'NYGN' => 4,  'NYJT' => 19, 'OAKL' => 31, 'PHIL' => 2,  'PITT' => 23,
-        'SDGO' => 29, 'SEAT' => 15, 'SFRN' => 13, 'SLOU' => 14, 'TBAY' => 12,
+        'NYGN' => 4,  'NYJT' => 19, 'OAKL' => 21835, 'PHIL' => 2,  'PITT' => 23,
+        'SDGO' => 14369, 'SEAT' => 15, 'SFRN' => 13, 'SLOU' => 14, 'TBAY' => 12,
         'TENN' => 27, 'WASH' => 1,
     ];
 
