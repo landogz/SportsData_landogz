@@ -259,12 +259,17 @@
     min-height: 44px;
   }
   #rmq-save,
-  #rmq-open {
+  #rmq-open,
+  #rmq-line-save {
     min-height: 44px;
   }
   .rmh-move-card a:focus-visible,
   .rmh-page-tab:focus-visible,
   #rmq-save:focus-visible,
+  #rmq-line-save:focus-visible,
+  #rmq-line-price:focus-visible,
+  #rmq-line-type:focus-visible,
+  #rmq-line-beat:focus-visible,
   #rmq-buzz-greeting:focus-visible,
   #rmq-buzz-body:focus-visible,
   #rmq-buzz-image-href:focus-visible,
@@ -273,6 +278,9 @@
     outline: 2px solid #0b2545;
     outline-offset: 2px;
   }
+  #rmq-line-price,
+  #rmq-line-type,
+  #rmq-line-beat,
   #rmq-buzz-image-href,
   #rmq-buzz-link,
   #rmq-buzz-link-label {
@@ -703,6 +711,57 @@
   </div>
 
   <div class="rmh-page-panel" data-rmh-page-panel="marquee" role="tabpanel" hidden>
+    <div
+      class="rmh-card"
+      data-rmq-featured-line
+      data-rmq-featured-line-url="{{ url('/api/v1/romper-marquee/featured-line') }}"
+    >
+      <div class="rmh-card-title">Featured pick line</div>
+      <div class="rmh-toolbar">
+        <div class="rmh-field">
+          <label for="rmq-line-price">Price (juice)</label>
+          <input
+            type="text"
+            id="rmq-line-price"
+            data-rmq-line-price
+            maxlength="16"
+            inputmode="text"
+            autocomplete="off"
+            value="{{ $featuredLinePrice ?? '' }}"
+            placeholder="-110"
+          >
+        </div>
+        <div class="rmh-field">
+          <label for="rmq-line-type">Type</label>
+          <select id="rmq-line-type" data-rmq-line-type>
+            <option value="" @if(($featuredLineType ?? '') === '') selected @endif>—</option>
+            <option value="ATS" @if(($featuredLineType ?? '') === 'ATS') selected @endif>ATS</option>
+            <option value="OU" @if(($featuredLineType ?? '') === 'OU') selected @endif>OU</option>
+            <option value="ML" @if(($featuredLineType ?? '') === 'ML') selected @endif>ML</option>
+          </select>
+        </div>
+        <div class="rmh-field">
+          <label for="rmq-line-beat">Line to beat</label>
+          <input
+            type="text"
+            id="rmq-line-beat"
+            data-rmq-line-beat
+            maxlength="24"
+            inputmode="decimal"
+            autocomplete="off"
+            value="{{ $featuredLineBeat ?? '' }}"
+            placeholder="48.5"
+          >
+        </div>
+        <div class="rmh-actions">
+          <button type="button" class="rmh-btn rmh-btn-primary" id="rmq-line-save" data-rmq-line-save>Save pick line</button>
+        </div>
+      </div>
+      <p class="rmh-meta">
+        Odds on <strong>/romper-marquee</strong> is the juice. The middle box is <strong>ATS</strong> · <strong>OU</strong> · <strong>ML</strong>
+        and the listed number to beat. Result stays blank until the pick is graded.
+      </p>
+    </div>
     <div class="rmh-card rmh-buzz-card rmh-marquee-buzz">
       <div class="rmh-card-title">What’s Buzzing</div>
       <div class="rmh-toolbar">
@@ -875,6 +934,7 @@
 </script>
 <script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=12"></script>
 <script src="{{ asset('js/modules/romper-lobby/marquee-indications.js') }}?v=1"></script>
+<script src="{{ asset('js/modules/romper-marquee/featured-line.js') }}?v=1"></script>
 <script>
 (function () {
   var tabsRoot = document.querySelector('[data-rmh-page-tabs]');

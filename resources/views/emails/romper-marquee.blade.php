@@ -87,14 +87,16 @@
     str_starts_with($photo, 'https://') ||
     ($photoPublic !== '' && file_exists($photoPublic))
   );
-  $resultKey = strtolower(trim((string) ($featured['result'] ?? '')));
-  $resultEmoji = match ($resultKey) {
-    'win' => '💰',
-    'loss' => '❌',
-    'rain', 'rain1' => '🌧️',
-    'push' => '🤝',
-    default => '🏆',
-  };
+  $resultShow = ! empty($featured['result_show']);
+  $resultEmoji = (string) ($featured['result_display'] ?? ($resultShow ? ($featured['result_emoji'] ?? '—') : '—'));
+  $wagerLabel = trim((string) ($featured['wager_type'] ?? ''));
+  if ($wagerLabel === '') {
+    $wagerLabel = '—';
+  }
+  $lineValue = trim((string) ($featured['line'] ?? ''));
+  if ($lineValue === '') {
+    $lineValue = '—';
+  }
   $featuredPeriod = (string) ($featured['period'] ?? 'yday');
   $featuredUrl = (string) ($featured['url'] ?? '');
   if ($featuredUrl === '' || $featuredUrl === '#') {
@@ -231,15 +233,21 @@
         <div class="rm-stats">
           <div class="rm-stat">
             <span class="rm-k">Odds</span>
-            <span class="rm-v">{{ $featured['odds'] ?? '+0' }}</span>
+            <span class="rm-v">{{ $featured['odds'] ?? '—' }}</span>
           </div>
           <div class="rm-stat">
-            <span class="rm-k">Risk</span>
-            <span class="rm-v">{{ $featured['risk'] ?? '100' }}</span>
+            <span class="rm-k">{{ $wagerLabel }}</span>
+            <span class="rm-v">{{ $lineValue }}</span>
           </div>
           <div class="rm-stat">
             <span class="rm-k">Result</span>
-            <span class="rm-v"><span class="rm-emoji">{{ $resultEmoji }}</span></span>
+            <span class="rm-v">
+              @if($resultShow)
+                <span class="rm-emoji">{{ $resultEmoji }}</span>
+              @else
+                <span class="rm-v-pending">{{ $resultEmoji }}</span>
+              @endif
+            </span>
           </div>
         </div>
 

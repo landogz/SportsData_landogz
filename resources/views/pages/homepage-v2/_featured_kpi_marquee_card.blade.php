@@ -33,6 +33,16 @@
   $cardMod = trim((string) ($cardMod ?? ''));
   $resultTone = strtolower((string) ($featured['result_tone'] ?? 'pending'));
   $resultLabel = (string) ($featured['result_label'] ?? 'Pending');
+  $resultShow = ! empty($featured['result_show']);
+  $resultDisplay = (string) ($featured['result_display'] ?? ($resultShow ? ($featured['result_emoji'] ?? '—') : '—'));
+  $wagerLabel = trim((string) ($featured['wager_type'] ?? ''));
+  if ($wagerLabel === '') {
+    $wagerLabel = '—';
+  }
+  $lineValue = trim((string) ($featured['line'] ?? ''));
+  if ($lineValue === '') {
+    $lineValue = '—';
+  }
   $l10 = trim((string) ($featured['l10'] ?? ''));
   $yday = trim((string) ($featured['yday'] ?? ''));
   $recordBit = $l10 !== '' ? $l10 . ' L10' : ($yday !== '' ? $yday . " Y'D" : '');
@@ -89,15 +99,15 @@
   <div class="hv2-hero-kpi-marquee-stats" role="list">
     <div class="hv2-hero-kpi-marquee-stat hv2-hero-kpi-marquee-stat--odds" role="listitem">
       <span class="hv2-hero-kpi-marquee-k">Odds</span>
-      <span class="hv2-hero-kpi-marquee-v hv2-hero-kpi-marquee-v--odds">{{ $featured['odds'] ?? '+0' }}</span>
+      <span class="hv2-hero-kpi-marquee-v hv2-hero-kpi-marquee-v--odds">{{ $featured['odds'] ?? '—' }}</span>
     </div>
     <div class="hv2-hero-kpi-marquee-stat" role="listitem">
-      <span class="hv2-hero-kpi-marquee-k">Risk</span>
-      <span class="hv2-hero-kpi-marquee-v">{{ $featured['risk'] ?? '100' }}</span>
+      <span class="hv2-hero-kpi-marquee-k">{{ $wagerLabel }}</span>
+      <span class="hv2-hero-kpi-marquee-v">{{ $lineValue }}</span>
     </div>
     <div class="hv2-hero-kpi-marquee-stat" role="listitem">
       <span class="hv2-hero-kpi-marquee-k">Result</span>
-      <span class="hv2-hero-kpi-marquee-v hv2-hero-kpi-marquee-v--emoji" title="{{ $resultLabel }}">{{ $featured['result_emoji'] ?? '🏆' }}</span>
+      <span class="hv2-hero-kpi-marquee-v {{ $resultShow ? 'hv2-hero-kpi-marquee-v--emoji' : '' }}" title="{{ $resultShow ? $resultLabel : 'Unknown' }}">{{ $resultDisplay }}</span>
     </div>
   </div>
 

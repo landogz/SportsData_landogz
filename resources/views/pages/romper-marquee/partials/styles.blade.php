@@ -612,8 +612,10 @@
   .rm-stat .rm-k{
     display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
     color:var(--rm-muted);margin-bottom:4px;
+    white-space:normal;overflow-wrap:anywhere;
   }
   .rm-stat .rm-v{font-family:Oswald,Arial,sans-serif;font-size:20px;font-weight:700;}
+  .rm-stat .rm-v-pending{font-family:Oswald,Arial,sans-serif;font-size:20px;font-weight:700;line-height:1;}
   .rm-stat .rm-emoji{font-size:22px;line-height:1;display:inline-block;}
   .rm-matchup{
     display:grid;grid-template-columns:72px minmax(0,1fr) 72px;
@@ -1090,7 +1092,17 @@
     .rm-sdx-card{max-width:none;width:100%;}
   }
   @media (max-width:980px){
-    .rm-page{padding-left:14px;padding-right:14px;}
+    .rm-page{
+      padding-left:max(14px, env(safe-area-inset-left, 0px));
+      padding-right:max(14px, env(safe-area-inset-right, 0px));
+    }
+    .rm-marquee-nav .rm-side{min-height:44px;padding:10px 4px;}
+    .rm-btn{min-height:44px;}
+    .rm-auth-form input{font-size:16px;min-height:44px;}
+    .rm-risk .rm-dash-filter select,
+    .rm-dash-filter select{min-height:44px;font-size:16px;}
+    .rm-risk .rm-dash-filter-reset{min-height:44px;}
+    .rm-sdx-tab{white-space:normal;text-align:center;flex:1 1 auto;}
     .rm-grid,.rm-board{grid-template-columns:1fr;}
     .rm-mid-left{gap:12px;}
     .rm-mid-left .rm-foot-purchase,
@@ -1159,8 +1171,27 @@
     }
   }
   @media (max-width:560px){
-    .rm-page{padding-left:12px;padding-right:12px;}
-    .rm-stats{grid-template-columns:1fr;}
+    .rm-page{
+      padding-left:max(12px, env(safe-area-inset-left, 0px));
+      padding-right:max(12px, env(safe-area-inset-right, 0px));
+    }
+    .rm-experts-switch{display:flex;flex-direction:column;align-items:stretch;gap:6px;}
+    .rm-experts-tabs{order:1;width:100%;}
+    .rm-experts-brand{
+      position:static;transform:none;left:auto;top:auto;order:2;
+      text-align:center;padding:4px 0;
+    }
+    .rm-expert{height:auto;min-height:44px;max-height:none;}
+    .rm-team-name,
+    .rm-expert-name{
+      white-space:normal;overflow:hidden;text-overflow:unset;
+      display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;
+    }
+    .rm-purchase-pack-photo{height:36px;flex-basis:36px;}
+    .rm-purchase-pack-name{font-size:10px;letter-spacing:-.03em;}
+    .rm-purchase-pack-price{font-size:11px;}
+    .rm-risk .rm-dash-filter-reset{min-height:44px;}
+    .rm-stats{grid-template-columns:repeat(3,minmax(0,1fr));max-width:100%;}
     .rm-hero{padding:10px;gap:10px;margin-bottom:12px;}
     .rm-weather-card{padding:10px 12px;gap:6px 10px;border-radius:14px;}
     .rm-weather-icon{width:38px;height:38px;}
@@ -1193,6 +1224,14 @@
     .rm-weather-emoji{font-size:30px;}
     .rm-weather-temp{font-size:26px;}
     .rm-weather-body{grid-column:1 / -1;}
+    .rm-purchase-pack{grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+
+  @media (max-width:980px) and (max-height:480px) and (orientation:landscape){
+    .rm-hero{padding:8px;gap:8px;margin-bottom:8px;}
+    .rm-hero-welcome{padding:4px;}
+    .rm-hero-copy-main{padding:8px 10px;gap:8px;}
+    .rm-hero-schedule{padding:6px 10px;}
   }
 
   /* Risk & Return banner (on-page panel) */
@@ -1312,6 +1351,6 @@
     .rm-dash-filters{padding:10px;}
     .rm-dash-filter{flex:1 1 calc(50% - 8px);}
     .rm-dash-filter-reset{width:100%;min-height:44px;}
-    .rm-risk .rm-dash-filter-reset{min-height:40px;}
+    .rm-risk .rm-dash-filter-reset{min-height:44px;}
   }
 </style>

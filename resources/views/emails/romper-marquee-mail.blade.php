@@ -39,14 +39,16 @@
   $loginUrl = $abs('/login');
   $seeAllUrl = 'https://www.playbooksports.com/sdexperts/';
 
-  $resultKey = strtolower(trim((string) ($featured['result'] ?? '')));
-  $resultEmoji = match ($resultKey) {
-      'win' => '💰',
-      'loss' => '❌',
-      'rain', 'rain1' => '🌧️',
-      'push' => '🤝',
-      default => '🏆',
-  };
+  $resultShow = ! empty($featured['result_show']);
+  $resultEmoji = (string) ($featured['result_display'] ?? ($resultShow ? ($featured['result_emoji'] ?? '—') : '—'));
+  $wagerLabel = trim((string) ($featured['wager_type'] ?? ''));
+  if ($wagerLabel === '') {
+      $wagerLabel = '—';
+  }
+  $lineValue = trim((string) ($featured['line'] ?? ''));
+  if ($lineValue === '') {
+      $lineValue = '—';
+  }
   $heroGreeting = (string) ($weather['greeting'] ?? 'Good Morning');
   $heroName = trim((string) ($weather['name'] ?? ''));
   if ($heroName !== '') {
@@ -371,13 +373,13 @@
                 <td width="33%" valign="top" style="padding:4px;">
                   <div style="background:rgba(0,0,0,.28);border-radius:8px;padding:10px 6px;">
                     <div style="{{ $font }}font-size:10px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.75);text-transform:uppercase;">Odds</div>
-                    <div style="{{ $oswald }}font-size:20px;font-weight:700;color:#fff;">{{ $featured['odds'] ?? '+0' }}</div>
+                    <div style="{{ $oswald }}font-size:20px;font-weight:700;color:#fff;">{{ $featured['odds'] ?? '—' }}</div>
                   </div>
                 </td>
                 <td width="33%" valign="top" style="padding:4px;">
                   <div style="background:rgba(0,0,0,.28);border-radius:8px;padding:10px 6px;">
-                    <div style="{{ $font }}font-size:10px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.75);text-transform:uppercase;">Risk</div>
-                    <div style="{{ $oswald }}font-size:20px;font-weight:700;color:#fff;">{{ $featured['risk'] ?? '100' }}</div>
+                    <div style="{{ $font }}font-size:10px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.75);text-transform:uppercase;">{{ $wagerLabel }}</div>
+                    <div style="{{ $oswald }}font-size:20px;font-weight:700;color:#fff;">{{ $lineValue }}</div>
                   </div>
                 </td>
                 <td width="33%" valign="top" style="padding:4px;">

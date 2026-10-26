@@ -223,15 +223,19 @@ class RomperLobbyPageService
     }
 
     /**
-     * Same featured panel as /romper-marquee (photo · odds · risk · result · matchup).
+     * Same featured panel as /romper-marquee (photo · odds · ATS/OU/ML · result · matchup).
      *
      * @return array{
      *   name: string,
      *   photo: string,
      *   odds: string,
      *   risk: string,
+     *   wager_type: string,
+     *   line: string,
      *   result: string,
+     *   result_show: bool,
      *   result_emoji: string,
+     *   result_display: string,
      *   url: string,
      *   period: string,
      *   away: array{name: string, logo: string},
@@ -243,25 +247,23 @@ class RomperLobbyPageService
         $page = $this->marqueePage->build();
         $featured = is_array($page['featured'] ?? null) ? $page['featured'] : [];
         $result = strtolower(trim((string) ($featured['result'] ?? '')));
-        $resultTone = match ($result) {
+        $resultShow = ! empty($featured['result_show']);
+        $resultTone = $resultShow ? match ($result) {
             'win' => 'won',
             'loss' => 'lost',
             'push' => 'push',
             default => 'pending',
-        };
+        } : 'pending';
         $resultLabel = match ($resultTone) {
             'won' => 'Won',
             'lost' => 'Lost',
             'push' => 'Push',
             default => 'Pending',
         };
-        $resultEmoji = match ($result) {
-            'win' => '💰',
-            'loss' => '❌',
-            'rain', 'rain1' => '🌧️',
-            'push' => '🤝',
-            default => '🏆',
-        };
+        $resultEmoji = $resultShow
+            ? (string) ($featured['result_emoji'] ?? '')
+            : '';
+        $resultDisplay = (string) ($featured['result_display'] ?? ($resultShow && $resultEmoji !== '' ? $resultEmoji : '—'));
 
         $away = is_array($featured['away'] ?? null) ? $featured['away'] : [];
         $home = is_array($featured['home'] ?? null) ? $featured['home'] : [];
@@ -289,10 +291,14 @@ class RomperLobbyPageService
         return [
             'name' => (string) ($featured['name'] ?? 'Featured'),
             'photo' => (string) ($featured['photo'] ?? ''),
-            'odds' => (string) ($featured['odds'] ?? '+0'),
-            'risk' => (string) ($featured['risk'] ?? '100'),
+            'odds' => (string) ($featured['odds'] ?? '—'),
+            'risk' => (string) ($featured['line'] ?? $featured['risk'] ?? '—'),
+            'wager_type' => (string) ($featured['wager_type'] ?? ''),
+            'line' => (string) ($featured['line'] ?? '—'),
             'result' => (string) ($featured['result'] ?? ''),
+            'result_show' => $resultShow,
             'result_emoji' => $resultEmoji,
+            'result_display' => $resultDisplay,
             'result_tone' => $resultTone,
             'result_label' => $resultLabel,
             'yday' => $yday,
