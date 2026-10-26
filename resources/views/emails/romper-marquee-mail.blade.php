@@ -226,7 +226,13 @@
                     @endif
                   @endforeach
                   @if($buzzImage !== '')
-                    <img src="{{ $buzzImage }}" alt="{{ $buzz['greeting'] ?? "What's Buzzing" }}" width="320" style="display:block;width:100%;max-width:320px;height:auto;border:0;border-radius:8px;margin-top:8px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td align="center" style="padding-top:8px;">
+                          <img src="{{ $buzzImage }}" alt="{{ $buzz['greeting'] ?? "What's Buzzing" }}" width="320" style="display:block;margin:0 auto;width:100%;max-width:320px;height:auto;border:0;border-radius:8px;">
+                        </td>
+                      </tr>
+                    </table>
                   @endif
                   @if($buzzLink !== '' && $buzzLinkLabel !== '')
                     <a href="{{ $abs($buzzLink) }}" style="display:inline-block;margin-top:8px;min-height:44px;line-height:24px;{{ $font }}font-size:13px;font-weight:700;color:#fff;background:#0b2545;text-decoration:none;border-radius:999px;padding:10px 16px;">{{ $buzzLinkLabel }}</a>
