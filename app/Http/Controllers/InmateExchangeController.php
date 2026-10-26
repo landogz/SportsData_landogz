@@ -195,7 +195,8 @@ class InmateExchangeController extends Controller
         $selectedDate = Carbon::parse($date, 'America/New_York')->startOfDay();
         $today = $now->copy()->startOfDay();
         $isEarlyMorning = $now->hour >= 1 && $now->hour < 6;
-        $includeFinalScore = $isEarlyMorning || $selectedDate->lt($today);
+        // Old MAIN always prints finals (FScore). Do not hide finished Today games.
+        $includeFinalScore = true;
         // Overnight "Today" runs still need last night's finals. Do not prepend
         // when the operator already picked Yesterday (or any past day).
         $prependPriorDay = $isEarlyMorning
@@ -260,10 +261,7 @@ class InmateExchangeController extends Controller
         }
         $date = $validated['date'];
         $oddsController = app(OddsController::class);
-        $now = Carbon::now('America/New_York');
-        $selectedDate = Carbon::parse($date, 'America/New_York')->startOfDay();
-        $today = $now->copy()->startOfDay();
-        $includeFinalScore = ($now->hour >= 1 && $now->hour < 6) || $selectedDate->lt($today);
+        $includeFinalScore = true;
 
         $parts = [];
         foreach ($leagues as $l) {

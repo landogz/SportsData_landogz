@@ -51,12 +51,12 @@ class OddsController extends Controller
      * Function Display Odds Details
      *
     */
-    public function displayOddsDetails($league_id = null, $sport_id = null, $sportsbook_id = null, $default = true){
+    public function displayOddsDetails($league_id = null, $sport_id = null, $sportsbook_id = null, $default = true, bool $uniqueByEventRot = false){
 
         $group_odds = array();
         $count = 0;
         $odd_arr = array();
-        $odds = $this->getCompleteOddsDetails($league_id = $league_id, $sport_id = $sport_id, $sportsbook_id = $sportsbook_id, $default);
+        $odds = $this->getCompleteOddsDetails($league_id, $sport_id, $sportsbook_id, $default, $uniqueByEventRot);
         $wnbaTeamService = app(WnbaTeamService::class);
         $cfbHelmetService = app(CfbHelmetService::class);
         $nflHelmetService = app(NflHelmetService::class);
@@ -691,6 +691,37 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
     }
 
     /**
+     * Old MAIN include: event_date label or raw event_datetime_input Y-m-d (no TZ shift).
+     */
+    public function oddsPairMatchesInmateExchangeDate(array $pair, string $date): bool
+    {
+        $row = $pair[0] ?? null;
+        if (! $row) {
+            return false;
+        }
+
+        $fromLabel = $this->parseOddsEventDateLabel($row->event_date ?? null);
+        if ($fromLabel && $fromLabel->format('Y-m-d') === $date) {
+            return true;
+        }
+
+        $raw = trim((string) ($row->event_datetime_input ?? ''));
+        if ($raw === '') {
+            return false;
+        }
+
+        if (preg_match('/^(\d{4}-\d{2}-\d{2})/', $raw, $m)) {
+            return $m[1] === $date;
+        }
+
+        try {
+            return Carbon::parse($raw, 'America/New_York')->toDateString() === $date;
+        } catch (\Exception $e) {
+            return false;
+        }
+    }
+
+    /**
      * Calendar day for daily sports (MLB/NHL/etc.) from the odds week tab.
      */
     public function targetDateForOddsWeek(?string $week, Carbon $now): ?Carbon
@@ -735,8 +766,8 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         $league_id = $config['league_id'];
         $sport_id = $config['sport_id'];
         if ($key === 'cbk') {
-            $odds52 = $this->displayOddsDetails($league_id, $sport_id, 52, false);
-            $odds158 = $this->displayOddsDetails($league_id, $sport_id, 158, false);
+            $odds52 = $this->displayOddsDetails($league_id, $sport_id, 52, false, true);
+            $odds158 = $this->displayOddsDetails($league_id, $sport_id, 158, false, true);
             $eventIds = [];
             $odds = [];
             foreach (array_merge($odds52, $odds158) as $pair) {
@@ -750,28 +781,14 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                 }
             }
         } else {
-            $odds = $this->displayOddsDetails($league_id, $sport_id, $sportsbook_id, false);
+            $odds = $this->displayOddsDetails($league_id, $sport_id, $sportsbook_id, false, true);
         }
-        $targetDate = Carbon::parse($date, 'America/New_York')->startOfDay();
-        $filtered = array_filter($odds, function ($pair) use ($targetDate) {
-            return $this->oddsPairMatchesTargetDate($pair, $targetDate);
-        });
-        $filtered = array_values($filtered);
+        $filtered = array_values(array_filter($odds, function ($pair) use ($date) {
+            return $this->oddsPairMatchesInmateExchangeDate($pair, $date);
+        }));
         usort($filtered, function ($a, $b) {
             return ($a[0]->rot ?? 0) <=> ($b[0]->rot ?? 0);
         });
-        $rotLenOk = ($key === 'cbk') ? function ($rot) {
-            $len = strlen($rot);
-
-            return $len >= 2 && $len <= 4;
-        } : function ($rot) {
-            return strlen($rot) === 3;
-        };
-        $filtered = array_values(array_filter($filtered, function ($pair) use ($rotLenOk) {
-            $rot = (string) ($pair[0]->rot ?? '');
-
-            return $rot !== '' && $rotLenOk($rot);
-        }));
         if (! $includeFinalScore) {
             $filtered = array_values(array_filter($filtered, function ($pair) {
                 foreach ($pair as $row) {
@@ -847,7 +864,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
 
     /**
      * Build league-specific plain-text output for Inmate Exchange.
-     * Formats: ncaab (header only at top), ncaafb (same + "!\n" after each block), nba (header row per block), nfl (same as ncaab), nhl (Gline), mlb (header row per game: time + Pitcher/Open/…; rot + 3-letter team + pitcher name), soccer (Open, Match, OU, Draw, Goal, Public%, ATS), wnba (NCAAB-style + ATS, tighter widths), golf (Golfer, 1HRnds, 1HSc, Final).
+     * Formats: ncaab (header only at top), ncaafb (same as ncaab), nba (header row per block), nfl (same as ncaab), nhl (Gline), mlb (header row per game: time + Pitcher/Open/…; rot + 3-letter team + pitcher name), soccer (Open, Match, OU, Draw, Goal, Public%, ATS), wnba (NCAAB-style + ATS, tighter widths), golf (Golfer, 1HRnds, 1HSc, Final).
      */
     protected function buildInmateExchangeOutput(array $filtered, array $lines, callable $na, string $format, bool $includeFinalScore = true): string
     {
@@ -1054,7 +1071,6 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                         $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public
                     );
                 }
-                $lines[] = '!';
                 $lines[] = '';
                 $index++;
             }
@@ -1410,7 +1426,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
      * @param $sport_id integer
      * @return data array
     */
-public function getCompleteOddsDetails($league_id = null, $sport_id = null, $sportsbook_id = null, $default = true)
+public function getCompleteOddsDetails($league_id = null, $sport_id = null, $sportsbook_id = null, $default = true, bool $uniqueByEventRot = false)
 {
     $odds = Odds::selectRaw("
         odds.*,
@@ -1497,7 +1513,11 @@ public function getCompleteOddsDetails($league_id = null, $sport_id = null, $spo
     }
 
     $odds->where('leagues.active', 1);
-    $odds->groupBy('odds.sportsbook', 'odds.rot');
+    if ($uniqueByEventRot) {
+        $odds->groupBy('odds.event_id', 'odds.rot');
+    } else {
+        $odds->groupBy('odds.sportsbook', 'odds.rot');
+    }
     $odds->orderBy('odds.sportsbook', 'asc');
     $odds->orderBy('odds.league_id', 'asc');
     $odds->orderBy('odds.rot', 'asc');
