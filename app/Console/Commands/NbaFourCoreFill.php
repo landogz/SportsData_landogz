@@ -49,7 +49,6 @@ class NbaFourCoreFill extends Command
 
         $updates = [];
         $filled = 0;
-        $refreshed = 0;
         $occupied = 0;
         $unchanged = 0;
         $noRow = 0;
@@ -65,22 +64,29 @@ class NbaFourCoreFill extends Command
 
             $set = [];
 
-            // An empty cell is ours to fill. A cell holding a line we could
-            // have written ourselves is still ours to keep current: a line
-            // moves, and a stale one misstates the play - Brooklyn sat at -2'
-            // on the board while the book had moved to -1.5. Anything in a
-            // shape we would never produce is Marc's own and is left alone;
-            // he writes "+\- 1" where the line is hovering either side of a
-            // point, and we have no way to say that.
+            // An empty cell is ours to fill. A cell that already holds a line
+            // is not, whatever shape it is in.
+            //
+            // This used to refresh any line that looked like one we could have
+            // written, so the board would follow the book. That was written for
+            // a board nobody rolled: lines went stale and drifted, and Brooklyn
+            // sat at -2' while the book had moved to -1.5. The rollover now
+            // clears the board at 5:55 and this fills it from the feed at 6:00,
+            // so a line is never older than that morning and there is nothing
+            // stale left to chase. What the refresh did catch instead was Marc
+            // correcting a line by hand - his corrections are written in the
+            // same shape we write, so they were indistinguishable and they lost.
+            // He reported it on 2026-10-26: "Claude is coming in and overriding
+            // my fixes".
+            //
+            // So: the feed opens the board each morning, and anything changed
+            // after that was changed on purpose. If following the book during
+            // the day is wanted, that needs a column saying who last wrote the
+            // cell - not a guess at its shape.
             if (trim((string) $row->line) === '') {
                 $set['line'] = $side['line'];
             } elseif ($row->line !== $side['line']) {
-                if ($this->looksLikeOurs((string) $row->line)) {
-                    $set['line'] = $side['line'];
-                    $refreshed++;
-                } else {
-                    $occupied++;
-                }
+                $occupied++;
             } else {
                 $unchanged++;
             }
@@ -101,8 +107,8 @@ class NbaFourCoreFill extends Command
 
         $this->line(sprintf('  %s: %d games on the feed, %d sides',
             $date->toDateString(), count($sides) / 2, count($sides)));
-        $this->line(sprintf('  fill %d / line moved %d / already right %d / Marc\'s own notation, left alone %d / no board row %d',
-            $filled, $refreshed, $unchanged, $occupied, $noRow));
+        $this->line(sprintf('  fill %d / already right %d / already written, left alone %d / no board row %d',
+            $filled, $unchanged, $occupied, $noRow));
 
         if (! $write) {
             $this->comment('  Dry run - re-run with --write to apply.');
@@ -164,14 +170,6 @@ class NbaFourCoreFill extends Command
         return $out;
     }
 
-    /**
-     * Is this a line we could have written? Only those get refreshed when
-     * the book moves; everything else is someone's own notation.
-     */
-    private function looksLikeOurs(string $value): bool
-    {
-        return (bool) preg_match("/^[+-]?\\d+'?$/", trim($value));
-    }
 
     /**
      * The feed writes a half point as ".5"; Marc writes it as a trailing
