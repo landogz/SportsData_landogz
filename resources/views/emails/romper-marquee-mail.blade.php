@@ -6,13 +6,20 @@
       }
       $url = preg_replace('#https?://(?:localhost|127\.0\.0\.1)(?::\d+)?#i', 'https://sportsdata.com', $url) ?? $url;
       if (str_starts_with($url, '//')) {
-          return 'https:'.$url;
-      }
-      if (preg_match('#^https?://#i', $url)) {
-          return $url;
+          $url = 'https:'.$url;
+      } elseif (! preg_match('#^https?://#i', $url)) {
+          $url = 'https://sportsdata.com/'.ltrim($url, '/');
       }
 
-      return 'https://sportsdata.com/'.ltrim($url, '/');
+      if (preg_match('#^(https?://[^/]+)(/[^?]*)?(\?.*)?$#i', $url, $m)) {
+          $encodedPath = implode('/', array_map(static function (string $part): string {
+              return $part === '' ? '' : rawurlencode(rawurldecode(str_replace('+', ' ', $part)));
+          }, explode('/', (string) ($m[2] ?? ''))));
+
+          return $m[1].$encodedPath.($m[3] ?? '');
+      }
+
+      return str_replace(' ', '%20', $url);
   };
 
   $P = $page ?? [];
@@ -25,8 +32,6 @@
   $purchaseCfg = config('romper_marquee.purchase_special', []);
   $purchase = $P['purchase_special'] ?? $purchaseCfg;
   $purchasePack = $purchase['pack'] ?? $purchaseCfg['pack'] ?? [];
-  $ticketCards = array_values($ticketCards ?? []);
-  $ticketRows = array_chunk($ticketCards, 2);
   $monthRows = array_chunk(array_values($riskMonths ?? []), 2);
 
   $featuredUrl = (string) ($featured['url'] ?? '');
@@ -39,14 +44,16 @@
   $loginUrl = $abs('/login');
   $seeAllUrl = 'https://www.playbooksports.com/sdexperts/';
 
-  $resultKey = strtolower(trim((string) ($featured['result'] ?? '')));
-  $resultEmoji = match ($resultKey) {
-      'win' => '💰',
-      'loss' => '❌',
-      'rain', 'rain1' => '🌧️',
-      'push' => '🤝',
-      default => '🏆',
-  };
+  $resultShow = ! empty($featured['result_show']);
+  $resultEmoji = (string) ($featured['result_display'] ?? ($resultShow ? ($featured['result_emoji'] ?? '—') : '—'));
+  $wagerLabel = trim((string) ($featured['wager_type'] ?? ''));
+  if ($wagerLabel === '') {
+      $wagerLabel = '—';
+  }
+  $lineValue = trim((string) ($featured['line'] ?? ''));
+  if ($lineValue === '') {
+      $lineValue = '—';
+  }
   $heroGreeting = (string) ($weather['greeting'] ?? 'Good Morning');
   $heroName = trim((string) ($weather['name'] ?? ''));
   if ($heroName !== '') {
@@ -63,6 +70,7 @@
   $buzzLink = trim((string) ($buzz['link_url'] ?? ''));
   $buzzLinkLabel = trim((string) ($buzz['link_label'] ?? ''));
   $mlbLogo = $abs('img/MLBGroupOrange.png');
+  $marqueeBg = $abs('img/backgroundmarquee.jpeg');
 
   $panelWins = 0;
   $panelLosses = 0;
@@ -148,17 +156,25 @@
     <td align="center" style="padding:8px;">
       <table role="presentation" class="rm-wrap" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:720px;{{ $font }}">
 
-        {{-- HERO: weather | greeting | brand --}}
+        {{-- HERO: weather + greeting | brand --}}
         <tr>
           <td style="padding:12px;border-radius:14px;{{ $band }}">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
-                <td class="rm-hero-col" width="34%" valign="middle" style="width:34%;padding:0 6px 0 0;">
+                <td class="rm-hero-col" width="58%" valign="middle" style="width:58%;padding:0 6px 0 0;">
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:rgba(120,170,255,.35);border:1px solid rgba(255,255,255,.42);border-radius:16px;">
                     <tr>
                       <td width="40" valign="middle" style="padding:10px 2px 10px 10px;font-size:28px;line-height:1;color:#fff;">{{ $weather['icon_emoji'] ?? '⛅' }}</td>
                       <td width="52" valign="middle" style="padding:10px 4px;{{ $font }}font-size:24px;font-weight:800;color:#fff;line-height:1;">{{ $weather['temp_display'] ?? (($weather['temp'] ?? '25').'°') }}</td>
-                      <td valign="middle" style="padding:10px 10px 10px 0;{{ $font }}color:#fff;">
+                      <td valign="middle" align="right" style="padding:10px 12px 10px 4px;">
+                        <div style="{{ $font }}font-style:italic;font-weight:700;font-size:20px;color:#fff;line-height:1.15;">{{ $heroGreeting }}</div>
+                        @if($heroName !== '')
+                          <div style="{{ $font }}font-weight:800;font-size:22px;color:#fff;line-height:1.1;padding-top:1px;">{{ $heroName }}</div>
+                        @endif
+                      </td>
+                    </tr>
+                    <tr>
+                      <td colspan="3" style="padding:0 12px 10px 12px;{{ $font }}color:#fff;">
                         <div style="font-size:13px;font-weight:700;line-height:1.2;">{{ $weather['condition'] ?? 'Partly Cloudy' }}</div>
                         @if(!empty($weather['location']))
                           <div style="font-size:11px;font-weight:600;line-height:1.2;color:rgba(255,255,255,.9);">{{ $weather['location'] }}</div>
@@ -170,13 +186,7 @@
                     </tr>
                   </table>
                 </td>
-                <td class="rm-hero-col" width="28%" valign="middle" align="center" style="width:28%;padding:8px 6px;text-align:center;">
-                  <div style="{{ $font }}font-style:italic;font-weight:700;font-size:20px;color:#fff8ec;line-height:1.2;">{{ $heroGreeting }}</div>
-                  @if($heroName !== '')
-                    <div style="{{ $font }}font-weight:800;font-size:20px;color:#fff;line-height:1.15;padding-top:2px;">{{ $heroName }}</div>
-                  @endif
-                </td>
-                <td class="rm-hero-col" width="38%" valign="middle" style="width:38%;padding:0 0 0 6px;">
+                <td class="rm-hero-col" width="42%" valign="middle" style="width:42%;padding:0 0 0 6px;">
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:8px;overflow:hidden;">
                     <tr>
                       <td width="52" valign="middle" align="center" style="padding:10px 6px 10px 10px;background:#29120f;">
@@ -199,45 +209,114 @@
 
         <tr><td style="height:14px;line-height:14px;font-size:14px;">&nbsp;</td></tr>
 
-        {{-- BUZZ | 5-PACK --}}
+        {{-- WHAT'S BUZZING --}}
         <tr>
-          <td>
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;border-spacing:0;">
+          <td bgcolor="#fffaf4" style="background:#fffaf4;border:2px solid #f58220;border-radius:14px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
-                <td class="rm-stack-col" width="49%" valign="top" bgcolor="#fffaf4" style="width:49%;background:#fffaf4;border:2px solid #f58220;border-radius:14px;">
-            <table role="presentation" width="100%" height="100%" cellpadding="0" cellspacing="0" border="0" style="height:100%;">
-            <tr>
-              <td style="padding:10px 12px;border-radius:12px 12px 0 0;{{ $band }}">
-                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                  <tr>
-                    <td style="{{ $oswald }}font-size:14px;font-weight:700;color:#fff;letter-spacing:.04em;text-transform:uppercase;">What's Buzzing</td>
-                    <td align="right" style="{{ $font }}font-size:12px;font-weight:700;color:#fff;">{{ $P['buzz_date'] ?? now()->format('D · M j') }} 🐝</td>
-                  </tr>
-                </table>
-              </td>
-            </tr>
-            <tr>
-              <td height="100%" valign="top" style="padding:12px;height:100%;{{ $font }}color:#1a2230;">
-                @if(!empty($buzz['greeting']))
-                  <div style="font-size:15px;font-weight:800;line-height:1.3;margin:0 0 8px;">{{ $buzz['greeting'] }}</div>
-                @endif
-                @foreach(preg_split("/\n{2,}/", (string) ($buzz['body'] ?? '')) ?: [] as $para)
-                  @if(trim($para) !== '')
-                    <p style="margin:0 0 8px;font-size:13px;line-height:1.45;">{!! nl2br(e(trim($para))) !!}</p>
-                  @endif
-                @endforeach
-                @if($buzzImage !== '')
-                  <img src="{{ $buzzImage }}" alt="{{ $buzz['greeting'] ?? "What's Buzzing" }}" width="320" style="display:block;width:100%;max-width:320px;height:auto;border:0;border-radius:8px;margin-top:8px;">
-                @endif
-                @if($buzzLink !== '' && $buzzLinkLabel !== '')
-                  <a href="{{ $abs($buzzLink) }}" style="display:inline-block;margin-top:8px;{{ $font }}font-size:13px;font-weight:700;color:#fff;background:#0b2545;text-decoration:none;border-radius:999px;padding:10px 16px;">{{ $buzzLinkLabel }}</a>
-                @endif
-              </td>
-            </tr>
-            </table>
+                <td style="padding:10px 12px;border-radius:12px 12px 0 0;{{ $band }}">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td style="{{ $oswald }}font-size:14px;font-weight:700;color:#fff;letter-spacing:.04em;text-transform:uppercase;">What's Buzzing</td>
+                      <td align="right" style="{{ $font }}font-size:12px;font-weight:700;color:#fff;">{{ $P['buzz_date'] ?? now()->format('D · M j') }} 🐝</td>
+                    </tr>
+                  </table>
                 </td>
-                <td class="rm-gutter" width="14" style="width:14px;font-size:0;line-height:0;">&nbsp;</td>
-                <td class="rm-stack-col" width="49%" valign="top" style="width:49%;padding:14px 10px;border-radius:14px;{{ $band }}">
+              </tr>
+              <tr>
+                <td valign="top" style="padding:12px;{{ $font }}color:#1a2230;">
+                  @if(!empty($buzz['greeting']))
+                    <div style="font-size:15px;font-weight:800;line-height:1.3;margin:0 0 8px;">{{ $buzz['greeting'] }}</div>
+                  @endif
+                  @foreach(preg_split("/\n{2,}/", (string) ($buzz['body'] ?? '')) ?: [] as $para)
+                    @if(trim($para) !== '')
+                      <p style="margin:0 0 8px;font-size:13px;line-height:1.45;">{!! nl2br(e(trim($para))) !!}</p>
+                    @endif
+                  @endforeach
+                  @if($buzzImage !== '')
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td align="center" style="padding-top:8px;">
+                          <img src="{{ $buzzImage }}" alt="{{ $buzz['greeting'] ?? "What's Buzzing" }}" width="320" style="display:block;margin:0 auto;width:100%;max-width:320px;height:auto;border:0;border-radius:8px;">
+                        </td>
+                      </tr>
+                    </table>
+                  @endif
+                  @if($buzzLink !== '' && $buzzLinkLabel !== '')
+                    <a href="{{ $abs($buzzLink) }}" style="display:inline-block;margin-top:8px;min-height:44px;line-height:24px;{{ $font }}font-size:13px;font-weight:700;color:#fff;background:#0b2545;text-decoration:none;border-radius:999px;padding:10px 16px;">{{ $buzzLinkLabel }}</a>
+                  @endif
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr><td style="height:14px;line-height:14px;font-size:14px;">&nbsp;</td></tr>
+
+        {{-- MARQUEE --}}
+        <tr>
+          <td background="{{ $marqueeBg }}" bgcolor="#2c1810" style="padding:18px 14px 20px;border-radius:14px;text-align:center;background-color:#2c1810;background-image:url('{{ $marqueeBg }}');background-size:cover;background-position:center bottom;background-repeat:no-repeat;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="{{ $oswald }}font-size:16px;font-weight:700;color:#fff;text-align:center;padding-bottom:8px;border-bottom:2px solid rgba(255,255,255,.55);">SportsData Marquee</td>
+              </tr>
+            </table>
+            <div style="padding:12px 0 8px;">
+              @if($photo !== '')
+                <img src="{{ $photo }}" alt="{{ $featured['name'] ?? 'Featured' }}" width="96" height="96" style="display:inline-block;width:96px;height:96px;border-radius:50%;border:3px solid #fff;">
+              @endif
+            </div>
+            <div style="{{ $oswald }}font-size:22px;font-weight:700;color:#fff;padding-bottom:12px;">{{ $featured['name'] ?? 'Featured' }}</div>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td width="33%" valign="top" style="padding:4px;">
+                  <div style="background:rgba(0,0,0,.28);border-radius:8px;padding:10px 6px;">
+                    <div style="{{ $font }}font-size:10px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.75);text-transform:uppercase;">Odds</div>
+                    <div style="{{ $oswald }}font-size:20px;font-weight:700;color:#fff;">{{ $featured['odds'] ?? '—' }}</div>
+                  </div>
+                </td>
+                <td width="33%" valign="top" style="padding:4px;">
+                  <div style="background:rgba(0,0,0,.28);border-radius:8px;padding:10px 6px;">
+                    <div style="{{ $font }}font-size:10px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.75);text-transform:uppercase;">{{ $wagerLabel }}</div>
+                    <div style="{{ $oswald }}font-size:20px;font-weight:700;color:#fff;">{{ $lineValue }}</div>
+                  </div>
+                </td>
+                <td width="33%" valign="top" style="padding:4px;">
+                  <div style="background:rgba(0,0,0,.28);border-radius:8px;padding:10px 6px;">
+                    <div style="{{ $font }}font-size:10px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.75);text-transform:uppercase;">Result</div>
+                    <div style="font-size:22px;line-height:1.2;">{{ $resultEmoji }}</div>
+                  </div>
+                </td>
+              </tr>
+            </table>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;">
+              <tr>
+                <td width="28%" align="center" valign="middle" style="padding:6px;background:#fff;border-radius:8px;">
+                  <img src="{{ $awayLogo }}" alt="{{ $awayName }}" width="48" height="48" style="display:block;margin:0 auto;width:48px;height:48px;border:0;">
+                  <div style="{{ $font }}font-size:10px;font-weight:700;color:#1a2230;">{{ $awayName }}</div>
+                </td>
+                <td width="44%" align="center" valign="middle" style="padding:6px;">
+                  <a href="{{ $featuredUrl }}" style="display:inline-block;{{ $oswald }}font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#ffffff;background:#ff4400;border-radius:8px;padding:12px 8px;">BUY TICKET</a>
+                </td>
+                <td width="28%" align="center" valign="middle" style="padding:6px;background:#fff;border-radius:8px;">
+                  <img src="{{ $homeLogo }}" alt="{{ $homeName }}" width="48" height="48" style="display:block;margin:0 auto;width:48px;height:48px;border:0;">
+                  <div style="{{ $font }}font-size:10px;font-weight:700;color:#1a2230;">{{ $homeName }}</div>
+                </td>
+              </tr>
+              @if(trim((string) ($featured['event_when'] ?? '')) !== '')
+              <tr>
+                <td colspan="3" align="center" style="padding:10px 6px 2px;{{ $font }}font-size:14px;font-weight:800;color:#fff;line-height:1.2;white-space:normal;">{{ $featured['event_when'] }}</td>
+              </tr>
+              @endif
+            </table>
+          </td>
+        </tr>
+
+        <tr><td style="height:14px;line-height:14px;font-size:14px;">&nbsp;</td></tr>
+
+        {{-- VIP / 5-PACK --}}
+        <tr>
+          <td style="padding:14px 10px;border-radius:14px;{{ $band }}">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td style="{{ $oswald }}font-size:20px;font-weight:700;letter-spacing:.04em;color:#ffd84a;text-transform:uppercase;">{{ $purchase['title'] ?? '5-Pack' }}</td>
@@ -282,200 +361,10 @@
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td align="center" bgcolor="#ffffff" style="background:#ffffff;border-radius:12px;">
-                  <a href="{{ $registerUrl }}" style="display:inline-block;{{ $oswald }}font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#4a1230;padding:12px 12px;">{{ $purchase['button'] ?? 'Join VIP · $98' }} →</a>
+                  <a href="{{ $registerUrl }}" style="display:inline-block;min-height:44px;line-height:44px;{{ $oswald }}font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#4a1230;padding:0 12px;">{{ $purchase['button'] ?? 'Join VIP · $98' }} →</a>
                 </td>
               </tr>
             </table>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-
-        <tr><td style="height:14px;line-height:14px;font-size:14px;">&nbsp;</td></tr>
-
-        {{-- YESTERDAY TICKETS --}}
-        <tr>
-          <td style="padding:12px;border-radius:12px;background:#fff;border:1px solid #e4e7ec;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td width="38%" align="center" style="padding:0 4px 10px 0;">
-                  <div style="{{ $font }}font-size:11px;font-weight:700;color:#fff;background:#e85a20;border-radius:999px;padding:8px 6px;">Yesterday Tickets</div>
-                </td>
-                <td width="32%" align="center" style="padding:0 4px 10px;">
-                  <div style="{{ $font }}font-size:11px;font-weight:700;color:#3d4a5c;background:#eef1f4;border-radius:999px;padding:8px 6px;">Quick Look</div>
-                </td>
-                <td width="30%" align="center" style="padding:0 0 10px 4px;">
-                  <a href="{{ $seeAllUrl }}" style="{{ $font }}font-size:12px;font-weight:700;color:#1f4e8c;text-decoration:underline;">See All</a>
-                </td>
-              </tr>
-            </table>
-            @forelse($ticketRows as $row)
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  @foreach($row as $card)
-                    <td width="50%" valign="top" style="padding:4px;">
-                      <a href="{{ $abs($card['url'] ?? $seeAllUrl) }}" style="text-decoration:none;color:#1a1640;">
-                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                          <tr>
-                            <td align="center" style="padding:0;">
-                              @if(!empty($card['photo']))
-                                <img src="{{ $abs($card['photo']) }}" alt="{{ $card['name'] ?? '' }}" width="48" height="48" style="display:block;width:48px;height:48px;border-radius:50%;border:0;">
-                              @endif
-                            </td>
-                          </tr>
-                          <tr>
-                            <td align="center" style="padding:8px 6px;background:#fff;border:1px solid #e8c9ce;border-radius:10px;{{ $font }}">
-                              <div style="font-size:13px;font-weight:800;color:#1a1640;line-height:1.2;">{{ $card['name'] ?? '' }}</div>
-                              <div style="font-size:11px;font-weight:600;color:#3f9b4a;line-height:1.35;">{{ $card['yday'] ?? '' }}</div>
-                              @if(!empty($card['l10']))
-                                <div style="font-size:11px;font-weight:600;color:#3f9b4a;line-height:1.35;">{{ $card['l10'] }}</div>
-                              @endif
-                            </td>
-                          </tr>
-                        </table>
-                      </a>
-                    </td>
-                  @endforeach
-                  @if(count($row) === 1)
-                    <td width="50%">&nbsp;</td>
-                  @endif
-                </tr>
-              </table>
-            @empty
-              <p style="margin:0;padding:12px;text-align:center;{{ $font }}font-size:12px;color:#5b647a;">No Y'day tickets yet.</p>
-            @endforelse
-          </td>
-        </tr>
-
-        <tr><td style="height:14px;line-height:14px;font-size:14px;">&nbsp;</td></tr>
-
-        {{-- MARQUEE --}}
-        <tr>
-          <td style="padding:18px 14px 20px;border-radius:14px;text-align:center;{{ $band }}">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td width="22%" style="{{ $font }}font-size:13px;font-weight:700;color:#ffb02e;text-align:left;">Y'Day</td>
-                <td width="56%" style="{{ $oswald }}font-size:14px;font-weight:700;color:#fff;text-align:center;">SportsData Marquee</td>
-                <td width="22%" style="{{ $font }}font-size:13px;font-weight:700;color:rgba(255,255,255,.75);text-align:right;">Last 7</td>
-              </tr>
-            </table>
-            <div style="padding:12px 0 8px;">
-              @if($photo !== '')
-                <img src="{{ $photo }}" alt="{{ $featured['name'] ?? 'Featured' }}" width="96" height="96" style="display:inline-block;width:96px;height:96px;border-radius:50%;border:3px solid #fff;">
-              @endif
-            </div>
-            <div style="{{ $oswald }}font-size:22px;font-weight:700;color:#fff;padding-bottom:12px;">{{ $featured['name'] ?? 'Featured' }}</div>
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td width="33%" valign="top" style="padding:4px;">
-                  <div style="background:rgba(0,0,0,.28);border-radius:8px;padding:10px 6px;">
-                    <div style="{{ $font }}font-size:10px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.75);text-transform:uppercase;">Odds</div>
-                    <div style="{{ $oswald }}font-size:20px;font-weight:700;color:#fff;">{{ $featured['odds'] ?? '+0' }}</div>
-                  </div>
-                </td>
-                <td width="33%" valign="top" style="padding:4px;">
-                  <div style="background:rgba(0,0,0,.28);border-radius:8px;padding:10px 6px;">
-                    <div style="{{ $font }}font-size:10px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.75);text-transform:uppercase;">Risk</div>
-                    <div style="{{ $oswald }}font-size:20px;font-weight:700;color:#fff;">{{ $featured['risk'] ?? '100' }}</div>
-                  </div>
-                </td>
-                <td width="33%" valign="top" style="padding:4px;">
-                  <div style="background:rgba(0,0,0,.28);border-radius:8px;padding:10px 6px;">
-                    <div style="{{ $font }}font-size:10px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.75);text-transform:uppercase;">Result</div>
-                    <div style="font-size:22px;line-height:1.2;">{{ $resultEmoji }}</div>
-                  </div>
-                </td>
-              </tr>
-            </table>
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;">
-              <tr>
-                <td width="28%" align="center" valign="middle" style="padding:6px;background:#fff;border-radius:8px;">
-                  <img src="{{ $awayLogo }}" alt="{{ $awayName }}" width="48" height="48" style="display:block;margin:0 auto;width:48px;height:48px;border:0;">
-                  <div style="{{ $font }}font-size:10px;font-weight:700;color:#1a2230;">{{ $awayName }}</div>
-                </td>
-                <td width="44%" align="center" valign="middle" style="padding:6px;">
-                  <a href="{{ $featuredUrl }}" style="display:inline-block;{{ $oswald }}font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#ffffff;background:#ff4400;border-radius:8px;padding:12px 8px;">BUY TICKET</a>
-                </td>
-                <td width="28%" align="center" valign="middle" style="padding:6px;background:#fff;border-radius:8px;">
-                  <img src="{{ $homeLogo }}" alt="{{ $homeName }}" width="48" height="48" style="display:block;margin:0 auto;width:48px;height:48px;border:0;">
-                  <div style="{{ $font }}font-size:10px;font-weight:700;color:#1a2230;">{{ $homeName }}</div>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-
-        <tr><td style="height:14px;line-height:14px;font-size:14px;">&nbsp;</td></tr>
-
-        {{-- RISK & RETURN --}}
-        <tr>
-          <td style="background:#f6f7f9;border:3px solid #ff6b2c;border-radius:14px;padding:8px;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ $band }}border-radius:10px;">
-              <tr>
-                <td style="padding:10px;">
-                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#fff;border-radius:8px;">
-                    <tr>
-                      <td width="34%" align="center" style="padding:8px 6px;{{ $oswald }}font-size:16px;font-weight:700;color:#0b2545;letter-spacing:.04em;">SDXPERTS</td>
-                      <td width="32%" align="center" style="padding:8px 6px;">
-                        <img src="{{ $mlbLogo }}" alt="SportsData Odds" width="110" height="36" style="display:block;margin:0 auto;max-width:110px;height:auto;border:0;">
-                      </td>
-                      <td width="34%" align="center" style="padding:8px 6px;{{ $oswald }}font-size:16px;font-weight:700;color:#0b2545;letter-spacing:.04em;">MARQUEE</td>
-                    </tr>
-                  </table>
-                  <div style="padding:8px 0 2px;text-align:center;{{ $oswald }}font-size:16px;font-weight:600;color:#fff;">All-Time Risk &amp; Return</div>
-                </td>
-              </tr>
-            </table>
-            <div style="{{ $font }}font-size:12px;font-weight:600;color:#3d4a5c;padding:10px 8px 6px;">Year: All years &nbsp;·&nbsp; Month: All months</div>
-            @php
-              $kpiCards = [
-                [$kpis['record_label'] ?? 'All-time record', $kpis['record'] ?? '—', $kpis['win_rate'] ?? '', '#0b2545'],
-                ['Net units', $kpis['net_units'] ?? '—', $kpis['total_picks'] ?? '', ((float) ($kpis['net_units_raw'] ?? 0)) >= 0 ? '#1e9e5b' : '#d64545'],
-                ['ROI on capital', $kpis['roi'] ?? '—', $kpis['risked_sub'] ?? '', ((float) ($kpis['roi_raw'] ?? 0)) >= 0 ? '#1e9e5b' : '#d64545'],
-                ['Monthly ledger', $kpis['monthly_ledger'] ?? '—', $kpis['monthly_ledger_sub'] ?? '', '#0b2545'],
-                ['Profit days', $kpis['profit_days'] ?? '—', $kpis['profit_days_sub'] ?? '', '#1e9e5b'],
-                ['Loss days', $kpis['loss_days'] ?? '—', $kpis['loss_days_sub'] ?? '', '#d64545'],
-                ['Best day', $kpis['best_day'] ?? '—', $kpis['best_day_sub'] ?? '', '#1e9e5b'],
-                ['Worst day', $kpis['worst_day'] ?? '—', $kpis['worst_day_sub'] ?? '', '#d64545'],
-              ];
-              $kpiRows = array_chunk($kpiCards, 2);
-            @endphp
-            @foreach($kpiRows as $kpiRow)
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  @foreach($kpiRow as $kpi)
-                    <td width="50%" valign="top" style="padding:4px;">
-                      <div style="background:#fff;border:1px solid #e4e7ec;border-radius:10px;padding:10px;">
-                        <div style="{{ $font }}font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#6b7686;">{{ $kpi[0] }}</div>
-                        <div style="{{ $oswald }}font-size:20px;font-weight:700;color:{{ $kpi[3] }};line-height:1.15;">{{ $kpi[1] }}</div>
-                        <div style="{{ $font }}font-size:11px;color:#6b7686;">{{ $kpi[2] }}</div>
-                      </div>
-                    </td>
-                  @endforeach
-                </tr>
-              </table>
-            @endforeach
-            <div style="{{ $font }}font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#6b7686;padding:10px 4px 4px;">{{ $chartLabel }}</div>
-            <div style="{{ $font }}font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#6b7686;padding:0 4px 6px;">Monthly breakdown</div>
-            @foreach($monthRows as $mRow)
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  @foreach($mRow as $mo)
-                    <td width="50%" valign="top" style="padding:4px;">
-                      <div style="background:#fff;border:1px solid #e4e7ec;border-left:3px solid {{ !empty($mo['win']) ? '#1e9e5b' : '#d64545' }};border-radius:8px;padding:8px 10px;">
-                        <div style="{{ $font }}font-size:11px;font-weight:700;color:#6b7686;">{{ $mo['name'] ?? '' }}</div>
-                        <div style="{{ $font }}font-size:13px;font-weight:700;color:#0b2545;">{{ $mo['rec'] ?? '' }}</div>
-                        <div style="{{ $font }}font-size:12px;font-weight:700;color:{{ !empty($mo['win']) ? '#1e9e5b' : '#d64545' }};">{{ $mo['net'] ?? '' }}</div>
-                      </div>
-                    </td>
-                  @endforeach
-                  @if(count($mRow) === 1)
-                    <td width="50%">&nbsp;</td>
-                  @endif
-                </tr>
-              </table>
-            @endforeach
           </td>
         </tr>
 
@@ -562,6 +451,79 @@
             <div style="text-align:center;padding:12px 0 4px;">
               <a href="{{ $seeAllUrl }}" style="{{ $oswald }}font-size:14px;font-weight:700;color:#fff;text-decoration:underline;">See all →</a>
             </div>
+          </td>
+        </tr>
+
+        <tr><td style="height:14px;line-height:14px;font-size:14px;">&nbsp;</td></tr>
+
+        {{-- RISK & RETURN --}}
+        <tr>
+          <td style="background:#f6f7f9;border:3px solid #ff6b2c;border-radius:14px;padding:8px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ $band }}border-radius:10px;">
+              <tr>
+                <td style="padding:10px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#fff;border-radius:8px;">
+                    <tr>
+                      <td width="34%" align="center" style="padding:8px 6px;{{ $oswald }}font-size:16px;font-weight:700;color:#0b2545;letter-spacing:.04em;">SDXPERTS</td>
+                      <td width="32%" align="center" style="padding:8px 6px;">
+                        <img src="{{ $mlbLogo }}" alt="SportsData Odds" width="110" height="36" style="display:block;margin:0 auto;max-width:110px;height:auto;border:0;">
+                      </td>
+                      <td width="34%" align="center" style="padding:8px 6px;{{ $oswald }}font-size:16px;font-weight:700;color:#0b2545;letter-spacing:.04em;">MARQUEE</td>
+                    </tr>
+                  </table>
+                  <div style="padding:8px 0 2px;text-align:center;{{ $oswald }}font-size:16px;font-weight:600;color:#fff;">All-Time Risk &amp; Return</div>
+                </td>
+              </tr>
+            </table>
+            <div style="{{ $font }}font-size:12px;font-weight:600;color:#3d4a5c;padding:10px 8px 6px;">Year: All years &nbsp;·&nbsp; Month: All months</div>
+            @php
+              $kpiCards = [
+                [$kpis['record_label'] ?? 'All-time record', $kpis['record'] ?? '—', $kpis['win_rate'] ?? '', '#0b2545'],
+                ['Net units', $kpis['net_units'] ?? '—', $kpis['total_picks'] ?? '', ((float) ($kpis['net_units_raw'] ?? 0)) >= 0 ? '#1e9e5b' : '#d64545'],
+                ['ROI on capital', $kpis['roi'] ?? '—', $kpis['risked_sub'] ?? '', ((float) ($kpis['roi_raw'] ?? 0)) >= 0 ? '#1e9e5b' : '#d64545'],
+                ['Monthly ledger', $kpis['monthly_ledger'] ?? '—', $kpis['monthly_ledger_sub'] ?? '', '#0b2545'],
+                ['Profit days', $kpis['profit_days'] ?? '—', $kpis['profit_days_sub'] ?? '', '#1e9e5b'],
+                ['Loss days', $kpis['loss_days'] ?? '—', $kpis['loss_days_sub'] ?? '', '#d64545'],
+                ['Best day', $kpis['best_day'] ?? '—', $kpis['best_day_sub'] ?? '', '#1e9e5b'],
+                ['Worst day', $kpis['worst_day'] ?? '—', $kpis['worst_day_sub'] ?? '', '#d64545'],
+              ];
+              $kpiRows = array_chunk($kpiCards, 2);
+            @endphp
+            @foreach($kpiRows as $kpiRow)
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  @foreach($kpiRow as $kpi)
+                    <td width="50%" valign="top" style="padding:4px;">
+                      <div style="background:#fff;border:1px solid #e4e7ec;border-radius:10px;padding:10px;">
+                        <div style="{{ $font }}font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#6b7686;">{{ $kpi[0] }}</div>
+                        <div style="{{ $oswald }}font-size:20px;font-weight:700;color:{{ $kpi[3] }};line-height:1.15;">{{ $kpi[1] }}</div>
+                        <div style="{{ $font }}font-size:11px;color:#6b7686;">{{ $kpi[2] }}</div>
+                      </div>
+                    </td>
+                  @endforeach
+                </tr>
+              </table>
+            @endforeach
+            <div style="{{ $font }}font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#6b7686;padding:10px 4px 4px;">{{ $chartLabel }}</div>
+            <div style="{{ $font }}font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#6b7686;padding:0 4px 6px;">Monthly breakdown</div>
+            @foreach($monthRows as $mRow)
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  @foreach($mRow as $mo)
+                    <td width="50%" valign="top" style="padding:4px;">
+                      <div style="background:#fff;border:1px solid #e4e7ec;border-left:3px solid {{ !empty($mo['win']) ? '#1e9e5b' : '#d64545' }};border-radius:8px;padding:8px 10px;">
+                        <div style="{{ $font }}font-size:11px;font-weight:700;color:#6b7686;">{{ $mo['name'] ?? '' }}</div>
+                        <div style="{{ $font }}font-size:13px;font-weight:700;color:#0b2545;">{{ $mo['rec'] ?? '' }}</div>
+                        <div style="{{ $font }}font-size:12px;font-weight:700;color:{{ !empty($mo['win']) ? '#1e9e5b' : '#d64545' }};">{{ $mo['net'] ?? '' }}</div>
+                      </div>
+                    </td>
+                  @endforeach
+                  @if(count($mRow) === 1)
+                    <td width="50%">&nbsp;</td>
+                  @endif
+                </tr>
+              </table>
+            @endforeach
           </td>
         </tr>
 

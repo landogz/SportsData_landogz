@@ -87,14 +87,16 @@
     str_starts_with($photo, 'https://') ||
     ($photoPublic !== '' && file_exists($photoPublic))
   );
-  $resultKey = strtolower(trim((string) ($featured['result'] ?? '')));
-  $resultEmoji = match ($resultKey) {
-    'win' => '💰',
-    'loss' => '❌',
-    'rain', 'rain1' => '🌧️',
-    'push' => '🤝',
-    default => '🏆',
-  };
+  $resultShow = ! empty($featured['result_show']);
+  $resultEmoji = (string) ($featured['result_display'] ?? ($resultShow ? ($featured['result_emoji'] ?? '—') : '—'));
+  $wagerLabel = trim((string) ($featured['wager_type'] ?? ''));
+  if ($wagerLabel === '') {
+    $wagerLabel = '—';
+  }
+  $lineValue = trim((string) ($featured['line'] ?? ''));
+  if ($lineValue === '') {
+    $lineValue = '—';
+  }
   $featuredPeriod = (string) ($featured['period'] ?? 'yday');
   $featuredUrl = (string) ($featured['url'] ?? '');
   if ($featuredUrl === '' || $featuredUrl === '#') {
@@ -209,8 +211,8 @@
 
       <section class="rm-marquee" aria-label="SportsData Marquee" data-period="yday">
         <div class="rm-marquee-nav">
-          <span class="rm-side is-active">Y'Day</span>
           <span class="rm-center">SportsData Marquee</span>
+          <span class="rm-side is-active">Y'Day</span>
           <span class="rm-side">Last 7</span>
         </div>
 
@@ -231,15 +233,21 @@
         <div class="rm-stats">
           <div class="rm-stat">
             <span class="rm-k">Odds</span>
-            <span class="rm-v">{{ $featured['odds'] ?? '+0' }}</span>
+            <span class="rm-v">{{ $featured['odds'] ?? '—' }}</span>
           </div>
           <div class="rm-stat">
-            <span class="rm-k">Risk</span>
-            <span class="rm-v">{{ $featured['risk'] ?? '100' }}</span>
+            <span class="rm-k">{{ $wagerLabel }}</span>
+            <span class="rm-v">{{ $lineValue }}</span>
           </div>
           <div class="rm-stat">
             <span class="rm-k">Result</span>
-            <span class="rm-v"><span class="rm-emoji">{{ $resultEmoji }}</span></span>
+            <span class="rm-v">
+              @if($resultShow)
+                <span class="rm-emoji">{{ $resultEmoji }}</span>
+              @else
+                <span class="rm-v-pending">{{ $resultEmoji }}</span>
+              @endif
+            </span>
           </div>
         </div>
 
@@ -260,7 +268,9 @@
             >
             <span class="rm-team-name">{{ $awayName }}</span>
           </div>
-          <a class="rm-buy-ticket" href="{{ $featuredUrl }}">BUY TICKET</a>
+          <div class="rm-matchup-cta">
+            <a class="rm-buy-ticket" href="{{ $featuredUrl }}">BUY TICKET</a>
+          </div>
           <div class="rm-team-card">
             <img
               class="rm-team-logo"
@@ -269,6 +279,9 @@
             >
             <span class="rm-team-name">{{ $homeName }}</span>
           </div>
+          @if(trim((string) ($featured['event_when'] ?? '')) !== '')
+            <div class="rm-event-when">{{ $featured['event_when'] }}</div>
+          @endif
         </div>
       </section>
     </div>

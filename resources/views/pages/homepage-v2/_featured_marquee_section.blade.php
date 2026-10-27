@@ -39,7 +39,7 @@
           </div>
           <div class="part-bottom">
             <div class="part-descr">
-              <p>One graded pick from the SportsData board: line, stake, and result. Odds · Risk · Result.</p>
+              <p>One graded pick from the SportsData board: juice, the listed number to beat, and result. Odds · ATS / OU / ML · Result.</p>
               <div class="hv2-featured-mq-actions">
                 <a class="hv2-featured-mq-cta" href="{{ url('romper-marquee') }}">
                   Open Marquee <i class="fa-duotone fa-arrow-right"></i>

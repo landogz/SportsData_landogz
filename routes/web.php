@@ -216,6 +216,8 @@ Route::prefix('api/v1/romper-marquee')->name('api.v1.romper-marquee.')->group(fu
         Route::get('buzz', [\App\Http\Controllers\Api\RomperMarquee\RomperMarqueeBuzzController::class, 'show'])->name('buzz.show');
         Route::put('buzz', [\App\Http\Controllers\Api\RomperMarquee\RomperMarqueeBuzzController::class, 'update'])->name('buzz.update');
         Route::post('buzz', [\App\Http\Controllers\Api\RomperMarquee\RomperMarqueeBuzzController::class, 'update'])->name('buzz.store');
+        Route::get('featured-line', [\App\Http\Controllers\Api\RomperMarquee\RomperMarqueeFeaturedLineController::class, 'show'])->name('featured-line.show');
+        Route::put('featured-line', [\App\Http\Controllers\Api\RomperMarquee\RomperMarqueeFeaturedLineController::class, 'update'])->name('featured-line.update');
     });
 });
 

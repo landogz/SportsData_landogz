@@ -15,14 +15,16 @@
     str_starts_with($photo, 'https://') ||
     ($photoPublic !== '' && file_exists($photoPublic))
   );
-  $resultKey = strtolower(trim((string) ($featured['result'] ?? '')));
-  $resultEmoji = match ($resultKey) {
-    'win' => '💰',
-    'loss' => '❌',
-    'rain', 'rain1' => '🌧️',
-    'push' => '🤝',
-    default => '🏆',
-  };
+  $resultShow = ! empty($featured['result_show']);
+  $resultEmoji = (string) ($featured['result_display'] ?? ($resultShow ? ($featured['result_emoji'] ?? '—') : '—'));
+  $wagerLabel = trim((string) ($featured['wager_type'] ?? ''));
+  if ($wagerLabel === '') {
+    $wagerLabel = '—';
+  }
+  $lineValue = trim((string) ($featured['line'] ?? ''));
+  if ($lineValue === '') {
+    $lineValue = '—';
+  }
   $featuredPeriod = (string) ($featured['period'] ?? 'yday');
   $footerPeriod = (string) ($footer['period'] ?? 'yday');
   $featuredUrl = (string) ($featured['url'] ?? '#');
@@ -53,6 +55,12 @@
           @endif
           @if(!empty($weather['datetime']))
             <div class="rm-weather-when">{{ $weather['datetime'] }}</div>
+          @endif
+        </div>
+        <div class="rm-weather-hello">
+          <div class="rm-weather-hello-line">{{ $heroGreeting }}</div>
+          @if($heroName !== '')
+            <div class="rm-weather-hello-name">{{ $heroName }}</div>
           @endif
         </div>
       </div>
@@ -131,8 +139,8 @@
 
       <section class="rm-marquee" aria-label="SportsData Marquee" data-period="{{ $featuredPeriod === 'last7' ? 'last7' : 'yday' }}">
         <div class="rm-marquee-nav">
-          <button type="button" class="rm-side {{ $featuredPeriod !== 'last7' ? 'is-active' : '' }}" data-rm-period="yday">Y'Day</button>
           <span class="rm-center">SportsData Marquee</span>
+          <button type="button" class="rm-side {{ $featuredPeriod !== 'last7' ? 'is-active' : '' }}" data-rm-period="yday">Y'Day</button>
           <button type="button" class="rm-side {{ $featuredPeriod === 'last7' ? 'is-active' : '' }}" data-rm-period="last7">Last 7</button>
         </div>
 
@@ -156,19 +164,19 @@
         <div class="rm-stats">
           <div class="rm-stat">
             <span class="rm-k">Odds</span>
-            <span class="rm-v">{{ $featured['odds'] ?? '+0' }}</span>
+            <span class="rm-v">{{ $featured['odds'] ?? '—' }}</span>
           </div>
           <div class="rm-stat">
-            <span class="rm-k">Risk</span>
-            <span class="rm-v">{{ $featured['risk'] ?? '100' }}</span>
+            <span class="rm-k">{{ $wagerLabel }}</span>
+            <span class="rm-v">{{ $lineValue }}</span>
           </div>
           <div class="rm-stat">
             <span class="rm-k">Result</span>
             <span class="rm-v">
-              @if(!empty($featured['result']) || $resultKey !== '')
-                <span class="rm-emoji" title="{{ strtoupper($featured['result'] ?? 'WIN') }}">{{ $resultEmoji }}</span>
+              @if($resultShow)
+                <span class="rm-emoji" title="{{ strtoupper((string) ($featured['result'] ?? '')) }}">{{ $resultEmoji }}</span>
               @else
-                <span class="rm-emoji">🏆</span>
+                <span class="rm-v-pending" aria-label="Result unknown">{{ $resultEmoji }}</span>
               @endif
             </span>
           </div>
@@ -192,7 +200,9 @@
             >
             <span class="rm-team-name">{{ $awayName }}</span>
           </div>
-          <a class="rm-buy-ticket" href="{{ $featuredUrl }}" @if($featuredUrl !== '#' && $featuredUrl !== '') target="_blank" rel="noopener" @endif>BUY TICKET</a>
+          <div class="rm-matchup-cta">
+            <a class="rm-buy-ticket" href="{{ $featuredUrl }}" @if($featuredUrl !== '#' && $featuredUrl !== '') target="_blank" rel="noopener" @endif>BUY TICKET</a>
+          </div>
           <div class="rm-team-card">
             <img
               class="rm-team-logo"
@@ -202,6 +212,9 @@
             >
             <span class="rm-team-name">{{ $homeName }}</span>
           </div>
+          @if(trim((string) ($featured['event_when'] ?? '')) !== '')
+            <div class="rm-event-when">{{ $featured['event_when'] }}</div>
+          @endif
         </div>
       </section>
     </div>

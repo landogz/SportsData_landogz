@@ -214,6 +214,7 @@
     font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-size:13px;font-weight:600;
     color:rgba(255,255,255,.95);margin-top:2px;letter-spacing:.02em;
   }
+  .rm-weather-hello{display:none;}
   .rm-shell.is-evening .rm-buzz-head .rm-label,
   .rm-shell.is-evening .rm-buzz-head .rm-date{
     color:#fff;
@@ -557,20 +558,21 @@
   }
   .rm-marquee > *{position:relative;z-index:1;}
   .rm-marquee-nav{
-    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;
+    display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px 12px;
     margin-bottom:16px;width:100%;
   }
   .rm-marquee-nav .rm-side{
     appearance:none;-webkit-appearance:none;border:0;background:transparent;cursor:pointer;
     font:inherit;font-size:14px;font-weight:700;color:rgba(255,255,255,.75);text-align:center;
-    padding:4px 0;
+    padding:4px 0;min-height:44px;
   }
   .rm-marquee-nav .rm-side.is-active{color:var(--rm-sky-1);}
-  .rm-marquee-nav .rm-side:first-child{text-align:left;}
-  .rm-marquee-nav .rm-side:last-child{text-align:right;}
+  .rm-marquee-nav .rm-side:nth-child(2){text-align:left;justify-self:start;}
+  .rm-marquee-nav .rm-side:nth-child(3){text-align:right;justify-self:end;}
   .rm-marquee-nav .rm-center{
-    font-family:Oswald,Arial,sans-serif;font-size:17px;font-weight:700;
-    border-bottom:2px solid rgba(255,255,255,.55);padding-bottom:2px;text-align:center;
+    grid-column:1 / -1;justify-self:center;width:100%;
+    font-family:Oswald,Arial,sans-serif;font-size:clamp(18px,2.8vw,22px);font-weight:700;
+    border-bottom:2px solid rgba(255,255,255,.55);padding-bottom:4px;text-align:center;
   }
   .rm-marquee-profile{
     display:flex;align-items:center;justify-content:center;gap:18px;
@@ -612,8 +614,10 @@
   .rm-stat .rm-k{
     display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
     color:var(--rm-muted);margin-bottom:4px;
+    white-space:normal;overflow-wrap:anywhere;
   }
   .rm-stat .rm-v{font-family:Oswald,Arial,sans-serif;font-size:20px;font-weight:700;}
+  .rm-stat .rm-v-pending{font-family:Oswald,Arial,sans-serif;font-size:20px;font-weight:700;line-height:1;}
   .rm-stat .rm-emoji{font-size:22px;line-height:1;display:inline-block;}
   .rm-matchup{
     display:grid;grid-template-columns:72px minmax(0,1fr) 72px;
@@ -631,15 +635,27 @@
     font-size:10px;font-weight:700;color:#1a2230;line-height:1.15;
     text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
+  .rm-matchup-cta{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:6px;min-width:0;width:100%;
+  }
   .rm-buy-ticket{
     display:inline-flex;align-items:center;justify-content:center;
     background:#ff4400;color:#fff !important;
     font-family:Oswald,Arial,sans-serif;font-size:15px;font-weight:700;
     letter-spacing:.04em;text-transform:uppercase;
-    border-radius:8px;padding:14px 10px;min-height:52px;
+    border-radius:8px;padding:14px 10px;min-height:52px;width:100%;
     box-shadow:0 4px 12px rgba(255,68,0,.35);
   }
   .rm-buy-ticket:hover{background:#e63d00;color:#fff;}
+  .rm-event-when{
+    grid-column:1 / -1;justify-self:center;width:100%;
+    font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:800;
+    line-height:1.2;color:#fff;text-align:center;
+    text-shadow:0 1px 4px rgba(0,0,0,.45);
+    white-space:normal;overflow-wrap:anywhere;max-width:100%;
+    padding-top:2px;
+  }
 
   .rm-foot-card{
     border:1px solid rgba(255,255,255,.12);border-radius:var(--rm-radius);
@@ -1090,8 +1106,30 @@
     .rm-sdx-card{max-width:none;width:100%;}
   }
   @media (max-width:980px){
-    .rm-page{padding-left:14px;padding-right:14px;}
-    .rm-grid,.rm-board{grid-template-columns:1fr;}
+    .rm-page{
+      padding-left:max(14px, env(safe-area-inset-left, 0px));
+      padding-right:max(14px, env(safe-area-inset-right, 0px));
+    }
+    .rm-marquee-nav .rm-side{min-height:44px;padding:10px 4px;}
+    .rm-btn{min-height:44px;}
+    .rm-auth-form input{font-size:16px;min-height:44px;}
+    .rm-risk .rm-dash-filter select,
+    .rm-dash-filter select{min-height:44px;font-size:16px;}
+    .rm-risk .rm-dash-filter-reset{min-height:44px;}
+    .rm-sdx-tab{white-space:normal;text-align:center;flex:1 1 auto;}
+    .rm-page{
+      display:flex;flex-direction:column;gap:16px;
+    }
+    .rm-grid,.rm-board,.rm-mid-left{display:contents;}
+    .rm-hero,.rm-grid,.rm-board{margin-bottom:0;}
+    .rm-hero{order:1;}
+    .rm-buzz{order:2;}
+    .rm-marquee{order:3;}
+    .rm-foot-purchase{order:4;width:100%;}
+    .rm-experts{order:5;height:auto;min-height:0;}
+    .rm-risk{order:6;width:100%;}
+    .rm-authbar{order:7;}
+    .rm-foot-sdx{display:none;}
     .rm-mid-left{gap:12px;}
     .rm-mid-left .rm-foot-purchase,
     .rm-buzz-head,
@@ -1115,16 +1153,14 @@
       padding:12px;gap:12px;
       overflow:hidden;
     }
-    .rm-hero-welcome{grid-column:auto;justify-self:center;order:2;padding:6px 4px;}
-    .rm-hero-hello{font-size:clamp(20px,6vw,26px);}
-    .rm-hero-name{font-size:clamp(22px,6.5vw,28px);}
+    .rm-hero-welcome{display:none;}
     .rm-hero-brand-block{grid-column:auto;justify-self:stretch;max-width:none;order:3;width:100%;}
     .rm-hero-mlogo{width:44px;}
     .rm-hero-brand{font-size:13px;}
     .rm-hero-title{font-size:clamp(18px,5.5vw,24px);}
     .rm-hero-schedule{font-size:12px;padding:8px 12px;white-space:normal;}
     .rm-hero-copy-main{padding:10px 12px;gap:10px;}
-    /* Inline weather row — no hanging emoji on mobile */
+    /* Inline weather row — greeting sits inside the glass, no extra box */
     .rm-weather-card{
       justify-self:stretch;order:1;
       width:100%;max-width:none;box-sizing:border-box;
@@ -1132,8 +1168,25 @@
       padding:12px 14px;
       gap:8px 12px;
       border-radius:16px;
-      grid-template-columns:auto auto minmax(0,1fr);
+      grid-template-columns:auto auto minmax(0,1fr) auto;
       align-items:center;
+    }
+    .rm-weather-hello{
+      display:flex;flex-direction:column;justify-content:center;align-items:flex-end;
+      position:relative;z-index:1;min-width:0;
+      text-align:right;color:#fff;gap:0;
+    }
+    .rm-weather-hello-line{
+      font-family:Inter,Arial,sans-serif;font-style:italic;font-weight:700;
+      font-size:clamp(20px,5.6vw,24px);line-height:1.15;color:#fff;
+      white-space:nowrap;
+      text-shadow:0 1px 2px rgba(0,0,0,.45);
+    }
+    .rm-weather-hello-name{
+      font-family:Inter,Arial,sans-serif;font-weight:800;
+      font-size:clamp(22px,6vw,26px);line-height:1.1;color:#fff;
+      letter-spacing:-.02em;white-space:nowrap;
+      text-shadow:0 1px 2px rgba(0,0,0,.45);
     }
     .rm-weather-icon{
       position:static;left:auto;top:auto;transform:none;
@@ -1159,18 +1212,45 @@
     }
   }
   @media (max-width:560px){
-    .rm-page{padding-left:12px;padding-right:12px;}
-    .rm-stats{grid-template-columns:1fr;}
+    .rm-page{
+      padding-left:max(12px, env(safe-area-inset-left, 0px));
+      padding-right:max(12px, env(safe-area-inset-right, 0px));
+    }
+    .rm-experts-switch{display:flex;flex-direction:column;align-items:stretch;gap:6px;}
+    .rm-experts-tabs{order:1;width:100%;}
+    .rm-experts-brand{
+      position:static;transform:none;left:auto;top:auto;order:2;
+      text-align:center;padding:4px 0;
+    }
+    .rm-expert{height:auto;min-height:44px;max-height:none;}
+    .rm-team-name,
+    .rm-expert-name{
+      white-space:normal;overflow:hidden;text-overflow:unset;
+      display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;
+    }
+    .rm-purchase-pack-photo{height:36px;flex-basis:36px;}
+    .rm-purchase-pack-name{font-size:10px;letter-spacing:-.03em;}
+    .rm-purchase-pack-price{font-size:11px;}
+    .rm-risk .rm-dash-filter-reset{min-height:44px;}
+    .rm-stats{grid-template-columns:repeat(3,minmax(0,1fr));max-width:100%;}
     .rm-hero{padding:10px;gap:10px;margin-bottom:12px;}
-    .rm-weather-card{padding:10px 12px;gap:6px 10px;border-radius:14px;}
+    .rm-weather-card{
+      padding:10px 12px;gap:6px 10px;border-radius:14px;
+      grid-template-columns:auto auto minmax(0,1fr);
+    }
+    .rm-weather-hello{
+      grid-column:3;grid-row:1;max-width:none;
+      align-items:flex-end;text-align:right;
+    }
+    .rm-weather-body{grid-column:1 / -1;grid-row:2;}
     .rm-weather-icon{width:38px;height:38px;}
     .rm-weather-icon img{width:38px;height:38px;}
     .rm-weather-emoji{font-size:34px;}
     .rm-weather-temp{font-size:28px;}
     .rm-weather-desc{font-size:13px;}
     .rm-weather-forecast,.rm-weather-when{font-size:11px;}
-    .rm-hero-hello{font-size:20px;}
-    .rm-hero-name{font-size:22px;}
+    .rm-weather-hello-line{font-size:20px;}
+    .rm-weather-hello-name{font-size:22px;}
     .rm-hero-mlogo{width:40px;}
     .rm-hero-schedule{font-size:11px;padding:7px 10px;}
     .rm-sdx-tabs{gap:6px;padding-bottom:6px;margin-bottom:6px;}
@@ -1185,14 +1265,26 @@
   }
   @media (max-width:380px){
     .rm-weather-card{
-      grid-template-columns:auto minmax(0,1fr);
+      grid-template-columns:auto auto minmax(0,1fr);
       padding:10px;
     }
     .rm-weather-icon{width:34px;height:34px;}
     .rm-weather-icon img{width:34px;height:34px;}
     .rm-weather-emoji{font-size:30px;}
     .rm-weather-temp{font-size:26px;}
-    .rm-weather-body{grid-column:1 / -1;}
+    .rm-weather-body{grid-column:1 / -1;grid-row:2;}
+    .rm-weather-hello{
+      grid-column:3;grid-row:1;max-width:none;
+      align-items:flex-end;text-align:right;
+    }
+    .rm-purchase-pack{grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+
+  @media (max-width:980px) and (max-height:480px) and (orientation:landscape){
+    .rm-hero{padding:8px;gap:8px;margin-bottom:8px;}
+    .rm-hero-welcome{display:none;}
+    .rm-hero-copy-main{padding:8px 10px;gap:8px;}
+    .rm-hero-schedule{padding:6px 10px;}
   }
 
   /* Risk & Return banner (on-page panel) */
@@ -1312,6 +1404,6 @@
     .rm-dash-filters{padding:10px;}
     .rm-dash-filter{flex:1 1 calc(50% - 8px);}
     .rm-dash-filter-reset{width:100%;min-height:44px;}
-    .rm-risk .rm-dash-filter-reset{min-height:40px;}
+    .rm-risk .rm-dash-filter-reset{min-height:44px;}
   }
 </style>

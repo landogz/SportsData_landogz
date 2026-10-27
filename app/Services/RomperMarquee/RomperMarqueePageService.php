@@ -2,7 +2,6 @@
 
 namespace App\Services\RomperMarquee;
 
-use App\Services\RomperLobby\RomperMarqueeContentService;
 use App\Services\Weather\WeatherApiService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -11,8 +10,8 @@ class RomperMarqueePageService
 {
     public function __construct(
         private RomperMarqueeBuzzContentService $buzzContent,
-        private RomperMarqueeContentService $marqueeContent,
         private RomperMarqueeExpertsService $expertsService,
+        private RomperMarqueeFeaturedLineService $featuredLine,
         private WeatherApiService $weatherApi
     ) {}
 
@@ -20,7 +19,6 @@ class RomperMarqueePageService
     {
         $cfg = config('romper_marquee', []);
         $buzz = $this->buzzContent->get();
-        $marquee = $this->marqueeContent->get();
         $live = $this->expertsService->get();
         $cfgFeatured = $cfg['featured'] ?? [];
         $weatherCfg = $cfg['weather'] ?? [];
@@ -57,7 +55,9 @@ class RomperMarqueePageService
                 'photo' => (string) ($cfgFeatured['photo'] ?? ''),
                 'badge' => (string) ($cfgFeatured['badge'] ?? 'M'),
                 'odds' => '',
-                'risk' => (string) ($cfgFeatured['risk'] ?? '100'),
+                'risk' => '',
+                'wager_type' => '',
+                'line' => '',
                 'result_icon' => (string) ($cfgFeatured['result_icon'] ?? ''),
                 'period' => (string) ($cfgFeatured['period'] ?? 'yday'),
                 'url' => '#',
@@ -67,14 +67,8 @@ class RomperMarqueePageService
             ];
         }
 
-        $odds = trim((string) ($featured['odds'] ?? ''));
-        if ($odds === '') {
-            $odds = (string) ($marquee['odds'] ?? ($cfgFeatured['odds'] ?? '+140'));
-        }
-        $featured['odds'] = $odds;
-        if (empty($featured['risk'])) {
-            $featured['risk'] = (string) ($cfgFeatured['risk'] ?? '100');
-        }
+        $featured = $this->featuredLine->overlay($featured);
+        $featured['event_when'] = $this->eventWhen((string) ($featured['event_at'] ?? ''));
         if (empty($featured['badge'])) {
             $featured['badge'] = (string) ($cfgFeatured['badge'] ?? 'M');
         }
@@ -466,6 +460,22 @@ class RomperMarqueePageService
         }
 
         return $candidate;
+    }
+
+    private function eventWhen(string $eventAt): string
+    {
+        $eventAt = trim($eventAt);
+        if ($eventAt === '') {
+            return '';
+        }
+
+        try {
+            $dt = Carbon::parse($eventAt)->setTimezone('America/New_York');
+
+            return strtolower($dt->format('g:ia')).' • '.$dt->format('n/j');
+        } catch (\Throwable $e) {
+            return '';
+        }
     }
 
     private function formatHourRange(int $startHour, int $endHour): string
