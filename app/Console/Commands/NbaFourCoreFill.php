@@ -50,6 +50,7 @@ class NbaFourCoreFill extends Command
         $updates = [];
         $filled = 0;
         $occupied = 0;
+        $refreshed = 0;
         $unchanged = 0;
         $noRow = 0;
 
@@ -64,39 +65,59 @@ class NbaFourCoreFill extends Command
 
             $set = [];
 
-            // An empty cell is ours to fill. A cell that already holds a line
-            // is not, whatever shape it is in.
+            // An empty cell is ours to fill, and so is one we wrote ourselves -
+            // nba4s.auto_fields records which. That is the lane marker, and it
+            // exists because the shape of a value cannot tell the two apart:
+            // Marc's corrections are written exactly the way we write, so the
+            // refresh that was meant to follow the book ate his fixes instead
+            // ("Claude is coming in and overriding my fixes", 2026-10-26).
             //
-            // This used to refresh any line that looked like one we could have
-            // written, so the board would follow the book. That was written for
-            // a board nobody rolled: lines went stale and drifted, and Brooklyn
-            // sat at -2' while the book had moved to -1.5. The rollover now
-            // clears the board at 5:55 and this fills it from the feed at 6:00,
-            // so a line is never older than that morning and there is nothing
-            // stale left to chase. What the refresh did catch instead was Marc
-            // correcting a line by hand - his corrections are written in the
-            // same shape we write, so they were indistinguishable and they lost.
-            // He reported it on 2026-10-26: "Claude is coming in and overriding
-            // my fixes".
-            //
-            // So: the feed opens the board each morning, and anything changed
-            // after that was changed on purpose. If following the book during
-            // the day is wanted, that needs a column saying who last wrote the
-            // cell - not a guess at its shape.
-            if (trim((string) $row->line) === '') {
-                $set['line'] = $side['line'];
-            } elseif ($row->line !== $side['line']) {
-                $occupied++;
+            // Now the feed opens the board each morning and may keep its own
+            // numbers current afterwards, while the moment Marc saves a cell
+            // the admin drops it from the lane and nothing here touches it
+            // again until the next rollover clears the row.
+            $lanes = $row->auto_fields ?? null;
+            $claim = [];
+
+            if (\App\Support\FieldLanes::mayWrite($lanes, 'line', $row->line)) {
+                if (trim((string) $row->line) === '') {
+                    $set['line'] = $side['line'];
+                    $claim[] = 'line';
+                } elseif ($row->line !== $side['line']) {
+                    $set['line'] = $side['line'];
+                    $claim[] = 'line';
+                    $refreshed++;
+                } else {
+                    $unchanged++;
+                }
             } else {
-                $unchanged++;
+                $occupied++;
             }
 
-            if (trim((string) $row->foe) === '') {
-                $set['foe'] = (string) $side['foe'];
-            } elseif ((string) $row->foe !== (string) $side['foe']) {
-                $occupied++;
+            if (\App\Support\FieldLanes::mayWrite($lanes, 'foe', $row->foe)) {
+                if (trim((string) $row->foe) === '') {
+                    $set['foe'] = (string) $side['foe'];
+                    $claim[] = 'foe';
+                } elseif ((string) $row->foe !== (string) $side['foe']) {
+                    $set['foe'] = (string) $side['foe'];
+                    $claim[] = 'foe';
+                    $refreshed++;
+                } else {
+                    $unchanged++;
+                }
             } else {
-                $unchanged++;
+                $occupied++;
+            }
+
+            if ($side['rot'] !== null
+                && \App\Support\FieldLanes::mayWrite($lanes, 'rot', $row->rot)
+                && (int) $row->rot !== $side['rot']) {
+                $set['rot'] = $side['rot'];
+                $claim[] = 'rot';
+            }
+
+            if ($claim !== []) {
+                $set['auto_fields'] = \App\Support\FieldLanes::claim($lanes, $claim);
             }
 
             if ($set !== []) {
@@ -107,8 +128,8 @@ class NbaFourCoreFill extends Command
 
         $this->line(sprintf('  %s: %d games on the feed, %d sides',
             $date->toDateString(), count($sides) / 2, count($sides)));
-        $this->line(sprintf('  fill %d / already right %d / already written, left alone %d / no board row %d',
-            $filled, $unchanged, $occupied, $noRow));
+        $this->line(sprintf('  fill %d / refreshed %d / already right %d / Marc\'s, left alone %d / no board row %d',
+            $filled, $refreshed, $unchanged, $occupied, $noRow));
 
         if (! $write) {
             $this->comment('  Dry run - re-run with --write to apply.');
@@ -146,7 +167,7 @@ class NbaFourCoreFill extends Command
             // falls out: eleven games on the feed became three. Match the
             // date prefix instead, which does not care how the time is written.
             ->where('o.event_datetime_input', 'like', $date->toDateString().'%')
-            ->select(['o.event_id', 't.id as teams_id', 'o.game as spread'])
+            ->select(['o.event_id', 't.id as teams_id', 'o.game as spread', 'o.rot_team'])
             ->get();
 
         $byEvent = [];
@@ -163,8 +184,16 @@ class NbaFourCoreFill extends Command
             }
 
             [$a, $b] = $pair;
-            $out[(int) $a->teams_id] = ['line' => $this->marcLine($a->spread), 'foe' => (int) $b->teams_id];
-            $out[(int) $b->teams_id] = ['line' => $this->marcLine($b->spread), 'foe' => (int) $a->teams_id];
+            $out[(int) $a->teams_id] = [
+                'line' => $this->marcLine($a->spread),
+                'foe' => (int) $b->teams_id,
+                'rot' => $this->rotOf($a->rot_team),
+            ];
+            $out[(int) $b->teams_id] = [
+                'line' => $this->marcLine($b->spread),
+                'foe' => (int) $a->teams_id,
+                'rot' => $this->rotOf($b->rot_team),
+            ];
         }
 
         return $out;
@@ -175,6 +204,18 @@ class NbaFourCoreFill extends Command
      * The feed writes a half point as ".5"; Marc writes it as a trailing
      * apostrophe, and the board is his. "+4.5" becomes "+4'", "-2" stays "-2".
      */
+    /**
+     * The rotation number out of the feed's "515 - Minnesota Timberwolves".
+     *
+     * Odd is the away side, even the home side, and the two sides of a game are
+     * consecutive. Null when the feed gives us something we cannot read, so a
+     * malformed value leaves the cell empty rather than writing a wrong key.
+     */
+    private function rotOf(?string $rotTeam): ?int
+    {
+        return preg_match('/^\s*(\d+)/', (string) $rotTeam, $m) ? (int) $m[1] : null;
+    }
+
     private function marcLine(?string $spread): string
     {
         $s = trim((string) $spread);
