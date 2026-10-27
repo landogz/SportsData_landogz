@@ -18,7 +18,8 @@ class BulkEmail extends Mailable
         public array $attachmentFiles = [],
         public string $templateView = 'emails.bulk-email',
         public array $templateData = [],
-        public array $inlineImageMap = []
+        public array $inlineImageMap = [],
+        public array $mailHeaders = []
     ) {}
 
     public function build()
@@ -30,7 +31,27 @@ class BulkEmail extends Mailable
                 $this->templateData
             ));
 
-        $mail->to($this->recipients);
+        if ($this->mailHeaders !== []) {
+            $mail->withSwiftMessage(function ($message) {
+                $headers = $message->getHeaders();
+                foreach ($this->mailHeaders as $name => $value) {
+                    $headers->addTextHeader((string) $name, (string) $value);
+                }
+            });
+        }
+
+        $recipients = array_values(array_filter(array_map('trim', $this->recipients)));
+        if (count($recipients) > 1) {
+            $visibleTo = trim((string) config('mail.from.address'));
+            if ($visibleTo === '') {
+                $visibleTo = 'hello@sportsdata.com';
+            }
+            $mail->to($visibleTo);
+            $mail->bcc($recipients);
+        } elseif ($recipients !== []) {
+            $mail->to($recipients);
+        }
+
         if (!empty($this->ccAddresses)) {
             $mail->cc($this->ccAddresses);
         }

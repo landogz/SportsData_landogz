@@ -5,6 +5,7 @@
     --mc-accent:#ff6b2c;--mc-ok:#059669;--mc-sky:#0369a1;
   }
   .mc-wrap{padding-bottom:2.5rem}
+  .mc-wrap > .mc-card + .mc-card{margin-top:1rem}
   .mc-hero{
     background:linear-gradient(135deg,#0b2545 0%,#163a66 55%,#1e3a5f 100%);
     color:#fff;border-radius:0 0 20px 20px;padding:1.35rem 0 1.5rem;margin:0 0 1.25rem;
@@ -131,6 +132,15 @@
     width:120px;height:120px;border-radius:28px;object-fit:cover;border:3px solid #fff;
     box-shadow:0 8px 24px rgba(11,37,69,.12);margin:0 auto .75rem;display:block;background:#e2e8f0;
   }
+  .mc-check{
+    display:flex;align-items:flex-start;gap:.75rem;min-height:44px;cursor:pointer;margin:0;
+  }
+  .mc-check input{
+    width:20px;height:20px;margin:.15rem 0 0;flex:0 0 auto;accent-color:#ff6b2c;
+  }
+  .mc-check span{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+  .mc-check strong{font-size:.95rem;color:var(--mc-ink);font-weight:800}
+  .mc-check small{font-size:.8rem;color:var(--mc-muted);line-height:1.4}
   @media (max-width:991px){
     .mc-grid-3{grid-template-columns:1fr}
     .mc-links{grid-template-columns:1fr 1fr}

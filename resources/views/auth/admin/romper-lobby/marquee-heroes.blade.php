@@ -224,6 +224,63 @@
     object-fit: contain;
     background: #fff;
   }
+  .rmh-email-grid{
+    display:grid;
+    grid-template-columns:minmax(0,320px) minmax(0,1fr);
+    gap:1rem;
+    align-items:start;
+  }
+  .rmh-email-col{
+    min-width:0;
+  }
+  .rmh-email-preview-wrap{
+    position:relative;
+    min-width:0;
+    border-radius:12px;
+    overflow:hidden;
+    background:#0b1c2e;
+    border:1px solid #e5e7eb;
+  }
+  .rmh-email-preview-loading{
+    display:none;
+    position:absolute;
+    inset:0;
+    z-index:1;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:.7rem;
+    color:#fff;
+    font-size:14px;
+    font-weight:700;
+    background:#0b1c2e;
+  }
+  .rmh-email-preview-wrap.is-loading .rmh-email-preview-loading{
+    display:flex;
+  }
+  .rmh-email-preview-spinner{
+    width:36px;
+    height:36px;
+    border:3px solid rgba(255,255,255,.25);
+    border-top-color:#fff;
+    border-radius:50%;
+    animation:rmh-spin .7s linear infinite;
+  }
+  @keyframes rmh-spin{
+    to{ transform:rotate(360deg); }
+  }
+  .rmh-email-preview{
+    width:100%;
+    min-height:520px;
+    height:min(70vh,720px);
+    border:0;
+    background:#0b1c2e;
+    margin:0;
+    display:block;
+  }
+  .rmh-email-to{
+    min-height:180px;
+  }
   .rmh-move-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -554,6 +611,9 @@
     .rmi-kpi-row{grid-template-columns:1fr 1fr;}
     .rmi-modal-grid{grid-template-columns:1fr;}
     .rmh-move-grid{grid-template-columns:1fr;}
+    .rmh-email-grid{grid-template-columns:1fr;}
+    .rmh-email-preview{min-height:380px;height:420px;}
+    .rmh-email-to{min-height:140px;}
   }
 </style>
 
@@ -570,6 +630,7 @@
     <p class="admin-page-header-sub">
       Lobby What’s Buzzing, per-slide photos, and Indications (Risk / ROI / Potential / Actual) for <code>/romper-lobby</code>.
       The Marquee tab is What’s Buzzing for <code>/romper-marquee</code>.
+      The Email tab sends the live SDXperts Marquee snapshot.
     </p>
   </div>
 </div>
@@ -585,6 +646,7 @@
     <button type="button" class="rmh-page-tab is-active" role="tab" aria-selected="true" data-rmh-page-tab="indications">Indications</button>
     <button type="button" class="rmh-page-tab" role="tab" aria-selected="false" data-rmh-page-tab="photos">Photos &amp; copy</button>
     <button type="button" class="rmh-page-tab" role="tab" aria-selected="false" data-rmh-page-tab="marquee">Marquee</button>
+    <button type="button" class="rmh-page-tab" role="tab" aria-selected="false" data-rmh-page-tab="email">Email</button>
   </div>
 
   <div class="rmh-page-panel is-active" data-rmh-page-panel="indications" role="tabpanel">
@@ -843,6 +905,63 @@
       </div>
     </div>
   </div>
+
+  <div class="rmh-page-panel" data-rmh-page-panel="email" role="tabpanel" hidden>
+    <div
+      class="rmh-card"
+      data-rmq-email-send
+      data-rmq-email-send-url="{{ url('/api/v1/romper-marquee/email/send') }}"
+    >
+      <div class="rmh-card-title">Send SDXperts Marquee email</div>
+      <div class="rmh-email-grid">
+        <div class="rmh-email-col">
+          <div class="rmh-toolbar">
+            <div class="rmh-field" style="flex:1 1 100%;">
+              <label for="rmq-email-to">Recipients</label>
+              <select id="rmq-email-to" class="rmh-email-to" data-rmq-email-to multiple aria-label="Recipients">
+                @forelse(($emailContacts ?? []) as $contact)
+                  <option value="{{ $contact->id }}">
+                    {{ trim((string) ($contact->name ?? '')) !== '' ? $contact->name.' - '.$contact->email : $contact->email }}
+                  </option>
+                @empty
+                @endforelse
+              </select>
+              @if(($emailContacts ?? collect())->isEmpty())
+                <p class="rmh-meta">No recipients yet. Add them on <a href="{{ route('email-list.create') }}">Email List</a>.</p>
+              @endif
+            </div>
+          </div>
+          <div class="rmh-toolbar" style="margin-top:.85rem;">
+            <div class="rmh-field" style="flex:1 1 100%;">
+              <label for="rmq-email-subject">Subject</label>
+              <input type="text" id="rmq-email-subject" data-rmq-email-subject maxlength="255" value="SportsData">
+            </div>
+          </div>
+          <div class="rmh-actions" style="margin-top:.85rem;">
+            <button type="button" class="rmh-btn rmh-btn-primary" data-rmq-email-send-btn>Send email</button>
+          </div>
+          <p class="rmh-meta">
+            Same live snapshot as <a href="{{ url('/email-romper-marquee') }}" target="_blank" rel="noopener">/email-romper-marquee</a>.
+            Recipients come from <a href="{{ route('email-list.index') }}">Email List</a>.
+          </p>
+        </div>
+        <div class="rmh-email-col">
+          <div class="rmh-email-preview-wrap is-loading" data-rmq-email-preview-wrap>
+            <div class="rmh-email-preview-loading" data-rmq-email-loading aria-live="polite">
+              <span class="rmh-email-preview-spinner" aria-hidden="true"></span>
+              <span>Loading preview…</span>
+            </div>
+            <iframe
+              class="rmh-email-preview"
+              title="SDXperts Marquee email"
+              data-rmq-email-preview
+              data-src="{{ route('email-romper-marquee.preview') }}"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="rmi-modal" id="rmi-modal" aria-hidden="true">
@@ -935,6 +1054,7 @@
 <script src="{{ asset('js/modules/romper-lobby/marquee-hero-settings.js') }}?v=12"></script>
 <script src="{{ asset('js/modules/romper-lobby/marquee-indications.js') }}?v=1"></script>
 <script src="{{ asset('js/modules/romper-marquee/featured-line.js') }}?v=1"></script>
+<script src="{{ asset('js/modules/romper-marquee/email-send.js') }}?v=3"></script>
 <script>
 (function () {
   var tabsRoot = document.querySelector('[data-rmh-page-tabs]');
@@ -957,6 +1077,7 @@
     if (pageRoot) {
       pageRoot.classList.toggle('is-photos-tab', id === 'photos');
     }
+    document.dispatchEvent(new CustomEvent('rmh-tab', { detail: id }));
   }
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {

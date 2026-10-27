@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\MemberCenter\MemberCenterService;
+use App\Services\MemberEmailSettings\MemberEmailSettingsService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -11,7 +12,8 @@ use Illuminate\View\View;
 class MembersController extends Controller
 {
     public function __construct(
-        protected MemberCenterService $memberCenter
+        protected MemberCenterService $memberCenter,
+        protected MemberEmailSettingsService $emailSettings
     ) {
     }
 
@@ -24,10 +26,13 @@ class MembersController extends Controller
 
     public function memberprofile(): View
     {
+        $user = Auth::user();
+
         return view('auth.members.profile', [
             'page' => [
-                'user' => $this->memberCenter->dashboard(Auth::user())['user'],
+                'user' => $this->memberCenter->dashboard($user)['user'],
             ],
+            'receiveMarqueeEmail' => $this->emailSettings->status($user)['receive_marquee_email'],
         ]);
     }
 
@@ -77,6 +82,7 @@ class MembersController extends Controller
         ]);
 
         $user = auth()->user();
+        $oldEmail = (string) $user->email;
         $user->name = $request->fullName;
         $user->email = $request->email;
 
@@ -100,6 +106,7 @@ class MembersController extends Controller
         }
 
         $user->save();
+        $this->emailSettings->syncEmailChange($oldEmail, $user);
 
         return response()->json([
             'status' => true,

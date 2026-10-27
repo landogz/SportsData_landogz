@@ -196,6 +196,14 @@ Route::get('/email-romper-marquee/preview', [RomperMarqueeController::class, 'em
 Route::post('/email-romper-marquee', [RomperMarqueeController::class, 'sendEmail'])
     ->name('email-romper-marquee.send')
     ->middleware('auth');
+Route::get('/email/unsubscribe', [\App\Http\Controllers\EmailListUnsubscribe\EmailListUnsubscribePageController::class, 'show'])
+    ->name('email-list.unsubscribe');
+Route::post('/email/unsubscribe', [\App\Http\Controllers\EmailListUnsubscribe\EmailListUnsubscribePageController::class, 'oneClick'])
+    ->middleware('throttle:20,1')
+    ->name('email-list.unsubscribe.one-click');
+Route::post('/api/v1/email-list/unsubscribe', [\App\Http\Controllers\Api\EmailListUnsubscribe\EmailListUnsubscribeController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('api.v1.email-list.unsubscribe');
 Route::get('/2mins-complex', [\App\Http\Controllers\TwominutesComplex\TwominutesComplexPageController::class, 'index'])
     ->name('twominutes-complex');
 Route::get('/api/v1/twominutes-complex/board', [\App\Http\Controllers\Api\TwominutesComplex\TwominutesComplexController::class, 'board'])
@@ -218,6 +226,8 @@ Route::prefix('api/v1/romper-marquee')->name('api.v1.romper-marquee.')->group(fu
         Route::post('buzz', [\App\Http\Controllers\Api\RomperMarquee\RomperMarqueeBuzzController::class, 'update'])->name('buzz.store');
         Route::get('featured-line', [\App\Http\Controllers\Api\RomperMarquee\RomperMarqueeFeaturedLineController::class, 'show'])->name('featured-line.show');
         Route::put('featured-line', [\App\Http\Controllers\Api\RomperMarquee\RomperMarqueeFeaturedLineController::class, 'update'])->name('featured-line.update');
+        Route::get('email/recipients', [\App\Http\Controllers\Api\RomperMarquee\RomperMarqueeEmailSendController::class, 'recipients'])->name('email.recipients');
+        Route::post('email/send', [\App\Http\Controllers\Api\RomperMarquee\RomperMarqueeEmailSendController::class, 'send'])->name('email.send');
     });
 });
 
@@ -419,6 +429,8 @@ Route::prefix('api/v1/member-center')->middleware('auth')->name('api.v1.member-c
     Route::post('/subscribe', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'subscribe'])->name('subscribe');
     Route::post('/tokens', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'buyTokens'])->name('tokens');
     Route::post('/promo', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'redeemPromo'])->name('promo');
+    Route::get('/email-settings', [\App\Http\Controllers\Api\MemberEmailSettings\MemberEmailSettingsController::class, 'show'])->name('email-settings.show');
+    Route::put('/email-settings', [\App\Http\Controllers\Api\MemberEmailSettings\MemberEmailSettingsController::class, 'update'])->name('email-settings.update');
 });
 
 
@@ -446,6 +458,21 @@ Route::controller('AuthLoginRegisterController')->middleware(['auth', 'admin'])-
 Route::get('/nba2mins-admin', [\App\Http\Controllers\Nba2mins\Nba2minsPageController::class, 'index'])
     ->name('nba2mins.index')
     ->middleware(['auth', 'admin']);
+
+Route::prefix('api/v1/register')->name('api.v1.register.')->group(function () {
+    Route::post('email/send', [\App\Http\Controllers\Api\RegisterEmailVerification\RegisterEmailVerificationController::class, 'send'])
+        ->middleware('throttle:3,1')
+        ->name('email.send');
+    Route::post('email/resend', [\App\Http\Controllers\Api\RegisterEmailVerification\RegisterEmailVerificationController::class, 'resend'])
+        ->middleware('throttle:3,1')
+        ->name('email.resend');
+    Route::post('email/verify', [\App\Http\Controllers\Api\RegisterEmailVerification\RegisterEmailVerificationController::class, 'verify'])
+        ->middleware('throttle:10,1')
+        ->name('email.verify');
+    Route::post('/', [\App\Http\Controllers\Api\RegisterEmailVerification\RegisterEmailVerificationController::class, 'register'])
+        ->middleware('throttle:10,10')
+        ->name('store');
+});
 
 	Route::controller('AuthLoginRegisterController')->group(function() {
 	Route::get('/register', 'register')->name('register');
@@ -1137,6 +1164,15 @@ Route::post('/email-list', [EmailListController::class, 'store'])->name('email-l
 Route::get('/email-list/{emailList}/edit', [EmailListController::class, 'edit'])->name('email-list.edit')->middleware('auth');
 Route::put('/email-list/{emailList}', [EmailListController::class, 'update'])->name('email-list.update')->middleware('auth');
 Route::delete('/email-list/{id}', [EmailListController::class, 'destroy'])->name('email-list.destroy')->middleware('auth');
+Route::post('/api/v1/email-list/bulk', [\App\Http\Controllers\Api\EmailList\EmailListController::class, 'bulk'])
+    ->name('api.v1.email-list.bulk')
+    ->middleware(['auth', 'admin']);
+Route::get('/api/v1/email-list/purge-preview', [\App\Http\Controllers\Api\EmailListPurge\EmailListPurgeController::class, 'preview'])
+    ->name('api.v1.email-list.purge-preview')
+    ->middleware(['auth', 'admin']);
+Route::post('/api/v1/email-list/purge', [\App\Http\Controllers\Api\EmailListPurge\EmailListPurgeController::class, 'purge'])
+    ->name('api.v1.email-list.purge')
+    ->middleware(['auth', 'admin']);
 
 // Teams CRUD (admin) — add/edit teams and upload logos
 Route::get('/teams', [TeamsController::class, 'index'])->name('teams.index')->middleware('auth');

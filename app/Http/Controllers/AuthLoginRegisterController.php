@@ -11,7 +11,9 @@ use Illuminate\Support\Facades\Hash;
 use App\Models\nbamins;
 use App\Models\mlbmins;
 use App\Models\EmailList;
+use App\Services\RegisterEmailVerification\RegisterEmailVerificationService;
 use Illuminate\Support\Facades\DB; // Import the DB facade
+use InvalidArgumentException;
 
 class AuthLoginRegisterController extends Controller
 {
@@ -47,51 +49,37 @@ class AuthLoginRegisterController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store_user(Request $request)
+    public function store_user(Request $request, RegisterEmailVerificationService $verification)
     {
-        // Custom validation error messages
         $messages = [
             'email.unique' => 'The email address is already registered. Please use a different email.',
+            'email_verification_token.required' => 'Verify your email before creating the account.',
         ];
 
-        // Validate request data with custom error messages
         $request->validate([
             'name' => 'required|string|max:250',
             'email' => 'required|email|max:250|unique:users',
-            'password' => 'required|min:8|confirmed'
+            'password' => 'required|min:8|confirmed',
+            'email_verification_token' => 'required|string',
         ], $messages);
 
-        // Create the user (public registration is always a member / User privilege)
-        User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'privilege' => 'User',
-            'ip_address' => $request->ip(),
-        ]);
-
-        // Also add the registered email to the public email list
-        // (avoids duplicates by using the email as the unique key)
-        EmailList::updateOrCreate(
-            ['email' => $request->email],
-            [
-                'name' => $request->name,
+        try {
+            $data = $verification->register([
+                'name' => (string) $request->input('name'),
+                'email' => (string) $request->input('email'),
+                'password' => (string) $request->input('password'),
+                'token' => (string) $request->input('email_verification_token'),
                 'ip_address' => $request->ip(),
-            ]
-        );
-
-        // Log the user in
-        // $credentials = $request->only('email', 'password');
-        // Auth::attempt($credentials);
-        // $request->session()->regenerate();
-
-        // Redirect with success message and redirect parameter
-        $redirectUrl = route('login');
-        if ($request->input('redirect')) {
-            $redirectUrl .= '?redirect=' . urlencode($request->input('redirect'));
+                'redirect' => $request->input('redirect'),
+            ]);
+        } catch (InvalidArgumentException $e) {
+            return redirect()
+                ->back()
+                ->withInput($request->except(['password', 'password_confirmation']))
+                ->withErrors(['email' => $e->getMessage()]);
         }
-        return redirect($redirectUrl)
-            ->withSuccess('You have successfully registered and logged in!');
+
+        return redirect($data['redirect'])->withSuccess($data['message']);
     }
 
 

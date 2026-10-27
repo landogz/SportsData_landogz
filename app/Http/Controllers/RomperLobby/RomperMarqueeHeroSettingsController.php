@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Services\RomperLobby\RomperBuzzContentService;
 use App\Services\RomperLobby\RomperMarqueeContentService;
 use App\Services\RomperMarquee\RomperMarqueeBuzzContentService;
+use App\Services\RomperMarquee\RomperMarqueeEmailSendService;
 use App\Services\RomperMarquee\RomperMarqueeFeaturedLineService;
 use Illuminate\Contracts\View\View;
 
@@ -15,7 +16,8 @@ class RomperMarqueeHeroSettingsController extends Controller
         RomperMarqueeContentService $marquee,
         RomperBuzzContentService $buzz,
         RomperMarqueeBuzzContentService $marqueeBuzz,
-        RomperMarqueeFeaturedLineService $featuredLine
+        RomperMarqueeFeaturedLineService $featuredLine,
+        RomperMarqueeEmailSendService $marqueeEmail
     ): View {
         // Editable fields come from storage (not live ESPN overlay).
         $content = $marquee->getStored();
@@ -43,6 +45,7 @@ class RomperMarqueeHeroSettingsController extends Controller
             'featuredLinePrice' => $featuredPickLine['price'] ?? '',
             'featuredLineType' => $featuredPickLine['wager_type'] ?? '',
             'featuredLineBeat' => $featuredPickLine['line'] ?? '',
+            'emailContacts' => $marqueeEmail->contacts(),
         ]);
     }
 }

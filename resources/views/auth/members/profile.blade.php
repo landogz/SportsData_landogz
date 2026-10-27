@@ -59,6 +59,26 @@
       </div>
     </form>
   </div>
+
+  <div
+    class="mc-card"
+    data-mc-email-settings
+    data-mc-email-settings-url="{{ url('/api/v1/member-center/email-settings') }}"
+  >
+    <p class="mc-card-title">Notifications</p>
+    <label class="mc-check" for="mcReceiveMarqueeEmail">
+      <input
+        type="checkbox"
+        id="mcReceiveMarqueeEmail"
+        data-mc-email-toggle
+        @if(!empty($receiveMarqueeEmail)) checked @endif
+      >
+      <span>
+        <strong>Receive SportsData / Marquee emails</strong>
+        <small>Off removes you from Recipients. Same as Unsubscribe.</small>
+      </span>
+    </label>
+  </div>
 </div>
 @endsection
 

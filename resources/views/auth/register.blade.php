@@ -196,6 +196,12 @@
       color: #667eea;
     }
 
+    .btn-register,
+    .btn-register-secondary {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
     .btn-register {
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       border: none;
@@ -296,6 +302,69 @@
       text-decoration: underline;
     }
 
+    .register-step[hidden] {
+      display: none !important;
+    }
+
+    .register-code-input {
+      letter-spacing: 0.35em;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 600;
+      padding-right: 15px;
+    }
+
+    .register-locked-email {
+      display: block;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .btn-register-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid #667eea;
+      background: #fff;
+      color: #667eea;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .btn-register-secondary:disabled,
+    .btn-register:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .register-change-email {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      margin-top: 8px;
+      padding: 8px 12px;
+      border: 0;
+      background: transparent;
+      color: #667eea;
+      font-weight: 500;
+    }
+
+    body,
+    .register-container,
+    .register-card {
+      overflow-x: hidden;
+    }
+
     @media (max-width: 576px) {
       .register-container {
         padding: 15px;
@@ -326,102 +395,148 @@
           </a>
         </div>
         <h1>Create Account</h1>
-        <p>Join us and start your journey</p>
+        <p id="registerStepCopy">Verify your email to continue</p>
       </div>
 
       <div class="register-body">
         <form action="{{ route('store_user') }}" method="post" id="registerForm">
           @csrf
           <input type="hidden" name="redirect" value="{{ request()->query('redirect') }}">
+          <input type="hidden" name="email_verification_token" id="emailVerificationToken" value="">
 
-          <div class="mb-3">
-            <label for="name" class="form-label">
-              <i class="bi bi-person me-1"></i>Full Name
-            </label>
-            <div class="input-group">
-              <input type="text" 
-                     class="form-control @error('name') is-invalid @enderror" 
-                     id="name" 
-                     name="name" 
-                     value="{{ old('name') }}" 
-                     placeholder="Enter your full name"
-                     required>
-              <i class="bi bi-person input-group-icon"></i>
-              @error('name')
-                <div class="invalid-feedback">{{ $message }}</div>
-              @endif
+          <div class="register-step" data-register-step="email">
+            <div class="mb-3">
+              <label for="email" class="form-label">
+                <i class="bi bi-envelope me-1"></i>Email Address
+              </label>
+              <div class="input-group">
+                <input type="email"
+                       class="form-control @error('email') is-invalid @enderror"
+                       id="email"
+                       name="email"
+                       value="{{ old('email', request('email')) }}"
+                       placeholder="Enter your email"
+                       autocomplete="email"
+                       required>
+                <i class="bi bi-envelope input-group-icon"></i>
+                @error('email')
+                  <div class="invalid-feedback">{{ $message }}</div>
+                @endif
+              </div>
             </div>
+
+            <button type="button" class="btn btn-register" data-register-action="send">
+              Continue
+            </button>
           </div>
 
-          <div class="mb-3">
-            <label for="email" class="form-label">
-              <i class="bi bi-envelope me-1"></i>Email Address
-            </label>
-            <div class="input-group">
-              <input type="email" 
-                     class="form-control @error('email') is-invalid @enderror" 
-                     id="email" 
-                     name="email" 
-                     value="{{ old('email') }}" 
-                     placeholder="Enter your email"
-                     required>
-              <i class="bi bi-envelope input-group-icon"></i>
-              @error('email')
-                <div class="invalid-feedback">{{ $message }}</div>
-              @endif
+          <div class="register-step" data-register-step="code" hidden>
+            <p class="form-text text-muted mb-2">We sent a 6-digit code to</p>
+            <span class="register-locked-email" data-register-email-label></span>
+
+            <div class="mb-3">
+              <label for="registerCode" class="form-label">
+                <i class="bi bi-shield-lock me-1"></i>Verification code
+              </label>
+              <input type="text"
+                     class="form-control register-code-input"
+                     id="registerCode"
+                     name="code"
+                     inputmode="numeric"
+                     autocomplete="one-time-code"
+                     maxlength="6"
+                     pattern="[0-9]{6}"
+                     placeholder="000000">
             </div>
+
+            <button type="button" class="btn btn-register" data-register-action="verify">
+              Verify email
+            </button>
+            <button type="button" class="btn-register-secondary" data-register-action="resend">
+              Resend code
+            </button>
+            <button type="button" class="register-change-email" data-register-action="change-email">
+              Change email
+            </button>
           </div>
 
-          <div class="mb-3">
-            <label for="password" class="form-label">
-              <i class="bi bi-lock me-1"></i>Password
-            </label>
-            <div class="input-group">
-              <input type="password" 
-                     class="form-control @error('password') is-invalid @enderror" 
-                     id="password" 
-                     name="password" 
-                     placeholder="Enter your password"
-                     required>
-              <i class="bi bi-eye input-group-icon" id="passwordToggle" onclick="togglePassword('password', 'passwordToggle')"></i>
-              @error('password')
-                <div class="invalid-feedback">{{ $message }}</div>
-              @endif
-            </div>
-            <div class="form-text text-muted">
-              <i class="bi bi-info-circle me-1"></i>Minimum 8 characters required
-            </div>
-          </div>
+          <div class="register-step" data-register-step="account" hidden>
+            <p class="form-text text-muted mb-2">Creating an account for</p>
+            <span class="register-locked-email" data-register-email-label></span>
 
-          <div class="mb-3">
-            <label for="password_confirmation" class="form-label">
-              <i class="bi bi-lock-fill me-1"></i>Confirm Password
-            </label>
-            <div class="input-group">
-              <input type="password" 
-                     class="form-control" 
-                     id="password_confirmation" 
-                     name="password_confirmation" 
-                     placeholder="Confirm your password"
-                     required>
-              <i class="bi bi-eye input-group-icon" id="passwordConfirmationToggle" onclick="togglePassword('password_confirmation', 'passwordConfirmationToggle')"></i>
+            <div class="mb-3">
+              <label for="name" class="form-label">
+                <i class="bi bi-person me-1"></i>Full Name
+              </label>
+              <div class="input-group">
+                <input type="text"
+                       class="form-control @error('name') is-invalid @enderror"
+                       id="name"
+                       name="name"
+                       value="{{ old('name') }}"
+                       placeholder="Enter your full name"
+                       autocomplete="name">
+                <i class="bi bi-person input-group-icon"></i>
+                @error('name')
+                  <div class="invalid-feedback">{{ $message }}</div>
+                @endif
+              </div>
             </div>
-          </div>
 
-          <div class="form-check">
-            <input class="form-check-input" name="terms" type="checkbox" value="1" id="acceptTerms" required>
-            <label class="form-check-label" for="acceptTerms">
-              Receive SportsData Announcements • Promotions • Winning Information
-            </label>
-          </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">
+                <i class="bi bi-lock me-1"></i>Password
+              </label>
+              <div class="input-group">
+                <input type="password"
+                       class="form-control @error('password') is-invalid @enderror"
+                       id="password"
+                       name="password"
+                       placeholder="Enter your password"
+                       autocomplete="new-password">
+                <i class="bi bi-eye input-group-icon" id="passwordToggle" onclick="togglePassword('password', 'passwordToggle')"></i>
+                @error('password')
+                  <div class="invalid-feedback">{{ $message }}</div>
+                @endif
+              </div>
+              <div class="form-text text-muted">
+                <i class="bi bi-info-circle me-1"></i>Minimum 8 characters required
+              </div>
+            </div>
 
-          <button type="submit" class="btn btn-register">
-            <i class="bi bi-person-plus me-2"></i>Create Account
-          </button>
+            <div class="mb-3">
+              <label for="password_confirmation" class="form-label">
+                <i class="bi bi-lock-fill me-1"></i>Confirm Password
+              </label>
+              <div class="input-group">
+                <input type="password"
+                       class="form-control"
+                       id="password_confirmation"
+                       name="password_confirmation"
+                       placeholder="Confirm your password"
+                       autocomplete="new-password">
+                <i class="bi bi-eye input-group-icon" id="passwordConfirmationToggle" onclick="togglePassword('password_confirmation', 'passwordConfirmationToggle')"></i>
+              </div>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" name="terms" type="checkbox" value="1" id="acceptTerms">
+              <label class="form-check-label" for="acceptTerms">
+                Receive SportsData Announcements • Promotions • Winning Information
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-register" data-register-action="create">
+              <i class="bi bi-person-plus me-2"></i>Create Account
+            </button>
+            <button type="button" class="register-change-email" data-register-action="change-email">
+              Change email
+            </button>
+          </div>
 
           <div class="register-footer">
             <p class="mb-2">
-              Already have an account? 
+              Already have an account?
               <a href="{{ route('login', ['redirect' => request()->query('redirect')]) }}">Log in</a>
             </p>
             <a href="{{ route('home') }}" class="back-to-home">
@@ -451,13 +566,22 @@
 
   <!-- Template Main JS File -->
   <script src="{{ asset('rolan/assets/js/main.js') }}"></script>
-  
-  <!-- Password Toggle Script -->
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script>
+    window.registerEmailVerification = {
+      csrf: @json(csrf_token()),
+      sendUrl: @json(route('api.v1.register.email.send')),
+      resendUrl: @json(route('api.v1.register.email.resend')),
+      verifyUrl: @json(route('api.v1.register.email.verify')),
+      registerUrl: @json(route('api.v1.register.store')),
+      loginUrl: @json(route('login', array_filter(['redirect' => request()->query('redirect')])))
+    };
+
     function togglePassword(inputId, iconId) {
       const passwordInput = document.getElementById(inputId);
       const toggleIcon = document.getElementById(iconId);
-      
+
       if (passwordInput.type === 'password') {
         passwordInput.type = 'text';
         toggleIcon.classList.remove('bi-eye');
@@ -469,6 +593,7 @@
       }
     }
   </script>
+  <script src="{{ asset('js/modules/register-email-verification/index.js') }}?v=2"></script>
 
 </body>
 </html>

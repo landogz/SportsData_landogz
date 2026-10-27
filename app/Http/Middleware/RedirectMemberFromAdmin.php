@@ -50,6 +50,7 @@ class RedirectMemberFromAdmin
         'users',
         'home-settings',
         'email-list',
+        'api/v1/email-list',
         'email-sender',
         'email-custom',
         'romper-marquee-email',
@@ -112,7 +113,10 @@ class RedirectMemberFromAdmin
         'register',
         'store_user',
         'authenticate',
+        'api/v1/register',
         'api/v1/member-center',
+        'api/v1/email-list/unsubscribe',
+        'email/unsubscribe',
     ];
 
     public function handle(Request $request, Closure $next): Response

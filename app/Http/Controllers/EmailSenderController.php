@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
+use App\Services\EmailListUnsubscribe\EmailListUnsubscribeService;
+use App\Services\RomperMarquee\RomperMarqueeEmailNameService;
 use App\Services\Weather\WeatherApiService;
 
 class EmailSenderController extends Controller
@@ -534,6 +536,33 @@ class EmailSenderController extends Controller
                         return response()->json(['success' => false, 'message' => $message], 422);
                     }
                 }
+            } elseif ($validated['template'] === 'romper_marquee') {
+                $names = app(RomperMarqueeEmailNameService::class);
+                $unsub = app(EmailListUnsubscribeService::class);
+                $recipientRows->each(function ($row) use ($emailBody, $names, $unsub, $ccEmails, $validated, $tempFiles, $templateView, $viewData, $inlineImageMap) {
+                    $email = trim((string) $row->email);
+                    if ($email === '') {
+                        return;
+                    }
+
+                    $url = $unsub->inboxUrl($email);
+                    $body = $unsub->inject(
+                        $names->inject((string) $emailBody, $names->firstName($row->name ?? '', $email)),
+                        $url
+                    );
+
+                    Mail::send(new BulkEmail(
+                        [$email],
+                        array_values($ccEmails),
+                        $validated['subject'],
+                        $body,
+                        $tempFiles,
+                        $templateView,
+                        $viewData,
+                        $inlineImageMap,
+                        $unsub->mailHeaders($url)
+                    ));
+                });
             } else {
                 Mail::send(new BulkEmail(
                     $toEmails,

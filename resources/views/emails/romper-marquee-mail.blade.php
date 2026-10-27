@@ -127,9 +127,14 @@
     @csrf
     <div style="margin-bottom:10px;">
       <label>Recipients <small>(select email(s))</small></label>
-      <select name="to_ids[]" multiple required aria-label="Recipients">
+      <select name="to_ids[]" multiple required aria-label="Recipients" data-rme-recipients>
         @foreach($contacts ?? [] as $c)
-          <option value="{{ $c->id }}" @if(collect(old('to_ids', []))->contains($c->id)) selected @endif>
+          <option
+            value="{{ $c->id }}"
+            data-name="{{ $c->name }}"
+            data-email="{{ $c->email }}"
+            @if(collect(old('to_ids', []))->contains($c->id)) selected @endif
+          >
             {{ trim((string) ($c->name ?? '')) !== '' ? $c->name.' - '.$c->email : $c->email }}
           </option>
         @endforeach
@@ -168,9 +173,7 @@
                       <td width="52" valign="middle" style="padding:10px 4px;{{ $font }}font-size:24px;font-weight:800;color:#fff;line-height:1;">{{ $weather['temp_display'] ?? (($weather['temp'] ?? '25').'°') }}</td>
                       <td valign="middle" align="right" style="padding:10px 12px 10px 4px;">
                         <div style="{{ $font }}font-style:italic;font-weight:700;font-size:20px;color:#fff;line-height:1.15;">{{ $heroGreeting }}</div>
-                        @if($heroName !== '')
-                          <div style="{{ $font }}font-weight:800;font-size:22px;color:#fff;line-height:1.1;padding-top:1px;">{{ $heroName }}</div>
-                        @endif
+                        <div class="rme-hero-name" style="{{ $font }}font-weight:800;font-size:22px;color:#fff;line-height:1.1;padding-top:1px;">{{ $heroName }}</div>
                       </td>
                     </tr>
                     <tr>
@@ -544,6 +547,16 @@
                   🇺🇸 {{ $P['tagline'] ?? 'May The Ball Bounce Our Way' }}
                 </td>
               </tr>
+              <tr>
+                <td align="center" style="padding:12px 4px 4px;">
+                  <a class="rme-unsub" href="{{ $unsubscribeUrl ?? '#' }}" style="display:inline-block;{{ $font }}font-size:14px;font-weight:700;color:#0b1c2e;background:#ffffff;text-decoration:none;border-radius:8px;padding:10px 16px;line-height:1.2;">Unsubscribe</a>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="padding:6px 4px 2px;{{ $font }}font-size:12px;line-height:1.4;color:#c5d0de;">
+                  This removes you from the Recipients list.
+                </td>
+              </tr>
             </table>
           </td>
         </tr>
@@ -552,5 +565,8 @@
     </td>
   </tr>
 </table>
+@if(!empty($showSendForm))
+<script src="{{ asset('js/modules/romper-marquee-email/index.js') }}"></script>
+@endif
 </body>
 </html>

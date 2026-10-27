@@ -119,6 +119,31 @@
         border-color: #0d6efd !important;
         color: #fff !important;
     }
+    .email-list-bulk-bar{
+        display:none;align-items:center;flex-wrap:wrap;gap:.55rem;
+        margin:0 1.5rem 0;padding:.75rem .9rem;border-radius:12px;
+        background:linear-gradient(135deg,#0b2545,#163a66);color:#fff;
+    }
+    .email-list-bulk-bar.is-open{display:flex}
+    .email-list-bulk-count{font-weight:800;font-size:.9rem;margin-right:.25rem}
+    .email-list-bulk-bar .btn{min-height:40px}
+    .email-list-check{width:18px;height:18px;accent-color:#0d6efd;cursor:pointer}
+    #emailListTable tbody tr.is-selected{background-color:rgba(13,110,253,.12)}
+    @media (max-width:767px){
+        .email-list-bulk-bar .btn{flex:1 1 calc(50% - .55rem);min-width:140px}
+        .email-list-bulk-count{width:100%}
+        .email-list-card .card-header .btn{min-height:44px}
+    }
+    .email-list-purge-table{margin:0}
+    .email-list-purge-table th,.email-list-purge-table td{font-size:.875rem;word-break:break-word}
+    .email-list-purge-table .email-list-check{width:18px;height:18px;min-width:18px}
+    .email-list-purge-table tbody tr.is-selected{background-color:rgba(220,53,69,.08)}
+    .email-list-purge-empty{color:#6c757d;padding:1.25rem 0;margin:0}
+    .email-list-purge-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.75rem}
+    .email-list-purge-toolbar .btn{min-height:44px}
+    #emailListPurgeModal .modal-dialog{max-width:min(920px,calc(100vw - 1.5rem))}
+    #emailListPurgeModal .btn{min-height:44px}
+    #emailListPurgeModal .email-list-purge-check-cell{width:44px;min-width:44px;text-align:center;vertical-align:middle}
 </style>
 <div class="page-header">
     <div class="p-2">
@@ -142,18 +167,40 @@
                 </div>
             @endif
 
-            <div class="email-list-card">
+            <div
+                class="email-list-card"
+                id="email-list-root"
+                data-csrf="{{ csrf_token() }}"
+                data-bulk-url="{{ url('/api/v1/email-list/bulk') }}"
+                data-purge-preview-url="{{ url('/api/v1/email-list/purge-preview') }}"
+                data-purge-url="{{ url('/api/v1/email-list/purge') }}"
+            >
                 <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                     <span><i class="bi bi-envelope-at me-2"></i>Subscribers</span>
-                    <a href="{{ route('email-list.create') }}" class="btn btn-primary btn-sm">
-                        <i class="bi bi-plus-lg me-1"></i> Add entry
-                    </a>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-outline-danger btn-sm" data-email-list-preview-bots>
+                            <i class="bi bi-bug"></i> Preview bots
+                        </button>
+                        <a href="{{ route('email-list.create') }}" class="btn btn-primary btn-sm">
+                            <i class="bi bi-plus-lg me-1"></i> Add entry
+                        </a>
+                    </div>
+                </div>
+                <div class="email-list-bulk-bar" data-email-list-bulk-bar aria-live="polite">
+                    <span class="email-list-bulk-count"><span data-email-list-selected-count>0</span> selected</span>
+                    <button type="button" class="btn btn-sm btn-danger" data-email-list-bulk="delete">
+                        <i class="bi bi-trash"></i> Delete
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-light" data-email-list-bulk="clear">Clear</button>
                 </div>
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table id="emailListTable" class="table table-bordered table-striped table-hover align-middle mb-0 w-100">
                             <thead>
                                 <tr>
+                                    <th class="no-sort text-center" style="width:48px;">
+                                        <input type="checkbox" class="email-list-check" data-email-list-select-all aria-label="Select all on this page">
+                                    </th>
                                     <th>Email</th>
                                     <th>Name</th>
                                     <th>Added</th>
@@ -162,7 +209,16 @@
                             </thead>
                             <tbody>
                                 @forelse($entries as $entry)
-                                    <tr>
+                                    <tr data-id="{{ $entry->id }}">
+                                        <td class="text-center">
+                                            <input
+                                                type="checkbox"
+                                                class="email-list-check"
+                                                data-email-list-row-check
+                                                value="{{ $entry->id }}"
+                                                aria-label="Select {{ $entry->email }}"
+                                            >
+                                        </td>
                                         <td>{{ $entry->email }}</td>
                                         <td>{{ $entry->name ?? '—' }}</td>
                                         <td>{{ $entry->created_at->format('M j, Y') }}</td>
@@ -176,7 +232,7 @@
                                         </td>
                                     </tr>
                                 @empty
-                                    <tr><td colspan="4" class="text-center text-muted py-4">No entries yet. <a href="{{ route('email-list.create') }}">Add your first entry</a>.</td></tr>
+                                    <tr><td colspan="5" class="text-center text-muted py-4">No entries yet. <a href="{{ route('email-list.create') }}">Add your first entry</a>.</td></tr>
                                 @endforelse
                             </tbody>
                         </table>
@@ -186,6 +242,46 @@
         </div>
     </div>
 </section>
+
+<div class="modal fade" id="emailListPurgeModal" tabindex="-1" aria-labelledby="emailListPurgeTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5 mb-0" id="emailListPurgeTitle">Preview bots</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted small mb-2" data-email-list-purge-summary>Real member accounts stay on the list.</p>
+                <div class="email-list-purge-toolbar" data-email-list-purge-toolbar hidden>
+                    <span class="small text-muted"><span data-email-list-purge-selected-count>0</span> selected</span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-email-list-purge-select="all">Select all</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-email-list-purge-select="junk">Junk hosts</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-email-list-purge-select="none">Clear</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped table-bordered email-list-purge-table mb-0">
+                        <thead>
+                            <tr>
+                                <th class="email-list-purge-check-cell">
+                                    <input type="checkbox" class="email-list-check" data-email-list-purge-select-all aria-label="Select all flagged emails">
+                                </th>
+                                <th>Email</th>
+                                <th>Name</th>
+                                <th>Why flagged</th>
+                            </tr>
+                        </thead>
+                        <tbody data-email-list-purge-rows></tbody>
+                    </table>
+                </div>
+                <p class="email-list-purge-empty" data-email-list-purge-empty hidden>No suspected bot emails.</p>
+            </div>
+            <div class="modal-footer flex-wrap gap-2">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" data-email-list-purge-confirm disabled>Delete selected</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 @push('scripts')
 <script>
@@ -212,11 +308,11 @@ $(function() {
 
     @if($entries->isNotEmpty())
     $('#emailListTable').DataTable({
-        order: [[2, 'desc']],
+        order: [[3, 'desc']],
         pageLength: 25,
         lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, 'All']],
         columnDefs: [
-            { orderable: false, targets: 'no-sort' }
+            { orderable: false, searchable: false, targets: [0, 4] }
         ],
         language: {
             search: '',
@@ -231,5 +327,7 @@ $(function() {
     @endif
 });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
+<script src="{{ asset('js/modules/email-list/index.js') }}?v=3"></script>
 @endpush
 @endsection
