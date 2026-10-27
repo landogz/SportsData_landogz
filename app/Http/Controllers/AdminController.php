@@ -299,6 +299,21 @@ public function nba4update(Request $request)
         'value' => 'nullable',  // Allow null/empty values
     ]);
 
+    // Whatever branch below does the write, this cell is Marc's from now on.
+    // The scheduled commands record the columns they wrote in nba4s.auto_fields;
+    // saving one by hand drops it from that list, and nothing scheduled touches
+    // it again until the rollover clears the row for a new day. Done once here
+    // rather than inside each branch, so a column added later cannot forget to.
+    $laneRow = DB::table('nba4s')->where('id', $validated['id'])->first(['auto_fields']);
+    if ($laneRow) {
+        DB::table('nba4s')->where('id', $validated['id'])->update([
+            'auto_fields' => \App\Support\FieldLanes::release(
+                $laneRow->auto_fields ?? null,
+                $validated['column']
+            ),
+        ]);
+    }
+
     try {
         // For foe column updates, handle differently
         if ($validated['column'] === 'foe') {
