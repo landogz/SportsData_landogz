@@ -635,7 +635,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
      * OUTPUT FORMAT (do not change without product approval):
      * - Line 1: League abbreviation + tab + date (e.g. "CBB\t\t02.18.26")
      * - Line 2: blank
-     * - Line 3: Header with first game time in col 1: "06:00PM EST    Open    Current MLine   (1st HL) 1HSc   Public%"
+     * - Line 3: Header with first game time in col 1: "06:00PM EST    Open    Current Mline   (1st HL) 1HSc   FScore/Public%"
      * - Lines 4–5: First game’s two team rows (rot + name, then Open, Current, MLine, (1st HL), 1HSc, Public%). No time line before them.
      * - One blank line, then for each following game: time line (e.g. "06:00PM EST"), then two team rows, then one blank line.
      * - Last line: "thanks and be safe"
@@ -869,14 +869,13 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
     protected function buildInmateExchangeOutput(array $filtered, array $lines, callable $na, string $format, bool $includeFinalScore = true): string
     {
         $getTime = function ($pair) {
-            $t = $pair[0]->time_input ?? Carbon::parse($pair[0]->event_datetime_input ?? 'now', 'America/New_York')->format('h:iA') . ' EST';
-            return preg_replace('/\s+([AP]M)\b/i', '$1', $t);
+            return $this->inmateExchangeGameTime($pair);
         };
         $stripO = function ($v) {
             return is_string($v) ? preg_replace('/^[ou]/i', '', $v) : $v;
         };
             $getRowData = function ($row) use ($na, $stripO, $format) {
-            $open = $na($row->open_view ?? ($row->game > 0 ? ($row->open_ov_un ?? '') : ($row->open_game ?? 'pk')));
+            $open = $this->inmateExchangeOpenValue($row, $na, $stripO);
             $current = $na($row->game > 0 ? ($row->ov_un ?? '') : ($row->game ?? ''));
             $mline = $na($row->money_line ?? '');
             if (in_array($format, ['nba', 'wnba'], true)) {
@@ -888,7 +887,6 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                 $firstH = $stripO($firstH);
                 $f5sc = $na($row->half_time_score ?? '');
             }
-            $open = $stripO($open);
             $current = $stripO($current);
             $ats = $na($row->ats ?? '');
             $teamName = $row->team_name ?? $row->team_abbreviation ?? '';
@@ -899,39 +897,13 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         if ($format === 'nhl') {
             // Time: NY wall clock with leading zero + EST (inmate format); Gline: same as details.blade.php league 7 — puck spread + game_price.
             $getNhlTime = function ($pair) {
-                $raw = $pair[0]->event_datetime_input ?? null;
-                if ($raw) {
-                    return Carbon::parse($raw, 'America/New_York')->format('h:iA') . ' EST';
-                }
-                $t = $pair[0]->time_input ?? '';
-                $t = preg_replace('/\s+([AP]M)\b/i', '$1', $t);
-                $t = preg_replace('/\bEDT\b/i', 'EST', $t);
-                if ($t !== '' && !preg_match('/\bE[SD]T\b/i', $t)) {
-                    $t .= ' EST';
-                }
-
-                return $t;
+                return $this->inmateExchangeGameTime($pair);
             };
-            $getNhlPuckSpread = function ($row, array $pair) {
-                $side = strtoupper((string) ($row->side ?? ''));
-                if ($side === 'AWAY') {
-                    return 1.5;
-                }
-                if ($side === 'HOME') {
-                    return -1.5;
-                }
-                $sorted = array_values($pair);
-                usort($sorted, function ($a, $b) {
-                    return ((int) ($a->rot ?? 0)) <=> ((int) ($b->rot ?? 0));
-                });
-                if (count($sorted) >= 2 && (int) ($row->rot ?? 0) === (int) ($sorted[0]->rot ?? 0)) {
-                    return 1.5;
-                }
-
-                return -1.5;
+            $getNhlPuckSpread = function ($row) {
+                return ((float) ($row->game ?? 0) > 0) ? 1.5 : -1.5;
             };
-            $formatNhlGline = function ($row, array $pair) use ($na, $getNhlPuckSpread) {
-                $s = $getNhlPuckSpread($row, $pair);
+            $formatNhlGline = function ($row) use ($na, $getNhlPuckSpread) {
+                $s = $getNhlPuckSpread($row);
                 $spreadStr = $s > 0 ? '+1.5' : '-1.5';
 
                 return trim($spreadStr . ' ' . $na($row->game_price ?? ''));
@@ -967,26 +939,39 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             foreach ($filtered as $pair) {
                 $timeStr = $getNhlTime($pair);
                 if ($index > 0) {
-                    $lines[] = $timeStr;
+                    if ($hasFinalScore) {
+                        $lines[] = rtrim(sprintf(
+                            "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s",
+                            $timeStr, '', '', '', '', '', '', ''
+                        ));
+                    } else {
+                        $lines[] = rtrim(sprintf(
+                            "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
+                            $timeStr, '', '', '', '', '', '', ''
+                        ));
+                    }
                 }
                 foreach ($pair as $row) {
                     $d = $getRowData($row);
-                    $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
-                    $gline = $formatNhlGline($row, $pair);
+                    $rot = str_pad((string) ($row->rot ?? ''), 3, '0', STR_PAD_LEFT);
+                    $teamName = (string) ($row->team_name ?? $row->team_abbreviation ?? '');
+                    $d['numName'] = $this->inmateExchangePad(trim($rot.' '.$teamName), $w['numName']);
+                    $gline = $formatNhlGline($row);
+                    $atsVal = $hasFinalScore ? $this->inmateExchangeNhlAts($row, $na) : '';
                     if ($hasFinalScore) {
-                        $fscore = ($includeFinalScore) ? $na($row->final_score ?? '') : '';
+                        $fscore = $includeFinalScore ? $na($row->final_score ?? '') : '';
                         $lines[] = sprintf(
                             "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s",
-                            $d['numName'], $d['open'], $d['current'], $gline, $d['firstH'], $d['f5sc'], $fscore, $d['ats']
+                            $d['numName'], $d['open'], $d['current'], $gline, $d['firstH'], $d['f5sc'], $fscore, $atsVal
                         );
                     } else {
-                        $public = '';
                         $lines[] = sprintf(
                             "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
-                            $d['numName'], $d['open'], $d['current'], $gline, $d['firstH'], $d['f5sc'], $public, $d['ats']
+                            $d['numName'], $d['open'], $d['current'], $gline, $d['firstH'], $d['f5sc'], '', $atsVal
                         );
                     }
                 }
+                $lines[] = '';
                 $lines[] = '';
                 $index++;
             }
@@ -1007,41 +992,30 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                     }
                 }
             }
-            // Same ATS spacing as CBB: no Public% column, ats width 8; with final score use FScore + ATS
-            $w = ['numName' => 26, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'ats' => 8];
-            $wFscore = 7;
+            $w = ['numName' => 25, 'open' => 7, 'current' => 7, 'line' => 7, 'f5l' => 8, 'f5sc' => 6, 'fscore' => 10, 'ats' => 12];
             $index = 0;
-            $total = count($filtered);
             foreach ($filtered as $pair) {
                 $timeStr = $getTime($pair);
                 if ($hasFinalScore) {
-                    // Finals: Open, Current, Mline, (1st HL), 1HSc, FScore, ATS — HT lines + HT scores + final.
                     $header = $index === 0
-                        ? sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s", $timeStr, 'Open', 'Current', 'Mline', '(1st HL)', '1HSc', 'FScore', 'ATS')
-                        : sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s", $timeStr, '', '', '', '', '', '', '');
+                        ? [$timeStr, 'Open', 'Current', 'Mline', '(1st HL)', '1HSc', 'FScore', 'ATS']
+                        : [$timeStr, '', '', '', '', '', '', ''];
                 } else {
                     $header = $index === 0
-                        ? sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['ats']}s", $timeStr, 'Open', 'Current', 'Mline', '(1st HL)', '1HSc', 'ATS')
-                        : sprintf("%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['ats']}s", $timeStr, '', '', '', '', '', '');
+                        ? [$timeStr, 'Open', 'Current', 'Mline', '(1st HL)', '1HSc', '', 'ATS']
+                        : [$timeStr, '', '', '', '', '', '', ''];
                 }
-                $lines[] = rtrim($header);
+                $lines[] = $this->inmateExchangeColumns($header, $w);
                 foreach ($pair as $row) {
                     $d = $getRowData($row);
-                    $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
-                    if ($hasFinalScore) {
-                        $fscore = $na($row->final_score ?? '');
-                        $lines[] = sprintf(
-                            "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$wFscore}s %-{$w['ats']}s",
-                            $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $fscore, $d['ats']
-                        );
-                    } else {
-                        $lines[] = sprintf(
-                            "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['ats']}s",
-                            $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $d['ats']
-                        );
-                    }
+                    $atsVal = $hasFinalScore ? $this->inmateExchangeNbaAts($row, $na) : '';
+                    $fscore = $hasFinalScore ? $na($row->final_score ?? '') : '';
+                    $lines[] = $this->inmateExchangeColumns(
+                        [$d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $fscore, $atsVal],
+                        $w
+                    );
                 }
-                // Single blank line between blocks (and before "thanks and be safe")
+                $lines[] = '';
                 $lines[] = '';
                 $index++;
             }
@@ -1343,7 +1317,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             return $this->applyInmateExchangeSplitter($lines);
         }
 
-        // ncaab / nfl: header only at top; when final score present and allowed, omit (1st HL) column
+        // ncaab / nfl: header only at top. Always keep (1st HL) like old MAIN.
         $hasFinalScore = false;
         if ($includeFinalScore) {
             foreach ($filtered as $pair) {
@@ -1356,18 +1330,17 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                 }
             }
         }
-        $w = ['numName' => 22, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'public' => 7, 'ats' => 12];
-        $wAts = $hasFinalScore ? 8 : $w['ats'];
+        $w = ['numName' => 22, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'fscore' => 10, 'ats' => 12];
         $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
         if ($hasFinalScore) {
-            $lines[] = sprintf(
-                "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$wAts}s",
-                $firstTimeStr, 'Open', 'Current', 'MLine', '1HSc', 'FScore', 'ATS'
+            $lines[] = $this->inmateExchangeColumns(
+                [$firstTimeStr, 'Open', 'Current', 'Mline', '(1st HL)', '1HSc', 'FScore', 'ATS'],
+                $w
             );
         } else {
-            $lines[] = sprintf(
-                "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
-                $firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'FScore', 'ATS'
+            $lines[] = $this->inmateExchangeColumns(
+                [$firstTimeStr, 'Open', 'Current', 'Mline', '(1st HL)', '1HSc', 'Public%', ''],
+                $w
             );
         }
         $index = 0;
@@ -1378,20 +1351,12 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             }
             foreach ($pair as $row) {
                 $d = $getRowData($row);
-                $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
-                $public = ($includeFinalScore && $hasFinalScore) ? $na($row->final_score ?? '') : '';
+                $score = ($includeFinalScore && $hasFinalScore) ? $na($row->final_score ?? '') : '';
                 $atsVal = ($includeFinalScore && $hasFinalScore) ? $d['ats'] : '';
-                if ($hasFinalScore) {
-                    $lines[] = sprintf(
-                        "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$wAts}s",
-                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['f5sc'], $public, $atsVal
-                    );
-                } else {
-                    $lines[] = sprintf(
-                        "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s %-{$w['ats']}s",
-                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public, $atsVal
-                    );
-                }
+                $lines[] = $this->inmateExchangeColumns(
+                    [$d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $score, $atsVal],
+                    $w
+                );
             }
             $lines[] = '';
             $index++;
@@ -2397,6 +2362,159 @@ if (!empty($periods)) {
     }
 
     /**
+     * Old MAIN kickoff: leading-zero hour + EST (never EDT).
+     */
+    protected function inmateExchangeGameTime(array $pair): string
+    {
+        $row = $pair[0] ?? null;
+        $timeInput = (string) ($row->time_input ?? '');
+        if (preg_match('/(\d{1,2}):(\d{2})\s*([AP]M)/i', $timeInput, $m)) {
+            return str_pad($m[1], 2, '0', STR_PAD_LEFT).':'.$m[2].strtoupper($m[3]).' EST';
+        }
+        $raw = $row->event_datetime_input ?? null;
+        if ($raw) {
+            return Carbon::parse($raw, 'America/New_York')->format('h:iA').' EST';
+        }
+        $t = preg_replace('/\s+([AP]M)\b/i', '$1', $timeInput) ?? $timeInput;
+        $t = preg_replace('/\bEDT\b/i', 'EST', $t) ?? $t;
+        if ($t !== '' && ! preg_match('/\bE[SD]T\b/i', $t)) {
+            $t .= ' EST';
+        }
+
+        return preg_replace('/^(\d):/', '0$1:', $t) ?? $t;
+    }
+
+    /**
+     * Open uses the opening side (open_game), not the current favorite.
+     * parseInt("+1") > 0 in old MAIN, so a +1 opener prints the opening total.
+     */
+    protected function inmateExchangeOpenValue($row, callable $na, callable $stripO): string
+    {
+        $openGame = $row->open_game ?? '';
+        if (is_numeric($openGame) && (float) $openGame > 0) {
+            return $stripO($na($row->open_ov_un ?? ''));
+        }
+        if ($openGame === '+0' || $openGame === '-0') {
+            return 'pk';
+        }
+        $openGame = trim((string) $openGame);
+
+        return $openGame === '' ? 'pk' : $stripO($na($openGame));
+    }
+
+    /**
+     * Old MAIN NHL ATS: total row (game > 0) = Ovr/Und; money-line row = puck 1.5 W/L/P.
+     */
+    protected function inmateExchangeNhlAts($row, callable $na): string
+    {
+        $away = (int) ($row->away_score ?? 0);
+        $home = (int) ($row->home_score ?? 0);
+        $game = (float) ($row->game ?? 0);
+        if ($game > 0) {
+            $total = $away + $home;
+            $ou = preg_replace('/^[ou]/i', '', (string) $na($row->ov_un ?? ''));
+            if ($total === 0) {
+                return '';
+            }
+            if ($ou !== '' && $total == (float) $ou) {
+                return 'Push '.$ou;
+            }
+            if ($ou !== '' && $total > (float) $ou) {
+                return 'Ovr '.$ou;
+            }
+            if ($ou !== '') {
+                return 'Und '.$ou;
+            }
+
+            return '';
+        }
+
+        $side = strtoupper((string) ($row->side ?? ''));
+        $rowScore = $side === 'AWAY' ? $away : $home;
+        $otherScore = $side === 'AWAY' ? $home : $away;
+        $diff = $rowScore - 1.5;
+        $abbr = substr((string) ($row->team_name ?? $row->team_abbreviation ?? ''), 0, 3);
+        if ($diff > $otherScore) {
+            return $abbr.' W';
+        }
+        if ($diff < $otherScore) {
+            return $abbr.' L';
+        }
+
+        return $abbr.' P';
+    }
+
+    /**
+     * Old MAIN NBA ATS: current spread (< 0) = team W/L/P; current total = Ovr/Und (equal is Und).
+     */
+    protected function inmateExchangeNbaAts($row, callable $na): string
+    {
+        $away = (int) ($row->away_score ?? 0);
+        $home = (int) ($row->home_score ?? 0);
+        $game = (float) ($row->game ?? 0);
+        $side = strtoupper((string) ($row->side ?? ''));
+        $abbr = substr((string) ($row->team_name ?? $row->team_abbreviation ?? ''), 0, 3);
+
+        if ($game < 0) {
+            $greater = $away > $home ? 'AWAY' : ($home > $away ? 'HOME' : 'DRAW');
+            if ($side === $greater) {
+                $diff = $greater === 'AWAY' ? ($away - $home) : ($home - $away);
+                $spread = abs($game);
+                if ($diff == $spread) {
+                    return $abbr.' P';
+                }
+                if ($diff < $spread) {
+                    return $abbr.' L';
+                }
+
+                return $abbr.' W';
+            }
+
+            return $abbr.' L';
+        }
+
+        $line = preg_replace('/^[ou]/i', '', (string) $na($row->ov_un ?? ''));
+        if ($line === '') {
+            $line = (string) $game;
+        }
+        $total = $away + $home;
+        if ($total === 0 || $line === '') {
+            return '';
+        }
+        if ($total > (float) $line) {
+            return 'Ovr '.$line;
+        }
+
+        return 'Und '.$line;
+    }
+
+    protected function inmateExchangePad(string $value, int $width): string
+    {
+        $len = mb_strlen($value, 'UTF-8');
+        if ($len > $width) {
+            return mb_substr($value, 0, max(0, $width - 1), 'UTF-8').'…';
+        }
+
+        return $value.str_repeat(' ', max(0, $width - $len));
+    }
+
+    /**
+     * @param  array<int|string, mixed>  $values
+     * @param  array<int|string, int>  $widths
+     */
+    protected function inmateExchangeColumns(array $values, array $widths): string
+    {
+        $parts = [];
+        $vals = array_values($values);
+        $cols = array_values($widths);
+        foreach ($cols as $i => $width) {
+            $parts[] = $this->inmateExchangePad((string) ($vals[$i] ?? ''), (int) $width);
+        }
+
+        return rtrim(implode(' ', $parts));
+    }
+
+    /**
      * First-half line for basketball inmate output (matches details_basketball_* blade desktop-text34).
      */
     protected function basketballFirstHalfLineForInmate($row, callable $na, callable $stripO): string
@@ -2410,16 +2528,7 @@ if (!empty($periods)) {
 
             return $stripO($na($fh));
         }
-        $side = strtoupper((string) ($row->side ?? ''));
-        $fhg = $row->first_half_game ?? '';
-        if ($side === 'AWAY' && ($fhg === '+0' || $fhg === '-0')) {
-            return $stripO($na($row->ov_un ?? ''));
-        }
-        if ($side === 'HOME' && ($fhg === '+0' || $fhg === '-0')) {
-            return '';
-        }
-
-        return $stripO($na($fhg));
+        return $stripO($na($row->first_half_game ?? ''));
     }
 
     /**

@@ -19,7 +19,8 @@ Implementation: `App\Http\Controllers\OddsController::generateOddsText()`, `buil
 
 ## NCAAB / CBB (and NFL — same layout)
 
-- **Header:** Only at top; first column = first game’s time, then: `Open  Current  MLine  (1st HL)  1HSc  Public%`.
+- **Header:** Only at top; first column = first game’s time (`hh:mmAM EST`), then: `Open  Current  Mline  (1st HL)  1HSc` plus `FScore  ATS` when any game is final, else `Public%`.
+- **Open:** Taken from the opening side (`open_game` sign), not the current favorite. A `+1` opener prints the opening total on that row.
 - **First game:** No time line; two team rows under the header.
 - **Next games:** Time on its own line, then two team rows. **One blank line** between blocks.
 - **Column widths:** numName 22, open 8, current 8, line 8, f5l 8, f5sc 6, public 8.
@@ -46,7 +47,7 @@ Implementation: `App\Http\Controllers\OddsController::generateOddsText()`, `buil
 
 ## NFL
 
-- Same format as **NCAAB** (header only at top, two blank lines between blocks).
+- Same format as **NCAAB** (header only at top). Always keep `(1st HL)`, even when finals are printed.
 
 ---
 
