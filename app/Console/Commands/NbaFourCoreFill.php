@@ -109,6 +109,13 @@ class NbaFourCoreFill extends Command
                 $occupied++;
             }
 
+            if ($side['rot'] !== null
+                && \App\Support\FieldLanes::mayWrite($lanes, 'rot', $row->rot)
+                && (int) $row->rot !== $side['rot']) {
+                $set['rot'] = $side['rot'];
+                $claim[] = 'rot';
+            }
+
             if ($claim !== []) {
                 $set['auto_fields'] = \App\Support\FieldLanes::claim($lanes, $claim);
             }
@@ -160,7 +167,7 @@ class NbaFourCoreFill extends Command
             // falls out: eleven games on the feed became three. Match the
             // date prefix instead, which does not care how the time is written.
             ->where('o.event_datetime_input', 'like', $date->toDateString().'%')
-            ->select(['o.event_id', 't.id as teams_id', 'o.game as spread'])
+            ->select(['o.event_id', 't.id as teams_id', 'o.game as spread', 'o.rot_team'])
             ->get();
 
         $byEvent = [];
@@ -177,8 +184,16 @@ class NbaFourCoreFill extends Command
             }
 
             [$a, $b] = $pair;
-            $out[(int) $a->teams_id] = ['line' => $this->marcLine($a->spread), 'foe' => (int) $b->teams_id];
-            $out[(int) $b->teams_id] = ['line' => $this->marcLine($b->spread), 'foe' => (int) $a->teams_id];
+            $out[(int) $a->teams_id] = [
+                'line' => $this->marcLine($a->spread),
+                'foe' => (int) $b->teams_id,
+                'rot' => $this->rotOf($a->rot_team),
+            ];
+            $out[(int) $b->teams_id] = [
+                'line' => $this->marcLine($b->spread),
+                'foe' => (int) $a->teams_id,
+                'rot' => $this->rotOf($b->rot_team),
+            ];
         }
 
         return $out;
@@ -189,6 +204,18 @@ class NbaFourCoreFill extends Command
      * The feed writes a half point as ".5"; Marc writes it as a trailing
      * apostrophe, and the board is his. "+4.5" becomes "+4'", "-2" stays "-2".
      */
+    /**
+     * The rotation number out of the feed's "515 - Minnesota Timberwolves".
+     *
+     * Odd is the away side, even the home side, and the two sides of a game are
+     * consecutive. Null when the feed gives us something we cannot read, so a
+     * malformed value leaves the cell empty rather than writing a wrong key.
+     */
+    private function rotOf(?string $rotTeam): ?int
+    {
+        return preg_match('/^\s*(\d+)/', (string) $rotTeam, $m) ? (int) $m[1] : null;
+    }
+
     private function marcLine(?string $spread): string
     {
         $s = trim((string) $spread);
