@@ -45,7 +45,7 @@ class NbaFourCoreRollover extends Command
     // automation wrote, so clearing the cells without clearing the marker
     // would leave the next morning's fill thinking it still owned an empty
     // cell that Marc may since have claimed.
-    private const PER_DAY = ['line', 'foe', 'foe_play', 'status', 'day', 'Active', 'auto_fields'];
+    private const PER_DAY = ['line', 'foe', 'rot', 'foe_play', 'status', 'day', 'Active', 'auto_fields'];
 
     /** Not teams: the banner and the running totals. */
     private const PSEUDO = [0, -1];
