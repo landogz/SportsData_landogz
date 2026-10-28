@@ -308,8 +308,16 @@ class AuthLoginRegisterController extends Controller
         if(Auth::check())
         {
               $teamsData = DB::table('teams')
-            ->where('sport_id', 1)
-            ->where('league_id', 2)
+            ->where(function ($query) {
+                $query->where('sport_id', 1)
+                      ->where('league_id', 2);
+            })
+            ->orWhere(function ($query) {
+                $query->where('team_name', 'SDXperts')
+                      ->where('sport_id', 1)
+                      ->where('league_id', 2);
+            })
+            ->orderByRaw("CASE WHEN team_name = 'SDXperts' THEN 0 ELSE 1 END")
             ->orderBy('team_fullname', 'asc')
             ->get();
 
@@ -576,9 +584,17 @@ class AuthLoginRegisterController extends Controller
         if(Auth::check())
         {
               $teamsData = DB::table('teams')
-            ->where('sport_id', 1)
-            ->where('league_id', 2)
-             ->orderBy('team_fullname', 'asc')
+            ->where(function ($query) {
+                $query->where('sport_id', 1)
+                      ->where('league_id', 2);
+            })
+            ->orWhere(function ($query) {
+                $query->where('team_name', 'SDXperts')
+                      ->where('sport_id', 1)
+                      ->where('league_id', 2);
+            })
+            ->orderByRaw("CASE WHEN team_name = 'SDXperts' THEN 0 ELSE 1 END")
+            ->orderBy('team_fullname', 'asc')
             ->get();
 
         // Process $teamsData as needed
