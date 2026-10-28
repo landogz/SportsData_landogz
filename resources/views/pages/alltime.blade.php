@@ -1,142 +1,85 @@
 @extends('auth.layouts')
 
 @section('content')
+@include('auth.admin.alltime.partials.styles')
 
-    <div class="pagetitle">
-      <h1>NBA - ALL TIME</h1>
-      <nav>
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="#">Home</a></li>
-          <li class="breadcrumb-item active">NBA All Time Settings</li>
-        </ol>
-      </nav>
-    </div>
+@include('auth.partials.admin-page-header', [
+    'title' => 'NBA - ALL TIME',
+    'crumbs' => [
+        ['label' => 'Dashboard', 'url' => route('dashboard')],
+        ['label' => 'ALL TIME'],
+        ['label' => 'NBA - ALL TIME'],
+    ],
+])
 
-
-    <section class="section">
-      <div class="row">
-        <div class="col-lg-12">
-          <div class="card">
-            <div class="card-body">
-              <h5 class="card-title"></h5>
-
-              <!-- Pills Tabs -->
-              <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
-                <li class="nav-item" role="presentation">
-                  <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">SPOTLIGHT</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                  <button class="nav-link " id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false"  tabindex="-1">TENDENCIES</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                  <button class="nav-link " id="pills-pbxperts-tab" data-bs-toggle="pill" data-bs-target="#pills-pbxperts" type="button" role="tab" aria-controls="pills-pbxperts" aria-selected="false"  tabindex="-1">PBXPERTS</button>
-                </li>
-              </ul>
-              <div class="tab-content pt-2" id="myTabContent">
-                <div class="tab-pane fade  active show" id="pills-home" role="tabpanel" aria-labelledby="home-tab">
-                    <section class="section">
-                        <div class="row">
-                          <div class="col-lg-12">
-
-                            <div class="card">
-                              <div class="card-body">
-                                <div class="card-body d-flex justify-content-between align-items-center">
-                                    <h5 class="card-title">SPOTLIGHT ALL TIME</h5>
-
-                                    <!-- Buttons aligned to the right -->
-                                    <div>
-                                        <button type="button" class="btn btn-success rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
-                                            <i class="bi-plus-circle me-2"></i>Add New Record
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <!-- Table with stripped rows -->
-                                <div id="show_spotlight">
-                                  <div style="text-align:center;">
-                                    <div class="spinner-grow" role="status">
-                                      <span class="visually-hidden">Loading...</span>
-                                    </div>
-                                  </div>
-                                </div>
-                                <!-- End Table with stripped rows -->
-                              </div>
-                            </div>
-
-                          </div>
-                        </div>
-                    </section>
-                </div>
-                <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="profile-tab">
-                  <section class="section">
-                        <div class="row">
-                          <div class="col-lg-12">
-
-                            <div class="card">
-                              <div class="card-body">
-                                <h5 class="card-title">TENDENCIES ALL TIME</h5>
-
-                                <!-- Table with stripped rows -->
-                                <div class="card-body" id="show_tendencies">
-                                  <div style="text-align:center;">
-                                    <div class="spinner-grow" role="status">
-                                      <span class="visually-hidden">Loading...</span>
-                                    </div>
-                                  </div>
-                                </div>
-
-                                <!-- End Table with stripped rows -->
-                              </div>
-                            </div>
-
-
-                          </div>
-                        </div>
-                    </section>
-                </div>
-                
-                <div class="tab-pane fade" id="pills-pbxperts" role="tabpanel" aria-labelledby="profile-tab">
-                  <section class="section">
-                        <div class="row">
-                          <div class="col-lg-12">
-
-                            <div class="card">
-                              <div class="card-body">
-                                <h5 class="card-title">PBXPERTS (N/A)</h5>
-
-                                <!-- Table with stripped rows -->
-                                <div class="card-body" id="show_settings_yday">
-                                  <div style="text-align:center;">
-                                    <div class="spinner-grow" role="status">
-                                      <span class="visually-hidden">Loading...</span>
-                                    </div>
-                                  </div>
-                                </div>
-
-                                <!-- End Table with stripped rows -->
-                              </div>
-                            </div>
-
-
-                          </div>
-                        </div>
-                    </section>
+<section class="section at-admin at-admin-wrap px-3 px-md-4">
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-body">
+          <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">SPOTLIGHT</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false" tabindex="-1">TENDENCIES</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="pills-pbxperts-tab" data-bs-toggle="pill" data-bs-target="#pills-pbxperts" type="button" role="tab" aria-controls="pills-pbxperts" aria-selected="false" tabindex="-1">PBXPERTS</button>
+            </li>
+          </ul>
+          <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade active show" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+              <div class="at-panel-head">
+                <h5 class="card-title">Spotlight All Time</h5>
+                <div class="at-toolbar">
+                  <button type="button" class="btn at-btn-primary" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
+                    <i class="bi-plus-circle me-2"></i>Add New Record
+                  </button>
                 </div>
               </div>
-
+              <div id="show_spotlight">
+                <div style="text-align:center;">
+                  <div class="spinner-grow" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
+              <div class="at-panel-head">
+                <h5 class="card-title">Tendencies All Time</h5>
+              </div>
+              <div id="show_tendencies">
+                <div style="text-align:center;">
+                  <div class="spinner-grow" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="pills-pbxperts" role="tabpanel" aria-labelledby="pills-pbxperts-tab">
+              <div class="at-panel-head">
+                <h5 class="card-title">PBXperts (N/A)</h5>
+              </div>
+              <div id="show_settings_yday">
+                <div style="text-align:center;">
+                  <div class="spinner-grow" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-
         </div>
-
-        
-
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
 
     <!-- Main content -->
-    <section class="content">
+    <section class="content at-admin">
   {{-- new employee modal --}}
 <div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="exampleModalLabel"
   data-bs-backdrop="static" aria-hidden="true">
@@ -174,7 +117,7 @@
 
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn at-btn-ghost" data-bs-dismiss="modal">Close</button>
           <button type="submit" id="add_employee_btn" class="btn btn-primary">Save</button>
         </div>
       </form>
@@ -225,7 +168,7 @@
 
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn at-btn-ghost" data-bs-dismiss="modal">Close</button>
           <button type="submit" id="edit_header_btn" class="btn btn-success">Update</button>
         </div>
       </form>

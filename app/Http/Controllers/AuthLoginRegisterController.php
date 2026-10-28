@@ -252,14 +252,17 @@ class AuthLoginRegisterController extends Controller
         {
 
             $teamsData = DB::table('teams')
-    ->where(function($query) {
-        $query->where('sport_id',3)
+    ->where(function ($query) {
+        $query->where('sport_id', 3)
               ->where('league_id', 5)
               ->whereIn('team_id', [1280,1281,1283,1282,1279,1297,1295,1298,1296,1293,1277,1275,1274,1278,1276,1288,1291,1292,1290,1289,1294,1285,1284,1286,1287,1299,1302,1301,1303,1300]);
     })
-    ->orWhere('team_name', 'SDXperts')
-            ->where('sport_id', 3)
-            ->where('league_id', 5)
+    ->orWhere(function ($query) {
+        $query->where('team_name', 'SDXperts')
+              ->where('sport_id', 3)
+              ->where('league_id', 5);
+    })
+    ->orderByRaw("CASE WHEN team_name = 'SDXperts' THEN 0 ELSE 1 END")
     ->orderBy('team_fullname', 'asc')
     ->get();
 

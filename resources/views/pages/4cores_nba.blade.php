@@ -1,85 +1,49 @@
 @extends('auth.layouts')
 
 @section('content')
+@include('auth.admin.alltime.partials.styles')
 
-    <div class="pagetitle">
-      <h1>4 Core NBA</h1>
-      <nav>
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="#">Home</a></li>
-          <li class="breadcrumb-item active">4 Core NBA Settings</li>
-        </ol>
-      </nav>
-    </div>
+@include('auth.partials.admin-page-header', [
+    'title' => '4 Core NBA',
+    'crumbs' => [
+        ['label' => 'Dashboard', 'url' => route('dashboard')],
+        ['label' => 'ALL TIME'],
+        ['label' => '4 Core NBA'],
+    ],
+])
 
-
-    <section class="section">
-      <div class="row">
-        <div class="col-lg-12">
-          <div class="card">
-            <div class="card-body">
-              <h5 class="card-title"></h5>
-
-              <!-- Pills Tabs -->
-              <!-- <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
-                <li class="nav-item" role="presentation">
-                  <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">SPOTLIGHT</button>
-                </li>
-              </ul> -->
-              <div class="tab-content pt-2" id="myTabContent">
-                <div class="tab-pane fade  active show" id="pills-home" role="tabpanel" aria-labelledby="home-tab">
-                    <section class="section">
-                        <div class="row">
-                          <div class="col-lg-12">
-
-                            <div class="card">
-                              <div class="card-body">
-                                <div class="card-body d-flex justify-content-between align-items-center">
-                                    <h5 class="card-title">4 Core NBA</h5>
-
-                                    <!-- Buttons aligned to the right -->
-                                    <div>
-                                        <button type="button" class="btn btn-success rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
-                                            <i class="bi-plus-circle me-2"></i>Add New Record
-                                        </button>
-                                        
-                                        <button type="button" class="btn btn-primary rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#defaultsport">
-                                          <i class="bi-house me-2"></i>Default Sport
-                                      </button>
-                                    </div>
-                                </div>
-
-                                <!-- Table with stripped rows -->
-                                <div id="show_spotlight">
-                                  <div style="text-align:center;">
-                                    <div class="spinner-grow" role="status">
-                                      <span class="visually-hidden">Loading...</span>
-                                    </div>
-                                  </div>
-                                </div>
-                                <!-- End Table with stripped rows -->
-                              </div>
-                            </div>
-
-                          </div>
-                        </div>
-                    </section>
-                </div>
-              </div>
-
+<section class="section at-admin at-admin-wrap px-3 px-md-4">
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-body">
+          <div class="at-panel-head">
+            <h5 class="card-title">4 Core NBA</h5>
+            <div class="at-toolbar">
+              <button type="button" class="btn at-btn-primary" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
+                <i class="bi-plus-circle me-2"></i>Add New Record
+              </button>
+              <button type="button" class="btn at-btn-navy" data-bs-toggle="modal" data-bs-target="#defaultsport">
+                <i class="bi-house me-2"></i>Default Sport
+              </button>
             </div>
           </div>
-
+          <div id="show_spotlight">
+            <div style="text-align:center;">
+              <div class="spinner-grow" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+            </div>
+          </div>
         </div>
-
-        
-
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
 
     <!-- Main content -->
-    <section class="content">
+    <section class="content at-admin">
   {{-- new employee modal --}}
 <div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="exampleModalLabel"
   data-bs-backdrop="static" aria-hidden="true">
@@ -122,7 +86,7 @@
 
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn at-btn-ghost" data-bs-dismiss="modal">Close</button>
           <button type="submit" id="add_employee_btn" class="btn btn-primary">Save</button>
         </div>
       </form>
@@ -159,7 +123,7 @@
 
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn at-btn-ghost" data-bs-dismiss="modal">Close</button>
           <button type="submit" id="add_default_btn" class="btn btn-primary">Save</button>
         </div>
       </form>
@@ -215,7 +179,7 @@
 
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn at-btn-ghost" data-bs-dismiss="modal">Close</button>
           <button type="submit" id="edit_header_btn" class="btn btn-success">Update</button>
         </div>
       </form>
@@ -413,7 +377,7 @@
           text: "You won't be able to revert this!",
           icon: 'warning',
           showCancelButton: true,
-          confirmButtonColor: '#3085d6',
+          confirmButtonColor: '#dc3545',
           cancelButtonColor: '#d33',
           confirmButtonText: 'Yes, delete it!'
         }).then((result) => {
@@ -423,7 +387,7 @@
               method: 'delete',
               data: { id: id, _token: csrf },
               success: function() {
-                Swal.fire('Deleted!', 'Record has been deleted.', 'success');
+                Swal.fire({toast:true,position:'top-end',icon:'success',title:'Record removed.',showConfirmButton:false,timer:2200});
                 fetchSettings();
               }
             });
