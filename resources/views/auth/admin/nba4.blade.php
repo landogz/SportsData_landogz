@@ -9,234 +9,17 @@
 
 <link href="https://cdn.datatables.net/2.0.4/css/dataTables.dataTables.css" rel="stylesheet">
 <link href="https://cdn.datatables.net/responsive/3.0.2/css/responsive.dataTables.css" rel="stylesheet">
-  <style>
-    /* Change the background color of the row when hovered */
-.table tbody tr:hover {
-    background-color: #f1f1f1; /* Light gray background */
-    cursor: pointer; /* Change cursor to indicate clickable item */
-}
-/* Apply borders between table columns */
-.table th, .table td {
-    border-right: 1px solid #ddd; /* Add border between columns */
-}
+@include('auth.admin.four-core.partials.styles')
 
-/* Remove the right border on the last column */
-.table th:last-child, .table td:last-child {
-    border-right: none;
-}
+@include('auth.partials.admin-page-header', [
+    'title' => 'NBA 4 Core',
+    'crumbs' => [
+        ['label' => 'Dashboard', 'url' => route('dashboard')],
+        ['label' => 'NBA 4 Core'],
+    ],
+])
 
-/* Apply a border between rows */
-.table tbody tr {
-    border-bottom: 1px solid #ddd; /* Add border between rows */
-}
-
-/* Add hover effect */
-.table tbody tr:hover {
-    background-color: #f1f1f1;
-    cursor: pointer;
-}
-
-.active-checkbox {
-    transform: scale(1.5); /* Adjust the scale to make it bigger */
-    -webkit-transform: scale(1.5); /* For Safari */
-    -moz-transform: scale(1.5); /* For Firefox */
-    margin: 5px; /* Optional: Add some spacing around the checkbox */
-}
-
-/* Drag and drop styles for scheduled games */
-#scheduledGamesBody tr {
-    cursor: move;
-}
-
-#scheduledGamesBody tr.sortable-ghost {
-    opacity: 0.4;
-    background-color: #e0e0e0;
-}
-
-.drag-handle {
-    cursor: grab;
-    color: #6c757d;
-    padding: 0 5px;
-    font-size: 14px;
-}
-
-.drag-handle:active {
-    cursor: grabbing;
-}
-  </style>
-
-<!-- Professional Styles -->
-<style>
-    .page-header {
-        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-        color: white;
-        padding: 2rem 0;
-        margin-bottom: 2rem;
-        border-radius: 0 0 20px 20px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    }
-    
-    .page-header h1 {
-        font-weight: 700;
-        font-size: 2.2rem;
-        margin: 0;
-        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    }
-    
-    .breadcrumb {
-        background: transparent;
-        padding: 0;
-        margin: 0;
-        font-size: 0.9rem;
-        opacity: 0.9;
-    }
-    
-    .breadcrumb-item + .breadcrumb-item::before {
-        content: ">";
-        color: rgba(255,255,255,0.7);
-    }
-    
-    .breadcrumb-item a {
-        color: rgba(255,255,255,0.9);
-        text-decoration: none;
-        transition: all 0.3s ease;
-    }
-    
-    .breadcrumb-item a:hover {
-        color: white;
-        text-decoration: underline;
-        opacity: 1;
-    }
-    
-    .breadcrumb-item.active {
-        color: white;
-    }
-    
-    .main-card {
-        background: white;
-        border-radius: 20px;
-        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-        border: none;
-        overflow: hidden;
-        margin-bottom: 2rem;
-    }
-    
-    .section-header {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-        border-bottom: 3px solid #007bff;
-        padding: 1.5rem 2rem;
-        margin: 0;
-    }
-    
-    .section-title {
-        font-weight: 700;
-        color: #2c3e50;
-        font-size: 1.3rem;
-        margin: 0;
-        display: flex;
-        align-items: center;
-    }
-    
-    .section-title i {
-        margin-right: 0.75rem;
-        color: #007bff;
-        font-size: 1.4rem;
-    }
-    
-    .form-control, .form-select {
-        border-radius: 10px;
-        border: 2px solid #212529;
-        padding: 0.25rem 1rem;
-        transition: all 0.3s ease;
-        font-size: 0.9rem;
-    }
-    
-    /* Dark borders for text boxes in ats-section-body */
-    .ats-section-body .form-control,
-    .ats-section-body .form-select,
-    .ats-section-body input[type="text"],
-    .ats-section-body input[type="number"],
-    .ats-section-body textarea {
-        border: 2px solid #212529 !important;
-    }
-    
-    .form-control:focus, .form-select:focus {
-        border-color: #007bff;
-        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
-    }
-    
-    .btn {
-        border-radius: 10px;
-        padding: 0.5rem 1rem;
-        font-weight: 600;
-        transition: all 0.3s ease;
-    }
-    
-    .btn-primary {
-        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-        border: none;
-        box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
-    }
-    
-    .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 25px rgba(0, 123, 255, 0.4);
-    }
-    
-    .btn-success {
-        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-        border: none;
-        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
-    }
-    
-    .btn-success:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 25px rgba(40, 167, 69, 0.4);
-    }
-    
-    .btn-warning {
-        background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
-        border: none;
-        box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
-    }
-    
-    .btn-warning:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 25px rgba(255, 193, 7, 0.4);
-    }
-    
-    .nav-pills .nav-link {
-        border-radius: 10px;
-        font-weight: 600;
-        padding: 0.75rem 1.5rem;
-        transition: all 0.3s ease;
-    }
-    
-    .nav-pills .nav-link.active {
-        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-        box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
-    }
-    .fade:not(.show) {
-    opacity: 0;
-    display: none !important;
-}
-</style>
-
-<div class="container-fluid">
-    <!-- Professional Header -->
-    <div class="page-header">
-        <div class="p-2">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active">NBA 4 Point Play Settings</li>
-                </ol>
-            </nav>
-            <h1>NBA 4 Point Play</h1>
-        </div>
-    </div>
-
-    <div class="">
+<div class="container-fluid fc4-page fc4-wrap px-3 px-md-4">
         <!-- Main Card -->
         <div class="main-card">
             <!-- Game Section Header -->
@@ -712,8 +495,6 @@
           </div>
         </div>
     </div>
-</div>
-
 
     {{-- edit header modal --}}
 <div class="modal fade" id="editheaderModal" tabindex="-1" aria-labelledby="exampleModalLabel"
@@ -1175,23 +956,17 @@ $(document).on('click', '.btn-clear', function () {
     // Immediately update UI for this row: Uncheck active checkbox
     row.find('.active-checkbox').prop('checked', false);
     
-    // Reset Foe dropdown for this row
-    row.find('.foe-select').val('');
-    
-    // Clear foe logo for this row
+    // Reset Foe / Play On (Select2 UI without firing save handlers)
+    row.find('.foe-select').val('').trigger('change.select2');
     row.find('.foe-logo').empty();
-    
-    // Reset Play On dropdown for this row
-    row.find('.foe-play-select').val('');
+    row.find('.foe-play-select').val('').trigger('change.select2');
+    row.find('.foe-play-logo').empty();
     
     // Reset Series dropdown for this row
     row.find('.series-select').val('');
     
     // Reset Status dropdown for this row
     row.find('.status-select').val('');
-    
-    // Clear foe-play logo for this row
-    row.find('.foe-play-logo').empty();
     
     let originalData = {
         id: id,
@@ -2024,7 +1799,7 @@ function hide_load(){
                             
                             <!-- DAY OF WEEK Section -->
                             <div class="card ats-section-card">
-                                <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <div class="ats-section-header text-white" style="background: #0b2545;">
                                     <i class="fas fa-calendar-day me-2"></i>
                                     2022 $ATS DAYS OF THE WEEK
                                 </div>
@@ -2433,7 +2208,7 @@ function hide_load(){
                             
                             <!-- SCHEDULED GAMES Section -->
                             <div class="card ats-section-card" style="flex: 1; display: flex; flex-direction: column; min-height: 0;">
-                                <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); flex-shrink: 0;">
+                                <div class="ats-section-header text-white" style="background: #0b2545; flex-shrink: 0;">
                                     <i class="fas fa-calendar-check me-2"></i>
                                     SCHEDULED GAMES
                                 </div>
@@ -3548,7 +3323,7 @@ function hide_load(){
 <div class="modal fade" id="boxesModal" tabindex="-1" aria-labelledby="boxesModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable" style="max-width: 95%; width: 95%; height: 95vh; max-height: 95vh; margin: 2.5vh auto;">
         <div class="modal-content shadow-lg border-0" style="height: 100%; display: flex; flex-direction: column;">
-            <div class="modal-header bg-gradient-primary text-white border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); flex-shrink: 0;">
+            <div class="modal-header bg-gradient-primary text-white border-0" style="background: #0b2545; flex-shrink: 0;">
                 <div class="d-flex align-items-center">
                     <i class="fas fa-chart-line me-2 fs-5"></i>
                     <h5 class="modal-title mb-0 fw-bold" id="boxesModalLabel">Edit ATS Results</h5>
@@ -3720,7 +3495,7 @@ function hide_load(){
                         font-weight: 500;
                     }
                     .ats-form-input:focus {
-                        border-color: #667eea;
+                        border-color: #ff6b2c;
                         box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
                         outline: none;
                     }
@@ -4076,7 +3851,7 @@ function hide_load(){
                     <div id="dayOfWeekSectionTemplate" style="display: none;">
                         <!-- DAY OF WEEK Section -->
                         <div class="card ats-section-card">
-                            <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <div class="ats-section-header text-white" style="background: #0b2545;">
                                 <i class="fas fa-calendar-day me-2"></i>
                                 2022 $ATS DAYS OF THE WEEK
                             </div>
@@ -4228,7 +4003,7 @@ function hide_load(){
                     <div id="scheduledGamesSectionTemplate" style="display: none;">
                         <!-- SCHEDULED GAMES Section -->
                         <div class="card ats-section-card" style="flex: 1; display: flex; flex-direction: column; min-height: 0;">
-                            <div class="ats-section-header text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); flex-shrink: 0;">
+                            <div class="ats-section-header text-white" style="background: #0b2545; flex-shrink: 0;">
                                 <i class="fas fa-calendar-check me-2"></i>
                                 SCHEDULED GAMES
                             </div>
@@ -4338,7 +4113,7 @@ function hide_load(){
                 <button type="button" class="btn btn-light border" data-bs-dismiss="modal">
                     <i class="fas fa-times me-2"></i>Cancel
                 </button>
-                <button type="button" class="btn btn-primary px-4" id="saveBoxesBtn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                <button type="button" class="btn btn-primary px-4" id="saveBoxesBtn" style="background: #0b2545; border: none;">
                     <i class="fas fa-save me-2"></i>Save Changes
                 </button>
             </div>
@@ -4456,4 +4231,37 @@ function hide_load(){
 </script>
 
     
+</div>
+
+@push('scripts')
+<script>
+(function ($) {
+  function initFc4OpponentSelects() {
+    if (!$.fn.select2) {
+      return;
+    }
+    $('.fc4-page .foe-select, .fc4-page .foe-play-select').each(function () {
+      var $el = $(this);
+      if ($el.hasClass('select2-hidden-accessible')) {
+        return;
+      }
+      $el.select2({
+        theme: 'bootstrap-5',
+        width: '100%',
+        placeholder: 'Select Opponent',
+        allowClear: true,
+        dropdownParent: $(document.body),
+      });
+      if ($el.prop('disabled')) {
+        $el.prop('disabled', true).trigger('change.select2');
+      }
+    });
+  }
+  $(function () {
+    initFc4OpponentSelects();
+  });
+})(jQuery);
+</script>
+@endpush
+
 @endsection
