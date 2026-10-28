@@ -91,6 +91,11 @@
         font-size: 0.9rem;
     }
     
+    .cfb-team-select + .select2 .select2-selection {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
     .form-control:focus, .form-select:focus {
         border-color: #007bff;
         box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
@@ -562,7 +567,8 @@
           <div class="row mb-4">
             <div class="col-lg">
               <label for="team_id">Team</label>
-              <select name="team_id" class="form-control" required>
+              <select name="team_id" id="team_id" class="form-control cfb-team-select" required>
+                <option value="">Select Team</option>
                 @foreach($teamsData as $teamName)
                     <option value="{{ $teamName->id }}">{{  $teamName->team_fullname }} </option>
                 @endforeach
@@ -741,7 +747,7 @@
           <div class="row mb-4">
             <div class="col-lg">
               <label for="team_update">Team</label>
-              <select name="team_update" id="team_update"  class="form-control" required>
+              <select name="team_update" id="team_update"  class="form-control cfb-team-select" required>
                 <option value="">Select Team</option>
                 @foreach($teamsData as $teamName)
                     <option value="{{ $teamName->id }}">{{  $teamName->team_fullname }} </option>
@@ -845,6 +851,34 @@
 
   <script>
     $(function() {
+      function toast(icon, title) {
+        Swal.fire({
+          toast: true,
+          position: 'top-end',
+          icon: icon,
+          title: title,
+          showConfirmButton: false,
+          timer: icon === 'error' ? 3400 : 2200,
+        });
+      }
+
+      function setEditTeam(teamId) {
+        var $jq = window.jQuery || window.$;
+        var $sel = $jq('#team_update');
+        var value = String(teamId == null ? '' : teamId);
+        if (value !== '' && $sel.find('option[value="' + value + '"]').length) {
+          $sel.val(value).trigger('change');
+          return;
+        }
+        var sdx = $sel.find('option').filter(function () {
+          return $.trim($jq(this).text()) === 'SDXperts';
+        }).first().val();
+        if (sdx && (value === '16034' || value === String(sdx))) {
+          $sel.val(sdx).trigger('change');
+          return;
+        }
+        $sel.val(value).trigger('change');
+      }
  
       // add new employee ajax request
       $("#add_employee_form").submit(function(e) {
@@ -861,15 +895,12 @@
           dataType: 'json',
           success: function(response) {
             if (response.status == 200) {
-              Swal.fire(
-                'Added!',
-                'Team Added Successfully!',
-                'success'
-              )
+              toast('success', 'Team Added Successfully!');
               fetchAllEmployees();
             }
             $("#add_employee_btn").text('Add CFB2Mins');
             $("#add_employee_form")[0].reset();
+            (window.jQuery || window.$)('#team_id').val('').trigger('change');
             $("#addEmployeeModal").modal('hide');
             $('body').removeClass('modal-open'); // Remove modal-open class from body
             $('.modal-backdrop').remove(); // Remove modal backdrop
@@ -890,7 +921,7 @@
             _token: '{{ csrf_token() }}'
           },
           success: function(response) {
-            $("#team_update").val(response.team_id);
+            setEditTeam(response.team_id);
             $("#category_update").val(response.category);
             $("#mrt_update").val(response.mrt);
             $("#one_loss_update").val(response.one_loss);
@@ -924,15 +955,12 @@
           dataType: 'json',
           success: function(response) {
             if (response.status == 200) {
-              Swal.fire(
-                'Updated!',
-                'Team Updated Successfully!',
-                'success'
-              )
+              toast('success', 'Team Updated Successfully!');
               fetchAllEmployees();
             }
             $("#edit_employee_btn").text('Update CFB2Mins');
             $("#edit_employee_form")[0].reset();
+            (window.jQuery || window.$)('#team_update').val('').trigger('change');
             $("#editEmployeeModal").modal('hide');
             $('body').removeClass('modal-open'); // Remove modal-open class from body
             $('.modal-backdrop').remove(); // Remove modal backdrop
@@ -1421,5 +1449,27 @@ function hide_load(){
 
     });
   </script>
+@push('scripts')
+<script>
+(function ($) {
+  function initCfbTeamSelect(selector, modalSelector) {
+    var $el = $(selector);
+    if (!$el.length || !$.fn.select2) {
+      return;
+    }
+    $el.select2({
+      theme: 'bootstrap-5',
+      width: '100%',
+      dropdownParent: $(modalSelector),
+      placeholder: 'Select Team',
+    });
+  }
+  $(function () {
+    initCfbTeamSelect('#team_id', '#addEmployeeModal');
+    initCfbTeamSelect('#team_update', '#editEmployeeModal');
+  });
+})(jQuery);
+</script>
+@endpush
     
 @endsection
