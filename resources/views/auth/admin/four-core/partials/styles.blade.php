@@ -59,6 +59,430 @@
         padding-left: 0.65rem;
         margin: 0;
     }
+    .fc4-page .ats-table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid var(--fc4-line);
+        border-radius: 12px;
+        background: #fff;
+    }
+    .fc4-page table.ats-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .fc4-page table.ats-table thead th {
+        background: #0b2545;
+        color: #fff;
+        padding: 8px 6px;
+        text-align: center;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        position: sticky;
+        top: 0;
+        z-index: 3;
+    }
+    .fc4-page table.ats-table thead tr:nth-child(2) th { top: 34px; }
+    .fc4-page table.ats-table td {
+        padding: 4px 5px;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+        vertical-align: middle;
+    }
+    .fc4-page table.ats-table tbody tr:nth-child(even) { background: #f8fafc; }
+    .fc4-page table.ats-table tbody tr:hover { background: #eef4fb; }
+    .fc4-page table.ats-table td.team-name-cell {
+        text-align: left;
+        font-weight: 700;
+        padding-left: 10px;
+        color: var(--fc4-ink);
+        min-width: 140px;
+    }
+    .fc4-page table.ats-table td.team-name-cell img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+        margin-right: 8px;
+        vertical-align: middle;
+    }
+    .fc4-page table.ats-table thead tr:nth-child(2) th {
+        background: #0b2545;
+        font-weight: 600;
+        font-size: 0.75rem;
+        padding: 6px 4px;
+    }
+    .fc4-page .stat-input {
+        width: 70px;
+        max-width: 100%;
+        min-height: 44px;
+        text-align: center;
+        border: 1px solid #d0d5dd;
+        border-radius: 6px;
+        padding: 5px 4px;
+        font-size: 0.85rem;
+        background: #fff;
+    }
+    .fc4-page .stat-input-sm { width: 52px; }
+    .fc4-page .row-status {
+        display: inline-block;
+        min-width: 62px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--fc4-muted);
+    }
+    .fc4-page table.ats-table th.section-divider,
+    .fc4-page table.ats-table td.section-divider { border-left: 2px solid #d0d5dd; }
+    .fc4-page .tend-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-left: auto;
+    }
+    .fc4-page .tend-search {
+        border: 1px solid #d0d5dd;
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        min-width: 180px;
+        min-height: 44px;
+        flex: 1 1 180px;
+        max-width: 280px;
+        background: #fff;
+    }
+    .fc4-page .tend-count { font-size: 0.85rem; color: var(--fc4-muted); white-space: nowrap; }
+    .fc4-page #allTeamsTendencyAccordion .ats-table-wrap {
+        overflow: hidden;
+        max-width: 100%;
+    }
+    .fc4-page table.nba-tend-table {
+        white-space: normal;
+        table-layout: fixed;
+        width: 100%;
+        max-width: 100%;
+    }
+    .fc4-page table.nba-tend-table col.col-team { width: 16%; }
+    .fc4-page table.nba-tend-table col.col-info { width: 7%; }
+    .fc4-page table.nba-tend-table col.col-g { width: 70%; }
+    .fc4-page table.nba-tend-table td { vertical-align: top; }
+    .fc4-page table.nba-tend-table td.team-name-cell {
+        vertical-align: middle;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        white-space: normal;
+    }
+    .fc4-page table.nba-tend-table tbody tr.is-hidden,
+    .fc4-page table.ats-table tbody tr.is-hidden,
+    .fc4-page .nba-sched-block.is-hidden { display: none !important; }
+    .fc4-page table.ats-table .stat-input.stat-name {
+        min-width: 0;
+        width: 100%;
+    }
+    .fc4-page table.nba-stats-table {
+        white-space: normal;
+        table-layout: fixed;
+        width: 100%;
+        max-width: 100%;
+    }
+    .fc4-page table.nba-stats-table td.stats-row-cell {
+        padding: 6px 8px;
+        vertical-align: top;
+        text-align: left;
+    }
+    .fc4-page .stats-team-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 36px;
+        margin-bottom: 6px;
+        padding: 4px 8px;
+        background: #0b2545;
+        color: #fff;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 0.82rem;
+    }
+    .fc4-page .stats-team-bar img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+        flex: 0 0 22px;
+    }
+    .fc4-page .stats-stack {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        min-width: 0;
+    }
+    .fc4-page table.nba-stats-table .dow-panel-head {
+        padding: 4px 8px;
+        font-size: 0.62rem;
+        line-height: 1.2;
+    }
+    .fc4-page table.nba-stats-table .dow-panel-body {
+        padding: 5px 6px;
+    }
+    .fc4-page table.nba-stats-table .stats-fields-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 4px;
+    }
+    .fc4-page table.nba-stats-table .dow-field {
+        gap: 1px;
+    }
+    .fc4-page table.nba-stats-table .dow-field label {
+        font-size: 0.58rem;
+        letter-spacing: 0.02em;
+    }
+    .fc4-page table.nba-stats-table .stat-input,
+    .fc4-page table.nba-stats-table select.stat-input,
+    .fc4-page table.nba-stats-table .stats-wl input {
+        min-height: 32px;
+        height: 32px;
+        padding: 2px 6px;
+        font-size: 12px;
+        line-height: 1.2;
+    }
+    @media (max-width: 1199px) {
+        .fc4-page table.nba-stats-table .stats-fields-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+    @media (max-width: 991px) {
+        .fc4-page .stats-stack {
+            grid-template-columns: 1fr;
+        }
+    }
+    @media (max-width: 767px) {
+        .fc4-page table.nba-stats-table,
+        .fc4-page table.nba-stats-table thead,
+        .fc4-page table.nba-stats-table tbody,
+        .fc4-page table.nba-stats-table tr,
+        .fc4-page table.nba-stats-table th,
+        .fc4-page table.nba-stats-table td {
+            display: block;
+            width: 100%;
+        }
+        .fc4-page table.nba-stats-table thead { display: none; }
+        .fc4-page table.nba-stats-table tbody tr {
+            border: 1px solid var(--fc4-line);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .fc4-page table.nba-stats-table .stats-fields-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .fc4-page table.nba-stats-table .stat-input,
+        .fc4-page table.nba-stats-table select.stat-input,
+        .fc4-page table.nba-stats-table .stats-wl input {
+            min-height: 44px;
+            height: 44px;
+        }
+        .fc4-page .stats-team-bar {
+            min-height: 44px;
+            border-radius: 0;
+        }
+    }
+    .fc4-page .dow-div-select {
+        width: 100%;
+        max-width: 100%;
+        min-height: 44px;
+    }
+    .fc4-page #allTeamsDayOfWeekAccordion .ats-table-wrap,
+    .fc4-page #allTeamsAccordion .ats-table-wrap {
+        overflow: hidden;
+        max-width: 100%;
+    }
+    .fc4-page table.nba-dow-table {
+        white-space: normal;
+        table-layout: fixed;
+        width: 100%;
+        max-width: 100%;
+    }
+    .fc4-page table.nba-dow-table col.col-team { width: 16%; }
+    .fc4-page table.nba-dow-table col.col-dow { width: 84%; }
+    .fc4-page table.nba-dow-table td { vertical-align: top; }
+    .fc4-page table.nba-dow-table td.team-name-cell {
+        vertical-align: middle;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        white-space: normal;
+    }
+    .fc4-page .dow-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+        padding: 6px 0;
+    }
+    .fc4-page .dow-panel {
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+        min-width: 0;
+    }
+    .fc4-page .dow-panel-head {
+        color: #fff;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 6px 10px;
+        background: #0b2545;
+    }
+    .fc4-page .dow-panel-head.dow-2022 { background: #163a66; }
+    .fc4-page .dow-panel-head.dow-east { background: #2a2a8a; }
+    .fc4-page .dow-panel-head.dow-west { background: #8a4500; }
+    .fc4-page .dow-panel-head.stats-rush { background: #1f6b4a; }
+    .fc4-page .dow-panel-head.stats-qx { background: #8a4500; }
+    .fc4-page .dow-panel-head.stats-foes { background: #1a6a9a; }
+    .fc4-page .dow-panel-head.stats-div { background: #8a2a5a; }
+    .fc4-page .stats-fields-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        min-width: 0;
+    }
+    .fc4-page .stats-fields-grid .dow-field.span-2 {
+        grid-column: span 2;
+    }
+    .fc4-page .stats-wl {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+        min-width: 0;
+    }
+    .fc4-page .stats-wl input {
+        min-width: 0;
+        width: 100%;
+        min-height: 44px;
+    }
+    .fc4-page .dow-panel-body { padding: 8px; min-width: 0; }
+    .fc4-page .dow-days-grid {
+        display: grid;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 6px;
+        min-width: 0;
+    }
+    .fc4-page .dow-conf-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        min-width: 0;
+    }
+    .fc4-page .dow-three {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        min-width: 0;
+    }
+    .fc4-page .dow-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+    }
+    .fc4-page .dow-field label {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #64748b;
+        margin: 0;
+    }
+    .fc4-page .dow-field .stat-input,
+    .fc4-page .dow-field .dow-div-select,
+    .fc4-page .dow-field select {
+        width: 100%;
+        min-width: 0;
+    }
+    .fc4-page .tend-team-cell {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        max-width: 100%;
+    }
+    .fc4-page .tend-team-logo { width: 28px; height: 28px; object-fit: contain; flex: 0 0 28px; }
+    .fc4-page .tend-team-name { line-height: 1.2; }
+    .fc4-page td.tend-lines-cell { padding: 8px; min-width: 0; text-align: left; }
+    .fc4-page .tend-g-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        min-width: 0;
+    }
+    .fc4-page .tend-g-panel {
+        min-width: 0;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+    }
+    .fc4-page .tend-g-head {
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-align: center;
+        padding: 5px 6px;
+        letter-spacing: 0.04em;
+    }
+    .fc4-page .tend-g-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        padding: 6px;
+        min-width: 0;
+    }
+    .fc4-page .tend-g-head.tend-g1 { background: #2a5a2a; }
+    .fc4-page .tend-g-head.tend-g2 { background: #2a2a8a; }
+    .fc4-page .tend-g-head.tend-g3 { background: #8a4500; }
+    .fc4-page .tend-g-head.tend-g4 { background: #5a2a2a; }
+    .fc4-page .tend-slot {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin: 0;
+        padding: 4px;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        min-width: 0;
+        background: #fafbfc;
+    }
+    .fc4-page .tend-slot-lines { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .fc4-page .tend-slot-result { flex: 0 0 auto; display: flex; align-items: center; }
+    .fc4-page .tend-line-row { display: flex; align-items: center; gap: 4px; min-width: 0; }
+    .fc4-page .tend-line-no {
+        flex: 0 0 12px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: #999;
+        text-align: right;
+    }
+    .fc4-page .tend-line-input {
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
+        text-align: left;
+        min-height: 44px;
+        padding: 4px 6px;
+    }
+    .fc4-page .result-select {
+        width: 64px;
+        padding: 4px 2px;
+        font-size: 0.72rem;
+        border: 1px solid #d0d5dd;
+        border-radius: 6px;
+        min-height: 44px;
+        background: #fff;
+    }
+    .fc4-page .btn-save-row { min-height: 44px; padding: 8px 10px; font-size: 0.75rem; width: 100%; }
     .fc4-page #pills-tab {
         background: #f1f5f9;
         border-radius: 12px;
@@ -272,11 +696,92 @@
             min-width: 140px;
         }
         .fc4-page #pills-tab { width: 100%; }
-        .fc4-page #pills-tab .nav-link { flex: 1; }
+        .fc4-page #pills-tab .nav-link {
+            flex: 1 1 calc(50% - 0.35rem);
+            padding: 0.45rem 0.6rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
         .fc4-page .fc4-toolbar { width: 100%; }
         .fc4-page .fc4-toolbar .btn {
             flex: 1 1 calc(50% - 0.5rem);
             min-width: 140px;
         }
+        .fc4-page .ats-table-wrap { margin-left: -0.25rem; margin-right: -0.25rem; }
+        .fc4-page table.ats-table td.team-name-cell { min-width: 120px; }
+        .fc4-page .stat-input { width: 56px; }
+        .fc4-page .stat-input-sm { width: 48px; }
+        .fc4-page .js-save-all-boxes { width: 100%; min-height: 44px; }
+        .fc4-page .tend-toolbar { width: 100%; margin-left: 0; }
+        .fc4-page .tend-search { max-width: none; flex: 1 1 100%; }
+        .fc4-page td.tend-lines-cell { min-width: 0; }
+        .fc4-page .tend-line-input { width: 100%; min-width: 0; }
+        .fc4-page .btn-save-row { width: 100%; }
+        .fc4-page .tend-g-grid { grid-template-columns: 1fr; }
+        .fc4-page .tend-g-body { grid-template-columns: 1fr 1fr; }
+        .fc4-page table.nba-tend-table,
+        .fc4-page table.nba-tend-table thead,
+        .fc4-page table.nba-tend-table tbody,
+        .fc4-page table.nba-tend-table tr,
+        .fc4-page table.nba-tend-table th,
+        .fc4-page table.nba-tend-table td {
+            display: block;
+            width: 100%;
+        }
+        .fc4-page table.nba-tend-table thead { display: none; }
+        .fc4-page table.nba-tend-table td.team-name-cell {
+            background: #0b2545;
+            color: #fff;
+            padding: 10px 12px;
+        }
+        .fc4-page table.nba-tend-table tbody tr {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 1px solid var(--fc4-line);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .fc4-page table.nba-tend-table td { border-bottom: 0; padding: 8px; }
+        .fc4-page table.nba-tend-table td.team-name-cell,
+        .fc4-page table.nba-tend-table td.tend-lines-cell {
+            grid-column: 1 / -1;
+        }
+        .fc4-page .dow-days-grid,
+        .fc4-page .stats-fields-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .fc4-page .stats-fields-grid .dow-field.span-2 { grid-column: span 2; }
+        .fc4-page .dow-conf-grid,
+        .fc4-page .dow-three { grid-template-columns: 1fr; }
+        .fc4-page table.nba-dow-table,
+        .fc4-page table.nba-dow-table thead,
+        .fc4-page table.nba-dow-table tbody,
+        .fc4-page table.nba-dow-table tr,
+        .fc4-page table.nba-dow-table th,
+        .fc4-page table.nba-dow-table td {
+            display: block;
+            width: 100%;
+        }
+        .fc4-page table.nba-dow-table thead { display: none; }
+        .fc4-page table.nba-dow-table td.team-name-cell {
+            background: #0b2545;
+            color: #fff;
+            padding: 10px 12px;
+        }
+        .fc4-page table.nba-dow-table tbody tr {
+            border: 1px solid var(--fc4-line);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .fc4-page .dow-field .stat-input,
+        .fc4-page .dow-field select { width: 100%; }
+    }
+    @media (min-width: 768px) and (max-width: 1199px) {
+        .fc4-page .tend-g-grid { grid-template-columns: 1fr 1fr; }
+        .fc4-page table.nba-tend-table col.col-team { width: 18%; }
+        .fc4-page table.nba-tend-table col.col-g { width: 68%; }
     }
 </style>

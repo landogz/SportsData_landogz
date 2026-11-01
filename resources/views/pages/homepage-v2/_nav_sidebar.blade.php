@@ -5,7 +5,7 @@
 <div class="mainmenu-9 hv2-mainmenu">
     <ul class="navbar-nav">
         <li class="nav-item">
-            <a class="nav-link {{ request()->is('homepage_v2') || request()->is('home') ? 'active' : '' }}" href="{{ url('homepage_v2') }}">Home</a>
+            <a class="nav-link {{ request()->routeIs('home', 'homepage_v2') ? 'active' : '' }}" href="{{ url('/') }}">Home</a>
         </li>
         <li class="nav-item">
             <a class="nav-link {{ request()->is('odds') ? 'active' : '' }}" href="{{ url('odds') }}">Odds</a>

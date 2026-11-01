@@ -140,7 +140,7 @@ select option:disabled {
                 <div class="row">
                     <div class="col-xl-12 col-lg-12 col-6 d-xl-block d-lg-block d-flex align-items-center">
                         <div class="logo">
-                            <a href="{{url('home')}}">
+                            <a href="{{ url('/') }}">
                                 <!-- <img src="{{ asset('img/SportsData.png') }}" alt="SportsData" style="width: 170px;height: 116px ;"> -->
                                 <!-- <img src="{{ asset('img/MLBGroupOrange.png') }}" alt="SportsData" style="width: 100px;height: 100px ;"> -->
                                 <img src="{{ asset('img/SportsData_NFL.png') }}" alt="SportsData" style="width: 100px;height: 100px ;">
@@ -163,7 +163,7 @@ select option:disabled {
                                     <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.4; row-gap: 25px;">
                                         <!-- Top Row: HOME and ODDS -->
                                         <div style="display: flex; gap: 20px; align-items: center;">
-                                            <a class="nav-link" href="{{url('home')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2;">
+                                            <a class="nav-link" href="{{ url('/') }}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2;">
                                                 Home
                                             </a>
                                             <a class="nav-link" href="{{url('odds')}}" style="padding: 0; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: opacity 0.3s ease; line-height: 1.2;">

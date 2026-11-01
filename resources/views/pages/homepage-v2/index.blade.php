@@ -56,7 +56,7 @@
         <!-- side-menu offcanvas begin -->
         <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
             <div class="offcanvas-header">
-            <a class='offcanvas-logo' href="{{ url('homepage_v2') }}">
+            <a class='offcanvas-logo' href="{{ url('/') }}">
                 <img src="{{ asset('img/SportsData_NFL.png') }}" alt="">
             </a>
               <button type="button" class="btn-offcanvas-reset text-reset" data-bs-dismiss="offcanvas" aria-label="Close">
@@ -116,7 +116,7 @@
                                     onerror="this.onerror=null;this.src='{{ asset('img/homepage-v2/jumbotron-underside.jpg') }}'"
                                 >
                                 @unless($heroScoreboardLogoHidden ?? false)
-                                    <a class="hv2-hero-scoreboard-logo hv2-hero-scoreboard-logo--{{ ($heroScoreboardLogoPosition ?? 'bottom') === 'top' ? 'top' : 'bottom' }}" href="{{ url('/homepage_v2') }}" aria-label="SportsData Odds">
+                                    <a class="hv2-hero-scoreboard-logo hv2-hero-scoreboard-logo--{{ ($heroScoreboardLogoPosition ?? 'bottom') === 'top' ? 'top' : 'bottom' }}" href="{{ url('/') }}" aria-label="SportsData Odds">
                                         <img src="{{ $heroScoreboardLogoUrl ?? asset('img/SportsData_NFL.png') }}" alt="SportsData Odds" width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('img/SportsData_NFL.png') }}'">
                                     </a>
                                 @endunless

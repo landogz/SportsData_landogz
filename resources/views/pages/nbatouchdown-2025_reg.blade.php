@@ -1059,6 +1059,8 @@
     <!--TABLE OF CONTENTS-->
    
 
+    @include('pages.sub-tables-nba-2025_reg._nba-mock-styles')
+
     <!--VARIOUS COLOR TABLES-->
     <div class="bulk-various-color-table-wrapper">
         <div class="column-span-every-division">

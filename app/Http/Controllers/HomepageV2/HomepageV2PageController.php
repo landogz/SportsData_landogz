@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Standalone Peredion index-9 homepage at /homepage_v2.
+ * Public homepage at / (alias /homepage_v2).
  * LIVE bar + romper-lobby mirror (feeds / marquee / buzz) share lobby build().
  */
 class HomepageV2PageController extends Controller

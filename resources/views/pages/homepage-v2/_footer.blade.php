@@ -10,7 +10,7 @@
                     <div class="part-about hv2-footer-about">
                         @unless($heroScoreboardLogoHidden ?? false)
                             <div class="footer-logo" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
-                                <a href="{{ url('homepage_v2') }}">
+                                <a href="{{ url('/') }}">
                                     <img src="{{ $heroScoreboardLogoUrl ?? asset('img/SportsData_NFL.png') }}" alt="SportsData" class="logo">
                                 </a>
                             </div>
@@ -106,10 +106,10 @@
         <div class="container">
             <div class="footer-bottom-content hv2-footer-bottom">
                 <p class="copyright-text">
-                    <a href="{{ url('homepage_v2') }}">Sportsdata Odds</a> © {{ date('Y') }}. PRIVACY POLICY
+                    <a href="{{ url('/') }}">Sportsdata Odds</a> © {{ date('Y') }}. PRIVACY POLICY
                 </p>
                 <p class="copyright-text">
-                    Powered By <a href="{{ url('homepage_v2') }}">Sportsdata</a>
+                    Powered By <a href="{{ url('/') }}">Sportsdata</a>
                 </p>
             </div>
         </div>

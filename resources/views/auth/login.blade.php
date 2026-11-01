@@ -508,7 +508,7 @@
               // people filling it in cannot open /dashboard at all.
               var target = (response && response.redirect)
                 || $('input[name="redirect"]').val()
-                || '/home';
+                || '/';
               window.location.href = target;
             });
           },

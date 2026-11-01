@@ -86,10 +86,10 @@ Route::middleware('auth')->group(function () {
 
 
 
-Route::redirect('/','/home');
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/', [App\Http\Controllers\HomepageV2\HomepageV2PageController::class, 'index'])->name('home');
+Route::redirect('/homepage_v2', '/', 301)->name('homepage_v2');
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home.legacy');
 Route::get('/homev2', [App\Http\Controllers\HomeController::class, 'indexV2'])->name('homev2');
-Route::get('/homepage_v2', [App\Http\Controllers\HomepageV2\HomepageV2PageController::class, 'index'])->name('homepage_v2');
 // Route::get('/blog','HomeController@blog')->name('blog');
 Route::get('/blogdetails','HomeController@blogdetails')->name('blogdetails');
 Route::get('/blogdetails1','HomeController@blogdetails1')->name('blogdetails1');

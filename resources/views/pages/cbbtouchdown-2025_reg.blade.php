@@ -1029,6 +1029,8 @@
     <!--TABLE OF CONTENTS-->
    
 
+    @include('pages.sub-tables-cbb-2025_reg._cbb-mock-styles')
+
     <!--VARIOUS COLOR TABLES-->
     <div class="bulk-various-color-table-wrapper">
 

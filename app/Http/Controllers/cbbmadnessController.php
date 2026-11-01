@@ -308,6 +308,7 @@ class cbbmadnessController extends Controller
 
         // Get current team's division (team_information) for comparison
         $currentTeamDivision = null;
+        $currentTeam = null;
         try {
             if ($teamId) {
                 $currentTeam = DB::table('teams')
@@ -382,6 +383,7 @@ class cbbmadnessController extends Controller
                 // Transform to expected format
                 $games[] = [
                     'opponent' => $opponent,
+                    'opponent_full' => $opponentName ? strtoupper($opponentName) : '',
                     'team_id' => (int)$game['team_id'],
                     'team_abbreviation' => $opponentAbbreviation,
                     'site' => $site,
@@ -395,6 +397,7 @@ class cbbmadnessController extends Controller
                     'marg' => $game['marg'] ?? '',
                     'rvng' => $game['rvng'] ?? '',
                     'date' => $game['date'] ?? null,
+                    'time' => $game['time'] ?? ($game['game_time'] ?? null),
                 ];
             }
         }
@@ -499,6 +502,42 @@ class cbbmadnessController extends Controller
         // Use database games if available, otherwise use hardcoded data
         $teamGames = $games;
 
+        $tipByKey = [];
+        $oddsTeamId = isset($currentTeam) ? ($currentTeam->team_id ?? null) : null;
+        if ($oddsTeamId && !empty($teamGames)) {
+            $dateValues = [];
+            foreach ($teamGames as $g) {
+                if (!empty($g['date'])) {
+                    try {
+                        $dateValues[] = Carbon::parse($g['date'])->format('Y-m-d');
+                    } catch (\Exception $e) {
+                        // skip unparseable dates
+                    }
+                }
+            }
+            if (!empty($dateValues)) {
+                $from = Carbon::parse(min($dateValues))->startOfDay();
+                $to = Carbon::parse(max($dateValues))->endOfDay();
+                $oddsTips = DB::table('odds as self')
+                    ->join('odds as foe', function ($join) {
+                        $join->on('self.event_id', '=', 'foe.event_id')
+                            ->whereColumn('self.team_id', '!=', 'foe.team_id');
+                    })
+                    ->where('self.team_id', $oddsTeamId)
+                    ->whereBetween('self.event_datetime_input', [$from, $to])
+                    ->select('self.event_datetime_input', 'foe.team_id as foe_team_id')
+                    ->get();
+                foreach ($oddsTips as $tip) {
+                    if (empty($tip->event_datetime_input)) {
+                        continue;
+                    }
+                    $tipAt = Carbon::parse($tip->event_datetime_input);
+                    $key = $tipAt->format('Y-m-d') . ':' . (int) $tip->foe_team_id;
+                    $tipByKey[$key] = $tipAt;
+                }
+            }
+        }
+
         $result = [];
 
         // Build logo map from teams table (CBB league_id = 4, sport_id = 2)
@@ -557,9 +596,29 @@ class cbbmadnessController extends Controller
                       // Format OU result - show 3 digits, some with apostrophe
             $ouNumber = $game['ou'] ?? ''; 
             $ouResult = ($ouNumber ? $ouNumber . ' ' : '') . ($game['ou_result'] ?? '');
+
+            $tipAt = null;
+            if (!empty($game['time'])) {
+                try {
+                    $tipAt = Carbon::parse($gameDate->format('Y-m-d') . ' ' . $game['time']);
+                } catch (\Exception $e) {
+                    $tipAt = null;
+                }
+            }
+            if (!$tipAt && $gameDate->format('H:i') !== '00:00') {
+                $tipAt = $gameDate->copy();
+            }
+            $oppId = isset($game['team_id']) ? (int) $game['team_id'] : 0;
+            $tipKey = $gameDate->format('Y-m-d') . ':' . $oppId;
+            if (!$tipAt && isset($tipByKey[$tipKey])) {
+                $tipAt = $tipByKey[$tipKey];
+            }
+            $gameTimeLabel = $tipAt ? strtolower($tipAt->format('g:ia')) : '';
+            $gameTimeLabel = preg_replace('/m$/', '', $gameTimeLabel);
             
             $result[] = (object)[
                 'team_name' => $game['opponent'] ?? '',
+                'opponent_full' => $game['opponent_full'] ?? '',
                 'team_abbreviation' => $game['team_abbreviation'] ?? '',
                 'site' => $game['site'] ?? '',
                 'foe_rest' => $game['foe_rest'] ?? '',
@@ -567,6 +626,7 @@ class cbbmadnessController extends Controller
                 'rvng' => $game['rvng'] ?? '',
                 'created_at' => $gameDate,
                 'game_date' => $gameDate,
+                'game_time' => $gameTimeLabel,
                 'straight_up_result' => $game['result'],
                 'points_summary' => $game['pf_pa'],
                 'game_line' => $game['line'],
