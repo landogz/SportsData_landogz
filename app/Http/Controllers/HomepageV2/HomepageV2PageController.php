@@ -45,6 +45,23 @@ class HomepageV2PageController extends Controller
         $heroCta2Label = trim((string) ($homeSettings->Hero_Cta2_Label ?? '')) ?: 'Explore Blog';
         $heroCta2Url = trim((string) ($homeSettings->Hero_Cta2_Url ?? '')) ?: '/blog';
 
+        $escapeDefaults = [
+            1 => ['label' => 'Login', 'url' => '/login'],
+            2 => ['label' => 'Register', 'url' => '/register'],
+            3 => ['label' => 'SDXperts', 'url' => 'https://www.playbooksports.com/sdexperts/'],
+            4 => ['label' => 'Odds', 'url' => '/odds'],
+        ];
+        $heroEscapeLinks = [];
+        foreach ($escapeDefaults as $i => $fallback) {
+            $enabledRaw = $homeSettings->{"Hero_Escape{$i}_Enabled"} ?? null;
+            $heroEscapeLinks[$i] = [
+                'label' => trim((string) ($homeSettings->{"Hero_Escape{$i}_Label"} ?? '')) ?: $fallback['label'],
+                'url' => trim((string) ($homeSettings->{"Hero_Escape{$i}_Url"} ?? '')) ?: $fallback['url'],
+                // Missing column / null => on (legacy). Otherwise treat 0/false as off.
+                'enabled' => $enabledRaw === null ? true : (bool) (int) $enabledRaw,
+            ];
+        }
+
         return view('pages.homepage-v2.index', [
             'lobby' => $lobby,
             'buzz' => $lobby['buzz'] ?? [],
@@ -73,6 +90,7 @@ class HomepageV2PageController extends Controller
             'heroCta1Url' => $heroCta1Url,
             'heroCta2Label' => $heroCta2Label,
             'heroCta2Url' => $heroCta2Url,
+            'heroEscapeLinks' => $heroEscapeLinks,
         ]);
     }
 

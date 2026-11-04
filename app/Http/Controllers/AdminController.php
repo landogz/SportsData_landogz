@@ -11803,6 +11803,18 @@ public function updateHomeSettings(Request $request)
             'hero_cta1_url' => ['nullable', 'string', 'max:500', 'regex:/^(https?:\/\/|\/)[^\s]*$/i'],
             'hero_cta2_label' => 'nullable|string|max:80',
             'hero_cta2_url' => ['nullable', 'string', 'max:500', 'regex:/^(https?:\/\/|\/)[^\s]*$/i'],
+            'hero_escape1_label' => 'nullable|string|max:80',
+            'hero_escape1_url' => ['nullable', 'string', 'max:500', 'regex:/^(https?:\/\/|\/)[^\s]*$/i'],
+            'hero_escape1_enabled' => 'nullable|boolean',
+            'hero_escape2_label' => 'nullable|string|max:80',
+            'hero_escape2_url' => ['nullable', 'string', 'max:500', 'regex:/^(https?:\/\/|\/)[^\s]*$/i'],
+            'hero_escape2_enabled' => 'nullable|boolean',
+            'hero_escape3_label' => 'nullable|string|max:80',
+            'hero_escape3_url' => ['nullable', 'string', 'max:500', 'regex:/^(https?:\/\/|\/)[^\s]*$/i'],
+            'hero_escape3_enabled' => 'nullable|boolean',
+            'hero_escape4_label' => 'nullable|string|max:80',
+            'hero_escape4_url' => ['nullable', 'string', 'max:500', 'regex:/^(https?:\/\/|\/)[^\s]*$/i'],
+            'hero_escape4_enabled' => 'nullable|boolean',
         ]);
 
         $marqueeContent = app(\App\Services\RomperLobby\RomperMarqueeContentService::class);
@@ -11815,6 +11827,19 @@ public function updateHomeSettings(Request $request)
         $cta1Url = trim((string) $request->input('hero_cta1_url', '')) ?: '/odds';
         $cta2Label = trim((string) $request->input('hero_cta2_label', '')) ?: 'Explore Blog';
         $cta2Url = trim((string) $request->input('hero_cta2_url', '')) ?: '/blog';
+
+        $escapeDefaults = [
+            1 => ['label' => 'Login', 'url' => '/login'],
+            2 => ['label' => 'Register', 'url' => '/register'],
+            3 => ['label' => 'SDXperts', 'url' => 'https://www.playbooksports.com/sdexperts/'],
+            4 => ['label' => 'Odds', 'url' => '/odds'],
+        ];
+        $escapeSaved = [];
+        foreach ($escapeDefaults as $i => $fallback) {
+            $escapeSaved["Hero_Escape{$i}_Label"] = trim((string) $request->input("hero_escape{$i}_label", '')) ?: $fallback['label'];
+            $escapeSaved["Hero_Escape{$i}_Url"] = trim((string) $request->input("hero_escape{$i}_url", '')) ?: $fallback['url'];
+            $escapeSaved["Hero_Escape{$i}_Enabled"] = $request->boolean("hero_escape{$i}_enabled");
+        }
 
         $updateData = [
             'Title' => $request->title,
@@ -11829,7 +11854,7 @@ public function updateHomeSettings(Request $request)
             'Hero_Cta2_Label' => $cta2Label,
             'Hero_Cta2_Url' => $cta2Url,
             'updated_at' => now(),
-        ];
+        ] + $escapeSaved;
 
         // Handle image upload
         if ($request->hasFile('image')) {

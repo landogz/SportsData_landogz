@@ -481,6 +481,77 @@
 
                 <hr class="my-4">
                 <h6 class="fw-bold text-secondary mb-3">
+                    <i class="bi bi-signpost-split me-2"></i>Homepage V2 — Top escape links
+                </h6>
+                @php
+                    $escapeDefaults = [
+                        1 => ['label' => 'Login', 'url' => '/login'],
+                        2 => ['label' => 'Register', 'url' => '/register'],
+                        3 => ['label' => 'SDXperts', 'url' => 'https://www.playbooksports.com/sdexperts/'],
+                        4 => ['label' => 'Odds', 'url' => '/odds'],
+                    ];
+                    $escapePresets = [
+                        ['label' => 'Login', 'url' => '/login'],
+                        ['label' => 'Register', 'url' => '/register'],
+                        ['label' => 'SDXperts', 'url' => 'https://www.playbooksports.com/sdexperts/'],
+                        ['label' => 'Odds', 'url' => '/odds'],
+                        ['label' => 'Member', 'url' => '/member'],
+                        ['label' => '2 Mins Matrix', 'url' => '/2mins-matrix'],
+                        ['label' => 'Marquee', 'url' => '/romper-marquee'],
+                        ['label' => 'Blog', 'url' => '/blog'],
+                        ['label' => 'Romper Lobby', 'url' => '/romper-lobby'],
+                    ];
+                @endphp
+                <p class="text-muted small mb-3">
+                    Top strip on the homepage: <strong>Login | Register | SDXperts | Odds</strong>.
+                    Path (<code>/odds</code>) or full <code>https://</code> URL. Turn a link off to hide it. Logged-in visitors see Member / Sign out instead of Login / Register slots.
+                </p>
+                <div class="row">
+                    @foreach($escapeDefaults as $slot => $fallback)
+                        @php
+                            $eLabel = trim((string) ($homeSettings->{"Hero_Escape{$slot}_Label"} ?? '')) ?: $fallback['label'];
+                            $eUrl = trim((string) ($homeSettings->{"Hero_Escape{$slot}_Url"} ?? '')) ?: $fallback['url'];
+                            $eEnabledRaw = $homeSettings->{"Hero_Escape{$slot}_Enabled"} ?? true;
+                            $eEnabled = $eEnabledRaw === null
+                                ? true
+                                : (filter_var($eEnabledRaw, FILTER_VALIDATE_BOOLEAN) || $eEnabledRaw === 1 || $eEnabledRaw === '1');
+                        @endphp
+                        <div class="col-md-6 col-xl-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                <label class="form-label fw-semibold mb-0">Link {{ $slot }}</label>
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input" type="checkbox" role="switch"
+                                           name="hero_escape{{ $slot }}_enabled"
+                                           id="hero_escape{{ $slot }}_enabled"
+                                           value="1"
+                                           {{ $eEnabled ? 'checked' : '' }}>
+                                    <label class="form-check-label small" for="hero_escape{{ $slot }}_enabled">
+                                        {{ $eEnabled ? 'Enabled' : 'Disabled' }}
+                                    </label>
+                                </div>
+                            </div>
+                            <input type="text" class="form-control mb-2"
+                                   name="hero_escape{{ $slot }}_label" id="hero_escape{{ $slot }}_label"
+                                   value="{{ $eLabel }}" maxlength="80" placeholder="{{ $fallback['label'] }}">
+                            <input type="text" class="form-control"
+                                   name="hero_escape{{ $slot }}_url" id="hero_escape{{ $slot }}_url"
+                                   value="{{ $eUrl }}" maxlength="500" placeholder="{{ $fallback['url'] }}">
+                            <div class="d-flex flex-wrap gap-1 mt-2">
+                                @foreach($escapePresets as $preset)
+                                    <button type="button" class="btn btn-sm btn-outline-secondary"
+                                            data-hs-escape-fill="{{ $slot }}"
+                                            data-label="{{ $preset['label'] }}"
+                                            data-url="{{ $preset['url'] }}">
+                                        {{ $preset['label'] }}
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+
+                <hr class="my-4">
+                <h6 class="fw-bold text-secondary mb-3">
                     <i class="bi bi-link-45deg me-2"></i>Homepage V2 — Hero CTAs
                 </h6>
                 @php
@@ -722,6 +793,22 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!slot || !label || !url) return;
             $('#hero_cta' + slot + '_label').val(label);
             $('#hero_cta' + slot + '_url').val(url);
+        });
+
+        $(document).on('click', '[data-hs-escape-fill]', function() {
+            var slot = String($(this).data('hs-escape-fill') || '');
+            var label = $(this).data('label');
+            var url = $(this).data('url');
+            if (!slot || !label || !url) return;
+            $('#hero_escape' + slot + '_label').val(label);
+            $('#hero_escape' + slot + '_url').val(url);
+        });
+
+        $(document).on('change', '[id^="hero_escape"][id$="_enabled"]', function() {
+            var $label = $(this).siblings('label.form-check-label');
+            if ($label.length) {
+                $label.text(this.checked ? 'Enabled' : 'Disabled');
+            }
         });
 
         function toast(icon, title) {
