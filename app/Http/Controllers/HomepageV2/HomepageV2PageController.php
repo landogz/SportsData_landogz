@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Public homepage at / (alias /homepage_v2).
+ * Public homepage at /.
  * LIVE bar + romper-lobby mirror (feeds / marquee / buzz) share lobby build().
  */
 class HomepageV2PageController extends Controller
@@ -40,6 +40,11 @@ class HomepageV2PageController extends Controller
         $heroJumbotronFocal = app(\App\Services\RomperLobby\RomperMarqueeContentService::class)
             ->sanitizeFocal($homeSettings->Hero_Jumbotron_Focal ?? 'center');
 
+        $heroCta1Label = trim((string) ($homeSettings->Hero_Cta1_Label ?? '')) ?: 'View Odds';
+        $heroCta1Url = trim((string) ($homeSettings->Hero_Cta1_Url ?? '')) ?: '/odds';
+        $heroCta2Label = trim((string) ($homeSettings->Hero_Cta2_Label ?? '')) ?: 'Explore Blog';
+        $heroCta2Url = trim((string) ($homeSettings->Hero_Cta2_Url ?? '')) ?: '/blog';
+
         return view('pages.homepage-v2.index', [
             'lobby' => $lobby,
             'buzz' => $lobby['buzz'] ?? [],
@@ -64,6 +69,10 @@ class HomepageV2PageController extends Controller
             ),
             'heroScoreboardLogoPosition' => $heroScoreboardLogoPosition,
             'heroScoreboardLogoHidden' => $heroScoreboardLogoHidden,
+            'heroCta1Label' => $heroCta1Label,
+            'heroCta1Url' => $heroCta1Url,
+            'heroCta2Label' => $heroCta2Label,
+            'heroCta2Url' => $heroCta2Url,
         ]);
     }
 

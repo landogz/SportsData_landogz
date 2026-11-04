@@ -478,6 +478,66 @@
                         </div>
                     </div>
                 </div>
+
+                <hr class="my-4">
+                <h6 class="fw-bold text-secondary mb-3">
+                    <i class="bi bi-link-45deg me-2"></i>Homepage V2 — Hero CTAs
+                </h6>
+                @php
+                    $cta1Label = trim((string) ($homeSettings->Hero_Cta1_Label ?? '')) ?: 'View Odds';
+                    $cta1Url = trim((string) ($homeSettings->Hero_Cta1_Url ?? '')) ?: '/odds';
+                    $cta2Label = trim((string) ($homeSettings->Hero_Cta2_Label ?? '')) ?: 'Explore Blog';
+                    $cta2Url = trim((string) ($homeSettings->Hero_Cta2_Url ?? '')) ?: '/blog';
+                    $ctaPresets = [
+                        ['label' => 'View Odds', 'url' => '/odds'],
+                        ['label' => 'Explore Blog', 'url' => '/blog'],
+                        ['label' => 'Marquee', 'url' => '/romper-marquee'],
+                        ['label' => '2 Mins Matrix', 'url' => '/2mins-matrix'],
+                        ['label' => 'NBA 4 Core', 'url' => '/nba4core'],
+                        ['label' => 'Login', 'url' => '/login'],
+                        ['label' => 'Register', 'url' => '/register'],
+                        ['label' => 'Romper Lobby', 'url' => '/romper-lobby'],
+                    ];
+                @endphp
+                <p class="text-muted small mb-3">
+                    Two main buttons under the homepage headline. Use a site path (<code>/odds</code>) or a full <code>https://</code> URL. Tap a preset to fill a button.
+                </p>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">CTA 1 (solid)</label>
+                        <input type="text" class="form-control mb-2" name="hero_cta1_label" id="hero_cta1_label"
+                               value="{{ $cta1Label }}" maxlength="80" placeholder="View Odds">
+                        <input type="text" class="form-control" name="hero_cta1_url" id="hero_cta1_url"
+                               value="{{ $cta1Url }}" maxlength="500" placeholder="/odds">
+                        <div class="d-flex flex-wrap gap-2 mt-2" data-hs-cta-presets="1">
+                            @foreach($ctaPresets as $preset)
+                                <button type="button" class="btn btn-sm btn-outline-secondary"
+                                        data-hs-cta-fill="1"
+                                        data-label="{{ $preset['label'] }}"
+                                        data-url="{{ $preset['url'] }}">
+                                    {{ $preset['label'] }}
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">CTA 2 (outline)</label>
+                        <input type="text" class="form-control mb-2" name="hero_cta2_label" id="hero_cta2_label"
+                               value="{{ $cta2Label }}" maxlength="80" placeholder="Explore Blog">
+                        <input type="text" class="form-control" name="hero_cta2_url" id="hero_cta2_url"
+                               value="{{ $cta2Url }}" maxlength="500" placeholder="/blog">
+                        <div class="d-flex flex-wrap gap-2 mt-2" data-hs-cta-presets="2">
+                            @foreach($ctaPresets as $preset)
+                                <button type="button" class="btn btn-sm btn-outline-secondary"
+                                        data-hs-cta-fill="2"
+                                        data-label="{{ $preset['label'] }}"
+                                        data-url="{{ $preset['url'] }}">
+                                    {{ $preset['label'] }}
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
                 
                 <div class="row">
                     <div class="col-md-12">
@@ -653,6 +713,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 $('[data-hs-pick="logo"]').removeClass('is-selected');
             }
             $btn.addClass('is-selected');
+        });
+
+        $(document).on('click', '[data-hs-cta-fill]', function() {
+            var slot = String($(this).data('hs-cta-fill') || '');
+            var label = $(this).data('label');
+            var url = $(this).data('url');
+            if (!slot || !label || !url) return;
+            $('#hero_cta' + slot + '_label').val(label);
+            $('#hero_cta' + slot + '_url').val(url);
         });
 
         function toast(icon, title) {

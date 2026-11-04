@@ -11799,6 +11799,10 @@ public function updateHomeSettings(Request $request)
             'hero_scoreboard_logo_hidden' => 'nullable|boolean',
             'hero_jumbotron_fit' => 'nullable|string|in:cover,contain,fill,scale-down',
             'hero_jumbotron_focal' => 'nullable|string|max:20',
+            'hero_cta1_label' => 'nullable|string|max:80',
+            'hero_cta1_url' => ['nullable', 'string', 'max:500', 'regex:/^(https?:\/\/|\/)[^\s]*$/i'],
+            'hero_cta2_label' => 'nullable|string|max:80',
+            'hero_cta2_url' => ['nullable', 'string', 'max:500', 'regex:/^(https?:\/\/|\/)[^\s]*$/i'],
         ]);
 
         $marqueeContent = app(\App\Services\RomperLobby\RomperMarqueeContentService::class);
@@ -11806,6 +11810,11 @@ public function updateHomeSettings(Request $request)
         $rawFit = strtolower(trim((string) $request->input('hero_jumbotron_fit', 'cover')));
         $jumbotronFit = isset($fitModes[$rawFit]) ? $rawFit : 'cover';
         $jumbotronFocal = $marqueeContent->sanitizeFocal($request->input('hero_jumbotron_focal', 'center'));
+
+        $cta1Label = trim((string) $request->input('hero_cta1_label', '')) ?: 'View Odds';
+        $cta1Url = trim((string) $request->input('hero_cta1_url', '')) ?: '/odds';
+        $cta2Label = trim((string) $request->input('hero_cta2_label', '')) ?: 'Explore Blog';
+        $cta2Url = trim((string) $request->input('hero_cta2_url', '')) ?: '/blog';
 
         $updateData = [
             'Title' => $request->title,
@@ -11815,6 +11824,10 @@ public function updateHomeSettings(Request $request)
             'Hero_Scoreboard_Logo_Hidden' => $request->boolean('hero_scoreboard_logo_hidden'),
             'Hero_Jumbotron_Fit' => $jumbotronFit,
             'Hero_Jumbotron_Focal' => $jumbotronFocal,
+            'Hero_Cta1_Label' => $cta1Label,
+            'Hero_Cta1_Url' => $cta1Url,
+            'Hero_Cta2_Label' => $cta2Label,
+            'Hero_Cta2_Url' => $cta2Url,
             'updated_at' => now(),
         ];
 
