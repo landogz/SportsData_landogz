@@ -1369,8 +1369,8 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
      * Apply splitter to Inmate Exchange output: when chunk length exceeds maxChars (default 11000),
      * insert "#thanks and be safe\n\n" and start a new chunk (matches Node scripts).
      *
-     * Also compact whitespace for Corrlinks char limits: rtrim, collapse 2+ spaces to one,
-     * and keep at most one blank line between blocks.
+     * Keep in-row column spacing for alignment. Only trim end-of-line padding and
+     * collapse extra blank lines between games (Corrlinks char savings without crushing columns).
      */
     protected function applyInmateExchangeSplitter(array $lines, int $maxChars = 11000): string
     {
@@ -1379,7 +1379,6 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         $prevBlank = false;
         foreach ($lines as $line) {
             $line = rtrim((string) $line);
-            $line = preg_replace('/[ \t]{2,}/', ' ', $line) ?? $line;
             $isBlank = $line === '';
             if ($isBlank && $prevBlank) {
                 continue;
@@ -2508,8 +2507,7 @@ if (!empty($periods)) {
             return mb_substr($value, 0, max(0, $width - 1), 'UTF-8').'…';
         }
 
-        // No right-pad spaces — Corrlinks has a tight char limit.
-        return $value;
+        return $value.str_repeat(' ', max(0, $width - $len));
     }
 
     /**
@@ -2524,12 +2522,9 @@ if (!empty($periods)) {
         foreach ($cols as $i => $width) {
             $parts[] = $this->inmateExchangePad((string) ($vals[$i] ?? ''), (int) $width);
         }
-        // Drop trailing empty cells so we don't leave dangling separators.
-        while ($parts !== [] && end($parts) === '') {
-            array_pop($parts);
-        }
 
-        return implode(' ', $parts);
+        // Keep column gaps; only drop end-of-line padding.
+        return rtrim(implode(' ', $parts));
     }
 
     /**
