@@ -323,7 +323,7 @@ class InmateExchangeController extends Controller
 
         // Old MAIN always prints finals (FScore). Do not hide finished Today games.
         $includeFinalScore = true;
-        // 2:00–5:59 AM ET + date=today → yesterday then today (same as corrlinks-accounts API).
+        // 1:00–5:59 AM ET + date=today → yesterday then today (same as corrlinks-accounts API).
         $exportDates = app(InmateExchangeExportService::class)->resolveExportDates($date);
         $prependPriorDay = count($exportDates) > 1;
 
@@ -355,7 +355,7 @@ class InmateExchangeController extends Controller
             'feed_wnba4core'    => $feedWnba4Core,
         ];
         if ($prependPriorDay) {
-            $flash['ie_notice'] = 'Early morning (2–6 AM ET): included yesterday + today.';
+            $flash['ie_notice'] = 'Early morning (1–6 AM ET): included yesterday + today.';
         }
         if ($text === '') {
             $flash['ie_notice'] = $this->buildEmptyOddsNotice($leagues, $date);
@@ -400,7 +400,7 @@ class InmateExchangeController extends Controller
         $date = $validated['date'];
         $oddsController = app(OddsController::class);
         $includeFinalScore = true;
-        // Same early-morning rule as preview / corrlinks-accounts API (2–6 AM ET).
+        // Same early-morning rule as preview / corrlinks-accounts API (1–6 AM ET).
         $exportDates = app(InmateExchangeExportService::class)->resolveExportDates($date);
 
         $parts = [];

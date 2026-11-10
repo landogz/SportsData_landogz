@@ -68,11 +68,11 @@ class InmateExchangeExportService
     {
         $now = $now ?: Carbon::now('America/New_York');
 
-        return $now->hour >= 2 && $now->hour < 6;
+        return $now->hour >= 1 && $now->hour < 6;
     }
 
     /**
-     * Dates to generate for a request date. Between 2:00–5:59 AM ET, when the
+     * Dates to generate for a request date. Between 1:00–5:59 AM ET, when the
      * request date is "today", prepend yesterday.
      *
      * @return list<string>
@@ -116,7 +116,7 @@ class InmateExchangeExportService
         $leagues = $this->leaguesFromSubOptions($inmate->sub_options);
         $parts = [];
 
-        // Yesterday first (when in 2–6 AM ET window), then today / request date.
+        // Yesterday first (when in 1–6 AM ET window), then today / request date.
         foreach ($dates as $exportDate) {
             foreach ($leagues as $league) {
                 $text = $this->leagueText($league, $exportDate);
