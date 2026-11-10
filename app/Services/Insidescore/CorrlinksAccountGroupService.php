@@ -10,19 +10,35 @@ use Carbon\Carbon;
 class CorrlinksAccountGroupService
 {
     public function __construct(
-        private CorrlinksAccountGroupRepository $repository
+        private CorrlinksAccountGroupRepository $repository,
+        private InmateExchangeExportService $exchangeExport
     ) {}
 
     /**
      * Inmate accounts are the primary payload. Each row carries primary + second
-     * Corrlinks credentials so a locked primary can fail over to the second.
+     * Corrlinks credentials and Inmate Exchange TXT file paths (split at 12,750 chars).
      *
-     * @return array{inmate_count: int, inmate_accounts: array<int, array<string, mixed>>}
+     * @return array{
+     *   inmate_count: int,
+     *   exchange_date: string,
+     *   exchange_directory: string,
+     *   exchange_directory_url: string,
+     *   inmate_accounts: array<int, array<string, mixed>>
+     * }
      */
-    public function groupedAccounts(): array
+    public function groupedAccounts(?string $date = null): array
     {
+        $date = Carbon::parse(
+            $date ?: Carbon::now('America/New_York')->toDateString(),
+            'America/New_York'
+        )->toDateString();
+
+        $this->exchangeExport->resetCache();
+
         $inmates = [];
         $seen = [];
+        $directory = 'storage/insidescore/inmate-exchange/'.$date;
+        $directoryUrl = asset('storage/insidescore/inmate-exchange/'.$date);
 
         foreach ($this->repository->groupedWithActiveInmates() as $account) {
             foreach ($account->inmateAccounts as $inmate) {
@@ -31,7 +47,7 @@ class CorrlinksAccountGroupService
                     continue;
                 }
                 $seen[$id] = true;
-                $inmates[] = $this->mapInmate($inmate, $account);
+                $inmates[] = $this->mapInmate($inmate, $account, $date);
             }
         }
 
@@ -41,6 +57,9 @@ class CorrlinksAccountGroupService
 
         return [
             'inmate_count' => count($inmates),
+            'exchange_date' => $date,
+            'exchange_directory' => $directory,
+            'exchange_directory_url' => $directoryUrl,
             'inmate_accounts' => array_values($inmates),
         ];
     }
@@ -48,8 +67,10 @@ class CorrlinksAccountGroupService
     /**
      * @return array<string, mixed>
      */
-    private function mapInmate(InmateAccount $inmate, CorrlinksAccount $primary): array
+    private function mapInmate(InmateAccount $inmate, CorrlinksAccount $primary, string $date): array
     {
+        $exchange = $this->exchangeExport->exportForInmate($inmate, $date);
+
         return [
             'id' => (int) $inmate->id,
             'name' => (string) $inmate->name,
@@ -61,6 +82,7 @@ class CorrlinksAccountGroupService
             // Primary first; use second_corrlinks_account when primary is locked.
             'corrlinks_account' => $this->mapCorrlinksCredentials($primary),
             'second_corrlinks_account' => $this->mapCorrlinksCredentials($inmate->secondCorrlinksAccount),
+            'inmate_exchange' => $exchange,
         ];
     }
 
