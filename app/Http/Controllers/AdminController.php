@@ -314,10 +314,6 @@ public function nba4update(Request $request)
         ]);
     }
 
-    if ($bad = $this->rejectSelfFoe('nba4s', $validated['id'], $validated['column'], $validated['value'] ?? null)) {
-        return $bad;
-    }
-
     try {
         // For foe column updates, handle differently
         if ($validated['column'] === 'foe') {
@@ -2135,10 +2131,6 @@ public function nfl4update(Request $request)
         'column' => 'required|string', // Ensure column name is provided
         'value' => 'nullable',  // Allow null/empty values
     ]);
-
-    if ($bad = $this->rejectSelfFoe('nfl4s', $validated['id'], $validated['column'], $validated['value'] ?? null)) {
-        return $bad;
-    }
 
     try {
         // For foe column updates, handle differently
@@ -12140,36 +12132,4 @@ public function getExistingCfbHeaderWingsCombinations() {
 
 
 
-
-    /**
-     * A team cannot be its own opponent.
-     *
-     * The Foe column holds the other side of tonight's game - the board renders
-     * it as that team's logo and name, and the NBA board uses it that way
-     * without exception. The NFL board had drifted: 8 of its 14 filled rows
-     * pointed at the team itself, which left pairs unresolvable and let one
-     * game end up marked Win on both sides (New Orleans / Pittsburgh,
-     * 2026-10-25, where Pittsburgh won away and New Orleans lost at home).
-     *
-     * Rejecting it at the write is the only place it stays fixed. Existing rows
-     * are left alone - they are Marc's to correct, and guessing which opponent
-     * he meant would be the override he asked us to stop making.
-     */
-    private function rejectSelfFoe(string $table, $id, string $column, $value)
-    {
-        if ($column !== 'foe' || $value === null || $value === '') {
-            return null;
-        }
-
-        $row = DB::table($table)->where('id', $id)->first(['team_id']);
-
-        if ($row && (int) $value === (int) $row->team_id) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Foe is the other side of the game - a team cannot be its own foe.',
-            ], 422);
-        }
-
-        return null;
-    }
 }

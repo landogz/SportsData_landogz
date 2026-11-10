@@ -964,7 +964,7 @@ a:hover{
                                 </div>
                             </div>
                         @endif
-                        @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
+                        @include('pages.partials.team-row', ['data' => $data, 'index' => $index, 'foeKey' => 'id'])
                     @endforeach
                 </div>
                 @endif
@@ -1009,7 +1009,7 @@ a:hover{
                                 </div>
                             </div>
                         @endif
-                        @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
+                        @include('pages.partials.team-row', ['data' => $data, 'index' => $index, 'foeKey' => 'id'])
                     @endforeach
                 </div>
                 @endif
@@ -1054,7 +1054,7 @@ a:hover{
                                 </div>
                             </div>
                         @endif
-                        @include('pages.partials.team-row', ['data' => $data, 'index' => $index])
+                        @include('pages.partials.team-row', ['data' => $data, 'index' => $index, 'foeKey' => 'id'])
                     @endforeach
                 </div>
                 @endif

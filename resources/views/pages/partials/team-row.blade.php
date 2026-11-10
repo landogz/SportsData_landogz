@@ -1,6 +1,40 @@
 @php
     // Determine if the team is active or not
     $isActive = $data->Active == 'yes';
+
+    // Which id space this board stores foe / foe_play in.
+    //
+    // The two boards that share this partial disagree, because their
+    // controllers join teams on different keys: NFL on teams.id
+    // (nfl4s.team_id = teams.id) and CFB on teams.team_id. foe follows
+    // whichever key its board uses, so there is no single column that is
+    // right for both - the caller has to say.
+    //
+    // Hardcoding team_id here is what put Eastern Michigan on Seattle's
+    // row: the Raiders are teams.id 96, and teams.team_id 96 is E Michigan.
+    // Only the handful of NFL teams whose two ids differ can show it, which
+    // is why it reads as "the 2 teams" and keeps coming back. The same fix
+    // was made in the inline block of nfl4core.blade.php in Dec 2025 and
+    // missed this copy, so the Series sections kept the old behaviour.
+    //
+    // Default stays team_id so CFB, which has always been right, does not
+    // move; the NFL boards pass 'id'.
+    $foeKey = $foeKey ?? 'team_id';
+
+    // Scoped to this row's own league. A foe id handed over in the wrong
+    // space can then only miss and render blank, instead of landing on a
+    // real team from another sport - a blank is obviously wrong, whereas
+    // "E Michigan" on an NFL row looks like data and cost Marc two reports.
+    $resolveFoe = function ($value) use ($foeKey, $data) {
+        if ($value === null || trim((string) $value) === '') {
+            return null;
+        }
+
+        return DB::table('teams')
+            ->where($foeKey, $value)
+            ->when(isset($data->league_id), fn ($q) => $q->where('league_id', $data->league_id))
+            ->first();
+    };
 @endphp
 <div class="nfl-container18" data-active="{{ $isActive ? 'yes' : 'no' }}">
     <div class="nfl-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }}; position: relative;">
@@ -41,9 +75,7 @@
             @if(isset($data->foe_play) && $data->foe_play)
                 @php
                     // Get the foe_play team data to display logo and team_name
-                    $foePlayTeam = DB::table('teams')
-                        ->where('team_id', $data->foe_play)
-                        ->first();
+                    $foePlayTeam = $resolveFoe($data->foe_play);
                 @endphp
                 @if($foePlayTeam)
                     <img alt="image" src="{{ $foePlayTeam->logo }}" class="nfl-image1 image-left">
@@ -146,9 +178,7 @@
             @if($data->foe)
                 @php
                     // Get the foe team data to display logo and team_name
-                    $foeTeam = DB::table('teams')
-                        ->where('team_id', $data->foe)
-                        ->first();
+                    $foeTeam = $resolveFoe($data->foe);
                 @endphp
                 @if($foeTeam)
                     <img alt="image" src="{{ $foeTeam->logo }}" class="nfl-image1 image-left">
