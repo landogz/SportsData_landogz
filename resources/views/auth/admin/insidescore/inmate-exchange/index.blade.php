@@ -253,6 +253,12 @@
                         <p class="ie-date-hint mb-2">Select one or more leagues to include (click to toggle).</p>
                         <div class="script-options-wrap">
                             <div class="ie-league-group w-100">
+                                <div class="ie-league-group-label">NFL</div>
+                                <div class="ie-swoop-wrap">
+                                    <button type="submit" class="btn ie-btn-swoop" id="btn-nfl-weekly" data-swoop="nfl-weekly">Weekly Update</button>
+                                </div>
+                            </div>
+                            <div class="ie-league-group w-100">
                                 <div class="ie-league-group-label">CFB</div>
                                 <div class="ie-swoop-wrap">
                                     <button type="submit" class="btn ie-btn-swoop" id="btn-cfb-weekly" data-swoop="weekly">Weekly Update</button>
