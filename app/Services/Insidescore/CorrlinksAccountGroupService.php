@@ -13,7 +13,7 @@ class CorrlinksAccountGroupService
     ) {}
 
     /**
-     * @return array{groups: array<string, array{inmate_count: int, inmate_accounts: array<int, array<string, mixed>>}>}
+     * @return array{groups: array<string, array{gmail: ?string, corrlinks_email: ?string, password: ?string, google_password: ?string, inmate_count: int, inmate_accounts: array<int, array<string, mixed>>}>}
      */
     public function groupedAccounts(): array
     {
@@ -30,7 +30,14 @@ class CorrlinksAccountGroupService
                 continue;
             }
 
+            $password = (string) ($account->getAttributes()['password'] ?? '');
+            $googlePassword = (string) ($account->getAttributes()['google_password'] ?? '');
+
             $groups[$username] = [
+                'gmail' => $username !== '' ? $username : null,
+                'corrlinks_email' => $username !== '' ? $username : null,
+                'password' => $password !== '' ? $password : null,
+                'google_password' => $googlePassword !== '' ? $googlePassword : null,
                 'inmate_count' => count($inmates),
                 'inmate_accounts' => $inmates,
             ];
