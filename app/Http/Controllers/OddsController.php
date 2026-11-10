@@ -1368,20 +1368,33 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
     /**
      * Apply splitter to Inmate Exchange output: when chunk length exceeds maxChars (default 11000),
      * insert "#thanks and be safe\n\n" and start a new chunk (matches Node scripts).
+     *
+     * Also compact whitespace for Corrlinks char limits: rtrim, collapse 2+ spaces to one,
+     * and keep at most one blank line between blocks.
      */
     protected function applyInmateExchangeSplitter(array $lines, int $maxChars = 11000): string
     {
         $result = '';
         $chunkLen = 0;
+        $prevBlank = false;
         foreach ($lines as $line) {
-            $lineStr = $line . "\n";
+            $line = rtrim((string) $line);
+            $line = preg_replace('/[ \t]{2,}/', ' ', $line) ?? $line;
+            $isBlank = $line === '';
+            if ($isBlank && $prevBlank) {
+                continue;
+            }
+            $prevBlank = $isBlank;
+            $lineStr = $line."\n";
             if ($chunkLen > 0 && $chunkLen + strlen($lineStr) > $maxChars) {
                 $result .= "#thanks and be safe\n\n";
                 $chunkLen = 0;
+                $prevBlank = false;
             }
             $result .= $lineStr;
             $chunkLen += strlen($lineStr);
         }
+
         return $result;
     }
 
@@ -2495,7 +2508,8 @@ if (!empty($periods)) {
             return mb_substr($value, 0, max(0, $width - 1), 'UTF-8').'…';
         }
 
-        return $value.str_repeat(' ', max(0, $width - $len));
+        // No right-pad spaces — Corrlinks has a tight char limit.
+        return $value;
     }
 
     /**
@@ -2510,8 +2524,12 @@ if (!empty($periods)) {
         foreach ($cols as $i => $width) {
             $parts[] = $this->inmateExchangePad((string) ($vals[$i] ?? ''), (int) $width);
         }
+        // Drop trailing empty cells so we don't leave dangling separators.
+        while ($parts !== [] && end($parts) === '') {
+            array_pop($parts);
+        }
 
-        return rtrim(implode(' ', $parts));
+        return implode(' ', $parts);
     }
 
     /**
