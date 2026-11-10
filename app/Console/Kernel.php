@@ -147,6 +147,20 @@ class Kernel extends ConsoleKernel
             ->timezone('America/New_York')
             ->withoutOverlapping(10)
             ->runInBackground();
+        // Inmate Exchange All TXT for generation history (API + disk).
+        // 2:30 AM ET sits inside the 1–6 AM window, so yesterday + today are
+        // written into storage/insidescore/inmate-exchange/{date}/all.txt.
+        // 3:30 AM ET overwrites the same all.txt once late finals are in.
+        $schedule->command('insidescore:inmate-exchange-all')
+            ->dailyAt('02:30')
+            ->timezone('America/New_York')
+            ->withoutOverlapping(15)
+            ->runInBackground();
+        $schedule->command('insidescore:inmate-exchange-all')
+            ->dailyAt('03:30')
+            ->timezone('America/New_York')
+            ->withoutOverlapping(15)
+            ->runInBackground();
         // Refuses to run twice in a day on its own: rolling a second time
         // would discard a real board, and a scheduler that fires late or
         // twice must not be able to do that.
