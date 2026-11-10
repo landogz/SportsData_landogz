@@ -284,6 +284,158 @@ class InmateExchangeExportService
         return $rows;
     }
 
+    /**
+     * Upcoming slate week Tue–Mon (ET). Monday rolls to tomorrow (Tue).
+     * Same window as /insidescore/inmate-exchange NFL/CFB Weekly Update.
+     *
+     * @return list<string>
+     */
+    public function upcomingWeekDates(?Carbon $now = null): array
+    {
+        $today = ($now ?: Carbon::now('America/New_York'))->copy()->startOfDay();
+        if ($today->isMonday()) {
+            $start = $today->copy()->addDay();
+        } elseif ($today->isTuesday()) {
+            $start = $today->copy();
+        } else {
+            $start = $today->copy()->next('Tuesday');
+        }
+
+        $dates = [];
+        for ($i = 0; $i < 7; $i++) {
+            $dates[] = $start->copy()->addDays($i)->toDateString();
+        }
+
+        return $dates;
+    }
+
+    /**
+     * Leagues available for Weekly Update API (Bowl excluded).
+     *
+     * @return list<string>
+     */
+    public static function weeklyLeagues(): array
+    {
+        return ['NFL', 'NCAAFB'];
+    }
+
+    /**
+     * Normalize weekly league token (NFL / NCAAFB / CFB).
+     */
+    public function normalizeWeeklyLeague(string $league): ?string
+    {
+        $key = strtoupper(trim($league));
+        if ($key === 'CFB') {
+            $key = 'NCAAFB';
+        }
+
+        return in_array($key, self::weeklyLeagues(), true) ? $key : null;
+    }
+
+    /**
+     * Generate one Weekly Update TXT (NFL or NCAAFB) for the upcoming Tue–Mon week.
+     * Bowl is not supported. Saves under insidescore/inmate-exchange/{week_start}/.
+     *
+     * @return array{
+     *   league: string,
+     *   label: string,
+     *   date: string,
+     *   dates: list<string>,
+     *   week_start: string,
+     *   week_end: string,
+     *   empty: bool,
+     *   character_count: int,
+     *   filename: string,
+     *   file: string,
+     *   url: string
+     * }
+     */
+    public function exportWeekly(string $league, ?Carbon $now = null): array
+    {
+        $league = $this->normalizeWeeklyLeague($league);
+        if ($league === null) {
+            throw new \InvalidArgumentException('Weekly Update supports NFL and NCAAFB (CFB) only — Bowl is excluded.');
+        }
+
+        $dates = $this->upcomingWeekDates($now);
+        $weekStart = $dates[0];
+        $weekEnd = $dates[count($dates) - 1];
+        $parts = [];
+
+        foreach ($dates as $exportDate) {
+            $text = $this->leagueText($league, $exportDate);
+            if ($text !== '') {
+                $parts[] = $text;
+            }
+        }
+
+        $dateLabel = $weekStart.'–'.$weekEnd;
+        $empty = $parts === [];
+        $full = $empty
+            ? "MSG\n\nNo odds for {$dateLabel} ({$league} weekly)\n\nthanks and be safe"
+            : "MSG\n\n".implode("\n\n", $parts)."\n\nthanks and be safe";
+
+        $relativeDir = self::RELATIVE_ROOT.'/'.$weekStart;
+        Storage::disk(self::DISK)->makeDirectory($relativeDir);
+
+        $filename = $league === 'NFL' ? 'nfl-weekly.txt' : 'cfb-weekly.txt';
+        $relativePath = $relativeDir.'/'.$filename;
+        Storage::disk(self::DISK)->put($relativePath, $full);
+
+        return [
+            'league' => $league,
+            'label' => 'Weekly Update',
+            'date' => $weekStart,
+            'dates' => $dates,
+            'week_start' => $weekStart,
+            'week_end' => $weekEnd,
+            'empty' => $empty,
+            'character_count' => strlen($full),
+            'filename' => $filename,
+            'file' => 'storage/'.$relativePath,
+            'url' => Storage::disk(self::DISK)->url($relativePath),
+        ];
+    }
+
+    /**
+     * NFL + CFB Weekly Updates (no Bowl). Optional league filter.
+     *
+     * @param  list<string>|null  $leagues
+     * @return array{
+     *   week_start: string,
+     *   week_end: string,
+     *   week_dates: list<string>,
+     *   updates: list<array<string, mixed>>
+     * }
+     */
+    public function exportWeeklyUpdates(?array $leagues = null, ?Carbon $now = null): array
+    {
+        $targets = self::weeklyLeagues();
+        if ($leagues !== null && $leagues !== []) {
+            $normalized = [];
+            foreach ($leagues as $league) {
+                $key = $this->normalizeWeeklyLeague((string) $league);
+                if ($key !== null) {
+                    $normalized[] = $key;
+                }
+            }
+            $targets = array_values(array_unique($normalized));
+        }
+
+        $weekDates = $this->upcomingWeekDates($now);
+        $updates = [];
+        foreach ($targets as $league) {
+            $updates[] = $this->exportWeekly($league, $now);
+        }
+
+        return [
+            'week_start' => $weekDates[0],
+            'week_end' => $weekDates[count($weekDates) - 1],
+            'week_dates' => $weekDates,
+            'updates' => $updates,
+        ];
+    }
+
     private function leagueText(string $league, string $date): string
     {
         $cacheKey = strtoupper($league).'|'.$date;

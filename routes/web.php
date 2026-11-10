@@ -1224,6 +1224,9 @@ Route::prefix('api/v1/insidescore')->middleware('auth')->name('api.v1.insidescor
         ->name('inmate-exchange.all');
     Route::get('inmate-exchange/all/history', [\App\Http\Controllers\Api\Insidescore\InmateExchangeAllController::class, 'history'])
         ->name('inmate-exchange.all.history');
+    // NFL + CFB Weekly Updates (no Bowl) — same as Inmate Exchange Weekly buttons; for inmate automation.
+    Route::match(['get', 'post'], 'inmate-exchange/weekly', [\App\Http\Controllers\Api\Insidescore\InmateExchangeWeeklyController::class, 'index'])
+        ->name('inmate-exchange.weekly');
 });
 
 // Insidescore (admin)
