@@ -61,10 +61,44 @@ class InmateExchangeExportService
     }
 
     /**
+     * Early-morning window (America/New_York): include yesterday + today so
+     * overnight finals still ship with the morning slate.
+     */
+    public function isEarlyMorningWindow(?Carbon $now = null): bool
+    {
+        $now = $now ?: Carbon::now('America/New_York');
+
+        return $now->hour >= 2 && $now->hour < 6;
+    }
+
+    /**
+     * Dates to generate for a request date. Between 2:00–5:59 AM ET, when the
+     * request date is "today", prepend yesterday.
+     *
+     * @return list<string>
+     */
+    public function resolveExportDates(string $date, ?Carbon $now = null): array
+    {
+        $now = $now ?: Carbon::now('America/New_York');
+        $date = Carbon::parse($date, 'America/New_York')->toDateString();
+        $today = $now->copy()->startOfDay()->toDateString();
+
+        if ($this->isEarlyMorningWindow($now) && $date === $today) {
+            $yesterday = Carbon::parse($date, 'America/New_York')->subDay()->toDateString();
+
+            return [$yesterday, $date];
+        }
+
+        return [$date];
+    }
+
+    /**
      * Build combined exchange text for leagues, write split TXT files, return metadata.
      *
      * @return array{
      *   date: string,
+     *   dates: list<string>,
+     *   early_morning_window: bool,
      *   leagues: list<string>,
      *   character_count: int,
      *   file_count: int,
@@ -75,19 +109,26 @@ class InmateExchangeExportService
      */
     public function exportForInmate(InmateAccount $inmate, string $date): array
     {
+        $now = Carbon::now('America/New_York');
         $date = Carbon::parse($date, 'America/New_York')->toDateString();
+        $dates = $this->resolveExportDates($date, $now);
+        $earlyMorning = count($dates) > 1;
         $leagues = $this->leaguesFromSubOptions($inmate->sub_options);
         $parts = [];
 
-        foreach ($leagues as $league) {
-            $text = $this->leagueText($league, $date);
-            if ($text !== '') {
-                $parts[] = $text;
+        // Yesterday first (when in 2–6 AM ET window), then today / request date.
+        foreach ($dates as $exportDate) {
+            foreach ($leagues as $league) {
+                $text = $this->leagueText($league, $exportDate);
+                if ($text !== '') {
+                    $parts[] = $text;
+                }
             }
         }
 
+        $dateLabel = implode(' + ', $dates);
         $full = $parts === []
-            ? "MSG\n\nNo odds for {$date} (leagues: ".implode(', ', $leagues ?: ['none']).")\n\nthanks and be safe"
+            ? "MSG\n\nNo odds for {$dateLabel} (leagues: ".implode(', ', $leagues ?: ['none']).")\n\nthanks and be safe"
             : "MSG\n\n".implode("\n\n", $parts)."\n\nthanks and be safe";
 
         $relativeDir = self::RELATIVE_ROOT.'/'.$date;
@@ -123,6 +164,8 @@ class InmateExchangeExportService
 
         return [
             'date' => $date,
+            'dates' => $dates,
+            'early_morning_window' => $earlyMorning,
             'leagues' => $leagues,
             'character_count' => strlen($full),
             'file_count' => count($files),

@@ -34,6 +34,8 @@ class CorrlinksAccountGroupService
         )->toDateString();
 
         $this->exchangeExport->resetCache();
+        $exportDates = $this->exchangeExport->resolveExportDates($date);
+        $earlyMorning = count($exportDates) > 1;
 
         $inmates = [];
         $seen = [];
@@ -58,6 +60,8 @@ class CorrlinksAccountGroupService
         return [
             'inmate_count' => count($inmates),
             'exchange_date' => $date,
+            'exchange_dates' => $exportDates,
+            'early_morning_window' => $earlyMorning,
             'exchange_directory' => $directory,
             'exchange_directory_url' => $directoryUrl,
             'inmate_accounts' => array_values($inmates),

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\OddsController;
+use App\Services\Insidescore\InmateExchangeExportService;
 use App\Services\WnbaInmateExchange\WnbaInmateExchangeSyncService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -320,33 +321,19 @@ class InmateExchangeController extends Controller
         $oddsController = app(OddsController::class);
         $feedWnba4Core = $request->boolean('feed_wnba4core');
 
-        $now = Carbon::now('America/New_York');
-        $selectedDate = Carbon::parse($date, 'America/New_York')->startOfDay();
-        $today = $now->copy()->startOfDay();
-        $isEarlyMorning = $now->hour >= 1 && $now->hour < 6;
         // Old MAIN always prints finals (FScore). Do not hide finished Today games.
         $includeFinalScore = true;
-        // Overnight "Today" runs still need last night's finals. Do not prepend
-        // when the operator already picked Yesterday (or any past day).
-        $prependPriorDay = $isEarlyMorning
-            && count($leagues) === count(self::allLeagues())
-            && $selectedDate->equalTo($today);
-        $lastDay = Carbon::parse($date, 'America/New_York')->subDay()->format('Y-m-d');
-        $nextDate = $date;
+        // 2:00–5:59 AM ET + date=today → yesterday then today (same as corrlinks-accounts API).
+        $exportDates = app(InmateExchangeExportService::class)->resolveExportDates($date);
+        $prependPriorDay = count($exportDates) > 1;
 
         $parts = [];
-        if ($prependPriorDay) {
+        foreach ($exportDates as $exportDate) {
             foreach ($leagues as $l) {
-                $gen = $this->generateLeagueText($oddsController, $l, $lastDay, true);
+                $gen = $this->generateLeagueText($oddsController, $l, $exportDate, $includeFinalScore);
                 if ($gen['text'] !== '') {
                     $parts[] = $gen['text'];
                 }
-            }
-        }
-        foreach ($leagues as $l) {
-            $gen = $this->generateLeagueText($oddsController, $l, $nextDate, $includeFinalScore);
-            if ($gen['text'] !== '') {
-                $parts[] = $gen['text'];
             }
         }
         $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
@@ -367,6 +354,9 @@ class InmateExchangeController extends Controller
             'wnba4core_sync'    => $wnbaSyncStats,
             'feed_wnba4core'    => $feedWnba4Core,
         ];
+        if ($prependPriorDay) {
+            $flash['ie_notice'] = 'Early morning (2–6 AM ET): included yesterday + today.';
+        }
         if ($text === '') {
             $flash['ie_notice'] = $this->buildEmptyOddsNotice($leagues, $date);
         }
@@ -410,12 +400,16 @@ class InmateExchangeController extends Controller
         $date = $validated['date'];
         $oddsController = app(OddsController::class);
         $includeFinalScore = true;
+        // Same early-morning rule as preview / corrlinks-accounts API (2–6 AM ET).
+        $exportDates = app(InmateExchangeExportService::class)->resolveExportDates($date);
 
         $parts = [];
-        foreach ($leagues as $l) {
-            $gen = $this->generateLeagueText($oddsController, $l, $date, $includeFinalScore);
-            if ($gen['text'] !== '') {
-                $parts[] = $gen['text'];
+        foreach ($exportDates as $exportDate) {
+            foreach ($leagues as $l) {
+                $gen = $this->generateLeagueText($oddsController, $l, $exportDate, $includeFinalScore);
+                if ($gen['text'] !== '') {
+                    $parts[] = $gen['text'];
+                }
             }
         }
         $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
@@ -425,7 +419,10 @@ class InmateExchangeController extends Controller
                 ->with('ie_notice', $this->buildEmptyOddsNotice($leagues, $date));
         }
         $slug = count($leagues) === 1 ? $leagues[0] : 'multi';
-        $filename = 'odds-' . preg_replace('/[^a-z0-9]/i', '-', $slug) . '-' . str_replace(['-'], '', $date) . '.txt';
+        $dateSlug = count($exportDates) > 1
+            ? str_replace('-', '', $exportDates[0]).'-'.str_replace('-', '', $exportDates[1])
+            : str_replace('-', '', $date);
+        $filename = 'odds-' . preg_replace('/[^a-z0-9]/i', '-', $slug) . '-' . $dateSlug . '.txt';
         return Response::make($text, 200, [
             'Content-Type'        => 'text/plain; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="' . $filename . '"',
