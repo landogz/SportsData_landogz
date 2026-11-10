@@ -354,11 +354,15 @@ class InmateExchangeController extends Controller
             'wnba4core_sync'    => $wnbaSyncStats,
             'feed_wnba4core'    => $feedWnba4Core,
         ];
-        if ($prependPriorDay) {
-            $flash['ie_notice'] = 'Early morning (1–6 AM ET): included yesterday + today.';
-        }
         if ($text === '') {
-            $flash['ie_notice'] = $this->buildEmptyOddsNotice($leagues, $date);
+            $empty = $this->buildEmptyOddsNotice($leagues, $date);
+            if ($prependPriorDay) {
+                $empty = 'Early morning (1–6 AM ET) tried yesterday + today, but no game rows were found. '.$empty;
+            }
+            $flash['ie_notice'] = $empty;
+        } elseif ($prependPriorDay) {
+            // Info only — not an error (UI used to toast this as "No odds generated").
+            $flash['ie_info'] = 'Early morning (1–6 AM ET): included yesterday + today ('.implode(' + ', $exportDates).').';
         }
 
         return redirect()->route('inmate-exchange.index')->withInput()->with($flash);

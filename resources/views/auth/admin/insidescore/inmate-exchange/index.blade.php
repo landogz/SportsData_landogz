@@ -321,6 +321,11 @@
                 <i class="bi bi-exclamation-triangle me-2"></i>{{ session('ie_notice') }}
             </div>
         @endif
+        @if(session('ie_info'))
+            <div class="alert alert-info mt-4 mb-0" role="alert">
+                <i class="bi bi-info-circle me-2"></i>{{ session('ie_info') }}
+            </div>
+        @endif
 
         @if(!empty($generatedText))
             <div class="ie-card mt-4 ie-output-card">
@@ -367,6 +372,9 @@ $(function() {
         @endif
         @if(session('ie_notice'))
         toastr.warning(@json(session('ie_notice')), 'No odds generated');
+        @endif
+        @if(session('ie_info'))
+        toastr.info(@json(session('ie_info')), 'Inmate Exchange');
         @endif
     }
     var allLeagues = ['NFL', 'NBA', 'NCAAB', 'NCAAFB', 'MLB', 'NHL', 'CFL', 'WNBA', 'SOCCER', 'GOLF'];
