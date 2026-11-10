@@ -1219,6 +1219,11 @@ Route::prefix('api/v1/romper-lobby')->middleware('auth')->name('api.v1.romper-lo
 Route::prefix('api/v1/insidescore')->middleware('auth')->name('api.v1.insidescore.')->group(function () {
     Route::get('corrlinks-accounts', [\App\Http\Controllers\Api\Insidescore\CorrlinksAccountsController::class, 'index'])
         ->name('corrlinks-accounts.index');
+    // Inmate Exchange All — same slate as /insidescore/inmate-exchange All; for generation history (date + file).
+    Route::match(['get', 'post'], 'inmate-exchange/all', [\App\Http\Controllers\Api\Insidescore\InmateExchangeAllController::class, 'store'])
+        ->name('inmate-exchange.all');
+    Route::get('inmate-exchange/all/history', [\App\Http\Controllers\Api\Insidescore\InmateExchangeAllController::class, 'history'])
+        ->name('inmate-exchange.all.history');
 });
 
 // Insidescore (admin)

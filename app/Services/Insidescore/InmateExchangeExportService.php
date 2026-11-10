@@ -180,6 +180,110 @@ class InmateExchangeExportService
         $this->leagueTextCache = [];
     }
 
+    /**
+     * Same league set as /insidescore/inmate-exchange "All".
+     *
+     * @return list<string>
+     */
+    public static function allLeagues(): array
+    {
+        return ['NFL', 'NBA', 'NCAAB', 'NCAAFB', 'MLB', 'NHL', 'CFL', 'WNBA', 'SOCCER', 'GOLF'];
+    }
+
+    /**
+     * Generate combined All-leagues TXT (admin Inmate Exchange All), save under
+     * insidescore/inmate-exchange/{date}/all.txt for generation history.
+     *
+     * @return array{
+     *   date: string,
+     *   dates: list<string>,
+     *   early_morning_window: bool,
+     *   empty: bool,
+     *   character_count: int,
+     *   filename: string,
+     *   file: string,
+     *   url: string
+     * }
+     */
+    public function exportAll(string $date): array
+    {
+        $now = Carbon::now('America/New_York');
+        $date = Carbon::parse($date, 'America/New_York')->toDateString();
+        $dates = $this->resolveExportDates($date, $now);
+        $earlyMorning = count($dates) > 1;
+        $parts = [];
+
+        foreach ($dates as $exportDate) {
+            foreach (self::allLeagues() as $league) {
+                $text = $this->leagueText($league, $exportDate);
+                if ($text !== '') {
+                    $parts[] = $text;
+                }
+            }
+        }
+
+        $dateLabel = implode(' + ', $dates);
+        $empty = $parts === [];
+        $full = $empty
+            ? "MSG\n\nNo odds for {$dateLabel} (All leagues)\n\nthanks and be safe"
+            : "MSG\n\n".implode("\n\n", $parts)."\n\nthanks and be safe";
+
+        $relativeDir = self::RELATIVE_ROOT.'/'.$date;
+        Storage::disk(self::DISK)->makeDirectory($relativeDir);
+
+        $filename = 'all.txt';
+        $relativePath = $relativeDir.'/'.$filename;
+        Storage::disk(self::DISK)->put($relativePath, $full);
+
+        return [
+            'date' => $date,
+            'dates' => $dates,
+            'early_morning_window' => $earlyMorning,
+            'empty' => $empty,
+            'character_count' => strlen($full),
+            'filename' => $filename,
+            'file' => 'storage/'.$relativePath,
+            'url' => Storage::disk(self::DISK)->url($relativePath),
+        ];
+    }
+
+    /**
+     * Past All generations on disk (date folders that contain all.txt).
+     *
+     * @return list<array{date: string, file: string, url: string, filename: string}>
+     */
+    public function listAllHistory(): array
+    {
+        $disk = Storage::disk(self::DISK);
+        if (! $disk->exists(self::RELATIVE_ROOT)) {
+            return [];
+        }
+
+        $rows = [];
+        foreach ($disk->directories(self::RELATIVE_ROOT) as $dir) {
+            $date = basename($dir);
+            if (! preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+                continue;
+            }
+            $relativePath = $dir.'/all.txt';
+            if (! $disk->exists($relativePath)) {
+                continue;
+            }
+            $rows[] = [
+                'date' => $date,
+                'filename' => 'all.txt',
+                'file' => 'storage/'.$relativePath,
+                'url' => $disk->url($relativePath),
+            ];
+        }
+
+        usort($rows, static function (array $a, array $b): int {
+            return strcmp($b['date'], $a['date']);
+        });
+
+        return $rows;
+    }
+
     private function leagueText(string $league, string $date): string
     {
         $cacheKey = strtoupper($league).'|'.$date;
