@@ -17,7 +17,7 @@ next person has facts rather than guesses.
 | Amazon Linux 2 reached end of life on 2026-06-30 | No OS security updates. A backlog of pre-EOL updates was never applied after an old `yum` conflict. |
 | PHP 8.1.33 is Amazon's `amzn2extra` build (vendor "Amazon Linux") | **No patch exists for PHP2Shell** (CVE-2026-109618 / CVE-2026-109619, unauthenticated remote code execution, exploited in the wild). PHP 8.1 itself has been EOL since Dec 2025. |
 | Apache prefork + mod_php | The highest-risk setup for PHP2Shell: the exploit fires before any application code runs. |
-| t3.small, 2 GB RAM, no swap, MySQL on the same box | Two outages: disk full from binlogs (2026-09-16, see `incident-2026-09-21-binlog-growth.md`) and memory exhaustion (2026-10-01). |
+| t3.small, 2 GB RAM, no swap, MySQL on the same box | Two outages: disk full from binlogs (2026-09-16, see `incident-2026-09-21-binlog-growth.md`) and memory exhaustion (2026-10-01, again 2026-11-05). |
 
 Stopgaps applied to the old server while this is built (2026-10-30):
 `session.upload_progress.enabled = Off` in `/etc/php.ini`, and
@@ -41,6 +41,15 @@ Neither is a fix. The new server is the fix.
 Facts gathered from the repo on 2026-10-30. Re-check them if this runbook is
 used much later.
 
+- **Four hostnames, all on one certificate:** `sportsdata.com`,
+  `www.sportsdata.com`, `sportsdataodds.com`, `www.sportsdataodds.com`. All four
+  point at the Elastic IP (checked 2026-11-05), so moving the IP needs no DNS
+  change. **`sportsdata.com` is the main brand domain, not a leftover alias:**
+  login links, email links, unsubscribe links and images use it, and some
+  controllers call `https://sportsdata.com/api/weather/…` on the site itself.
+  (Three controllers, as of 2026-11-05: the CBB, CFB and NFL `*ManageController`
+  classes. Two more have the call commented out.) Each call needs a second web
+  worker while the first waits, so these pages are sensitive to worker limits.
 - **Laravel 8.83**, app timezone `America/New_York` (`config/app.php`). The
   scheduler uses the app timezone, so cron does not care about the system
   timezone, but **raw SQL `NOW()` / `CURDATE()` uses the database server's
@@ -70,8 +79,10 @@ used much later.
 - **Uploaded files are not all in git.** They land in:
   - `storage/app/public/` (blog images, home-settings images; served via the
     `public/storage` symlink)
-  - `public/img/blog/`, `public/img/logos/`, `public/img/helmets/`. Some of
-    these are committed, some only exist on the server.
+  - `storage/app/romper*.json` (four Romper data files, ignored by git)
+  - `public/img/blog/`, `public/img/logos/`, `public/img/helmets/`. As of
+    2026-11-05 these were all in git, but admin uploads can add to them, so
+    copy them anyway.
 - **`public/.htaccess`** does three things nginx must reproduce: gzip
   compression (team pages are ~2 MB of HTML and compress about 9:1, so this
   matters a lot), the front-controller rewrite, and redirecting trailing slashes.
@@ -86,13 +97,42 @@ Nothing in this phase changes the old server. SSH in as `ec2-user`, then:
   ```bash
   php -m > ~/old-php-modules.txt
   php -i | grep -E '^(memory_limit|max_execution_time|max_input_vars|upload_max_filesize|post_max_size|date.timezone) '
+  grep -E '^(max_execution_time|max_input_time)' /etc/php.ini
   ```
+  The second command matters because `php -i` reports the command-line values,
+  and the command line always shows `max_execution_time` as 0. `/etc/php.ini` has
+  the value web requests use.
 - [ ] **Hostnames and TLS.** Which names does Apache answer to, and who issues the certificate?
   ```bash
   sudo httpd -S
   sudo ls /etc/letsencrypt/live/ 2>/dev/null
   sudo grep -rE '^(authenticator|renew_hook)' /etc/letsencrypt/renewal/ 2>/dev/null
   ```
+- [ ] **Apache site rules.** Redirects and custom directives must be rebuilt in
+  nginx. These files hold certificate paths, not keys:
+  ```bash
+  sudo sed -n '40,70p' /etc/httpd/conf/httpd.conf
+  sudo cat /etc/httpd/conf/httpd-le-ssl.conf
+  sudo sh -c 'cat /etc/httpd/conf.d/le-redirect-*.conf'
+  sudo grep -vE '^[[:space:]]*(#|$)' /etc/httpd/conf.d/ssl.conf
+  ```
+- [ ] **Certificate renewal.** Confirm it works and find what triggers it:
+  ```bash
+  sudo certbot certificates
+  systemctl list-timers --all | grep -i certbot
+  sudo grep -rn certbot /etc/cron* /var/spool/cron 2>/dev/null
+  sudo tail -30 /var/log/letsencrypt/letsencrypt.log
+  sudo certbot renew --dry-run
+  ```
+- [ ] **Other apps on this server.** The old Wise Guys contest site is not being
+  moved, but it may hold the only copy of its files and data:
+  ```bash
+  ls -la /var/www/html
+  sudo du -sh /var/www/html/wiseguyscontest
+  sudo grep -E '^(DB_HOST|DB_DATABASE)=' /var/www/html/wiseguyscontest/wiseguys/.env
+  mysql -u root -p -e 'SHOW DATABASES;'
+  ```
+  Decide whether to archive anything before the old server is shut down.
 - [ ] **Every crontab** (the scheduler line must be copied exactly):
   ```bash
   for u in root apache ec2-user; do echo "== $u"; sudo crontab -u "$u" -l 2>/dev/null; done
@@ -113,7 +153,8 @@ Nothing in this phase changes the old server. SSH in as `ec2-user`, then:
   git stash list
   git log -1 --format='%h %ad %s' --date=short
   ```
-  A stash from 2026-09-21 ("odds-pipeline commented out") is known to exist.
+  Ten stashes existed on 2026-11-05. A fresh clone will not have them, so Phase 11
+  saves them before the old server goes away.
   Anything else must be understood before cutover.
 - [ ] **Size of uploaded files:**
   ```bash
@@ -168,7 +209,7 @@ SSH in as `ubuntu`.
   ```
 - [ ] **Timezone:** set it to whatever Phase 0 recorded for the old server:
   ```bash
-  sudo timedatectl set-timezone <same as old server>
+  sudo timedatectl set-timezone UTC   # same as the old server (recorded 2026-11-05)
   ```
 - [ ] **Swap** (2 GB). The old server had none, which is what turned memory
   pressure into outages:
@@ -209,6 +250,11 @@ SSH in as `ubuntu`.
   ```
   Anything listed with `<` is on the old server but not the new one. Install the
   matching `php8.3-*` package unless it is clearly unused.
+
+  Two differences are expected and need no action. `bz2`, `pdo_sqlite` and
+  `sqlite3` are on the old server, but the code does not use them (checked
+  2026-11-05). `Zend OPcache` is only on the new server, because the old one never
+  had it; it makes PHP faster and needs no app changes.
 - [ ] **Confirm the PHP2Shell fix is in the installed package.** The version
   string stays `8.3.6` even when patched, so check the changelog:
   ```bash
@@ -355,10 +401,10 @@ often as needed. It takes about two minutes.
   ```bash
   # on the old server
   cd /var/www/html/sportsdata-odds
-  tar czf ~/uploads-$(date +%F).tgz storage/app/public public/img/blog public/img/logos public/img/helmets
+  tar czf ~/uploads-$(date +%F).tgz storage/app/public storage/app/romper*.json public/img/blog public/img/logos public/img/helmets
   # on the new server, after copying the tarball across
   cd /var/www/sportsdata-odds && tar xzf ~/uploads-*.tgz
-  sudo chown -R www-data:www-data storage/app/public
+  sudo chown -R www-data:www-data storage/app/public storage/app/romper*.json
   git status --porcelain     # files that are in git and changed on the old server show here
   ```
 
@@ -376,8 +422,16 @@ often as needed. It takes about two minutes.
   session.upload_progress.enabled = Off
   expose_php = Off
   ```
-  Do **not** set `memory_limit = -1`. On the old server an unbounded worker was
-  how one bad request could take MySQL down with it.
+  Do **not** set `memory_limit = -1`. An unbounded worker can take the database
+  down with it, which is the failure pattern of the 2026-10-01 outage.
+- [ ] **Apply the same memory limit to command-line PHP.** Ubuntu's PHP
+  command-line config ships with `memory_limit = -1` (no limit), while the old
+  server limited scheduled jobs to 128M. Keep the limit so a runaway job cannot
+  use all the memory:
+  ```bash
+  echo 'memory_limit = 128M' | sudo tee /etc/php/8.3/cli/conf.d/90-sportsdataodds.ini
+  php -i | grep '^memory_limit '
+  ```
 - [ ] **php-fpm worker cap.** The old Apache had none, which made the
   2026-10-01 outage self-reinforcing:
   ```bash
@@ -409,12 +463,19 @@ often as needed. It takes about two minutes.
       listen 443 ssl default_server;
       listen [::]:443 ssl default_server;
       server_name _;
+      ssl_protocols TLSv1.2 TLSv1.3;   # nginx uses this block's value for the whole port
       ssl_reject_handshake on;
       return 444;
   }
   ```
-- [ ] **The site.** Use the hostnames recorded in Phase 0. The certificate lines
-  are filled in during Phase 8.
+  This is a deliberate change: the old server answered requests made to its bare
+  IP address with the site, and the new one drops them. Use a hostname instead.
+- [ ] **The site.** The certificate files arrive in Phase 8. The only redirect to
+  carry over is HTTP to HTTPS, which keeps the hostname the visitor used. Apache
+  has no www or `sportsdata.com`/`sportsdataodds.com` redirect (checked 2026-11-05),
+  so all four names stay as they are. Adding one would change where logins and
+  cookies land. `wiseguyscontest.com` is deliberately left out: the old Apache
+  config still lists it, but the domain no longer exists.
   ```bash
   sudo vi /etc/nginx/sites-available/sportsdata-odds
   ```
@@ -422,7 +483,7 @@ often as needed. It takes about two minutes.
   server {
       listen 80;
       listen [::]:80;
-      server_name sportsdataodds.com www.sportsdataodds.com;   # from Phase 0
+      server_name sportsdataodds.com www.sportsdataodds.com sportsdata.com www.sportsdata.com;
       location ^~ /.well-known/acme-challenge/ { root /var/www/letsencrypt; }
       location / { return 301 https://$host$request_uri; }
   }
@@ -431,10 +492,11 @@ often as needed. It takes about two minutes.
       listen 443 ssl;
       listen [::]:443 ssl;
       http2 on;
-      server_name sportsdataodds.com www.sportsdataodds.com;   # from Phase 0
+      server_name sportsdataodds.com www.sportsdataodds.com sportsdata.com www.sportsdata.com;
 
       ssl_certificate     /etc/letsencrypt/live/sportsdataodds.com/fullchain.pem;
       ssl_certificate_key /etc/letsencrypt/live/sportsdataodds.com/privkey.pem;
+      ssl_protocols TLSv1.2 TLSv1.3;   # same minimum as the old server
 
       root  /var/www/sportsdata-odds/public;
       index index.php;
@@ -484,10 +546,13 @@ often as needed. It takes about two minutes.
 
 ## Phase 8: TLS certificate
 
-Choose based on Phase 0.
+The old server uses Let's Encrypt through certbot's Apache plugin. One
+certificate, named `sportsdataodds.com`, covers all four hostnames. **Renewal on
+the old server is manual:** nothing schedules it (checked 2026-11-05). Someone runs
+`certbot renew` as root, then reloads Apache. Check the expiry date before relying
+on the copy, and renew on the old server first if under 30 days remain.
 
-- [ ] **If the old server uses certbot:** copy `/etc/letsencrypt/` across so
-  HTTPS works the moment the IP moves:
+- [ ] **Copy `/etc/letsencrypt/` across** so HTTPS works the moment the IP moves:
   ```bash
   # old server
   sudo tar czf ~/letsencrypt.tgz -C /etc letsencrypt
@@ -499,8 +564,6 @@ Choose based on Phase 0.
   is switched to nginx **after** cutover (Phase 10), once the domain points here.
   Re-issuing with the webroot method rewrites the renewal settings correctly in
   one step. Do not hand-edit them.
-- [ ] **If the certificate comes from somewhere else** (paid cert, load
-  balancer), record it in [Recorded values](#recorded-values) and adapt this phase.
 
 ## Phase 9: Test before cutover
 
@@ -512,9 +575,11 @@ one would be writing to a test copy of the data.
   hostnames at the new server's public IP with a hosts-file entry (Windows:
   `C:\Windows\System32\drivers\etc\hosts`, edited as Administrator):
   ```text
-  <new-public-ip>  sportsdataodds.com www.sportsdataodds.com
+  <new-public-ip>  sportsdataodds.com www.sportsdataodds.com sportsdata.com www.sportsdata.com
   ```
   The security group only lets your IP in. Remove the line afterwards.
+  The app's own calls to `https://sportsdata.com/api/weather/…` still reach the old
+  server during testing, because the hosts-file entry only affects your workstation.
 - [ ] **Pages to check:** home page, `/odds`, a team page (check it arrives
   gzip-compressed in the browser's network tab), `/finalscore`, `/results`,
   `/standings`, `/mlb2026`, `/nba4core`, `/2mins-matrix`, `/romper-lobby`, admin
@@ -544,6 +609,10 @@ one would be writing to a test copy of the data.
 Expect about 15 minutes of read-only time. Choose a quiet hour, not during
 games.
 
+**Everyone will be logged out.** Sessions are stored as files on the old server
+(`SESSION_DRIVER=file`) and are deliberately not copied. Warn the developers and
+members who need to know. Logging back in is all that is required.
+
 - [ ] **Freeze deploys.** Tell Ian and Landogz: no merges to `main`, and no
   edits on either server, until cutover is confirmed.
 - [ ] **Bring the new code up to date** (only if commits landed since Phase 5):
@@ -572,7 +641,7 @@ games.
   ```
   ```cron
   # Laravel scheduler. Same line as the old apache crontab (Phase 0), new path.
-  * * * * * cd /var/www/sportsdata-odds && php artisan schedule:run >> /var/log/sportsdata-odds/schedule.log 2>&1
+  * * * * * cd /var/www/sportsdata-odds && /usr/bin/php artisan schedule:run >> /var/log/sportsdata-odds/schedule.log 2>&1
   ```
 - [ ] **Move the Elastic IP:** EC2 console → Elastic IPs → `34.225.0.167` →
   Associate → the new instance. This takes seconds and needs no DNS change.
@@ -581,17 +650,18 @@ games.
 - [ ] **Verify from outside** (no hosts-file entry):
   ```bash
   curl -sI https://sportsdataodds.com/ | head -5
+  curl -sI https://sportsdata.com/ | head -5
   curl -sI http://34.225.0.167/                  # catch-all: no response (444)
   curl -s https://sportsdataodds.com/.env | head -1   # must be 403, not file contents
   tail -f /var/log/sportsdata-odds/schedule.log  # scheduler runs each minute
   ```
-- [ ] **Switch certificate renewal to nginx** (only if Phase 8 copied the
-  certificate). Use every hostname from Phase 0:
+- [ ] **Switch certificate renewal to nginx:**
   ```bash
   sudo certbot certonly --webroot -w /var/www/letsencrypt --cert-name sportsdataodds.com \
-    -d sportsdataodds.com -d www.sportsdataodds.com \
+    -d sportsdataodds.com -d www.sportsdataodds.com -d sportsdata.com -d www.sportsdata.com \
     --force-renewal --deploy-hook 'systemctl reload nginx'
   sudo certbot renew --dry-run
+  systemctl list-timers --all | grep -i certbot   # must list certbot.timer
   ```
 - [ ] **Watch for one hour:** `storage/logs/laravel-*.log`,
   `/var/log/nginx/error.log`, `free -m`, and a few pages.
@@ -611,6 +681,14 @@ one. Dump `sports_odds` from the new server first if that matters.
 
 ## Phase 11: After cutover
 
+- [ ] **Save the old server's git stashes** as patch files, then copy them off
+  the server with `scp` and ask the developers whether any are still needed:
+  ```bash
+  cd /var/www/html/sportsdata-odds
+  git stash list > ~/stash-list.txt
+  n=$(git stash list | wc -l); i=0
+  while [ "$i" -lt "$n" ]; do git stash show -p "stash@{$i}" > ~/stash-$i.patch; i=$((i+1)); done
+  ```
 - [ ] **Old server:** after 24 hours without problems, **stop** it (do not
   terminate). Take a snapshot. Terminate after about two weeks.
 - [ ] **`playbook-api`:** remove `172.31.1.121` from its `ufw` allow-list.
@@ -663,18 +741,28 @@ Fill in during Phase 0 and the build. Date each entry.
 
 | Item | Value |
 |---|---|
-| Old server PHP modules not on new server | |
-| Old `memory_limit` / `max_execution_time` / `max_input_vars` | 128M / / |
-| Hostnames served (from `httpd -S`) | |
-| TLS: issuer, authenticator, renewal hook | |
-| Old apache crontab (exact line) | |
-| Other cron entries | |
-| OS timezone / MySQL `@@global.time_zone` | |
-| Untracked or ignored files on old server | |
-| Stashes on old server | 2026-09-21 "odds-pipeline commented out" (+ any others) |
-| Size of uploaded files | |
-| `sd_api_details.hostname` | |
-| Outbound IP allow-lists (Don Best, others) | |
+| Old server PHP modules (2026-11-05) | Nothing unusual. `bz2`, `pdo_sqlite`, `sqlite3` are unused by the code. No OPcache. Compare again at Phase 3. |
+| Old `memory_limit` / `max_input_vars` (2026-11-05) | 128M / 1000 |
+| Old `max_execution_time` / `max_input_time` for web requests (2026-11-05) | 30 / 60. Both match Ubuntu's defaults, so no change is needed. |
+| Old `upload_max_filesize` / `post_max_size` / `date.timezone` (2026-11-05) | 2M / 8M / not set |
+| Hostnames served (2026-11-05) | `sportsdataodds.com`, `www.sportsdataodds.com`, `sportsdata.com`, `www.sportsdata.com`. Also `wiseguyscontest.com` and `www.`: domain no longer exists, not carried over. |
+| TLS (2026-11-05) | Let's Encrypt, certificate name `sportsdataodds.com`, covers the four hostnames, authenticator `apache`, no `renew_hook`. |
+| Certificate renewal (2026-11-05) | **Manual.** No crontab entry, cron folder job or systemd timer; root's shell history shows `certbot renew` run by hand. Dry run succeeded for all four hostnames. Apache must be reloaded after each renewal. Certbot 1.11.0. Renewed by hand 2026-11-05, expires 2027-02-03. If the old server is still live in January 2027, renew it again. |
+| Apache redirects and custom rules (2026-11-05) | HTTP to HTTPS only, hostname kept. No www or domain redirects. TLS 1.2 and up. The default HTTPS site also serves `www.sportsdataodds.com`, `www.sportsdata.com` and direct requests to the IP. |
+| Wise Guys site (2026-11-05) | Disabled in Apache that day (block commented out in `httpd-le-ssl.conf`, backup `.bak-2026-11-05`). Files remain at `/var/www/html/wiseguyscontest/wiseguys/public`, 247 MB. Its `.env` points at database `worldfantasypools` on RDS `pbexperts`, which was retired in August 2024 and no longer resolves, so the app has no working database. The server snapshot taken in Phase 11 keeps its files. Whether the database was migrated is unconfirmed; if not, the only copy is probably `pbexperts-final-snapshot`. |
+| Other apps in `/var/www/html` (2026-11-05) | None. Only `sportsdata-odds` and `wiseguyscontest`. |
+| Databases on local MySQL (2026-11-06) | `sports_odds` is the only one to copy. `sports_chats` also exists but has no tables, so it is not carried over. |
+| Old server memory tuning (2026-11-05) | 2 GB swap, Apache capped at 10 workers, MySQL `performance_schema = OFF`, `table_open_cache = 400`, `max_connections = 50`, `MALLOC_ARENA_MAX=2`. `memwatch` records usage once a minute to `/var/log/memwatch.log`. No kills on 2026-11-06. |
+| `sportsdata.com` registration (2026-11-05) | Registrar PDR Ltd. (PublicDomainRegistry.com), expires 2027-04-30, DNS on Oracle Cloud. **Not** in MJR's Namecheap account. Owned by a known third party who has agreed to point it at this server. We do not control its DNS or renewal. |
+| Old apache crontab (2026-11-05) | `* * * * * cd /var/www/html/sportsdata-odds && /usr/bin/php artisan schedule:run >> /var/log/sportsdata-odds/schedule.log 2>&1` |
+| Other cron entries (2026-11-05) | Root: none. `ec2-user`: two commented-out old scheduler lines. `/etc/cron.d`: OS defaults only. |
+| OS timezone / MySQL `@@global.time_zone` (2026-11-06) | UTC / `SYSTEM`, which resolves to UTC. MariaDB's default is also `SYSTEM`, so no setting is needed. |
+| `.env` drivers (2026-11-06) | `APP_ENV=production`, `APP_DEBUG=false`, `LOG_LEVEL=debug`, cache, session and filesystem are all local files, `QUEUE_CONNECTION=sync`, `BROADCAST_DRIVER=log`, `MAIL_MAILER=smtp`. Redis and Memcached are not needed. |
+| Untracked or ignored files on old server (2026-11-06) | `git status` clean, at commit `94345a6c`. Ignored: `public/storage`, `storage/app/public/{blog_images,home_settings,romper-marquee-buzz}`, four `storage/app/romper*.json` files. |
+| Stashes on old server (2026-11-06) | 10, newest "server: odds-pipeline commented out 2026-09-21". |
+| Size of uploaded files (2026-11-06) | `storage/app/public` 31M, `public/img/blog` 4.0M, `logos` 5.6M, `helmets` 9.0M. |
+| `sd_api_details.hostname` (2026-11-06) | `172.31.69.168`, the private IP of `playbook-api`. |
+| Outbound IP allow-lists (2026-11-06) | None known (Eric); Don Best has never raised one. Not verified with the provider. The Elastic IP moves at cutover, so this only matters during testing, when Don Best commands are not run anyway. |
 | New instance ID / private IP / public IP | |
 | PHP package revision with the PHP2Shell fix | |
 | Dump load errors and fixes | |
@@ -684,6 +772,17 @@ Fill in during Phase 0 and the build. Date each entry.
 
 Not part of this change. Listed so they are not lost.
 
+- **`sportsdata.com` is a known risk.** It is the main brand domain, but a third
+  party owns it. They have agreed to point it at this server, and we do not control
+  its DNS or renewal (registered through PublicDomainRegistry, expires 2027-04-30).
+  Two consequences: keep Elastic IP `34.225.0.167`, because changing it would need
+  their cooperation, and keep the HTTP certificate challenge, because a DNS challenge
+  needs DNS access. Ask MJR whether the code should move to a domain the business
+  controls, such as `sportsdataodds.com`.
+- **Wise Guys site.** Its domain and database are both gone, so nothing should
+  depend on it. Ask MJR whether its data still matters before anyone deletes RDS
+  snapshot `pbexperts-final-snapshot`, which probably holds `worldfantasypools`.
+  Keep the Phase 11 server snapshot until that is answered.
 - **Upload limits.** The server allows 2 MB per file and 8 MB per request, but the
   code validates up to 50 MB (Two Minutes 4D import), 10 MB (email attachments),
   8 MB (home hero image) and 4 MB (team logos). Those uploads cannot work as
