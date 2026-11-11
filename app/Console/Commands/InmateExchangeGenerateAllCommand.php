@@ -8,7 +8,7 @@ use Illuminate\Console\Command;
 
 /**
  * Nightly Inmate Exchange All TXT for generation history.
- * Scheduled 2:30 AM ET (first pass) and 3:30 AM ET (refresh for late finals).
+ * Scheduled 2:00 AM ET (first pass) and 3:30 AM ET (refresh for late finals).
  * Both sit inside the 1–6 AM window, so yesterday is prepended.
  */
 class InmateExchangeGenerateAllCommand extends Command
