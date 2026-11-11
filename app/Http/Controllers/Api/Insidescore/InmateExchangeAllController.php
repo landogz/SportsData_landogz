@@ -36,6 +36,8 @@ class InmateExchangeAllController extends Controller
                 'date' => $data['date'],
                 'file' => $data['file'],
                 'url' => $data['url'],
+                // Full history list after this generate (same shape as /all/history).
+                'generations' => $this->service->history(),
             ],
         ]);
     }
