@@ -1024,12 +1024,32 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         }
 
         if ($format === 'ncaafb') {
-            $w = ['numName' => 22, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'public' => 8];
-            $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
-            $lines[] = sprintf(
-                "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s",
-                $firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'Public%'
-            );
+            // Same FScore/ATS switch as old MAIN ncaafb.js and NFL/NCAAB path.
+            $hasFinalScore = false;
+            if ($includeFinalScore) {
+                foreach ($filtered as $pair) {
+                    foreach ($pair as $row) {
+                        $fs = $row->final_score ?? null;
+                        if ($fs !== null && $fs !== '' && (string) $fs !== 'N/A') {
+                            $hasFinalScore = true;
+                            break 2;
+                        }
+                    }
+                }
+            }
+            $w = ['numName' => 22, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'fscore' => 10, 'ats' => 12];
+            $firstTimeStr = ! empty($filtered) ? $getTime($filtered[0]) : '';
+            if ($hasFinalScore) {
+                $lines[] = $this->inmateExchangeColumns(
+                    [$firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'FScore', 'ATS'],
+                    $w
+                );
+            } else {
+                $lines[] = $this->inmateExchangeColumns(
+                    [$firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'Public%', ''],
+                    $w
+                );
+            }
             $index = 0;
             foreach ($filtered as $pair) {
                 $timeStr = $getTime($pair);
@@ -1038,11 +1058,11 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                 }
                 foreach ($pair as $row) {
                     $d = $getRowData($row);
-                    $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
-                    $public = '';
-                    $lines[] = sprintf(
-                        "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s",
-                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public
+                    $score = ($includeFinalScore && $hasFinalScore) ? $na($row->final_score ?? '') : '';
+                    $atsVal = ($includeFinalScore && $hasFinalScore) ? $d['ats'] : '';
+                    $lines[] = $this->inmateExchangeColumns(
+                        [$d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $score, $atsVal],
+                        $w
                     );
                 }
                 $lines[] = '';
