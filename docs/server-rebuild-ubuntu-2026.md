@@ -1,6 +1,6 @@
 # Server rebuild: SportsDataOdds on Ubuntu 24.04 (2026)
 
-**Status:** planned 2026-10-30 · not started
+**Status:** planned 2026-10-30 · Phase 0 complete 2026-11-06 · build not started
 **Owner:** Eric (ops) · **Developers:** Ian, Landogz
 **Replaces:** EC2 `i-0985dc2d21fb6a9ee` (Amazon Linux 2, `ip-172-31-1-121`, us-east-1a)
 
@@ -153,8 +153,8 @@ Nothing in this phase changes the old server. SSH in as `ec2-user`, then:
   git stash list
   git log -1 --format='%h %ad %s' --date=short
   ```
-  Ten stashes existed on 2026-11-05. A fresh clone will not have them, so Phase 11
-  saves them before the old server goes away.
+  Ten stashes existed on 2026-11-05. A fresh clone will not have them, so Phase 9
+  saves them before cutover.
   Anything else must be understood before cutover.
 - [ ] **Size of uploaded files:**
   ```bash
@@ -178,7 +178,17 @@ Write the results into [Recorded values](#recorded-values).
 
 - [ ] **Launch the instance:** Ubuntu Server 24.04 LTS (x86_64), **t3.medium**,
   subnet in **us-east-1d**, 30 GB gp3 root volume, the existing key pair.
-  Name it `SportsDataOdds-ubuntu` (rename after cutover).
+  Name it `SportsDataOdds-ubuntu` (rename after cutover). In the launch wizard
+  also set:
+  - **Storage → Encrypted: yes** (default `aws/ebs` key).
+  - **Advanced details → Metadata version: V2 only (token required).** This limits
+    what an attacker could read from the instance metadata service if the app were
+    ever compromised.
+  - **Advanced details → Termination protection: Enable.**
+- [ ] **Daily snapshots.** EC2 console → Lifecycle Manager → EBS snapshot policy,
+  targeting this instance's volume by tag: one snapshot a day, keep 7. This is
+  the only automatic backup of the database until the S3 job in
+  [Follow-ups](#follow-ups) exists.
 - [ ] **New security group** `sportsdataodds-web`:
   - 22/tcp from the admin IP only
   - 80/tcp and 443/tcp from the **admin IP only until cutover**, then
@@ -489,9 +499,9 @@ often as needed. It takes about two minutes.
   }
 
   server {
-      listen 443 ssl;
-      listen [::]:443 ssl;
-      http2 on;
+      # Ubuntu 24.04 ships nginx 1.24, which does not accept the newer "http2 on;" line.
+      listen 443 ssl http2;
+      listen [::]:443 ssl http2;
       server_name sportsdataodds.com www.sportsdataodds.com sportsdata.com www.sportsdata.com;
 
       ssl_certificate     /etc/letsencrypt/live/sportsdataodds.com/fullchain.pem;
@@ -526,12 +536,15 @@ often as needed. It takes about two minutes.
       location = /favicon.ico { access_log off; log_not_found off; }
       location = /robots.txt  { access_log off; log_not_found off; }
 
-      location ~ \.php$ {
+      # Only index.php runs as PHP. It is the only PHP file in public/ (checked
+      # 2026-11-11), so a .php file that lands in an upload folder cannot run.
+      location = /index.php {
           include snippets/fastcgi-php.conf;   # contains try_files $fastcgi_script_name =404
           fastcgi_pass unix:/run/php/php8.3-fpm.sock;
           fastcgi_param HTTP_AUTHORIZATION $http_authorization;
           fastcgi_read_timeout 120s;
       }
+      location ~ \.php$ { return 404; }
   }
   ```
   ```bash
@@ -601,6 +614,17 @@ one would be writing to a test copy of the data.
   ```
   Deprecations from `vendor/` are expected (Laravel 8 on PHP 8.3). Deprecations
   from `app/` go to the developers. Neither blocks cutover. Errors do.
+  If the second command prints nothing, check `LOG_DEPRECATIONS_CHANNEL` in
+  `.env`: when it is empty or `null`, Laravel discards deprecation notices.
+- [ ] **Save the old server's git stashes** as patch files while the old server
+  is still easy to reach, then copy them off with `scp` and ask the developers
+  whether any are still needed:
+  ```bash
+  cd /var/www/html/sportsdata-odds
+  git stash list > ~/stash-list.txt
+  n=$(git stash list | wc -l); i=0
+  while [ "$i" -lt "$n" ]; do git stash show -p "stash@{$i}" > ~/stash-$i.patch; i=$((i+1)); done
+  ```
 - [ ] **Tell Ian and Landogz** the server exists and ask them to click through
   their areas (through the hosts-file entry and an allowed IP).
 
@@ -645,6 +669,12 @@ members who need to know. Logging back in is all that is required.
   ```
 - [ ] **Move the Elastic IP:** EC2 console → Elastic IPs → `34.225.0.167` →
   Associate → the new instance. This takes seconds and needs no DNS change.
+  **Both servers change address when this happens, so expect your SSH sessions
+  to drop.** The new server is now reached at `34.225.0.167`; SSH will warn that
+  the host key changed, because your workstation remembers the old server at that
+  address (`ssh-keygen -R 34.225.0.167` clears it). The old server loses that
+  address; look up its new public IP in the EC2 console before you need it for a
+  rollback.
 - [ ] **Open the site:** security group `sportsdataodds-web`, set 80/443 to
   `0.0.0.0/0` and `::/0`.
 - [ ] **Verify from outside** (no hosts-file entry):
@@ -653,6 +683,7 @@ members who need to know. Logging back in is all that is required.
   curl -sI https://sportsdata.com/ | head -5
   curl -sI http://34.225.0.167/                  # catch-all: no response (444)
   curl -s https://sportsdataodds.com/.env | head -1   # must be 403, not file contents
+  curl -sI https://sportsdataodds.com/anything.php | head -1   # must be 404
   tail -f /var/log/sportsdata-odds/schedule.log  # scheduler runs each minute
   ```
 - [ ] **Switch certificate renewal to nginx:**
@@ -681,21 +712,14 @@ one. Dump `sports_odds` from the new server first if that matters.
 
 ## Phase 11: After cutover
 
-- [ ] **Save the old server's git stashes** as patch files, then copy them off
-  the server with `scp` and ask the developers whether any are still needed:
-  ```bash
-  cd /var/www/html/sportsdata-odds
-  git stash list > ~/stash-list.txt
-  n=$(git stash list | wc -l); i=0
-  while [ "$i" -lt "$n" ]; do git stash show -p "stash@{$i}" > ~/stash-$i.patch; i=$((i+1)); done
-  ```
 - [ ] **Old server:** after 24 hours without problems, **stop** it (do not
   terminate). Take a snapshot. Terminate after about two weeks.
 - [ ] **`playbook-api`:** remove `172.31.1.121` from its `ufw` allow-list.
 - [ ] **Backups:** the local MariaDB has no automatic backups. Until the database
   moves to RDS, set up a nightly `mysqldump` to S3. This needs a bucket, an IAM
   role for the instance, and a script. It is a separate task, tracked under
-  [Follow-ups](#follow-ups). Until it is done, take an EBS snapshot after cutover.
+  [Follow-ups](#follow-ups). Until it is done, the daily snapshots from Phase 1
+  are the backup. Confirm the first ones exist.
 - [ ] **Log rotation** for the scheduler log:
   ```bash
   sudo vi /etc/logrotate.d/sportsdata-odds
@@ -793,6 +817,24 @@ Not part of this change. Listed so they are not lost.
   our hands and frees half the server's memory. The new host is already in the
   same AZ.
 - **Nightly database backup to S3**, until the RDS move happens.
+- **Outbound email from the server** (do this first: the next three items depend
+  on it). Nothing on the server can send system mail today. Install a small relay
+  client such as `msmtp-mta` and send through an authenticated SMTP service on
+  port 587, because EC2 blocks outbound port 25 by default. Then set
+  `Unattended-Upgrade::Mail` and `MailReport "on-change"` in
+  `/etc/apt/apt.conf.d/50unattended-upgrades`, and `MAILTO=` in the crontabs, so
+  automatic updates and failed cron jobs report to Eric.
+- **Monitoring and alerts.** The old server ran out of memory daily for five weeks
+  before anyone noticed. Add an outside uptime check on both domains, and
+  CloudWatch alarms for failed status checks. Consider keeping a `memwatch`-style
+  memory log on the new server.
+- **`fail2ban`.** SSH is already limited to the admin IP, so the useful jails are
+  the nginx ones: repeated probes for `wp-login.php`, random `.php` names and other
+  404 floods. Those probes were part of the traffic during the November 2026
+  memory outages.
+- **Consider `aide`** (file integrity checking). It needs exclusions for
+  `storage/`, uploads and logs, a database refresh after each deploy, and
+  somewhere to send its report, so set up outbound email first.
 - **Dev server** built from this runbook, with Don Best and API credentials kept
   off it (see the AWS environment document).
 - **Developer access and the GitLab workflow:** protected `main`, merge-request
