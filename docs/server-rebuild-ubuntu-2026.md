@@ -34,6 +34,7 @@ Neither is a fix. The new server is the fix.
 | Database | **MariaDB, local on the new host, for now** | The environment standard is MariaDB. Moving `sports_odds` to RDS (`sportsdatadb-2`) is the intended next step but is deliberately *not* part of this change. |
 | Instance | **t3.medium (4 GB), us-east-1d** | Double the memory for the same workload plus MariaDB. 1d is where `sportsdatadb-2` lives: the app already talks to it (Picks grading) and will move its own database there later. |
 | Order | **Production host first**, dev host later as a copy of this recipe | The current server cannot be patched, so the new production host is the remediation. |
+| Server access | **Named accounts, no shared login.** Eric has his own account. A `deploy` account owns the code, and deploys run through one script. `ubuntu` and the AWS launch key are for emergencies only. Developer accounts come later (see [Follow-ups](#follow-ups)). | The old server had one shared key for everyone, so one person's access could not be removed without re-keying everyone, and hand edits on the server kept blocking deploys. Decided 2026-11-11. |
 | Upload limits | **Unchanged from today** (`upload_max_filesize 2M`, `post_max_size 8M`) | One change at a time. See [Follow-ups](#follow-ups): several admin features validate uploads larger than the server allows. |
 
 ## What the app needs (from the code)
@@ -177,7 +178,9 @@ Write the results into [Recorded values](#recorded-values).
 ## Phase 1: AWS preparation
 
 - [ ] **Launch the instance:** Ubuntu Server 24.04 LTS (x86_64), **t3.medium**,
-  subnet in **us-east-1d**, 30 GB gp3 root volume, the existing key pair.
+  subnet in **us-east-1d**, 30 GB gp3 root volume, and a **new key pair** created in the launch wizard (for
+  example `sportsdataodds-2026`). Do not reuse the old shared key pair: this key
+  becomes the emergency login, and the whole team has the old one.
   Name it `SportsDataOdds-ubuntu` (rename after cutover). In the launch wizard
   also set:
   - **Storage → Encrypted: yes** (default `aws/ebs` key).
@@ -217,6 +220,32 @@ SSH in as `ubuntu`.
   sudo apt -y install unzip git curl acl
   sudo reboot
   ```
+- [ ] **Accounts.** Create Eric's account and the `deploy` account. `adduser`
+  asks for a password for `eknauer`; it is used for `sudo` only, because this
+  server does not accept password logins over SSH.
+  ```bash
+  sudo groupadd sdo-ssh                     # who may log in over SSH
+  sudo groupadd sdo-deploy                  # who may run the deploy script
+  sudo adduser --gecos 'Eric Knauer' eknauer
+  sudo usermod -aG sudo,sdo-ssh,sdo-deploy eknauer
+  sudo install -d -m 700 -o eknauer -g eknauer /home/eknauer/.ssh
+  sudo install -m 600 -o eknauer -g eknauer eknauer.pub /home/eknauer/.ssh/authorized_keys
+  sudo usermod -aG sdo-ssh ubuntu           # keeps the emergency login working
+  sudo adduser --disabled-password --gecos 'Code owner, no login' deploy
+  sudo usermod -aG www-data deploy
+  ```
+  `eknauer.pub` is Eric's **public** key, copied up with `scp`. Private keys never
+  leave their owner's machine.
+- [ ] **Limit SSH to the `sdo-ssh` group:**
+  ```bash
+  echo 'AllowGroups sdo-ssh' | sudo tee /etc/ssh/sshd_config.d/90-sportsdataodds.conf
+  sudo sshd -t && sudo systemctl reload ssh
+  ```
+  **Keep this session open** and log in as `eknauer` from a second window before
+  closing it, so a mistake cannot lock you out. From here on, work as `eknauer`.
+- [ ] **Escrow the emergency key.** Store the AWS launch key (the `ubuntu` login)
+  where MJR can reach it, and do not use it day to day. See
+  [Emergency access](#emergency-access).
 - [ ] **Timezone:** set it to whatever Phase 0 recorded for the old server:
   ```bash
   sudo timedatectl set-timezone UTC   # same as the old server (recorded 2026-11-05)
@@ -309,51 +338,52 @@ SSH in as `ubuntu`.
 
 ## Phase 5: Application
 
-Layout: code at `/var/www/sportsdata-odds`, owned by `ubuntu`, group
+Layout: code at `/var/www/sportsdata-odds`, owned by `deploy`, group
 `www-data`. `storage/` and `bootstrap/cache/` are owned by `www-data`, the user
-php-fpm and cron run as. `ubuntu` joins the `www-data` group so it can run
-artisan without permission errors (Option B in `storage-permissions.md`).
+php-fpm and cron run as. `deploy` is in the `www-data` group (Phase 2). Nobody
+logs in as `deploy`; commands run as it through `sudo -u deploy`.
 
-- [ ] **Read-only GitLab deploy key** for this host:
+- [ ] **Read-only GitLab deploy key** for this host, held by `deploy`:
   ```bash
-  ssh-keygen -t ed25519 -f ~/.ssh/gitlab_deploy -C 'sportsdataodds-ubuntu deploy (read-only)' -N ''
-  cat ~/.ssh/gitlab_deploy.pub
+  sudo -u deploy mkdir -m 700 /home/deploy/.ssh
+  sudo -u deploy -H ssh-keygen -t ed25519 -f /home/deploy/.ssh/gitlab_deploy -C 'sportsdataodds-ubuntu deploy (read-only)' -N ''
+  sudo cat /home/deploy/.ssh/gitlab_deploy.pub
   ```
   Add it in GitLab → `sportsdata1/sportsdata-odds` → Settings → Repository →
   Deploy keys, **without** write access. Then:
   ```bash
-  printf 'Host gitlab.com\n  IdentityFile ~/.ssh/gitlab_deploy\n  IdentitiesOnly yes\n' >> ~/.ssh/config
-  chmod 600 ~/.ssh/config
+  printf 'Host gitlab.com\n  IdentityFile ~/.ssh/gitlab_deploy\n  IdentitiesOnly yes\n' | sudo -u deploy tee /home/deploy/.ssh/config
+  sudo chmod 600 /home/deploy/.ssh/config
   ```
 - [ ] **Clone and install:**
   ```bash
-  sudo mkdir -p /var/www/sportsdata-odds && sudo chown ubuntu:www-data /var/www/sportsdata-odds
-  git clone git@gitlab.com:sportsdata1/sportsdata-odds.git /var/www/sportsdata-odds
+  sudo mkdir -p /var/www/sportsdata-odds && sudo chown deploy:www-data /var/www/sportsdata-odds
+  sudo -u deploy -H git clone git@gitlab.com:sportsdata1/sportsdata-odds.git /var/www/sportsdata-odds
   cd /var/www/sportsdata-odds
-  composer install --no-dev --optimize-autoloader
+  sudo -u deploy -H composer install --no-dev --optimize-autoloader
   ```
   `--no-dev` leaves out PHPUnit and other development tools, which have no place
   on a public server.
 - [ ] **Permissions:**
   ```bash
-  sudo usermod -aG www-data ubuntu        # log out and back in afterwards
   sudo chown -R www-data:www-data storage bootstrap/cache
   sudo find storage bootstrap/cache -type d -exec chmod 2775 {} +
   sudo find storage bootstrap/cache -type f -exec chmod 664 {} +
   ```
   The `2` (setgid) on directories keeps new files in the `www-data` group.
-  Still run artisan as `www-data` (`sudo -u www-data php artisan …`): files
-  php-fpm creates are not group-writable, so running artisan as `ubuntu` can hit
-  the same log-permission errors as on the old server.
+  Always run artisan as `www-data` (`sudo -u www-data php artisan …`): files
+  php-fpm creates are not group-writable, so running artisan as anyone else can
+  hit the same log-permission errors as on the old server.
 - [ ] **RDS certificate bundle** in Ubuntu's standard location (the old server
   used the Red Hat path `/etc/pki/rds/`):
   ```bash
   sudo curl -fsSo /etc/ssl/certs/rds-global-bundle.pem https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem
   ```
 - [ ] **`.env`:** copy the old server's `.env` across with `scp` (never through
-  chat or email), then edit:
+  chat or email), move it into place, then edit:
   ```bash
-  vi /var/www/sportsdata-odds/.env
+  sudo install -m 640 -o deploy -g www-data ~/.env /var/www/sportsdata-odds/.env && rm ~/.env
+  sudo -u deploy vi /var/www/sportsdata-odds/.env
   ```
   | Key | New value |
   |---|---|
@@ -364,9 +394,58 @@ artisan without permission errors (Option B in `storage-permissions.md`).
 
   Leave everything else as on the old server.
   ```bash
-  sudo chown ubuntu:www-data .env && sudo chmod 640 .env
-  php artisan storage:link        # as ubuntu: it writes the public/storage symlink, and public/ belongs to ubuntu
+  sudo -u deploy php artisan storage:link   # as deploy: it writes the public/storage symlink, and public/ belongs to deploy
   ```
+- [ ] **Deploy script.** Every deploy runs through this, so files always end up
+  with the right owner and `config:cache` is never forgotten:
+  ```bash
+  sudo mkdir -p /var/log/sportsdata-odds && sudo chown www-data:www-data /var/log/sportsdata-odds
+  sudo vi /usr/local/sbin/deploy-sportsdata-odds
+  ```
+  ```bash
+  #!/bin/bash
+  # Deploys sportsdata-odds from GitLab main. Run with: sudo deploy-sportsdata-odds
+  set -euo pipefail
+  APP=/var/www/sportsdata-odds
+  LOG=/var/log/sportsdata-odds/deploy.log
+  WHO=${SUDO_USER:-root}
+
+  # Only one deploy at a time.
+  exec 9>/run/lock/deploy-sportsdata-odds.lock
+  flock -n 9 || { echo "Another deploy is running."; exit 1; }
+
+  cd "$APP"
+  before=$(sudo -H -u deploy git rev-parse HEAD)
+  sudo -H -u deploy git pull --ff-only
+  after=$(sudo -H -u deploy git rev-parse HEAD)
+  if [ "$before" = "$after" ]; then echo "Already up to date."; exit 0; fi
+
+  # Composer only when the lock file changed.
+  if ! sudo -H -u deploy git diff --quiet "$before" "$after" -- composer.lock; then
+      sudo -H -u deploy composer install --no-dev --optimize-autoloader --no-interaction
+  fi
+
+  sudo -u www-data php artisan migrate --force
+  sudo -u www-data php artisan config:cache
+
+  echo "$(date -u '+%F %T') $WHO $before -> $after" >> "$LOG"
+  echo "Deployed $after"
+  ```
+  ```bash
+  sudo chown root:root /usr/local/sbin/deploy-sportsdata-odds
+  sudo chmod 755 /usr/local/sbin/deploy-sportsdata-odds
+  sudo EDITOR=vi visudo -f /etc/sudoers.d/sdo-deploy
+  ```
+  ```text
+  %sdo-deploy ALL=(root) NOPASSWD: /usr/local/sbin/deploy-sportsdata-odds ""
+  ```
+  The script is owned by root so the people who run it cannot change it, and the
+  `""` means it accepts no arguments. Test it:
+  ```bash
+  sudo deploy-sportsdata-odds        # prints "Already up to date."
+  ```
+  This script was written for this runbook and first runs here. If it fails, fix
+  it and correct this page.
 
 ## Phase 6: Copy the data (test copy)
 
@@ -413,9 +492,10 @@ often as needed. It takes about two minutes.
   cd /var/www/html/sportsdata-odds
   tar czf ~/uploads-$(date +%F).tgz storage/app/public storage/app/romper*.json public/img/blog public/img/logos public/img/helmets
   # on the new server, after copying the tarball across
-  cd /var/www/sportsdata-odds && tar xzf ~/uploads-*.tgz
+  cd /var/www/sportsdata-odds && sudo tar xzf ~/uploads-*.tgz
   sudo chown -R www-data:www-data storage/app/public storage/app/romper*.json
-  git status --porcelain     # files that are in git and changed on the old server show here
+  sudo chown -R deploy:www-data public/img
+  sudo -u deploy git status --porcelain     # files that are in git and changed on the old server show here
   ```
 
 ## Phase 7: php-fpm and nginx
@@ -641,7 +721,7 @@ members who need to know. Logging back in is all that is required.
   edits on either server, until cutover is confirmed.
 - [ ] **Bring the new code up to date** (only if commits landed since Phase 5):
   ```bash
-  cd /var/www/sportsdata-odds && git pull --ff-only && composer install --no-dev --optimize-autoloader
+  sudo deploy-sportsdata-odds
   ```
 - [ ] **Old server: stop writes.**
   ```bash
@@ -657,10 +737,9 @@ members who need to know. Logging back in is all that is required.
   Row counts must now match **exactly**, because nothing is writing.
 - [ ] **New server: go live.**
   ```bash
-  vi /var/www/sportsdata-odds/.env                    # MAIL_MAILER back to the original value
+  sudo -u deploy vi /var/www/sportsdata-odds/.env     # MAIL_MAILER back to the original value
   cd /var/www/sportsdata-odds
   sudo -u www-data php artisan config:cache       # not route:cache: Laravel 8 refuses it while routes use closures
-  sudo mkdir -p /var/log/sportsdata-odds && sudo chown www-data:www-data /var/log/sportsdata-odds
   sudo crontab -u www-data -e
   ```
   ```cron
@@ -741,21 +820,57 @@ one. Dump `sports_odds` from the new server first if that matters.
 
 ### Deploys after cutover
 
-Same as before, new path and user:
+Merge to `main` on GitLab, then on the server:
 
 ```bash
-cd /var/www/sportsdata-odds
-git pull --ff-only
-composer install --no-dev --optimize-autoloader   # only when composer.lock changed
-sudo -u www-data php artisan migrate --force      # only when there are new migrations
-sudo -u www-data php artisan config:cache         # whenever config/ or .env changed
+sudo deploy-sportsdata-odds
 ```
 
-The server caches config, so a new `config/*.php` key is invisible until
-`config:cache` runs.
+It pulls `main`, runs `composer install` if `composer.lock` changed, runs new
+migrations, rebuilds the config cache, and records who deployed which commit in
+`/var/log/sportsdata-odds/deploy.log`. Do not edit code on the server: a hand
+edit blocks the next pull, which is how the old server collected ten stashes.
 
-Developer SSH access to the new server is an open decision (see Follow-ups).
-Until then, deploys go through Eric.
+After changing `.env` by hand, run `sudo -u www-data php artisan config:cache`.
+
+Until developer accounts exist, deploys go through Eric.
+
+### Adding a person
+
+Each person gets their own account and key, so one person's access can be
+removed without affecting anyone else. They generate a key pair and send **only
+the `.pub` file**. Example for a user `ian`:
+
+```bash
+sudo adduser --disabled-password --gecos 'Ian Villanueva' ian
+sudo usermod -aG sdo-ssh,sdo-deploy ian
+sudo install -d -m 700 -o ian -g ian /home/ian/.ssh
+sudo install -m 600 -o ian -g ian ian.pub /home/ian/.ssh/authorized_keys
+```
+
+Their IP must also be allowed on port 22 in security group `sportsdataodds-web`.
+This account can log in, read the code and run the deploy script. It cannot read
+`.env`, change code or run `artisan`.
+
+To remove a person:
+
+```bash
+sudo usermod -L -e 1 ian      # -e 1 expires the account; locking alone does not block key logins
+sudo pkill -KILL -u ian       # ends any open sessions
+```
+
+### Emergency access
+
+For when Eric is unavailable and something cannot wait.
+
+1. **Get the emergency key** from MJR. It is the AWS launch key, which logs in
+   as `ubuntu` with full `sudo`. Location: ______
+2. **Open SSH for your IP.** Someone with AWS console access (Eric or MJR): EC2 →
+   Security Groups → `sportsdataodds-web` → Edit inbound rules → Add rule: SSH,
+   source "My IP", with a description saying who and why.
+3. **Log in:** `ssh -i <key file> ubuntu@34.225.0.167`
+4. **Afterwards:** remove the security group rule, tell Eric what was done, and
+   Eric replaces the emergency key, since it has now been shared.
 
 ---
 
@@ -837,8 +952,14 @@ Not part of this change. Listed so they are not lost.
   somewhere to send its report, so set up outbound email first.
 - **Dev server** built from this runbook, with Don Best and API credentials kept
   off it (see the AWS environment document).
-- **Developer access and the GitLab workflow:** protected `main`, merge-request
-  deploys, and whether developers keep SSH on production.
+- **Developer accounts on production.** The server is built for named accounts
+  (see [Adding a person](#adding-a-person)), but only Eric has one. Discuss with
+  MJR and the team: who gets an account, whether developers need more than the
+  deploy script until a dev server exists, and how their IPs reach port 22.
+- **GitLab workflow:** protected `main` and merge-request deploys.
+- **AWS console logins.** MJR needs his own IAM user so the AWS root login is no
+  longer used day to day, and the root login needs MFA. Developers have no AWS
+  access today.
 - **`teams_name` is the only `latin1` table.** Convert it to `utf8mb4` in a
   migration once someone confirms what it holds.
 - **Laravel upgrade.** Laravel 8 has been out of support since 2023. Deprecation
