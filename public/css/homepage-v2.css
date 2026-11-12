@@ -923,6 +923,55 @@ body.homepage-v2 .hv2-hero-main {
 
 body.homepage-v2 .hv2-hero-main-inner {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.65rem 0;
+  width: 100%;
+  min-width: 0;
+  /* Pull left column flush toward the viewport edge (Marc: move Game Day left). */
+  margin-left: clamp(-1.75rem, -4vw, -0.5rem);
+}
+
+body.homepage-v2 .hv2-hero-eyebrow {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  /* Same type as .banner-9 .banner-content h3.sub-title */
+  font-family: "Asap", sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 34px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-image: linear-gradient(108.99deg, #FF5176 -21.01%, #FB7A6B 45.45%);
+  color: transparent;
+}
+
+@media (max-width: 1199.98px) {
+  body.homepage-v2 .hv2-hero-eyebrow {
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 0.16em;
+  }
+}
+
+@media (max-width: 767.98px) {
+  body.homepage-v2 .hv2-hero-eyebrow {
+    font-size: 16px;
+    line-height: 26px;
+    letter-spacing: 0.12em;
+    white-space: normal;
+  }
+}
+
+body.homepage-v2 .hv2-hero-main-body {
+  display: flex;
   flex-direction: row;
   align-items: center;
   gap: 1.25rem 1.75rem;
@@ -938,43 +987,52 @@ body.homepage-v2 .hv2-hero-scroll {
   min-width: 14rem;
   max-width: 17.5rem;
   align-self: center;
-  margin-left: clamp(-1.25rem, -3vw, 0rem);
+  margin-left: 0;
 }
 
 body.homepage-v2 .hv2-hero-scroll__shell {
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 4px 4px 10px 10px;
-  background:
-    linear-gradient(180deg, #f6ebda 0%, #efe1c6 55%, #e8d6b0 100%);
-  box-shadow:
-    0 14px 32px rgba(46, 42, 90, 0.12),
-    inset 0 0 0 1px rgba(120, 90, 50, 0.22);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #111 url("../img/homepage-v2/hero-clipboard.png") center / 100% 100% no-repeat;
+  box-shadow: 0 14px 32px rgba(46, 42, 90, 0.16);
+  min-height: 16.5rem;
 }
 
-/* Top rolled cylinder — CSS only, no clipped Grok crop */
+/* Dim the chalk under the type. Clip stays clear (top of the stretched board). */
+body.homepage-v2 .hv2-hero-scroll__shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0) 16%,
+    rgba(6, 6, 8, 0.55) 28%,
+    rgba(6, 6, 8, 0.78) 42%,
+    rgba(6, 6, 8, 0.84) 100%
+  );
+}
+
+/* Clip lives on the clipboard image */
 body.homepage-v2 .hv2-hero-scroll__cylinder {
-  display: block;
-  height: 1.65rem;
-  margin: -0.35rem 0.35rem 0;
-  border-radius: 999px;
-  background:
-    radial-gradient(ellipse at 18% 40%, rgba(255, 255, 255, 0.55) 0%, transparent 42%),
-    linear-gradient(180deg, #d9c49a 0%, #c4a87a 35%, #a8895c 55%, #cbb288 78%, #e2d0ae 100%);
-  box-shadow:
-    0 6px 10px rgba(80, 55, 25, 0.22),
-    inset 0 2px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -3px 4px rgba(70, 45, 15, 0.2);
+  display: none;
 }
 
 body.homepage-v2 .hv2-hero-scroll__trigger {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 0.85rem;
   width: 100%;
-  padding: 1rem 1.1rem 0.95rem;
+  /* Clear the metal clip (stretches with the card) */
+  padding: 4.75rem 1.25rem 0.95rem;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -1005,16 +1063,18 @@ body.homepage-v2 .hv2-hero-scroll__teaser-kicker {
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(46, 42, 90, 0.48);
+  color: #fff4e4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
 body.homepage-v2 .hv2-hero-scroll__teaser-line {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.55rem;
   font-weight: 700;
-  color: #2e2a5a;
+  color: #fff;
   line-height: 1.15;
   letter-spacing: -0.01em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
 body.homepage-v2 .hv2-hero-scroll__action {
@@ -1057,6 +1117,8 @@ body.homepage-v2 .hv2-hero-scroll.is-open .hv2-hero-scroll__trigger {
 }
 
 body.homepage-v2 .hv2-hero-scroll__panel {
+  position: relative;
+  z-index: 1;
   overflow: hidden;
   max-height: 0;
   opacity: 0;
@@ -1083,7 +1145,7 @@ body.homepage-v2 .hv2-hero-scroll__links {
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
-  border-top: 1px solid rgba(120, 90, 50, 0.22);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 body.homepage-v2 .hv2-hero-scroll__links a {
@@ -1092,11 +1154,12 @@ body.homepage-v2 .hv2-hero-scroll__links a {
   justify-content: flex-start;
   min-height: 44px;
   padding: 0.3rem 0.55rem;
-  color: #2e2a5a;
+  color: #fff;
   font-size: 0.98rem;
   font-weight: 700;
   text-decoration: none;
   border-radius: 8px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
 body.homepage-v2 .hv2-hero-scroll__links a:hover,
@@ -1117,7 +1180,7 @@ body.homepage-v2 .hv2-hero-scroll__close {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: rgba(46, 42, 90, 0.55);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
@@ -1131,17 +1194,9 @@ body.homepage-v2 .hv2-hero-scroll__close:focus {
   outline: none;
 }
 
-/* Bottom roll lip */
+/* Board bottom is the clipboard image */
 body.homepage-v2 .hv2-hero-scroll__foot {
-  display: block;
-  height: 0.85rem;
-  margin: 0 0.55rem -0.2rem;
-  border-radius: 999px;
-  background:
-    linear-gradient(180deg, #e2d0ae 0%, #b89568 45%, #cbb288 100%);
-  box-shadow:
-    0 3px 6px rgba(80, 55, 25, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  display: none;
 }
 
 body.homepage-v2 .hv2-hero-copy {
@@ -1177,23 +1232,28 @@ body.homepage-v2 .hv2-hero-copy {
 
 @media (max-width: 767.98px) {
   body.homepage-v2 .hv2-hero-main-inner {
+    margin-left: 0;
+    gap: 0.55rem;
+  }
+
+  body.homepage-v2 .hv2-hero-main-body {
     flex-direction: column;
     align-items: stretch;
     gap: 0.75rem;
   }
+
 
   body.homepage-v2 .hv2-hero-scroll {
     width: 100%;
     max-width: 100%;
     min-width: 0;
     margin-left: 0;
-    order: -1;
+    order: 0;
     align-self: stretch;
   }
 
-  body.homepage-v2 .hv2-hero-scroll__cylinder {
-    margin-left: 0.55rem;
-    margin-right: 0.55rem;
+  body.homepage-v2 .hv2-hero-scroll__shell {
+    min-height: 0;
   }
 
   body.homepage-v2 .hv2-hero-scroll__trigger {
@@ -1202,7 +1262,7 @@ body.homepage-v2 .hv2-hero-copy {
     justify-content: space-between;
     gap: 0.75rem;
     min-height: 56px;
-    padding: 0.85rem 1rem 0.75rem;
+    padding: 4.25rem 1rem 0.85rem;
   }
 
   body.homepage-v2 .hv2-hero-scroll__teaser-line {
@@ -1416,7 +1476,7 @@ body.homepage-v2 .banner-9 .hv2-hero-visual {
   z-index: 2;
 }
 
-/* Stack: jumbotron face on top · KPI hangs from underside */
+/* Stack: jumbotron face on top · KPI hangs from underside · Spotlight */
 body.homepage-v2 .banner-9 .hv2-hero-visual-stack {
   display: flex;
   flex-direction: column;
@@ -1426,6 +1486,119 @@ body.homepage-v2 .banner-9 .hv2-hero-visual-stack {
   margin-top: 44px;
   margin-left: auto;
   margin-right: 0;
+  position: relative;
+}
+
+/*
+ * 768 + 1024 only (Marc mocks): top-align copy with the hang.
+ * Do not alter <768 stack or >1024 desktop centering.
+ */
+@media (min-width: 768px) and (max-width: 1024px) {
+  body.homepage-v2 .banner-9.hv2-hero {
+    min-height: 0;
+  }
+
+  body.homepage-v2 .banner-9.hv2-hero > .container {
+    justify-content: flex-start;
+    padding-top: 0.65rem;
+    padding-bottom: 1.5rem;
+  }
+
+  body.homepage-v2 .banner-9.hv2-hero .row > [class*="col-"]:first-child,
+  body.homepage-v2 .banner-9.hv2-hero .hv2-hero-main {
+    justify-content: flex-start !important;
+    padding-top: 0.15rem;
+  }
+
+  body.homepage-v2 .banner-9.hv2-hero .hv2-hero-visual {
+    align-self: flex-start;
+  }
+
+  body.homepage-v2 .banner-9 .hv2-hero-visual-stack {
+    margin-top: 16px;
+  }
+}
+
+/* Tight tablet (768–991): give title/EDGE a bit more room beside the hang */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  body.homepage-v2 .hv2-hero-main-inner {
+    margin-left: clamp(-1rem, -2.5vw, 0rem);
+  }
+
+  body.homepage-v2 .hv2-hero-scroll {
+    width: 11.25rem;
+    min-width: 10.5rem;
+    max-width: 12rem;
+  }
+
+  body.homepage-v2 .hv2-hero-main-body {
+    gap: 0.85rem 1rem;
+  }
+
+  body.homepage-v2 .banner-9 .banner-content h1.title.hv2-hero-title {
+    font-size: clamp(1.55rem, 3.4vw, 2.05rem);
+  }
+
+  body.homepage-v2 .hv2-hero-edge-logo {
+    width: auto;
+    height: 1.05em;
+    max-width: 7.5rem;
+  }
+
+  body.homepage-v2 .hv2-hero-copy .all-btn {
+    flex-wrap: wrap;
+    gap: 0.45rem 0.55rem;
+    max-width: 100%;
+  }
+
+  body.homepage-v2 .hv2-hero-copy .all-btn a {
+    white-space: nowrap;
+    font-size: 0.8rem;
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+    min-height: 44px;
+  }
+}
+
+/* 992–1024: keep EDGE clear of the hang column */
+@media (min-width: 992px) and (max-width: 1024px) {
+  body.homepage-v2 .banner-9 .banner-content {
+    max-width: 30rem;
+  }
+
+  body.homepage-v2 .hv2-hero-tagline {
+    max-width: 100%;
+  }
+
+  body.homepage-v2 .hv2-hero-edge-logo {
+    height: 1em;
+    max-width: 7.25rem;
+  }
+}
+
+/* Marc spotlight: soft cone light behind the jumbotron + KPI hang */
+body.homepage-v2 .banner-9 .hv2-hero-visual-stack.hv2-hero-spotlight::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140%;
+  height: 118%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 55% 42% at 50% 18%,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.08) 28%,
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 70% 70% at 50% 48%,
+      rgba(0, 0, 0, 0.55) 0%,
+      transparent 72%
+    );
 }
 
 body.homepage-v2 .banner-9 .part-img.hv2-hero__visual,
@@ -1437,9 +1610,13 @@ body.homepage-v2 .banner-9 .hv2-hero-visual .part-img {
   min-height: clamp(220px, 28vh, 280px);
   height: clamp(220px, 28vh, 280px);
   border-radius: 20px;
-  background: linear-gradient(145deg, #0a0f1e 0%, #1a2440 55%, #0e1528 100%);
-  box-shadow: 0 18px 48px rgba(14, 21, 40, 0.28);
+  /* Marc: Black */
+  background: #000;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 18px 48px rgba(0, 0, 0, 0.55);
   flex: 0 0 auto;
+  z-index: 1;
 }
 
 body.homepage-v2 .banner-9 .part-img.hv2-hero__visual img.bg-img,
@@ -1455,8 +1632,19 @@ body.homepage-v2 .banner-9 .part-img.hv2-hero__visual img.hv2-hero-jumbotron-bg 
   object-fit: cover;
   object-position: center;
   z-index: 1;
-  filter: saturate(1.05) contrast(1.05);
+  /* Keep photo but pull toward black arena plate */
+  filter: saturate(0.95) contrast(1.08) brightness(0.72);
   transform: none;
+}
+
+body.homepage-v2 .banner-9 .part-img.hv2-hero__visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.15) 40%, rgba(0, 0, 0, 0.55) 100%);
 }
 
 body.homepage-v2 .hv2-hero__visual-overlay {
@@ -1547,6 +1735,11 @@ body.homepage-v2 .banner-9 .hv2-hero-kpi-hang {
   flex: 0 0 auto;
 }
 
+body.homepage-v2 .banner-9 .hv2-hero-visual-stack.hv2-hero-spotlight .hv2-hero-kpi-hang,
+body.homepage-v2 .banner-9 .hv2-hero-visual-stack.hv2-hero-spotlight .part-img.hv2-hero__visual {
+  z-index: 1;
+}
+
 /* Cable / stem from underside plate into the panel */
 body.homepage-v2 .banner-9 .hv2-hero-kpi-hang::before {
   content: "";
@@ -1599,14 +1792,15 @@ body.homepage-v2 .banner-9 .hv2-hero-kpi-hang .hv2-hero-kpi {
   border-radius: 14px;
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
-  background: rgba(10, 16, 32, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  /* Marc: Black */
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow:
-    0 -2px 0 rgba(255, 255, 255, 0.06),
-    0 18px 40px rgba(0, 0, 0, 0.45),
-    0 4px 12px rgba(0, 0, 0, 0.28);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+    0 -2px 0 rgba(255, 255, 255, 0.05),
+    0 18px 40px rgba(0, 0, 0, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   color: #f4f6fb;
   box-sizing: border-box;
   max-height: none;
@@ -4087,10 +4281,15 @@ body.homepage-v2 .hv2-tall-feed:hover {
    LIVE bar — section 2 (video · Today's Games · dark score cards)
    ========================================================================== */
 
+body.homepage-v2 #hv2-live-scoreboard {
+  margin-top: 16px;
+}
+
 body.homepage-v2 .hv2-live-bar {
-  --hv2-band: #0A0F1E;
-  --hv2-card: #121A2E;
-  --hv2-border: rgba(255, 255, 255, 0.08);
+  /* Marc: Black band under hero */
+  --hv2-band: #000000;
+  --hv2-card: #0d0d0d;
+  --hv2-border: rgba(255, 255, 255, 0.1);
   --hv2-accent: #FF4B1F;
   --hv2-text: #F2F5FA;
   --hv2-muted: #8B96AD;

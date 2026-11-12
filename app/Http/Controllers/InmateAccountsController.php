@@ -381,7 +381,7 @@ class InmateAccountsController extends Controller
         $inmateAccount->refresh();
         $historyService->recordAfterUpdate($inmateAccount, $previousPayment);
 
-        return redirect()->route('inmate-accounts.edit', $inmateAccount)->with('success', 'Inmate account updated successfully.');
+        return redirect()->route('inmate-accounts.index')->with('success', 'Inmate account updated successfully.');
     }
 
     public function paymentHistory(InmateAccount $inmateAccount)

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\OddsController;
+use App\Services\Insidescore\InmateExchangeExportService;
 use App\Services\WnbaInmateExchange\WnbaInmateExchangeSyncService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -160,17 +161,21 @@ class InmateExchangeController extends Controller
     }
 
     /**
+     * Current slate week Tue–Mon (ET).
+     * Mon rolls forward to tomorrow (new Tue). Tue = today. Wed–Sun = most recent Tue.
+     * Shared by CFB weekly and NFL weekly.
+     *
      * @return list<string>
      */
-    protected function cfbUpcomingWeekDates(): array
+    protected function upcomingWeekDates(): array
     {
         $today = Carbon::now('America/New_York')->startOfDay();
         if ($today->isMonday()) {
+            // Week just ended Monday — pull the slate that opens tomorrow.
             $start = $today->copy()->addDay();
-        } elseif ($today->isTuesday()) {
-            $start = $today->copy();
         } else {
-            $start = $today->copy()->next('Tuesday');
+            // Tue–Sun: current week began on this / the most recent Tuesday.
+            $start = $today->copy()->startOfWeek(Carbon::TUESDAY);
         }
 
         $dates = [];
@@ -179,6 +184,12 @@ class InmateExchangeController extends Controller
         }
 
         return $dates;
+    }
+
+    /** @deprecated Use upcomingWeekDates() */
+    protected function cfbUpcomingWeekDates(): array
+    {
+        return $this->upcomingWeekDates();
     }
 
     /**
@@ -208,12 +219,12 @@ class InmateExchangeController extends Controller
     /**
      * @param  list<string>  $dates
      */
-    protected function stackCfbDates(array $dates): string
+    protected function stackLeagueDates(string $league, array $dates): string
     {
         $oddsController = app(OddsController::class);
         $parts = [];
         foreach ($dates as $date) {
-            $gen = $this->generateLeagueText($oddsController, 'NCAAFB', $date, true);
+            $gen = $this->generateLeagueText($oddsController, $league, $date, true);
             if ($gen['text'] !== '') {
                 $parts[] = $gen['text'];
             }
@@ -226,11 +237,19 @@ class InmateExchangeController extends Controller
         return "MSG\n\n".implode("\n\n", $parts)."\n\nthanks and be safe";
     }
 
+    /**
+     * @param  list<string>  $dates
+     */
+    protected function stackCfbDates(array $dates): string
+    {
+        return $this->stackLeagueDates('NCAAFB', $dates);
+    }
+
     protected function resolveSwoop(Request $request): ?string
     {
         $swoop = strtolower(trim((string) $request->input('swoop', '')));
 
-        return in_array($swoop, ['weekly', 'bowl'], true) ? $swoop : null;
+        return in_array($swoop, ['weekly', 'bowl', 'nfl-weekly'], true) ? $swoop : null;
     }
 
     /**
@@ -238,8 +257,8 @@ class InmateExchangeController extends Controller
      */
     protected function buildCfbSwoop(string $swoop): array
     {
-        $dates = $swoop === 'bowl' ? $this->cfbBowlDates() : $this->cfbUpcomingWeekDates();
-        $text = $this->stackCfbDates($dates);
+        $dates = $swoop === 'bowl' ? $this->cfbBowlDates() : $this->upcomingWeekDates();
+        $text = $this->stackLeagueDates('NCAAFB', $dates);
         $labelDate = $dates[0] ?? Carbon::now('America/New_York')->toDateString();
         $notice = null;
         if ($text === '') {
@@ -262,6 +281,47 @@ class InmateExchangeController extends Controller
             'swoop' => $swoop,
             'notice' => $notice,
         ];
+    }
+
+    /**
+     * NFL weekly — same Tue–Mon week window as CFB Weekly Update.
+     *
+     * @return array{text: string, leagues: list<string>, date: string, swoop: string, notice: string|null}
+     */
+    protected function buildNflWeeklySwoop(): array
+    {
+        $dates = $this->upcomingWeekDates();
+        $text = $this->stackLeagueDates('NFL', $dates);
+        $labelDate = $dates[0] ?? Carbon::now('America/New_York')->toDateString();
+        $notice = null;
+        if ($text === '') {
+            $end = $dates[6] ?? $labelDate;
+            $notice = 'No NFL odds for the upcoming week ('.
+                Carbon::parse($labelDate)->format('m/d/Y').
+                '–'.
+                Carbon::parse($end)->format('m/d/Y').
+                ').';
+        }
+
+        return [
+            'text' => $text,
+            'leagues' => ['NFL'],
+            'date' => $labelDate,
+            'swoop' => 'nfl-weekly',
+            'notice' => $notice,
+        ];
+    }
+
+    /**
+     * @return array{text: string, leagues: list<string>, date: string, swoop: string, notice: string|null}
+     */
+    protected function buildSwoop(string $swoop): array
+    {
+        if ($swoop === 'nfl-weekly') {
+            return $this->buildNflWeeklySwoop();
+        }
+
+        return $this->buildCfbSwoop($swoop);
     }
 
     /** Resolve list of league keys from request (supports single league, ALL, or leagues[] array). */
@@ -293,15 +353,15 @@ class InmateExchangeController extends Controller
             'leagues' => 'nullable|array',
             'leagues.*' => 'string|in:NFL,NBA,NCAAB,NCAAFB,MLB,NHL,CFL,WNBA,SOCCER,GOLF',
             'date'    => 'required|date',
-            'swoop'   => 'nullable|string|in:weekly,bowl',
+            'swoop'   => 'nullable|string|in:weekly,bowl,nfl-weekly',
             'feed_wnba4core' => 'nullable|boolean',
         ]);
         $swoop = $this->resolveSwoop($request);
         if ($swoop !== null) {
-            $built = $this->buildCfbSwoop($swoop);
+            $built = $this->buildSwoop($swoop);
             $flash = [
                 'generated_text'    => $built['text'],
-                'generated_league'  => 'NCAAFB',
+                'generated_league'  => $built['leagues'][0] ?? 'NCAAFB',
                 'generated_leagues' => $built['leagues'],
                 'generated_date'    => $built['date'],
                 'generated_swoop'   => $built['swoop'],
@@ -320,36 +380,31 @@ class InmateExchangeController extends Controller
         $oddsController = app(OddsController::class);
         $feedWnba4Core = $request->boolean('feed_wnba4core');
 
-        $now = Carbon::now('America/New_York');
-        $selectedDate = Carbon::parse($date, 'America/New_York')->startOfDay();
-        $today = $now->copy()->startOfDay();
-        $isEarlyMorning = $now->hour >= 1 && $now->hour < 6;
         // Old MAIN always prints finals (FScore). Do not hide finished Today games.
         $includeFinalScore = true;
-        // Overnight "Today" runs still need last night's finals. Do not prepend
-        // when the operator already picked Yesterday (or any past day).
-        $prependPriorDay = $isEarlyMorning
-            && count($leagues) === count(self::allLeagues())
-            && $selectedDate->equalTo($today);
-        $lastDay = Carbon::parse($date, 'America/New_York')->subDay()->format('Y-m-d');
-        $nextDate = $date;
+        $exportService = app(InmateExchangeExportService::class);
+        // 1:00–5:59 AM ET + date=today → yesterday then today (same as corrlinks-accounts API).
+        $exportDates = $exportService->resolveExportDates($date);
+        $prependPriorDay = count($exportDates) > 1;
 
-        $parts = [];
-        if ($prependPriorDay) {
+        $blocks = [];
+        foreach ($exportDates as $exportDate) {
             foreach ($leagues as $l) {
-                $gen = $this->generateLeagueText($oddsController, $l, $lastDay, true);
+                $gen = $this->generateLeagueText($oddsController, $l, $exportDate, $includeFinalScore);
                 if ($gen['text'] !== '') {
-                    $parts[] = $gen['text'];
+                    $blocks[] = ['league' => $l, 'text' => $gen['text']];
                 }
             }
         }
-        foreach ($leagues as $l) {
-            $gen = $this->generateLeagueText($oddsController, $l, $nextDate, $includeFinalScore);
-            if ($gen['text'] !== '') {
-                $parts[] = $gen['text'];
-            }
+
+        $nflWeeklyAppended = false;
+        $nhlOmitted = false;
+        if ($blocks !== [] && in_array('NFL', $leagues, true)) {
+            [$blocks, $nflWeeklyAppended, $nhlOmitted] = $exportService->applyNflWeeklyAppend($blocks);
         }
-        $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
+
+        $parts = array_column($blocks, 'text');
+        $text = count($parts) > 0 ? $exportService->composeMessage($parts) : '';
 
         $wnbaSyncStats = null;
         if ($feedWnba4Core && in_array('WNBA', $leagues, true)) {
@@ -368,7 +423,27 @@ class InmateExchangeController extends Controller
             'feed_wnba4core'    => $feedWnba4Core,
         ];
         if ($text === '') {
-            $flash['ie_notice'] = $this->buildEmptyOddsNotice($leagues, $date);
+            $empty = $this->buildEmptyOddsNotice($leagues, $date);
+            if ($prependPriorDay) {
+                $empty = 'Early morning (1–6 AM ET) tried yesterday + today, but no game rows were found. '.$empty;
+            }
+            $flash['ie_notice'] = $empty;
+        } else {
+            $infos = [];
+            if ($prependPriorDay) {
+                // Info only — not an error (UI used to toast this as "No odds generated").
+                $infos[] = 'Early morning (1–6 AM ET): included yesterday + today ('.implode(' + ', $exportDates).').';
+            }
+            if ($nflWeeklyAppended && $nhlOmitted) {
+                $infos[] = '7 AM–2 PM ET: NFL Weekly appended; NHL omitted to stay under '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars.';
+            } elseif ($nflWeeklyAppended) {
+                $infos[] = '7 AM–2 PM ET: NFL Weekly Update appended at the bottom (under '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars).';
+            } elseif ($exportService->isNflWeeklyAppendWindow() && in_array('NFL', $leagues, true)) {
+                $infos[] = '7 AM–2 PM ET: NFL Weekly Update omitted (kept NHL; still over '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars, or no weekly games).';
+            }
+            if ($infos !== []) {
+                $flash['ie_info'] = implode(' ', $infos);
+            }
         }
 
         return redirect()->route('inmate-exchange.index')->withInput()->with($flash);
@@ -384,19 +459,23 @@ class InmateExchangeController extends Controller
             'leagues' => 'nullable|array',
             'leagues.*' => 'string|in:NFL,NBA,NCAAB,NCAAFB,MLB,NHL,CFL,WNBA,SOCCER,GOLF',
             'date'    => 'required|date',
-            'swoop'   => 'nullable|string|in:weekly,bowl',
+            'swoop'   => 'nullable|string|in:weekly,bowl,nfl-weekly',
         ]);
         $swoop = $this->resolveSwoop($request);
         if ($swoop !== null) {
-            $built = $this->buildCfbSwoop($swoop);
+            $built = $this->buildSwoop($swoop);
             if ($built['text'] === '') {
                 return redirect()->route('inmate-exchange.index')
                     ->withInput()
                     ->with('ie_notice', $built['notice']);
             }
-            $filename = $swoop === 'bowl'
-                ? 'odds-ncaafb-bowl.txt'
-                : 'odds-ncaafb-weekly-'.str_replace('-', '', $built['date']).'.txt';
+            if ($swoop === 'bowl') {
+                $filename = 'odds-ncaafb-bowl.txt';
+            } elseif ($swoop === 'nfl-weekly') {
+                $filename = 'odds-nfl-weekly-'.str_replace('-', '', $built['date']).'.txt';
+            } else {
+                $filename = 'odds-ncaafb-weekly-'.str_replace('-', '', $built['date']).'.txt';
+            }
 
             return Response::make($built['text'], 200, [
                 'Content-Type'        => 'text/plain; charset=UTF-8',
@@ -410,22 +489,34 @@ class InmateExchangeController extends Controller
         $date = $validated['date'];
         $oddsController = app(OddsController::class);
         $includeFinalScore = true;
+        $exportService = app(InmateExchangeExportService::class);
+        // Same early-morning rule as preview / corrlinks-accounts API (1–6 AM ET).
+        $exportDates = $exportService->resolveExportDates($date);
 
-        $parts = [];
-        foreach ($leagues as $l) {
-            $gen = $this->generateLeagueText($oddsController, $l, $date, $includeFinalScore);
-            if ($gen['text'] !== '') {
-                $parts[] = $gen['text'];
+        $blocks = [];
+        foreach ($exportDates as $exportDate) {
+            foreach ($leagues as $l) {
+                $gen = $this->generateLeagueText($oddsController, $l, $exportDate, $includeFinalScore);
+                if ($gen['text'] !== '') {
+                    $blocks[] = ['league' => $l, 'text' => $gen['text']];
+                }
             }
         }
-        $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
+        if ($blocks !== [] && in_array('NFL', $leagues, true)) {
+            [$blocks] = $exportService->applyNflWeeklyAppend($blocks);
+        }
+        $parts = array_column($blocks, 'text');
+        $text = count($parts) > 0 ? $exportService->composeMessage($parts) : '';
         if ($text === '') {
             return redirect()->route('inmate-exchange.index')
                 ->withInput()
                 ->with('ie_notice', $this->buildEmptyOddsNotice($leagues, $date));
         }
         $slug = count($leagues) === 1 ? $leagues[0] : 'multi';
-        $filename = 'odds-' . preg_replace('/[^a-z0-9]/i', '-', $slug) . '-' . str_replace(['-'], '', $date) . '.txt';
+        $dateSlug = count($exportDates) > 1
+            ? str_replace('-', '', $exportDates[0]).'-'.str_replace('-', '', $exportDates[1])
+            : str_replace('-', '', $date);
+        $filename = 'odds-' . preg_replace('/[^a-z0-9]/i', '-', $slug) . '-' . $dateSlug . '.txt';
         return Response::make($text, 200, [
             'Content-Type'        => 'text/plain; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="' . $filename . '"',

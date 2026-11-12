@@ -253,6 +253,12 @@
                         <p class="ie-date-hint mb-2">Select one or more leagues to include (click to toggle).</p>
                         <div class="script-options-wrap">
                             <div class="ie-league-group w-100">
+                                <div class="ie-league-group-label">NFL</div>
+                                <div class="ie-swoop-wrap">
+                                    <button type="submit" class="btn ie-btn-swoop" id="btn-nfl-weekly" data-swoop="nfl-weekly">Weekly Update</button>
+                                </div>
+                            </div>
+                            <div class="ie-league-group w-100">
                                 <div class="ie-league-group-label">CFB</div>
                                 <div class="ie-swoop-wrap">
                                     <button type="submit" class="btn ie-btn-swoop" id="btn-cfb-weekly" data-swoop="weekly">Weekly Update</button>
@@ -321,6 +327,11 @@
                 <i class="bi bi-exclamation-triangle me-2"></i>{{ session('ie_notice') }}
             </div>
         @endif
+        @if(session('ie_info'))
+            <div class="alert alert-info mt-4 mb-0" role="alert">
+                <i class="bi bi-info-circle me-2"></i>{{ session('ie_info') }}
+            </div>
+        @endif
 
         @if(!empty($generatedText))
             <div class="ie-card mt-4 ie-output-card">
@@ -367,6 +378,9 @@ $(function() {
         @endif
         @if(session('ie_notice'))
         toastr.warning(@json(session('ie_notice')), 'No odds generated');
+        @endif
+        @if(session('ie_info'))
+        toastr.info(@json(session('ie_info')), 'Inmate Exchange');
         @endif
     }
     var allLeagues = ['NFL', 'NBA', 'NCAAB', 'NCAAFB', 'MLB', 'NHL', 'CFL', 'WNBA', 'SOCCER', 'GOLF'];

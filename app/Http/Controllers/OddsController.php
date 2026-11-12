@@ -751,7 +751,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
      *
      * @return array{0: array, 1: string} [filtered pairs, league abbrev]
      */
-    public function getFilteredOddsPairsForInmateExchange(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true): array
+    public function getFilteredOddsPairsForInmateExchange(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true, bool $finalsOnly = false): array
     {
         $leagueMap = [
             'NFL' => 'nfl', 'NBA' => 'nba', 'NCAAB' => 'cbk', 'CBB' => 'cbk',
@@ -789,7 +789,19 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         usort($filtered, function ($a, $b) {
             return ($a[0]->rot ?? 0) <=> ($b[0]->rot ?? 0);
         });
-        if (! $includeFinalScore) {
+        if ($finalsOnly) {
+            // History / All export: only games that already have a final score.
+            $filtered = array_values(array_filter($filtered, function ($pair) {
+                foreach ($pair as $row) {
+                    $fs = $row->final_score ?? null;
+                    if ($fs !== null && $fs !== '' && (string) $fs !== 'N/A') {
+                        return true;
+                    }
+                }
+
+                return false;
+            }));
+        } elseif (! $includeFinalScore) {
             $filtered = array_values(array_filter($filtered, function ($pair) {
                 foreach ($pair as $row) {
                     $fs = $row->final_score ?? null;
@@ -811,7 +823,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         return [$filtered, $leagueAbbrev];
     }
 
-    public function generateOddsText(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true)
+    public function generateOddsText(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true, bool $finalsOnly = false)
     {
         $leagueMap = [
             'NFL' => 'nfl', 'NBA' => 'nba', 'NCAAB' => 'cbk', 'CBB' => 'cbk',
@@ -823,7 +835,11 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             return "Unknown league: {$leagueKey}\n";
         }
 
-        [$filtered, $leagueAbbrev] = $this->getFilteredOddsPairsForInmateExchange($leagueKey, $date, $sportsbook_id, $includeFinalScore);
+        if ($finalsOnly) {
+            $includeFinalScore = true;
+        }
+
+        [$filtered, $leagueAbbrev] = $this->getFilteredOddsPairsForInmateExchange($leagueKey, $date, $sportsbook_id, $includeFinalScore, $finalsOnly);
         $targetDate = Carbon::parse($date, 'America/New_York')->startOfDay();
         $dateFormatted = $targetDate->format('m.d.y');
         $formatLeague = strtoupper($leagueKey);
@@ -1024,12 +1040,32 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         }
 
         if ($format === 'ncaafb') {
-            $w = ['numName' => 22, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'public' => 8];
-            $firstTimeStr = !empty($filtered) ? $getTime($filtered[0]) : '';
-            $lines[] = sprintf(
-                "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s",
-                $firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'Public%'
-            );
+            // Same FScore/ATS switch as old MAIN ncaafb.js and NFL/NCAAB path.
+            $hasFinalScore = false;
+            if ($includeFinalScore) {
+                foreach ($filtered as $pair) {
+                    foreach ($pair as $row) {
+                        $fs = $row->final_score ?? null;
+                        if ($fs !== null && $fs !== '' && (string) $fs !== 'N/A') {
+                            $hasFinalScore = true;
+                            break 2;
+                        }
+                    }
+                }
+            }
+            $w = ['numName' => 22, 'open' => 8, 'current' => 8, 'line' => 8, 'f5l' => 8, 'f5sc' => 6, 'fscore' => 10, 'ats' => 12];
+            $firstTimeStr = ! empty($filtered) ? $getTime($filtered[0]) : '';
+            if ($hasFinalScore) {
+                $lines[] = $this->inmateExchangeColumns(
+                    [$firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'FScore', 'ATS'],
+                    $w
+                );
+            } else {
+                $lines[] = $this->inmateExchangeColumns(
+                    [$firstTimeStr, 'Open', 'Current', 'MLine', '(1st HL)', '1HSc', 'Public%', ''],
+                    $w
+                );
+            }
             $index = 0;
             foreach ($filtered as $pair) {
                 $timeStr = $getTime($pair);
@@ -1038,11 +1074,11 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                 }
                 foreach ($pair as $row) {
                     $d = $getRowData($row);
-                    $d['numName'] = strlen($d['numName']) > $w['numName'] ? substr($d['numName'], 0, $w['numName']) : $d['numName'];
-                    $public = '';
-                    $lines[] = sprintf(
-                        "%-{$w['numName']}s %-{$w['open']}s %-{$w['current']}s %-{$w['line']}s %-{$w['f5l']}s %-{$w['f5sc']}s %-{$w['public']}s",
-                        $d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $public
+                    $score = ($includeFinalScore && $hasFinalScore) ? $na($row->final_score ?? '') : '';
+                    $atsVal = ($includeFinalScore && $hasFinalScore) ? $d['ats'] : '';
+                    $lines[] = $this->inmateExchangeColumns(
+                        [$d['numName'], $d['open'], $d['current'], $d['mline'], $d['firstH'], $d['f5sc'], $score, $atsVal],
+                        $w
                     );
                 }
                 $lines[] = '';
@@ -1368,20 +1404,32 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
     /**
      * Apply splitter to Inmate Exchange output: when chunk length exceeds maxChars (default 11000),
      * insert "#thanks and be safe\n\n" and start a new chunk (matches Node scripts).
+     *
+     * Keep in-row column spacing for alignment. Only trim end-of-line padding and
+     * collapse extra blank lines between games (Corrlinks char savings without crushing columns).
      */
     protected function applyInmateExchangeSplitter(array $lines, int $maxChars = 11000): string
     {
         $result = '';
         $chunkLen = 0;
+        $prevBlank = false;
         foreach ($lines as $line) {
-            $lineStr = $line . "\n";
+            $line = rtrim((string) $line);
+            $isBlank = $line === '';
+            if ($isBlank && $prevBlank) {
+                continue;
+            }
+            $prevBlank = $isBlank;
+            $lineStr = $line."\n";
             if ($chunkLen > 0 && $chunkLen + strlen($lineStr) > $maxChars) {
                 $result .= "#thanks and be safe\n\n";
                 $chunkLen = 0;
+                $prevBlank = false;
             }
             $result .= $lineStr;
             $chunkLen += strlen($lineStr);
         }
+
         return $result;
     }
 
@@ -2511,6 +2559,7 @@ if (!empty($periods)) {
             $parts[] = $this->inmateExchangePad((string) ($vals[$i] ?? ''), (int) $width);
         }
 
+        // Keep column gaps; only drop end-of-line padding.
         return rtrim(implode(' ', $parts));
     }
 

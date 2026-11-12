@@ -1,4 +1,4 @@
-{{-- Left parchment: compact closed teaser → unfurls product tour --}}
+{{-- Left clipboard: compact closed teaser → unfurls product tour --}}
 <aside class="hv2-hero-scroll" data-hv2-hero-scroll aria-label="Open the scroll">
     <div class="hv2-hero-scroll__shell">
         <span class="hv2-hero-scroll__cylinder" aria-hidden="true"></span>

@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Api\Insidescore;
 
 use App\Http\Controllers\Controller;
 use App\Services\Insidescore\CorrlinksAccountGroupService;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class CorrlinksAccountsController extends Controller
 {
@@ -12,12 +14,19 @@ class CorrlinksAccountsController extends Controller
         private CorrlinksAccountGroupService $service
     ) {}
 
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
+        $dateInput = trim((string) $request->query('date', ''));
+        $date = $dateInput !== ''
+            ? Carbon::parse($dateInput, 'America/New_York')->toDateString()
+            : Carbon::now('America/New_York')->toDateString();
+
+        $data = $this->service->groupedAccounts($date);
+
         return response()->json([
             'status' => true,
-            'message' => 'Corrlinks accounts loaded.',
-            'data' => $this->service->groupedAccounts(),
+            'message' => 'Corrlinks accounts loaded with Inmate Exchange TXT exports.',
+            'data' => $data,
         ]);
     }
 }

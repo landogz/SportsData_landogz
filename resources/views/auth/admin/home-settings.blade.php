@@ -373,22 +373,24 @@
                     <div class="col-md-6 mb-3">
                         <label for="hero_jumbotron" class="form-label">Jumbotron Underside Image</label>
                         <input type="file" class="form-control" id="hero_jumbotron" name="hero_jumbotron" accept="image/*">
-                        <input type="hidden" name="hero_jumbotron_library" id="hero_jumbotron_library" value="">
-                        <small class="text-muted">Arena scoreboard / underside photo behind the hero KPI hang. Upload a new file or pick from the library (e.g. <code>img/homepage-v2/jumbotron-underside.jpg</code>).</small>
+                        {{-- Keep last library/upload path so a re-save without re-picking still posts it. --}}
+                        <input type="hidden" name="hero_jumbotron_library" id="hero_jumbotron_library" value="{{ $jumbotronPath }}">
+                        <small class="text-muted">Arena scoreboard / underside photo behind the hero KPI hang. Upload a new file or pick from the library (e.g. <code>img/homepage-v2/jumbotron-underside.jpg</code>). File inputs never show the saved name — use Current / library selection below.</small>
                         <div class="hs-jumbotron-opts" data-hs-jumbotron-opts>
                             <div class="hs-jumbotron-opt">
                                 <label for="hero_jumbotron_fit">Fill</label>
                                 <select id="hero_jumbotron_fit" name="hero_jumbotron_fit" data-hs-jumbotron-fit>
                                     @foreach($jumbotronFitModes as $fitValue => $fitLabel)
-                                        <option value="{{ $fitValue }}" @selected($jumbotronFit === $fitValue)>{{ $fitLabel }}</option>
+                                        {{-- Laravel 8: no @selected — use classic selected attribute. --}}
+                                        <option value="{{ $fitValue }}" {{ $jumbotronFit === $fitValue ? 'selected' : '' }}>{{ $fitLabel }}</option>
                                     @endforeach
                                 </select>
                             </div>
                             <div class="hs-jumbotron-opt">
                                 <label for="hero_jumbotron_focal">Focus</label>
-                                <select id="hero_jumbotron_focal" name="hero_jumbotron_focal" data-hs-jumbotron-focal @disabled($jumbotronFit === 'fill')>
+                                <select id="hero_jumbotron_focal" name="hero_jumbotron_focal" data-hs-jumbotron-focal {{ $jumbotronFit === 'fill' ? 'disabled' : '' }}>
                                     @foreach($jumbotronFocalPoints as $focalValue => $focalLabel)
-                                        <option value="{{ $focalValue }}" @selected($jumbotronFocal === $focalValue)>{{ $focalLabel }}</option>
+                                        <option value="{{ $focalValue }}" {{ $jumbotronFocal === $focalValue ? 'selected' : '' }}>{{ $focalLabel }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -425,8 +427,8 @@
                     <div class="col-md-6 mb-3">
                         <label for="hero_scoreboard_logo" class="form-label">Scoreboard Logo</label>
                         <input type="file" class="form-control" id="hero_scoreboard_logo" name="hero_scoreboard_logo" accept="image/*">
-                        <input type="hidden" name="hero_scoreboard_logo_library" id="hero_scoreboard_logo_library" value="">
-                        <small class="text-muted">Shield / crest on the jumbotron — also used in the Homepage V2 footer. Upload or pick a main logo (e.g. <code>img/MLBGroupOrange.png</code>).</small>
+                        <input type="hidden" name="hero_scoreboard_logo_library" id="hero_scoreboard_logo_library" value="{{ $logoPath }}">
+                        <small class="text-muted">Shield / crest on the jumbotron — also used in the Homepage V2 footer. Upload or pick a main logo (e.g. <code>img/MLBGroupOrange.png</code>). File inputs never show the saved name — use Current / library selection below.</small>
                         <div class="mt-2">
                             <p class="text-muted mb-1">Current:</p>
                             <img src="{{ $logoUrl }}" alt="Scoreboard logo" class="image-preview" id="hero_scoreboard_logo_current_img" style="max-width: 140px; max-height: 140px;" data-hs-current-path="{{ $logoPath }}">

@@ -1,6 +1,6 @@
 # Server rebuild: SportsDataOdds on Ubuntu 24.04 (2026)
 
-**Status:** planned 2026-10-30 · not started
+**Status:** planned 2026-10-30 · Phase 0 complete 2026-11-06 · build not started
 **Owner:** Eric (ops) · **Developers:** Ian, Landogz
 **Replaces:** EC2 `i-0985dc2d21fb6a9ee` (Amazon Linux 2, `ip-172-31-1-121`, us-east-1a)
 
@@ -34,6 +34,7 @@ Neither is a fix. The new server is the fix.
 | Database | **MariaDB, local on the new host, for now** | The environment standard is MariaDB. Moving `sports_odds` to RDS (`sportsdatadb-2`) is the intended next step but is deliberately *not* part of this change. |
 | Instance | **t3.medium (4 GB), us-east-1d** | Double the memory for the same workload plus MariaDB. 1d is where `sportsdatadb-2` lives: the app already talks to it (Picks grading) and will move its own database there later. |
 | Order | **Production host first**, dev host later as a copy of this recipe | The current server cannot be patched, so the new production host is the remediation. |
+| Server access | **Named accounts, no shared login.** Eric has his own account. A `deploy` account owns the code, and deploys run through one script. `ubuntu` and the AWS launch key are for emergencies only. Developer accounts come later (see [Follow-ups](#follow-ups)). | The old server had one shared key for everyone, so one person's access could not be removed without re-keying everyone, and hand edits on the server kept blocking deploys. Decided 2026-11-11. |
 | Upload limits | **Unchanged from today** (`upload_max_filesize 2M`, `post_max_size 8M`) | One change at a time. See [Follow-ups](#follow-ups): several admin features validate uploads larger than the server allows. |
 
 ## What the app needs (from the code)
@@ -153,8 +154,8 @@ Nothing in this phase changes the old server. SSH in as `ec2-user`, then:
   git stash list
   git log -1 --format='%h %ad %s' --date=short
   ```
-  Ten stashes existed on 2026-11-05. A fresh clone will not have them, so Phase 11
-  saves them before the old server goes away.
+  Ten stashes existed on 2026-11-05. A fresh clone will not have them, so Phase 9
+  saves them before cutover.
   Anything else must be understood before cutover.
 - [ ] **Size of uploaded files:**
   ```bash
@@ -177,8 +178,20 @@ Write the results into [Recorded values](#recorded-values).
 ## Phase 1: AWS preparation
 
 - [ ] **Launch the instance:** Ubuntu Server 24.04 LTS (x86_64), **t3.medium**,
-  subnet in **us-east-1d**, 30 GB gp3 root volume, the existing key pair.
-  Name it `SportsDataOdds-ubuntu` (rename after cutover).
+  subnet in **us-east-1d**, 30 GB gp3 root volume, and a **new key pair** created in the launch wizard (for
+  example `sportsdataodds-2026`). Do not reuse the old shared key pair: this key
+  becomes the emergency login, and the whole team has the old one.
+  Name it `SportsDataOdds-ubuntu` (rename after cutover). In the launch wizard
+  also set:
+  - **Storage → Encrypted: yes** (default `aws/ebs` key).
+  - **Advanced details → Metadata version: V2 only (token required).** This limits
+    what an attacker could read from the instance metadata service if the app were
+    ever compromised.
+  - **Advanced details → Termination protection: Enable.**
+- [ ] **Daily snapshots.** EC2 console → Lifecycle Manager → EBS snapshot policy,
+  targeting this instance's volume by tag: one snapshot a day, keep 7. This is
+  the only automatic backup of the database until the S3 job in
+  [Follow-ups](#follow-ups) exists.
 - [ ] **New security group** `sportsdataodds-web`:
   - 22/tcp from the admin IP only
   - 80/tcp and 443/tcp from the **admin IP only until cutover**, then
@@ -207,6 +220,32 @@ SSH in as `ubuntu`.
   sudo apt -y install unzip git curl acl
   sudo reboot
   ```
+- [ ] **Accounts.** Create Eric's account and the `deploy` account. `adduser`
+  asks for a password for `eknauer`; it is used for `sudo` only, because this
+  server does not accept password logins over SSH.
+  ```bash
+  sudo groupadd sdo-ssh                     # who may log in over SSH
+  sudo groupadd sdo-deploy                  # who may run the deploy script
+  sudo adduser --gecos 'Eric Knauer' eknauer
+  sudo usermod -aG sudo,sdo-ssh,sdo-deploy eknauer
+  sudo install -d -m 700 -o eknauer -g eknauer /home/eknauer/.ssh
+  sudo install -m 600 -o eknauer -g eknauer eknauer.pub /home/eknauer/.ssh/authorized_keys
+  sudo usermod -aG sdo-ssh ubuntu           # keeps the emergency login working
+  sudo adduser --disabled-password --gecos 'Code owner, no login' deploy
+  sudo usermod -aG www-data deploy
+  ```
+  `eknauer.pub` is Eric's **public** key, copied up with `scp`. Private keys never
+  leave their owner's machine.
+- [ ] **Limit SSH to the `sdo-ssh` group:**
+  ```bash
+  echo 'AllowGroups sdo-ssh' | sudo tee /etc/ssh/sshd_config.d/90-sportsdataodds.conf
+  sudo sshd -t && sudo systemctl reload ssh
+  ```
+  **Keep this session open** and log in as `eknauer` from a second window before
+  closing it, so a mistake cannot lock you out. From here on, work as `eknauer`.
+- [ ] **Escrow the emergency key.** Store the AWS launch key (the `ubuntu` login)
+  where MJR can reach it, and do not use it day to day. See
+  [Emergency access](#emergency-access).
 - [ ] **Timezone:** set it to whatever Phase 0 recorded for the old server:
   ```bash
   sudo timedatectl set-timezone UTC   # same as the old server (recorded 2026-11-05)
@@ -299,51 +338,52 @@ SSH in as `ubuntu`.
 
 ## Phase 5: Application
 
-Layout: code at `/var/www/sportsdata-odds`, owned by `ubuntu`, group
+Layout: code at `/var/www/sportsdata-odds`, owned by `deploy`, group
 `www-data`. `storage/` and `bootstrap/cache/` are owned by `www-data`, the user
-php-fpm and cron run as. `ubuntu` joins the `www-data` group so it can run
-artisan without permission errors (Option B in `storage-permissions.md`).
+php-fpm and cron run as. `deploy` is in the `www-data` group (Phase 2). Nobody
+logs in as `deploy`; commands run as it through `sudo -u deploy`.
 
-- [ ] **Read-only GitLab deploy key** for this host:
+- [ ] **Read-only GitLab deploy key** for this host, held by `deploy`:
   ```bash
-  ssh-keygen -t ed25519 -f ~/.ssh/gitlab_deploy -C 'sportsdataodds-ubuntu deploy (read-only)' -N ''
-  cat ~/.ssh/gitlab_deploy.pub
+  sudo -u deploy mkdir -m 700 /home/deploy/.ssh
+  sudo -u deploy -H ssh-keygen -t ed25519 -f /home/deploy/.ssh/gitlab_deploy -C 'sportsdataodds-ubuntu deploy (read-only)' -N ''
+  sudo cat /home/deploy/.ssh/gitlab_deploy.pub
   ```
   Add it in GitLab → `sportsdata1/sportsdata-odds` → Settings → Repository →
   Deploy keys, **without** write access. Then:
   ```bash
-  printf 'Host gitlab.com\n  IdentityFile ~/.ssh/gitlab_deploy\n  IdentitiesOnly yes\n' >> ~/.ssh/config
-  chmod 600 ~/.ssh/config
+  printf 'Host gitlab.com\n  IdentityFile ~/.ssh/gitlab_deploy\n  IdentitiesOnly yes\n' | sudo -u deploy tee /home/deploy/.ssh/config
+  sudo chmod 600 /home/deploy/.ssh/config
   ```
 - [ ] **Clone and install:**
   ```bash
-  sudo mkdir -p /var/www/sportsdata-odds && sudo chown ubuntu:www-data /var/www/sportsdata-odds
-  git clone git@gitlab.com:sportsdata1/sportsdata-odds.git /var/www/sportsdata-odds
+  sudo mkdir -p /var/www/sportsdata-odds && sudo chown deploy:www-data /var/www/sportsdata-odds
+  sudo -u deploy -H git clone git@gitlab.com:sportsdata1/sportsdata-odds.git /var/www/sportsdata-odds
   cd /var/www/sportsdata-odds
-  composer install --no-dev --optimize-autoloader
+  sudo -u deploy -H composer install --no-dev --optimize-autoloader
   ```
   `--no-dev` leaves out PHPUnit and other development tools, which have no place
   on a public server.
 - [ ] **Permissions:**
   ```bash
-  sudo usermod -aG www-data ubuntu        # log out and back in afterwards
   sudo chown -R www-data:www-data storage bootstrap/cache
   sudo find storage bootstrap/cache -type d -exec chmod 2775 {} +
   sudo find storage bootstrap/cache -type f -exec chmod 664 {} +
   ```
   The `2` (setgid) on directories keeps new files in the `www-data` group.
-  Still run artisan as `www-data` (`sudo -u www-data php artisan …`): files
-  php-fpm creates are not group-writable, so running artisan as `ubuntu` can hit
-  the same log-permission errors as on the old server.
+  Always run artisan as `www-data` (`sudo -u www-data php artisan …`): files
+  php-fpm creates are not group-writable, so running artisan as anyone else can
+  hit the same log-permission errors as on the old server.
 - [ ] **RDS certificate bundle** in Ubuntu's standard location (the old server
   used the Red Hat path `/etc/pki/rds/`):
   ```bash
   sudo curl -fsSo /etc/ssl/certs/rds-global-bundle.pem https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem
   ```
 - [ ] **`.env`:** copy the old server's `.env` across with `scp` (never through
-  chat or email), then edit:
+  chat or email), move it into place, then edit:
   ```bash
-  vi /var/www/sportsdata-odds/.env
+  sudo install -m 640 -o deploy -g www-data ~/.env /var/www/sportsdata-odds/.env && rm ~/.env
+  sudo -u deploy vi /var/www/sportsdata-odds/.env
   ```
   | Key | New value |
   |---|---|
@@ -354,9 +394,58 @@ artisan without permission errors (Option B in `storage-permissions.md`).
 
   Leave everything else as on the old server.
   ```bash
-  sudo chown ubuntu:www-data .env && sudo chmod 640 .env
-  php artisan storage:link        # as ubuntu: it writes the public/storage symlink, and public/ belongs to ubuntu
+  sudo -u deploy php artisan storage:link   # as deploy: it writes the public/storage symlink, and public/ belongs to deploy
   ```
+- [ ] **Deploy script.** Every deploy runs through this, so files always end up
+  with the right owner and `config:cache` is never forgotten:
+  ```bash
+  sudo mkdir -p /var/log/sportsdata-odds && sudo chown www-data:www-data /var/log/sportsdata-odds
+  sudo vi /usr/local/sbin/deploy-sportsdata-odds
+  ```
+  ```bash
+  #!/bin/bash
+  # Deploys sportsdata-odds from GitLab main. Run with: sudo deploy-sportsdata-odds
+  set -euo pipefail
+  APP=/var/www/sportsdata-odds
+  LOG=/var/log/sportsdata-odds/deploy.log
+  WHO=${SUDO_USER:-root}
+
+  # Only one deploy at a time.
+  exec 9>/run/lock/deploy-sportsdata-odds.lock
+  flock -n 9 || { echo "Another deploy is running."; exit 1; }
+
+  cd "$APP"
+  before=$(sudo -H -u deploy git rev-parse HEAD)
+  sudo -H -u deploy git pull --ff-only
+  after=$(sudo -H -u deploy git rev-parse HEAD)
+  if [ "$before" = "$after" ]; then echo "Already up to date."; exit 0; fi
+
+  # Composer only when the lock file changed.
+  if ! sudo -H -u deploy git diff --quiet "$before" "$after" -- composer.lock; then
+      sudo -H -u deploy composer install --no-dev --optimize-autoloader --no-interaction
+  fi
+
+  sudo -u www-data php artisan migrate --force
+  sudo -u www-data php artisan config:cache
+
+  echo "$(date -u '+%F %T') $WHO $before -> $after" >> "$LOG"
+  echo "Deployed $after"
+  ```
+  ```bash
+  sudo chown root:root /usr/local/sbin/deploy-sportsdata-odds
+  sudo chmod 755 /usr/local/sbin/deploy-sportsdata-odds
+  sudo EDITOR=vi visudo -f /etc/sudoers.d/sdo-deploy
+  ```
+  ```text
+  %sdo-deploy ALL=(root) NOPASSWD: /usr/local/sbin/deploy-sportsdata-odds ""
+  ```
+  The script is owned by root so the people who run it cannot change it, and the
+  `""` means it accepts no arguments. Test it:
+  ```bash
+  sudo deploy-sportsdata-odds        # prints "Already up to date."
+  ```
+  This script was written for this runbook and first runs here. If it fails, fix
+  it and correct this page.
 
 ## Phase 6: Copy the data (test copy)
 
@@ -403,9 +492,10 @@ often as needed. It takes about two minutes.
   cd /var/www/html/sportsdata-odds
   tar czf ~/uploads-$(date +%F).tgz storage/app/public storage/app/romper*.json public/img/blog public/img/logos public/img/helmets
   # on the new server, after copying the tarball across
-  cd /var/www/sportsdata-odds && tar xzf ~/uploads-*.tgz
+  cd /var/www/sportsdata-odds && sudo tar xzf ~/uploads-*.tgz
   sudo chown -R www-data:www-data storage/app/public storage/app/romper*.json
-  git status --porcelain     # files that are in git and changed on the old server show here
+  sudo chown -R deploy:www-data public/img
+  sudo -u deploy git status --porcelain     # files that are in git and changed on the old server show here
   ```
 
 ## Phase 7: php-fpm and nginx
@@ -489,9 +579,9 @@ often as needed. It takes about two minutes.
   }
 
   server {
-      listen 443 ssl;
-      listen [::]:443 ssl;
-      http2 on;
+      # Ubuntu 24.04 ships nginx 1.24, which does not accept the newer "http2 on;" line.
+      listen 443 ssl http2;
+      listen [::]:443 ssl http2;
       server_name sportsdataodds.com www.sportsdataodds.com sportsdata.com www.sportsdata.com;
 
       ssl_certificate     /etc/letsencrypt/live/sportsdataodds.com/fullchain.pem;
@@ -526,12 +616,15 @@ often as needed. It takes about two minutes.
       location = /favicon.ico { access_log off; log_not_found off; }
       location = /robots.txt  { access_log off; log_not_found off; }
 
-      location ~ \.php$ {
+      # Only index.php runs as PHP. It is the only PHP file in public/ (checked
+      # 2026-11-11), so a .php file that lands in an upload folder cannot run.
+      location = /index.php {
           include snippets/fastcgi-php.conf;   # contains try_files $fastcgi_script_name =404
           fastcgi_pass unix:/run/php/php8.3-fpm.sock;
           fastcgi_param HTTP_AUTHORIZATION $http_authorization;
           fastcgi_read_timeout 120s;
       }
+      location ~ \.php$ { return 404; }
   }
   ```
   ```bash
@@ -601,6 +694,17 @@ one would be writing to a test copy of the data.
   ```
   Deprecations from `vendor/` are expected (Laravel 8 on PHP 8.3). Deprecations
   from `app/` go to the developers. Neither blocks cutover. Errors do.
+  If the second command prints nothing, check `LOG_DEPRECATIONS_CHANNEL` in
+  `.env`: when it is empty or `null`, Laravel discards deprecation notices.
+- [ ] **Save the old server's git stashes** as patch files while the old server
+  is still easy to reach, then copy them off with `scp` and ask the developers
+  whether any are still needed:
+  ```bash
+  cd /var/www/html/sportsdata-odds
+  git stash list > ~/stash-list.txt
+  n=$(git stash list | wc -l); i=0
+  while [ "$i" -lt "$n" ]; do git stash show -p "stash@{$i}" > ~/stash-$i.patch; i=$((i+1)); done
+  ```
 - [ ] **Tell Ian and Landogz** the server exists and ask them to click through
   their areas (through the hosts-file entry and an allowed IP).
 
@@ -617,7 +721,7 @@ members who need to know. Logging back in is all that is required.
   edits on either server, until cutover is confirmed.
 - [ ] **Bring the new code up to date** (only if commits landed since Phase 5):
   ```bash
-  cd /var/www/sportsdata-odds && git pull --ff-only && composer install --no-dev --optimize-autoloader
+  sudo deploy-sportsdata-odds
   ```
 - [ ] **Old server: stop writes.**
   ```bash
@@ -633,10 +737,9 @@ members who need to know. Logging back in is all that is required.
   Row counts must now match **exactly**, because nothing is writing.
 - [ ] **New server: go live.**
   ```bash
-  vi /var/www/sportsdata-odds/.env                    # MAIL_MAILER back to the original value
+  sudo -u deploy vi /var/www/sportsdata-odds/.env     # MAIL_MAILER back to the original value
   cd /var/www/sportsdata-odds
   sudo -u www-data php artisan config:cache       # not route:cache: Laravel 8 refuses it while routes use closures
-  sudo mkdir -p /var/log/sportsdata-odds && sudo chown www-data:www-data /var/log/sportsdata-odds
   sudo crontab -u www-data -e
   ```
   ```cron
@@ -645,6 +748,12 @@ members who need to know. Logging back in is all that is required.
   ```
 - [ ] **Move the Elastic IP:** EC2 console → Elastic IPs → `34.225.0.167` →
   Associate → the new instance. This takes seconds and needs no DNS change.
+  **Both servers change address when this happens, so expect your SSH sessions
+  to drop.** The new server is now reached at `34.225.0.167`; SSH will warn that
+  the host key changed, because your workstation remembers the old server at that
+  address (`ssh-keygen -R 34.225.0.167` clears it). The old server loses that
+  address; look up its new public IP in the EC2 console before you need it for a
+  rollback.
 - [ ] **Open the site:** security group `sportsdataodds-web`, set 80/443 to
   `0.0.0.0/0` and `::/0`.
 - [ ] **Verify from outside** (no hosts-file entry):
@@ -653,6 +762,7 @@ members who need to know. Logging back in is all that is required.
   curl -sI https://sportsdata.com/ | head -5
   curl -sI http://34.225.0.167/                  # catch-all: no response (444)
   curl -s https://sportsdataodds.com/.env | head -1   # must be 403, not file contents
+  curl -sI https://sportsdataodds.com/anything.php | head -1   # must be 404
   tail -f /var/log/sportsdata-odds/schedule.log  # scheduler runs each minute
   ```
 - [ ] **Switch certificate renewal to nginx:**
@@ -681,21 +791,14 @@ one. Dump `sports_odds` from the new server first if that matters.
 
 ## Phase 11: After cutover
 
-- [ ] **Save the old server's git stashes** as patch files, then copy them off
-  the server with `scp` and ask the developers whether any are still needed:
-  ```bash
-  cd /var/www/html/sportsdata-odds
-  git stash list > ~/stash-list.txt
-  n=$(git stash list | wc -l); i=0
-  while [ "$i" -lt "$n" ]; do git stash show -p "stash@{$i}" > ~/stash-$i.patch; i=$((i+1)); done
-  ```
 - [ ] **Old server:** after 24 hours without problems, **stop** it (do not
   terminate). Take a snapshot. Terminate after about two weeks.
 - [ ] **`playbook-api`:** remove `172.31.1.121` from its `ufw` allow-list.
 - [ ] **Backups:** the local MariaDB has no automatic backups. Until the database
   moves to RDS, set up a nightly `mysqldump` to S3. This needs a bucket, an IAM
   role for the instance, and a script. It is a separate task, tracked under
-  [Follow-ups](#follow-ups). Until it is done, take an EBS snapshot after cutover.
+  [Follow-ups](#follow-ups). Until it is done, the daily snapshots from Phase 1
+  are the backup. Confirm the first ones exist.
 - [ ] **Log rotation** for the scheduler log:
   ```bash
   sudo vi /etc/logrotate.d/sportsdata-odds
@@ -717,21 +820,57 @@ one. Dump `sports_odds` from the new server first if that matters.
 
 ### Deploys after cutover
 
-Same as before, new path and user:
+Merge to `main` on GitLab, then on the server:
 
 ```bash
-cd /var/www/sportsdata-odds
-git pull --ff-only
-composer install --no-dev --optimize-autoloader   # only when composer.lock changed
-sudo -u www-data php artisan migrate --force      # only when there are new migrations
-sudo -u www-data php artisan config:cache         # whenever config/ or .env changed
+sudo deploy-sportsdata-odds
 ```
 
-The server caches config, so a new `config/*.php` key is invisible until
-`config:cache` runs.
+It pulls `main`, runs `composer install` if `composer.lock` changed, runs new
+migrations, rebuilds the config cache, and records who deployed which commit in
+`/var/log/sportsdata-odds/deploy.log`. Do not edit code on the server: a hand
+edit blocks the next pull, which is how the old server collected ten stashes.
 
-Developer SSH access to the new server is an open decision (see Follow-ups).
-Until then, deploys go through Eric.
+After changing `.env` by hand, run `sudo -u www-data php artisan config:cache`.
+
+Until developer accounts exist, deploys go through Eric.
+
+### Adding a person
+
+Each person gets their own account and key, so one person's access can be
+removed without affecting anyone else. They generate a key pair and send **only
+the `.pub` file**. Example for a user `ian`:
+
+```bash
+sudo adduser --disabled-password --gecos 'Ian Villanueva' ian
+sudo usermod -aG sdo-ssh,sdo-deploy ian
+sudo install -d -m 700 -o ian -g ian /home/ian/.ssh
+sudo install -m 600 -o ian -g ian ian.pub /home/ian/.ssh/authorized_keys
+```
+
+Their IP must also be allowed on port 22 in security group `sportsdataodds-web`.
+This account can log in, read the code and run the deploy script. It cannot read
+`.env`, change code or run `artisan`.
+
+To remove a person:
+
+```bash
+sudo usermod -L -e 1 ian      # -e 1 expires the account; locking alone does not block key logins
+sudo pkill -KILL -u ian       # ends any open sessions
+```
+
+### Emergency access
+
+For when Eric is unavailable and something cannot wait.
+
+1. **Get the emergency key** from MJR. It is the AWS launch key, which logs in
+   as `ubuntu` with full `sudo`. Location: ______
+2. **Open SSH for your IP.** Someone with AWS console access (Eric or MJR): EC2 →
+   Security Groups → `sportsdataodds-web` → Edit inbound rules → Add rule: SSH,
+   source "My IP", with a description saying who and why.
+3. **Log in:** `ssh -i <key file> ubuntu@34.225.0.167`
+4. **Afterwards:** remove the security group rule, tell Eric what was done, and
+   Eric replaces the emergency key, since it has now been shared.
 
 ---
 
@@ -793,10 +932,34 @@ Not part of this change. Listed so they are not lost.
   our hands and frees half the server's memory. The new host is already in the
   same AZ.
 - **Nightly database backup to S3**, until the RDS move happens.
+- **Outbound email from the server** (do this first: the next three items depend
+  on it). Nothing on the server can send system mail today. Install a small relay
+  client such as `msmtp-mta` and send through an authenticated SMTP service on
+  port 587, because EC2 blocks outbound port 25 by default. Then set
+  `Unattended-Upgrade::Mail` and `MailReport "on-change"` in
+  `/etc/apt/apt.conf.d/50unattended-upgrades`, and `MAILTO=` in the crontabs, so
+  automatic updates and failed cron jobs report to Eric.
+- **Monitoring and alerts.** The old server ran out of memory daily for five weeks
+  before anyone noticed. Add an outside uptime check on both domains, and
+  CloudWatch alarms for failed status checks. Consider keeping a `memwatch`-style
+  memory log on the new server.
+- **`fail2ban`.** SSH is already limited to the admin IP, so the useful jails are
+  the nginx ones: repeated probes for `wp-login.php`, random `.php` names and other
+  404 floods. Those probes were part of the traffic during the November 2026
+  memory outages.
+- **Consider `aide`** (file integrity checking). It needs exclusions for
+  `storage/`, uploads and logs, a database refresh after each deploy, and
+  somewhere to send its report, so set up outbound email first.
 - **Dev server** built from this runbook, with Don Best and API credentials kept
   off it (see the AWS environment document).
-- **Developer access and the GitLab workflow:** protected `main`, merge-request
-  deploys, and whether developers keep SSH on production.
+- **Developer accounts on production.** The server is built for named accounts
+  (see [Adding a person](#adding-a-person)), but only Eric has one. Discuss with
+  MJR and the team: who gets an account, whether developers need more than the
+  deploy script until a dev server exists, and how their IPs reach port 22.
+- **GitLab workflow:** protected `main` and merge-request deploys.
+- **AWS console logins.** MJR needs his own IAM user so the AWS root login is no
+  longer used day to day, and the root login needs MFA. Developers have no AWS
+  access today.
 - **`teams_name` is the only `latin1` table.** Convert it to `utf8mb4` in a
   migration once someone confirms what it holds.
 - **Laravel upgrade.** Laravel 8 has been out of support since 2023. Deprecation
