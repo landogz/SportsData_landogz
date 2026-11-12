@@ -36,6 +36,9 @@ class CorrlinksAccountGroupService
         $this->exchangeExport->resetCache();
         $exportDates = $this->exchangeExport->resolveExportDates($date);
         $earlyMorning = count($exportDates) > 1;
+        $morningWeeklyWindow = $this->exchangeExport->isMorningWeeklyWindow();
+        // 8 AM–1 PM ET: generate shared CFB weekly file(s) for Corrlinks senders.
+        $cfbWeekly = $this->exchangeExport->exportCfbWeeklyForCorrlinks();
 
         $inmates = [];
         $seen = [];
@@ -49,7 +52,7 @@ class CorrlinksAccountGroupService
                     continue;
                 }
                 $seen[$id] = true;
-                $inmates[] = $this->mapInmate($inmate, $account, $date);
+                $inmates[] = $this->mapInmate($inmate, $account, $date, $cfbWeekly);
             }
         }
 
@@ -62,6 +65,10 @@ class CorrlinksAccountGroupService
             'exchange_date' => $date,
             'exchange_dates' => $exportDates,
             'early_morning_window' => $earlyMorning,
+            'nfl_weekly_append_window' => $morningWeeklyWindow,
+            'morning_weekly_window' => $morningWeeklyWindow,
+            'nfl_weekly_append_char_limit' => InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT,
+            'cfb_weekly' => $cfbWeekly,
             'exchange_directory' => $directory,
             'exchange_directory_url' => $directoryUrl,
             'inmate_accounts' => array_values($inmates),
@@ -69,11 +76,18 @@ class CorrlinksAccountGroupService
     }
 
     /**
+     * @param  array<string, mixed>|null  $cfbWeekly
      * @return array<string, mixed>
      */
-    private function mapInmate(InmateAccount $inmate, CorrlinksAccount $primary, string $date): array
+    private function mapInmate(InmateAccount $inmate, CorrlinksAccount $primary, string $date, ?array $cfbWeekly = null): array
     {
         $exchange = $this->exchangeExport->exportForInmate($inmate, $date);
+        $leagues = $exchange['leagues'] ?? [];
+        // Attach CFB weekly file only for inmates subscribed to CFB/NCAAFB.
+        $exchange['cfb_weekly'] = (
+            is_array($cfbWeekly)
+            && in_array('NCAAFB', $leagues, true)
+        ) ? $cfbWeekly : null;
 
         return [
             'id' => (int) $inmate->id,

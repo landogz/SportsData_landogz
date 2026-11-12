@@ -382,20 +382,29 @@ class InmateExchangeController extends Controller
 
         // Old MAIN always prints finals (FScore). Do not hide finished Today games.
         $includeFinalScore = true;
+        $exportService = app(InmateExchangeExportService::class);
         // 1:00–5:59 AM ET + date=today → yesterday then today (same as corrlinks-accounts API).
-        $exportDates = app(InmateExchangeExportService::class)->resolveExportDates($date);
+        $exportDates = $exportService->resolveExportDates($date);
         $prependPriorDay = count($exportDates) > 1;
 
-        $parts = [];
+        $blocks = [];
         foreach ($exportDates as $exportDate) {
             foreach ($leagues as $l) {
                 $gen = $this->generateLeagueText($oddsController, $l, $exportDate, $includeFinalScore);
                 if ($gen['text'] !== '') {
-                    $parts[] = $gen['text'];
+                    $blocks[] = ['league' => $l, 'text' => $gen['text']];
                 }
             }
         }
-        $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
+
+        $nflWeeklyAppended = false;
+        $nhlOmitted = false;
+        if ($blocks !== [] && in_array('NFL', $leagues, true)) {
+            [$blocks, $nflWeeklyAppended, $nhlOmitted] = $exportService->applyNflWeeklyAppend($blocks);
+        }
+
+        $parts = array_column($blocks, 'text');
+        $text = count($parts) > 0 ? $exportService->composeMessage($parts) : '';
 
         $wnbaSyncStats = null;
         if ($feedWnba4Core && in_array('WNBA', $leagues, true)) {
@@ -419,9 +428,22 @@ class InmateExchangeController extends Controller
                 $empty = 'Early morning (1–6 AM ET) tried yesterday + today, but no game rows were found. '.$empty;
             }
             $flash['ie_notice'] = $empty;
-        } elseif ($prependPriorDay) {
-            // Info only — not an error (UI used to toast this as "No odds generated").
-            $flash['ie_info'] = 'Early morning (1–6 AM ET): included yesterday + today ('.implode(' + ', $exportDates).').';
+        } else {
+            $infos = [];
+            if ($prependPriorDay) {
+                // Info only — not an error (UI used to toast this as "No odds generated").
+                $infos[] = 'Early morning (1–6 AM ET): included yesterday + today ('.implode(' + ', $exportDates).').';
+            }
+            if ($nflWeeklyAppended && $nhlOmitted) {
+                $infos[] = '8 AM–1 PM ET: NFL Weekly appended; NHL omitted to stay under '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars.';
+            } elseif ($nflWeeklyAppended) {
+                $infos[] = '8 AM–1 PM ET: NFL Weekly Update appended at the bottom (under '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars).';
+            } elseif ($exportService->isNflWeeklyAppendWindow() && in_array('NFL', $leagues, true)) {
+                $infos[] = '8 AM–1 PM ET: NFL Weekly Update omitted (kept NHL; still over '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars, or no weekly games).';
+            }
+            if ($infos !== []) {
+                $flash['ie_info'] = implode(' ', $infos);
+            }
         }
 
         return redirect()->route('inmate-exchange.index')->withInput()->with($flash);
@@ -467,19 +489,24 @@ class InmateExchangeController extends Controller
         $date = $validated['date'];
         $oddsController = app(OddsController::class);
         $includeFinalScore = true;
+        $exportService = app(InmateExchangeExportService::class);
         // Same early-morning rule as preview / corrlinks-accounts API (1–6 AM ET).
-        $exportDates = app(InmateExchangeExportService::class)->resolveExportDates($date);
+        $exportDates = $exportService->resolveExportDates($date);
 
-        $parts = [];
+        $blocks = [];
         foreach ($exportDates as $exportDate) {
             foreach ($leagues as $l) {
                 $gen = $this->generateLeagueText($oddsController, $l, $exportDate, $includeFinalScore);
                 if ($gen['text'] !== '') {
-                    $parts[] = $gen['text'];
+                    $blocks[] = ['league' => $l, 'text' => $gen['text']];
                 }
             }
         }
-        $text = count($parts) > 0 ? "MSG\n\n" . implode("\n\n", $parts) . "\n\nthanks and be safe" : '';
+        if ($blocks !== [] && in_array('NFL', $leagues, true)) {
+            [$blocks] = $exportService->applyNflWeeklyAppend($blocks);
+        }
+        $parts = array_column($blocks, 'text');
+        $text = count($parts) > 0 ? $exportService->composeMessage($parts) : '';
         if ($text === '') {
             return redirect()->route('inmate-exchange.index')
                 ->withInput()

@@ -13,6 +13,12 @@ class InmateExchangeExportService
     /** Corrlinks safe limit per message / file. */
     public const MAX_CHARS = 12750;
 
+    /**
+     * Soft cap for appending NFL weekly at 8 AM–1 PM ET.
+     * If daily + weekly would reach this size, omit weekly from the generated output.
+     */
+    public const NFL_WEEKLY_APPEND_CHAR_LIMIT = 12700;
+
     private const DISK = 'public';
 
     private const RELATIVE_ROOT = 'insidescore/inmate-exchange';
@@ -72,6 +78,203 @@ class InmateExchangeExportService
     }
 
     /**
+     * 8:00 AM–12:59 PM America/New_York —
+     * NFL weekly may append under the daily slate; CFB weekly ships as its own Corrlinks file.
+     */
+    public function isNflWeeklyAppendWindow(?Carbon $now = null): bool
+    {
+        $now = $now ?: Carbon::now('America/New_York');
+
+        return $now->hour >= 8 && $now->hour < 13;
+    }
+
+    /** Alias for the shared 8 AM–1 PM ET weekly window. */
+    public function isMorningWeeklyWindow(?Carbon $now = null): bool
+    {
+        return $this->isNflWeeklyAppendWindow($now);
+    }
+
+    /**
+     * NFL weekly day blocks (current Tue–Mon), no MSG / thanks wrapper.
+     *
+     * @return list<string>
+     */
+    public function nflWeeklyParts(?Carbon $now = null): array
+    {
+        $parts = [];
+        foreach ($this->upcomingWeekDates($now) as $exportDate) {
+            $text = $this->leagueText('NFL', $exportDate);
+            if ($text !== '') {
+                $parts[] = $text;
+            }
+        }
+
+        return $parts;
+    }
+
+    /**
+     * CFB weekly day blocks (current Tue–Mon), no MSG / thanks wrapper.
+     *
+     * @return list<string>
+     */
+    public function cfbWeeklyParts(?Carbon $now = null): array
+    {
+        $parts = [];
+        foreach ($this->upcomingWeekDates($now) as $exportDate) {
+            $text = $this->leagueText('NCAAFB', $exportDate);
+            if ($text !== '') {
+                $parts[] = $text;
+            }
+        }
+
+        return $parts;
+    }
+
+    /**
+     * 8 AM–1 PM ET only: write CFB Weekly as its own Corrlinks file(s), split at MAX_CHARS.
+     * Returns null outside the window.
+     *
+     * @return array{
+     *   active: bool,
+     *   league: string,
+     *   label: string,
+     *   week_start: string,
+     *   week_end: string,
+     *   dates: list<string>,
+     *   empty: bool,
+     *   character_count: int,
+     *   file_count: int,
+     *   directory: string,
+     *   directory_url: string,
+     *   files: list<array{part: int, filename: string, path: string, url: string, characters: int}>
+     * }|null
+     */
+    public function exportCfbWeeklyForCorrlinks(?Carbon $now = null): ?array
+    {
+        $now = $now ?: Carbon::now('America/New_York');
+        if (! $this->isMorningWeeklyWindow($now)) {
+            return null;
+        }
+
+        $dates = $this->upcomingWeekDates($now);
+        $weekStart = $dates[0];
+        $weekEnd = $dates[count($dates) - 1];
+        $parts = $this->cfbWeeklyParts($now);
+        $dateLabel = $weekStart.'–'.$weekEnd;
+        $empty = $parts === [];
+        $full = $empty
+            ? "MSG\n\nNo odds for {$dateLabel} (NCAAFB weekly)\n\nthanks and be safe"
+            : $this->composeMessage($parts);
+
+        $relativeDir = self::RELATIVE_ROOT.'/'.$weekStart;
+        Storage::disk(self::DISK)->makeDirectory($relativeDir);
+        $this->clearWeeklyPrefixedFiles($relativeDir, 'cfb-weekly');
+
+        $chunks = $empty ? [$full] : $this->splitByCharLimit($full, self::MAX_CHARS);
+        $files = [];
+        $multi = ! $empty && count($chunks) > 1;
+
+        foreach ($chunks as $i => $chunk) {
+            $part = $i + 1;
+            $filename = $empty
+                ? 'cfb-weekly_empty.txt'
+                : ($multi ? "cfb-weekly_part{$part}.txt" : 'cfb-weekly.txt');
+            $relativePath = $relativeDir.'/'.$filename;
+            Storage::disk(self::DISK)->put($relativePath, $chunk);
+            $files[] = [
+                'part' => $part,
+                'filename' => $filename,
+                'path' => 'storage/'.$relativePath,
+                'url' => Storage::disk(self::DISK)->url($relativePath),
+                'characters' => strlen($chunk),
+            ];
+            if ($empty) {
+                break;
+            }
+        }
+
+        return [
+            'active' => true,
+            'league' => 'NCAAFB',
+            'label' => 'CFB Weekly Update',
+            'week_start' => $weekStart,
+            'week_end' => $weekEnd,
+            'dates' => $dates,
+            'empty' => $empty,
+            'character_count' => strlen($full),
+            'file_count' => count($files),
+            'directory' => 'storage/'.$relativeDir,
+            'directory_url' => Storage::disk(self::DISK)->url($relativeDir),
+            'files' => $files,
+        ];
+    }
+
+    /**
+     * Wrap league blocks into a Corrlinks MSG body.
+     *
+     * @param  list<string>  $parts
+     */
+    public function composeMessage(array $parts): string
+    {
+        if ($parts === []) {
+            return '';
+        }
+
+        return "MSG\n\n".implode("\n\n", $parts)."\n\nthanks and be safe";
+    }
+
+    /**
+     * During 8 AM–1 PM ET, append NFL weekly at the bottom under {@see NFL_WEEKLY_APPEND_CHAR_LIMIT}:
+     * 1) all leagues + NFL weekly — keep if under limit
+     * 2) else drop NHL, keep NFL weekly — keep if under limit
+     * 3) else restore NHL and omit NFL weekly
+     *
+     * @param  list<array{league: string, text: string}>  $blocks
+     * @return array{
+     *   0: list<array{league: string, text: string}>,
+     *   1: bool,
+     *   2: bool
+     * } [blocks, weeklyAppended, nhlOmitted]
+     */
+    public function applyNflWeeklyAppend(array $blocks, ?Carbon $now = null): array
+    {
+        $now = $now ?: Carbon::now('America/New_York');
+        if ($blocks === [] || ! $this->isNflWeeklyAppendWindow($now)) {
+            return [$blocks, false, false];
+        }
+
+        $weekly = $this->nflWeeklyParts($now);
+        if ($weekly === []) {
+            return [$blocks, false, false];
+        }
+
+        $limit = self::NFL_WEEKLY_APPEND_CHAR_LIMIT;
+        $weeklyBlocks = [];
+        foreach ($weekly as $text) {
+            $weeklyBlocks[] = ['league' => 'NFL-WEEKLY', 'text' => $text];
+        }
+
+        $allParts = array_column($blocks, 'text');
+        $withWeekly = array_merge($allParts, $weekly);
+        if (strlen($this->composeMessage($withWeekly)) < $limit) {
+            return [array_merge($blocks, $weeklyBlocks), true, false];
+        }
+
+        $withoutNhl = array_values(array_filter(
+            $blocks,
+            static fn (array $b): bool => strtoupper((string) ($b['league'] ?? '')) !== 'NHL'
+        ));
+        $noNhlParts = array_column($withoutNhl, 'text');
+        $withWeeklyNoNhl = array_merge($noNhlParts, $weekly);
+        if ($withWeeklyNoNhl !== [] && strlen($this->composeMessage($withWeeklyNoNhl)) < $limit) {
+            return [array_merge($withoutNhl, $weeklyBlocks), true, true];
+        }
+
+        // Still over the soft cap — keep NHL, drop weekly.
+        return [$blocks, false, false];
+    }
+
+    /**
      * Dates to generate for a request date. Between 1:00–5:59 AM ET, when the
      * request date is "today", prepend yesterday.
      *
@@ -99,6 +302,9 @@ class InmateExchangeExportService
      *   date: string,
      *   dates: list<string>,
      *   early_morning_window: bool,
+     *   nfl_weekly_append_window: bool,
+     *   nfl_weekly_appended: bool,
+     *   nhl_omitted_for_nfl_weekly: bool,
      *   leagues: list<string>,
      *   character_count: int,
      *   file_count: int,
@@ -114,22 +320,30 @@ class InmateExchangeExportService
         $dates = $this->resolveExportDates($date, $now);
         $earlyMorning = count($dates) > 1;
         $leagues = $this->leaguesFromSubOptions($inmate->sub_options);
-        $parts = [];
+        $blocks = [];
 
         // Yesterday first (when in 1–6 AM ET window), then today / request date.
         foreach ($dates as $exportDate) {
             foreach ($leagues as $league) {
                 $text = $this->leagueText($league, $exportDate);
                 if ($text !== '') {
-                    $parts[] = $text;
+                    $blocks[] = ['league' => $league, 'text' => $text];
                 }
             }
         }
 
+        $nflWeeklyAppended = false;
+        $nhlOmitted = false;
+        // 8 AM–1 PM ET: NFL weekly at bottom (may drop NHL to fit under 12,700).
+        if ($blocks !== [] && in_array('NFL', $leagues, true)) {
+            [$blocks, $nflWeeklyAppended, $nhlOmitted] = $this->applyNflWeeklyAppend($blocks, $now);
+        }
+
+        $parts = array_column($blocks, 'text');
         $dateLabel = implode(' + ', $dates);
         $full = $parts === []
             ? "MSG\n\nNo odds for {$dateLabel} (leagues: ".implode(', ', $leagues ?: ['none']).")\n\nthanks and be safe"
-            : "MSG\n\n".implode("\n\n", $parts)."\n\nthanks and be safe";
+            : $this->composeMessage($parts);
 
         $relativeDir = self::RELATIVE_ROOT.'/'.$date;
         Storage::disk(self::DISK)->makeDirectory($relativeDir);
@@ -140,10 +354,11 @@ class InmateExchangeExportService
         $chunks = $this->splitByCharLimit($full, self::MAX_CHARS);
         $files = [];
         $multi = count($chunks) > 1;
+        $isEmpty = $parts === [];
 
         foreach ($chunks as $i => $chunk) {
             $part = $i + 1;
-            $filename = $parts === []
+            $filename = $isEmpty
                 ? "{$slug}_empty.txt"
                 : ($multi ? "{$slug}_part{$part}.txt" : "{$slug}.txt");
 
@@ -157,7 +372,7 @@ class InmateExchangeExportService
                 'characters' => strlen($chunk),
             ];
 
-            if ($parts === []) {
+            if ($isEmpty) {
                 break;
             }
         }
@@ -166,6 +381,9 @@ class InmateExchangeExportService
             'date' => $date,
             'dates' => $dates,
             'early_morning_window' => $earlyMorning,
+            'nfl_weekly_append_window' => $this->isNflWeeklyAppendWindow($now),
+            'nfl_weekly_appended' => $nflWeeklyAppended,
+            'nhl_omitted_for_nfl_weekly' => $nhlOmitted,
             'leagues' => $leagues,
             'character_count' => strlen($full),
             'file_count' => count($files),
@@ -589,6 +807,20 @@ class InmateExchangeExportService
         foreach ($disk->files($relativeDir) as $file) {
             $base = basename($file);
             if (Str::startsWith($base, $slug)) {
+                $disk->delete($file);
+            }
+        }
+    }
+
+    private function clearWeeklyPrefixedFiles(string $relativeDir, string $prefix): void
+    {
+        $disk = Storage::disk(self::DISK);
+        if (! $disk->exists($relativeDir)) {
+            return;
+        }
+        foreach ($disk->files($relativeDir) as $file) {
+            $base = basename($file);
+            if (Str::startsWith($base, $prefix)) {
                 $disk->delete($file);
             }
         }
