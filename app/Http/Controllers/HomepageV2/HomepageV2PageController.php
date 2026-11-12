@@ -42,8 +42,13 @@ class HomepageV2PageController extends Controller
 
         $heroCta1Label = trim((string) ($homeSettings->Hero_Cta1_Label ?? '')) ?: 'View Odds';
         $heroCta1Url = trim((string) ($homeSettings->Hero_Cta1_Url ?? '')) ?: '/odds';
-        $heroCta2Label = trim((string) ($homeSettings->Hero_Cta2_Label ?? '')) ?: 'Explore Blog';
-        $heroCta2Url = trim((string) ($homeSettings->Hero_Cta2_Url ?? '')) ?: '/blog';
+        $heroCta2Label = trim((string) ($homeSettings->Hero_Cta2_Label ?? '')) ?: 'Explore Lobby';
+        $heroCta2Url = trim((string) ($homeSettings->Hero_Cta2_Url ?? '')) ?: '/romper-lobby';
+        // Stored default was the writing blog. Marc: the blog is the lobby now.
+        if (strcasecmp($heroCta2Label, 'Explore Blog') === 0 && in_array($heroCta2Url, ['/blog', 'blog'], true)) {
+            $heroCta2Label = 'Explore Lobby';
+            $heroCta2Url = '/romper-lobby';
+        }
 
         $escapeDefaults = [
             1 => ['label' => 'Login', 'url' => '/login'],

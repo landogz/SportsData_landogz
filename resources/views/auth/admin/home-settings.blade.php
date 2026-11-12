@@ -559,11 +559,15 @@
                 @php
                     $cta1Label = trim((string) ($homeSettings->Hero_Cta1_Label ?? '')) ?: 'View Odds';
                     $cta1Url = trim((string) ($homeSettings->Hero_Cta1_Url ?? '')) ?: '/odds';
-                    $cta2Label = trim((string) ($homeSettings->Hero_Cta2_Label ?? '')) ?: 'Explore Blog';
-                    $cta2Url = trim((string) ($homeSettings->Hero_Cta2_Url ?? '')) ?: '/blog';
+                    $cta2Label = trim((string) ($homeSettings->Hero_Cta2_Label ?? '')) ?: 'Explore Lobby';
+                    $cta2Url = trim((string) ($homeSettings->Hero_Cta2_Url ?? '')) ?: '/romper-lobby';
+                    if (strcasecmp($cta2Label, 'Explore Blog') === 0 && in_array($cta2Url, ['/blog', 'blog'], true)) {
+                        $cta2Label = 'Explore Lobby';
+                        $cta2Url = '/romper-lobby';
+                    }
                     $ctaPresets = [
                         ['label' => 'View Odds', 'url' => '/odds'],
-                        ['label' => 'Explore Blog', 'url' => '/blog'],
+                        ['label' => 'Explore Lobby', 'url' => '/romper-lobby'],
                         ['label' => 'Marquee', 'url' => '/romper-marquee'],
                         ['label' => '2 Mins Matrix', 'url' => '/2mins-matrix'],
                         ['label' => 'NBA 4 Core', 'url' => '/nba4core'],
@@ -596,9 +600,9 @@
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-semibold">CTA 2 (outline)</label>
                         <input type="text" class="form-control mb-2" name="hero_cta2_label" id="hero_cta2_label"
-                               value="{{ $cta2Label }}" maxlength="80" placeholder="Explore Blog">
+                               value="{{ $cta2Label }}" maxlength="80" placeholder="Explore Lobby">
                         <input type="text" class="form-control" name="hero_cta2_url" id="hero_cta2_url"
-                               value="{{ $cta2Url }}" maxlength="500" placeholder="/blog">
+                               value="{{ $cta2Url }}" maxlength="500" placeholder="/romper-lobby">
                         <div class="d-flex flex-wrap gap-2 mt-2" data-hs-cta-presets="2">
                             @foreach($ctaPresets as $preset)
                                 <button type="button" class="btn btn-sm btn-outline-secondary"

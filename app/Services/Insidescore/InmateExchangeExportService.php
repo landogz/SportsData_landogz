@@ -156,9 +156,10 @@ class InmateExchangeExportService
             return null;
         }
 
+        $calendarDates = $this->calendarWeekDates($now);
         $dates = $this->upcomingWeekDates($now);
-        $weekStart = $dates[0];
-        $weekEnd = $dates[count($dates) - 1];
+        $weekStart = $calendarDates[0];
+        $weekEnd = $calendarDates[count($calendarDates) - 1];
         $parts = $this->cfbWeeklyParts($now);
         $dateLabel = $weekStart.'–'.$weekEnd;
         $empty = $parts === [];
@@ -503,13 +504,13 @@ class InmateExchangeExportService
     }
 
     /**
-     * Current slate week Tue–Mon (ET).
+     * Full calendar slate week Tue–Mon (ET), including days already played.
      * Mon rolls forward to tomorrow (new Tue). Tue–Sun = week starting this / most recent Tue.
-     * Same window as /insidescore/inmate-exchange NFL/CFB Weekly Update.
+     * Used for week_start / week_end labels and storage folder names.
      *
      * @return list<string>
      */
-    public function upcomingWeekDates(?Carbon $now = null): array
+    public function calendarWeekDates(?Carbon $now = null): array
     {
         $today = ($now ?: Carbon::now('America/New_York'))->copy()->startOfDay();
         if ($today->isMonday()) {
@@ -523,6 +524,26 @@ class InmateExchangeExportService
         $dates = [];
         for ($i = 0; $i < 7; $i++) {
             $dates[] = $start->copy()->addDays($i)->toDateString();
+        }
+
+        return $dates;
+    }
+
+    /**
+     * Remaining slate days for Weekly Update (today + future only).
+     * Past days in the Tue–Mon window are dropped so inmates only get what's still live.
+     * Same window as /insidescore/inmate-exchange NFL/CFB Weekly Update.
+     *
+     * @return list<string>
+     */
+    public function upcomingWeekDates(?Carbon $now = null): array
+    {
+        $today = ($now ?: Carbon::now('America/New_York'))->copy()->startOfDay()->toDateString();
+        $dates = [];
+        foreach ($this->calendarWeekDates($now) as $date) {
+            if ($date >= $today) {
+                $dates[] = $date;
+            }
         }
 
         return $dates;
@@ -576,9 +597,10 @@ class InmateExchangeExportService
             throw new \InvalidArgumentException('Weekly Update supports NFL and NCAAFB (CFB) only — Bowl is excluded.');
         }
 
+        $calendarDates = $this->calendarWeekDates($now);
         $dates = $this->upcomingWeekDates($now);
-        $weekStart = $dates[0];
-        $weekEnd = $dates[count($dates) - 1];
+        $weekStart = $calendarDates[0];
+        $weekEnd = $calendarDates[count($calendarDates) - 1];
         $parts = [];
 
         foreach ($dates as $exportDate) {
@@ -641,6 +663,7 @@ class InmateExchangeExportService
             $targets = array_values(array_unique($normalized));
         }
 
+        $calendarDates = $this->calendarWeekDates($now);
         $weekDates = $this->upcomingWeekDates($now);
         $updates = [];
         foreach ($targets as $league) {
@@ -648,8 +671,8 @@ class InmateExchangeExportService
         }
 
         return [
-            'week_start' => $weekDates[0],
-            'week_end' => $weekDates[count($weekDates) - 1],
+            'week_start' => $calendarDates[0],
+            'week_end' => $calendarDates[count($calendarDates) - 1],
             'week_dates' => $weekDates,
             'updates' => $updates,
         ];

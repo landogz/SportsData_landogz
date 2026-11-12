@@ -169,21 +169,8 @@ class InmateExchangeController extends Controller
      */
     protected function upcomingWeekDates(): array
     {
-        $today = Carbon::now('America/New_York')->startOfDay();
-        if ($today->isMonday()) {
-            // Week just ended Monday — pull the slate that opens tomorrow.
-            $start = $today->copy()->addDay();
-        } else {
-            // Tue–Sun: current week began on this / the most recent Tuesday.
-            $start = $today->copy()->startOfWeek(Carbon::TUESDAY);
-        }
-
-        $dates = [];
-        for ($i = 0; $i < 7; $i++) {
-            $dates[] = $start->copy()->addDays($i)->toDateString();
-        }
-
-        return $dates;
+        // Same remaining-week slate as InmateExchangeExportService (drops past days).
+        return app(InmateExchangeExportService::class)->upcomingWeekDates();
     }
 
     /** @deprecated Use upcomingWeekDates() */

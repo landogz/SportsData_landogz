@@ -12022,8 +12022,8 @@ public function updateHomeSettings(Request $request)
 
         $cta1Label = trim((string) $request->input('hero_cta1_label', '')) ?: 'View Odds';
         $cta1Url = trim((string) $request->input('hero_cta1_url', '')) ?: '/odds';
-        $cta2Label = trim((string) $request->input('hero_cta2_label', '')) ?: 'Explore Blog';
-        $cta2Url = trim((string) $request->input('hero_cta2_url', '')) ?: '/blog';
+        $cta2Label = trim((string) $request->input('hero_cta2_label', '')) ?: 'Explore Lobby';
+        $cta2Url = trim((string) $request->input('hero_cta2_url', '')) ?: '/romper-lobby';
 
         $escapeDefaults = [
             1 => ['label' => 'Login', 'url' => '/login'],

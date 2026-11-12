@@ -17,7 +17,7 @@
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/modal-video.min.css') }}">
         <link href="{{ asset('peredion/assets/css/aos.css') }}" rel="stylesheet">
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=177">
+    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=188">
     </head>
 <body class="homepage-v2">
         <!-- preloader begin -->
@@ -97,8 +97,8 @@
                                     @php
                                         $cta1Label = trim((string) ($heroCta1Label ?? 'View Odds')) ?: 'View Odds';
                                         $cta1Url = trim((string) ($heroCta1Url ?? '/odds')) ?: '/odds';
-                                        $cta2Label = trim((string) ($heroCta2Label ?? 'Explore Blog')) ?: 'Explore Blog';
-                                        $cta2Url = trim((string) ($heroCta2Url ?? '/blog')) ?: '/blog';
+                                        $cta2Label = trim((string) ($heroCta2Label ?? 'Explore Lobby')) ?: 'Explore Lobby';
+                                        $cta2Url = trim((string) ($heroCta2Url ?? '/romper-lobby')) ?: '/romper-lobby';
                                         $cta1Href = \Illuminate\Support\Str::startsWith($cta1Url, ['http://', 'https://', '//']) ? $cta1Url : url(ltrim($cta1Url, '/'));
                                         $cta2Href = \Illuminate\Support\Str::startsWith($cta2Url, ['http://', 'https://', '//']) ? $cta2Url : url(ltrim($cta2Url, '/'));
                                     @endphp
@@ -432,7 +432,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="{{ asset('js/modules/homepage-v2/kpi-tabs.js') }}?v=1"></script>
     <script src="{{ asset('js/modules/homepage-v2/live-scoreboard-bar.js') }}?v=3"></script>
-    <script src="{{ asset('js/modules/homepage-v2/hero-scroll.js') }}?v=3"></script>
+    <script src="{{ asset('js/modules/homepage-v2/hero-scroll.js') }}?v=4"></script>
     <script src="{{ asset('js/modules/romper-lobby/marquee-carousel.js') }}?v=7"></script>
     <script src="{{ asset('js/modules/romper-lobby/game-odds-carousel.js') }}?v=2"></script>
     <script>
