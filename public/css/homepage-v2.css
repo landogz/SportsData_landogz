@@ -994,36 +994,45 @@ body.homepage-v2 .hv2-hero-scroll__shell {
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 4px 4px 10px 10px;
-  background:
-    linear-gradient(180deg, #f6ebda 0%, #efe1c6 55%, #e8d6b0 100%);
-  box-shadow:
-    0 14px 32px rgba(46, 42, 90, 0.12),
-    inset 0 0 0 1px rgba(120, 90, 50, 0.22);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #111 url("../img/homepage-v2/hero-clipboard.png") center / 100% 100% no-repeat;
+  box-shadow: 0 14px 32px rgba(46, 42, 90, 0.16);
+  min-height: 16.5rem;
 }
 
-/* Top rolled cylinder — CSS only, no clipped Grok crop */
+/* Dim the chalk under the type. Clip stays clear (top of the stretched board). */
+body.homepage-v2 .hv2-hero-scroll__shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0) 16%,
+    rgba(6, 6, 8, 0.55) 28%,
+    rgba(6, 6, 8, 0.78) 42%,
+    rgba(6, 6, 8, 0.84) 100%
+  );
+}
+
+/* Clip lives on the clipboard image */
 body.homepage-v2 .hv2-hero-scroll__cylinder {
-  display: block;
-  height: 1.65rem;
-  margin: -0.35rem 0.35rem 0;
-  border-radius: 999px;
-  background:
-    radial-gradient(ellipse at 18% 40%, rgba(255, 255, 255, 0.55) 0%, transparent 42%),
-    linear-gradient(180deg, #d9c49a 0%, #c4a87a 35%, #a8895c 55%, #cbb288 78%, #e2d0ae 100%);
-  box-shadow:
-    0 6px 10px rgba(80, 55, 25, 0.22),
-    inset 0 2px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -3px 4px rgba(70, 45, 15, 0.2);
+  display: none;
 }
 
 body.homepage-v2 .hv2-hero-scroll__trigger {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 0.85rem;
   width: 100%;
-  padding: 1rem 1.1rem 0.95rem;
+  /* Clear the metal clip (stretches with the card) */
+  padding: 4.75rem 1.25rem 0.95rem;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -1054,16 +1063,18 @@ body.homepage-v2 .hv2-hero-scroll__teaser-kicker {
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(46, 42, 90, 0.48);
+  color: #fff4e4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
 body.homepage-v2 .hv2-hero-scroll__teaser-line {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.55rem;
   font-weight: 700;
-  color: #2e2a5a;
+  color: #fff;
   line-height: 1.15;
   letter-spacing: -0.01em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
 body.homepage-v2 .hv2-hero-scroll__action {
@@ -1106,6 +1117,8 @@ body.homepage-v2 .hv2-hero-scroll.is-open .hv2-hero-scroll__trigger {
 }
 
 body.homepage-v2 .hv2-hero-scroll__panel {
+  position: relative;
+  z-index: 1;
   overflow: hidden;
   max-height: 0;
   opacity: 0;
@@ -1132,7 +1145,7 @@ body.homepage-v2 .hv2-hero-scroll__links {
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
-  border-top: 1px solid rgba(120, 90, 50, 0.22);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 body.homepage-v2 .hv2-hero-scroll__links a {
@@ -1141,11 +1154,12 @@ body.homepage-v2 .hv2-hero-scroll__links a {
   justify-content: flex-start;
   min-height: 44px;
   padding: 0.3rem 0.55rem;
-  color: #2e2a5a;
+  color: #fff;
   font-size: 0.98rem;
   font-weight: 700;
   text-decoration: none;
   border-radius: 8px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
 body.homepage-v2 .hv2-hero-scroll__links a:hover,
@@ -1166,7 +1180,7 @@ body.homepage-v2 .hv2-hero-scroll__close {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: rgba(46, 42, 90, 0.55);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
@@ -1180,17 +1194,9 @@ body.homepage-v2 .hv2-hero-scroll__close:focus {
   outline: none;
 }
 
-/* Bottom roll lip */
+/* Board bottom is the clipboard image */
 body.homepage-v2 .hv2-hero-scroll__foot {
-  display: block;
-  height: 0.85rem;
-  margin: 0 0.55rem -0.2rem;
-  border-radius: 999px;
-  background:
-    linear-gradient(180deg, #e2d0ae 0%, #b89568 45%, #cbb288 100%);
-  box-shadow:
-    0 3px 6px rgba(80, 55, 25, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  display: none;
 }
 
 body.homepage-v2 .hv2-hero-copy {
@@ -1246,9 +1252,8 @@ body.homepage-v2 .hv2-hero-copy {
     align-self: stretch;
   }
 
-  body.homepage-v2 .hv2-hero-scroll__cylinder {
-    margin-left: 0.55rem;
-    margin-right: 0.55rem;
+  body.homepage-v2 .hv2-hero-scroll__shell {
+    min-height: 0;
   }
 
   body.homepage-v2 .hv2-hero-scroll__trigger {
@@ -1257,7 +1262,7 @@ body.homepage-v2 .hv2-hero-copy {
     justify-content: space-between;
     gap: 0.75rem;
     min-height: 56px;
-    padding: 0.85rem 1rem 0.75rem;
+    padding: 4.25rem 1rem 0.85rem;
   }
 
   body.homepage-v2 .hv2-hero-scroll__teaser-line {
