@@ -9,9 +9,16 @@ use Illuminate\Support\Facades\DB;
 /**
  * Settles the Status column on the NBA 4 Core board once games are final.
  *
- * It grades against the line written on the board, not the one the feed
- * carries. Marc's line is the one the play was made at, and the two can differ
- * by a point once the book has moved.
+ * Which line settles a play depends on whose it is. A line Marc typed is the
+ * number the play was made at, so it grades on that. A line the automation
+ * wrote - nba4core:fill, once a morning at 6am, lane marker still in
+ * auto_fields - is only where the book opened, and it grades on the feed's
+ * closing line instead, which is also stamped back onto the board so the
+ * number shown is the number it settled at.
+ *
+ * That split exists because the board and the odds page disagreed in public.
+ * Boston closed -4.5 on 2026-11-11 and won by 5: a cover on /nba-odds, a Loss
+ * here, because the board still held the -7 that 6am had written.
  *
  * Only ever writes Win, Loss or Push. Ghost, Rain and Rain1 are editorial -
  * they say something about the row rather than the result - so a row that
@@ -70,7 +77,7 @@ class NbaFourCoreGrade extends Command
                 $date->copy()->endOfDay()->toDateTimeString(),
             ])
             ->whereNotIn(DB::raw('COALESCE(su, "")'), ['', 'Z'])
-            ->get(['team_id', 'pf_pa'])
+            ->get(['team_id', 'pf_pa', 'line'])
             ->keyBy('team_id');
 
         if ($results->isEmpty()) {
@@ -87,12 +94,34 @@ class NbaFourCoreGrade extends Command
         $alreadySet = 0;
         $notFinal = 0;
         $unreadable = 0;
+        $relined = 0;
+        $lines = [];
 
         foreach ($rows as $row) {
             $teamFeedId = $idMap[$row->team_id] ?? null;
 
             if ($teamFeedId === null || in_array((int) $row->team_id, [0, -1], true)) {
                 continue;   // the banner and totals rows are not teams
+            }
+
+            $result = $results->get($teamFeedId);
+
+            // Whose line is this? auto_fields still naming "line" means nobody
+            // has touched the cell since the 6am fill wrote it, so it is the
+            // morning number and the book has had all day to move off it. Marc
+            // saving the cell drops it from the lane, and from then on his
+            // number is the one the play was made at, and nothing here is
+            // allowed near it.
+            $ours = \App\Support\FieldLanes::owns($row->auto_fields ?? null, 'line');
+            $closing = ($result && $ours) ? $this->parseFeedLine($result->line) : null;
+
+            // The game is over, so show the number it closed at - on every row
+            // of it, not just the side carrying the play. Both sides of a game
+            // sit on this board; relining one and not the other left Boston at
+            // -4' facing a Toronto still at +7.
+            if ($closing !== null && $this->toMarc($closing) !== trim((string) $row->line)) {
+                $lines[$row->id] = $this->toMarc($closing);
+                $relined++;
             }
 
             if (trim((string) $row->foe_play) === '') {
@@ -109,7 +138,6 @@ class NbaFourCoreGrade extends Command
                 continue;
             }
 
-            $result = $results->get($teamFeedId);
             if (! $result) {
                 $notFinal++;
 
@@ -117,7 +145,10 @@ class NbaFourCoreGrade extends Command
             }
 
             [$teamScore, $foeScore] = $this->score($result->pf_pa);
-            $line = $this->parseLine($row->line);
+
+            // A line that is ours settles at the close; one that is Marc's
+            // settles at his number.
+            $line = $closing ?? $this->parseLine($row->line);
 
             if ($teamScore === null || $line === null) {
                 $unreadable++;
@@ -140,9 +171,10 @@ class NbaFourCoreGrade extends Command
 
         $this->line(sprintf('  %s board · %s: %d final on the feed',
             $board, $date->toDateString(), $results->count()));
-        $this->line(sprintf('  grade %d (W %d · L %d · P %d) / no play %d / already set %d / not final %d%s',
+        $this->line(sprintf('  grade %d (W %d · L %d · P %d) / no play %d / already set %d / not final %d%s%s',
             count($updates), $graded['Win'], $graded['Loss'], $graded['Push'],
             $noPlay, $alreadySet, $notFinal,
+            $relined ? ' / closed off the 6am line '.$relined : '',
             $unreadable ? ' / unreadable line or score '.$unreadable : ''));
 
         if (! $write) {
@@ -151,11 +183,23 @@ class NbaFourCoreGrade extends Command
             return self::SUCCESS;
         }
 
-        foreach ($updates as $id => $verdict) {
-            DB::table('nba4s')->where('id', $id)->update(['status' => $verdict, 'updated_at' => now()]);
+        // One write per row, whether it is taking a verdict, a closing line,
+        // or both.
+        $writes = [];
+
+        foreach ($lines as $id => $line) {
+            $writes[$id]['line'] = $line;
         }
 
-        $this->info(sprintf('  wrote %d rows', count($updates)));
+        foreach ($updates as $id => $verdict) {
+            $writes[$id]['status'] = $verdict;
+        }
+
+        foreach ($writes as $id => $set) {
+            DB::table('nba4s')->where('id', $id)->update($set + ['updated_at' => now()]);
+        }
+
+        $this->info(sprintf('  wrote %d rows', count($writes)));
 
         return self::SUCCESS;
     }
@@ -185,5 +229,37 @@ class NbaFourCoreGrade extends Command
         $value = (float) $m[2] + ($m[3] !== '' ? 0.5 : 0.0);
 
         return $m[1] === '-' ? -$value : $value;
+    }
+
+    /**
+     * The feed's notation to a number: "-4.5" is -4.5, "0" is a pick'em.
+     *
+     * Unsigned is positive, the same reading nba4core:fill gives it on the way
+     * in. Anything else returns null and the board's own line settles the row.
+     */
+    private function parseFeedLine(?string $raw): ?float
+    {
+        $s = trim((string) $raw);
+
+        if (! preg_match('/^([+-]?)(\d+)(\.5)?$/', $s, $m)) {
+            return null;
+        }
+
+        $value = (float) $m[2] + (($m[3] ?? '') !== '' ? 0.5 : 0.0);
+
+        return $m[1] === '-' ? -$value : $value;
+    }
+
+    /** A number back into Marc's notation: -4.5 is "-4'", 3.0 is "+3", 0 is "0". */
+    private function toMarc(float $line): string
+    {
+        if (abs($line) < 0.001) {
+            return '0';
+        }
+
+        $whole = (int) abs($line);
+        $half = abs(abs($line) - $whole - 0.5) < 0.001;
+
+        return ($line < 0 ? '-' : '+').$whole.($half ? "'" : '');
     }
 }
