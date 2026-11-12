@@ -497,6 +497,7 @@ Route::prefix('api/v1/register')->name('api.v1.register.')->group(function () {
 
 	Route::get('/nba4', [AdminController::class, 'nba4'])->name('nba4')->middleware('auth');
 	Route::post('/nba4/nba4update', 'AdminController@nba4update')->name('nba4.nba4update')->middleware('auth');
+	Route::post('/nba4/reverse-play-on', 'AdminController@nba4ReversePlayOn')->name('nba4.reversePlayOn')->middleware('auth');
 	Route::post('/nba4/nba4clear', 'AdminController@nba4clear')->name('nba4.nba4clear')->middleware('auth');
 	Route::post('/nba4/setyesterday_nba4', 'AdminController@setyesterday_nba4')->name('nba4.setyesterday_nba4')->middleware('auth');
 	Route::get('/fetchSettings_nba4', [AdminController::class, 'fetchSettings_nba4'])->name('fetchSettings_nba4')->middleware('auth');
@@ -1131,6 +1132,7 @@ Route::prefix('api/v1/bobos')->middleware('auth')->name('api.v1.bobos.')->group(
 Route::get('/cfb4/get-teams', [AdminController::class, 'getCfb4Teams'])->name('cfb4.getTeams')->middleware('auth');
 Route::get('/cfb4', [AdminController::class, 'cfb4'])->name('cfb4')->middleware('auth');
 Route::post('/cfb4/cfb4update', 'AdminController@cfb4update')->name('cfb4.cfb4update')->middleware('auth');
+Route::post('/cfb4/reverse-play-on', 'AdminController@cfb4ReversePlayOn')->name('cfb4.reversePlayOn')->middleware('auth');
 Route::post('/cfb4/cfb4clear', 'AdminController@cfb4clear')->name('cfb4.cfb4clear')->middleware('auth');
 Route::get('/cfb4/{id}/edit-tendencies', [AdminController::class, 'editTendencies'])->name('cfb4.editTendencies')->middleware('auth');
 Route::post('/cfb4/{id}/save-tendencies', [AdminController::class, 'saveTendencies'])->name('cfb4.saveTendencies')->middleware('auth');

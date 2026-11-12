@@ -175,8 +175,12 @@ class Kernel extends ConsoleKernel
         // on New York time already; the timezone is named anyway so this does
         // not move if that ever changes.
         //
-        // One run a day means the board holds the morning line. Lines move,
-        // and nothing here will follow them - see the note on nba4core:records.
+        // One run a day means the board holds the morning line, and nothing
+        // follows the book during the day - see the note on nba4core:records.
+        // What does catch up is the 2:30 grade: once a game is final it
+        // settles on the closing line and writes that number onto the board,
+        // for any row whose line the lane still says is ours. So the board
+        // reads as the 6am line all day and as the closing line afterwards.
         $schedule->command('nba4core:fill', ['--write'])
             ->dailyAt('06:00')
             ->timezone('America/New_York')

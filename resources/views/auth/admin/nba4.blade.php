@@ -71,6 +71,9 @@
                                           <button type="button" class="btn btn-warning me-2 btn-clear-all">
                                             <i class="fas fa-trash-alt me-2"></i>Clear All Today's Data
                                           </button>
+                                          <button type="button" class="btn btn-dark me-2 btn-reverse-all-play-on" title="2nd half regression: what's good we Play against, what's bad we Play on. Press again to put it back.">
+                                              <i class="fas fa-exchange-alt me-2"></i>Reverse All Play On
+                                          </button>
                                           <button type="button" class="btn btn-success me-2" id="btnBoxesAll">
                                               <i class="fas fa-box me-2"></i>Boxes
                                           </button>
@@ -207,6 +210,9 @@
                                                                     <td contenteditable="true" class="editable" data-column="dogs">{{ $team->dogs }}</td>
                                                                     <td>
                                                                         <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
+                                                                            <button type="button" class="btn btn-sm btn-outline-dark btn-reverse-play-on" data-id="{{ $team->nba4s_id }}" title="Reverse this row's Play On">
+                                                                                <i class="fas fa-exchange-alt"></i>
+                                                                            </button>
                                                                             <select class="form-select foe-play-select" data-id="{{ $team->nba4s_id }}" data-column="foe_play" style="flex: 1;">
                                                                                 <option value="">Select Opponent</option>
                                                                                 @foreach ($allTeamsWithNba4 as $opponent)
@@ -814,6 +820,94 @@ $('.btn-clear-all').click(function () {
             });
         }
     });
+});
+
+// Reverse Play On - Marc's 2nd half regression.
+//
+// "so whats good - we Play against / so whats bad - we Play on". The server
+// does the flip (own team <-> foe) because only it knows the row's team_id,
+// which id space this board stores it in, and that nba4s carries a lane marker
+// the other two boards do not. This just repaints the control from what came
+// back. Pressing again puts the row back.
+//
+// The repaint has to tell Select2, which renders its own copy of the value - a
+// bare .val() would leave the old team on screen until the next reload. The
+// trigger is namespaced, as it is everywhere else on this page, so Select2
+// redraws without waking the delegated 'change' handler above and firing a
+// second, pointless save of the value the server just wrote.
+function applyReversedPlayOn(rows) {
+    $.each(rows, function (_, row) {
+        // foe-play-select, not foe-select: on this board Play On is foe_play.
+        var select = $('.foe-play-select[data-id="' + row.id + '"]').not('[disabled]');
+        if (!select.length) {
+            return;
+        }
+
+        select.val(row.foe === null ? '' : String(row.foe)).trigger('change.select2');
+
+        var logoContainer = select.closest('.foe-container').find('.foe-play-logo');
+        if (row.logo) {
+            logoContainer.html('<img src="' + row.logo + '" alt="Foe Logo" style="max-width: 100%; max-height: 100%; object-fit: contain;">');
+        } else {
+            logoContainer.empty();
+        }
+    });
+}
+
+function reversePlayOn(target, button) {
+    button.prop('disabled', true);
+
+    $.ajax({
+        url: '{{ route("nba4.reversePlayOn") }}',
+        method: 'POST',
+        data: { id: target, _token: '{{ csrf_token() }}' },
+        success: function (response) {
+            if (response.success) {
+                applyReversedPlayOn(response.rows);
+
+                if (response.reversed > 0) {
+                    toastr.success(
+                        'Play On reversed on ' + response.reversed + ' row' + (response.reversed === 1 ? '' : 's') + '.',
+                        'Reversed',
+                        { positionClass: 'toast-top-right', timeOut: 5000 }
+                    );
+                } else {
+                    toastr.info('Nothing to reverse - no row changed.', 'Reverse Play On', {
+                        positionClass: 'toast-top-right',
+                        timeOut: 5000
+                    });
+                }
+            } else {
+                toastr.error(response.message || 'Failed to reverse Play On.', 'Error', {
+                    positionClass: 'toast-top-right',
+                    timeOut: 5000
+                });
+            }
+        },
+        error: function () {
+            toastr.error('There was an error reversing Play On.', 'Error', {
+                positionClass: 'toast-top-right',
+                timeOut: 5000
+            });
+        },
+        complete: function () {
+            button.prop('disabled', false);
+        }
+    });
+}
+
+$(document).on('click', '.btn-reverse-play-on', function () {
+    reversePlayOn($(this).data('id'), $(this));
+});
+
+$(document).on('click', '.btn-reverse-all-play-on', function () {
+    var button = $(this);
+
+    if (!confirm("Reverse Play On for every team on today's board?\n\nWhat's good becomes Play against, what's bad becomes Play on. Press the button again to put it back.")) {
+        return;
+    }
+
+    reversePlayOn('all', button);
 });
 
 // Handle foe-select change event

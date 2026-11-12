@@ -2122,7 +2122,7 @@ public function setyesterday_nfl4(Request $request)
 }
 
 /**
- * Reverse the Play On column on the NFL 4 Core board.
+ * Reverse the Play On column on a 4 Core board.
  *
  * Marc, 2026-11-12 01:01: "I need to reverse the Play on ... we Reverse the
  * 2nd half - Regression. so whats good - we Play against. so whats bad - we
@@ -2133,8 +2133,8 @@ public function setyesterday_nfl4(Request $request)
  * read, not a computed value - so this does not try. It flips the one thing
  * the reverse actually changes: which of the row's two teams sits in Play On.
  *
- *   foe (Play On) == the row's own team  ->  becomes foe_play (the Foe)
- *   anything else                        ->  becomes the row's own team
+ *   Play On == the row's own team  ->  becomes the Foe
+ *   anything else                  ->  becomes the row's own team
  *
  * So a row reading "play the foe" starts reading "play against", and back
  * again on a second press. Pressing twice returns the row to where it was,
@@ -2144,70 +2144,116 @@ public function setyesterday_nfl4(Request $request)
  * it with the row's own team, which is the value he was trying to enter when
  * the self-foe guard was still rejecting it.
  *
- * nfl4s.team_id and nfl4s.foe are both in the teams.id space - see the note
- * in pages/partials/team-row.blade.php. Do not reach for teams.team_id here.
+ * Three things differ per board and every one of them is a trap:
+ *
+ * $playOnColumn / $foeColumn - the two columns are wired to the headers in
+ * OPPOSITE order on NBA. NFL and CFB render Foe from foe_play and Play On from
+ * foe; NBA renders Foe from foe and Play On from foe_play. Assuming the NFL
+ * order on NBA would flip the Foe column instead - and on NBA that column is
+ * filled from the odds feed, so it would have quietly corrupted tonight's real
+ * opponents. The caller states the mapping; do not infer it from the names.
+ *
+ * $teamKey - which teams column this board's ids point at. NFL and NBA store
+ * teams.id, CFB stores teams.team_id, because their controllers join teams on
+ * different keys. Same trap that put Eastern Michigan on Seattle's row; see
+ * the note in pages/partials/team-row.blade.php. The lookup is scoped to the
+ * board's league so a value in the wrong space misses and renders blank
+ * instead of landing on a real team from another sport.
+ *
+ * $limitTeamIds - restricts "all" to the rows the admin page actually shows.
+ * CFB renders only the Top 24 groupings out of 253 today rows, and flipping a
+ * row Marc cannot see would be a silent edit.
  *
  * Only rows whose value actually changes are written, and the response says
  * how many, so a second identical press is visibly a no-op.
  */
-public function nfl4ReversePlayOn(Request $request)
-{
-    $validated = $request->validate([
-        'id' => 'nullable', // a single nfl4s row; omit (or 'all') for every row on today's board
-    ]);
-
-    $target = $validated['id'] ?? 'all';
+private function reversePlayOnFor(
+    string $table,
+    string $playOnColumn,
+    string $foeColumn,
+    string $teamKey,
+    int $leagueId,
+    $target,
+    ?array $limitTeamIds = null,
+    bool $releasesLane = false
+) {
+    $target = ($target === null || $target === '') ? 'all' : $target;
 
     try {
-        $rows = DB::table('nfl4s')
+        $columns = array_merge(
+            ['id', 'team_id', $playOnColumn, $foeColumn],
+            $releasesLane ? ['auto_fields'] : []
+        );
+
+        $rows = DB::table($table)
             ->where('game', 'today')
             ->when($target !== 'all', fn ($q) => $q->where('id', $target))
-            ->get(['id', 'team_id', 'foe', 'foe_play']);
+            ->when($target === 'all' && $limitTeamIds !== null, fn ($q) => $q->whereIn('team_id', $limitTeamIds))
+            ->get($columns);
 
         if ($rows->isEmpty()) {
             return response()->json([
                 'success' => false,
-                'message' => 'No rows on today\'s board to reverse.',
+                'message' => "No rows on today's board to reverse.",
             ], 404);
         }
 
         // Prefetch every team the response could name, so the logo/name lookup
         // is not a query inside the row loop.
         $teamIds = $rows->pluck('team_id')
-            ->merge($rows->pluck('foe_play'))
+            ->merge($rows->pluck($foeColumn))
             ->filter(fn ($v) => $v !== null && $v !== '')
             ->unique();
 
         $teams = DB::table('teams')
-            ->whereIn('id', $teamIds)
-            ->get(['id', 'team_name', 'logo'])
-            ->keyBy('id');
+            ->whereIn($teamKey, $teamIds)
+            ->where('league_id', $leagueId)
+            ->get(['id', 'team_id', 'team_name', 'logo'])
+            ->keyBy($teamKey);
 
         $changed = [];
         $unchanged = 0;
 
         foreach ($rows as $row) {
             $own = $row->team_id;
-            $foePlay = ($row->foe_play === null || $row->foe_play === '') ? null : $row->foe_play;
-            $foe = ($row->foe === null || $row->foe === '') ? null : $row->foe;
+            $foe = ($row->$foeColumn === null || $row->$foeColumn === '') ? null : $row->$foeColumn;
+            $playOn = ($row->$playOnColumn === null || $row->$playOnColumn === '') ? null : $row->$playOnColumn;
 
             // A row with neither side filled is not in play - Reverse All must
-            // not turn 29 empty rows into "Play On: itself". Only rows Marc has
-            // actually entered get flipped.
-            if ($foe === null && $foePlay === null) {
+            // not turn every empty row into "Play On: itself". Only rows Marc
+            // has actually entered get flipped.
+            if ($foe === null && $playOn === null) {
                 $unchanged++;
                 continue;
             }
 
             // Already playing against itself -> flip to the foe. Otherwise -> the row's own team.
-            $next = ((int) $foe === (int) $own) ? $foePlay : $own;
+            $next = ((int) $playOn === (int) $own) ? $foe : $own;
 
-            if ((string) $next === (string) $foe) {
+            if ((string) $next === (string) $playOn) {
                 $unchanged++;
                 continue;
             }
 
-            DB::table('nfl4s')->where('id', $row->id)->update(['foe' => $next]);
+            $set = [$playOnColumn => $next];
+
+            // NBA only. nba4s.auto_fields records which columns the scheduled
+            // commands last wrote, and a command may rewrite a cell for as long
+            // as it still owns that lane - including when the row already holds
+            // a different value. A reverse that did not drop the column from the
+            // lane could be undone by the next scheduled run with nothing on
+            // screen to say why. nba:4core:fill claims line, foe and rot and
+            // never foe_play, so today this releases a lane nothing holds; it
+            // stays because the rule is "whoever writes the cell owns it", and
+            // the next command to claim foe_play must not silently win.
+            if ($releasesLane) {
+                $set['auto_fields'] = \App\Support\FieldLanes::release(
+                    $row->auto_fields ?? null,
+                    $playOnColumn
+                );
+            }
+
+            DB::table($table)->where('id', $row->id)->update($set);
 
             $team = $next !== null ? ($teams[$next] ?? null) : null;
 
@@ -2231,6 +2277,53 @@ public function nfl4ReversePlayOn(Request $request)
             'message' => 'Could not reverse Play On: ' . $e->getMessage(),
         ], 500);
     }
+}
+
+/**
+ * NFL 4 Core: Play On is foe, Foe is foe_play, both teams.id, league 1.
+ * Every today row is on the admin page, so "all" needs no restriction.
+ */
+public function nfl4ReversePlayOn(Request $request)
+{
+    $validated = $request->validate([
+        'id' => 'nullable', // a single nfl4s row; omit (or 'all') for every row on today's board
+    ]);
+
+    return $this->reversePlayOnFor('nfl4s', 'foe', 'foe_play', 'id', 1, $validated['id'] ?? 'all');
+}
+
+/**
+ * CFB 4 Core: Play On is foe, Foe is foe_play, both teams.team_id, league 2.
+ * "all" is held to the Top 24 groupings the admin page renders - 253 rows exist
+ * for today and Marc sees 24 of them.
+ */
+public function cfb4ReversePlayOn(Request $request)
+{
+    $validated = $request->validate([
+        'id' => 'nullable', // a single cfb4s row; omit (or 'all') for every grouped row on today's board
+    ]);
+
+    $grouped = collect(app(CfbTop24Service::class)->cfb4Groupings())
+        ->flatten()
+        ->unique()
+        ->values()
+        ->all();
+
+    return $this->reversePlayOnFor('cfb4s', 'foe', 'foe_play', 'team_id', 2, $validated['id'] ?? 'all', $grouped);
+}
+
+/**
+ * NBA 4 Core: the columns are the other way round - Play On is foe_play and
+ * Foe is foe - and foe is the one nba:4core:fill writes from the odds feed.
+ * Both teams.id, league 3. Every today row is on the admin page.
+ */
+public function nba4ReversePlayOn(Request $request)
+{
+    $validated = $request->validate([
+        'id' => 'nullable', // a single nba4s row; omit (or 'all') for every row on today's board
+    ]);
+
+    return $this->reversePlayOnFor('nba4s', 'foe_play', 'foe', 'id', 3, $validated['id'] ?? 'all', null, true);
 }
 
 public function nfl4update(Request $request)
