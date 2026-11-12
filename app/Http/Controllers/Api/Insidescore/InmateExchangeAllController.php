@@ -15,7 +15,7 @@ class InmateExchangeAllController extends Controller
     ) {}
 
     /**
-     * Generate Inmate Exchange All (all leagues) for a date.
+     * Generate Inmate Exchange All history file — finals only (FScore/ATS).
      * Query: ?date=YYYY-MM-DD (defaults to today ET). Same 1–6 AM ET yesterday+today rule.
      */
     public function store(Request $request): JsonResponse
@@ -30,8 +30,8 @@ class InmateExchangeAllController extends Controller
         return response()->json([
             'status' => true,
             'message' => $data['empty']
-                ? 'Inmate Exchange All generated (empty — no game rows).'
-                : 'Inmate Exchange All generated.',
+                ? 'Inmate Exchange All generated (empty — no finals).'
+                : 'Inmate Exchange All generated (finals only).',
             'data' => [
                 'date' => $data['date'],
                 'file' => $data['file'],

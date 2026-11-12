@@ -16,7 +16,7 @@ class InmateExchangeGenerateAllCommand extends Command
     protected $signature = 'insidescore:inmate-exchange-all
                             {--date= : Y-m-d in America/New_York (default: today ET)}';
 
-    protected $description = 'Generate Inmate Exchange All TXT (all leagues) and save date + file for history';
+    protected $description = 'Generate Inmate Exchange All TXT (finals only) and save date + file for history';
 
     public function handle(InmateExchangeAllService $service): int
     {

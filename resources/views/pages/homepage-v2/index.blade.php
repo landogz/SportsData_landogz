@@ -17,7 +17,7 @@
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/modal-video.min.css') }}">
         <link href="{{ asset('peredion/assets/css/aos.css') }}" rel="stylesheet">
         <link rel="stylesheet" href="{{ asset('peredion/assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=161">
+    <link rel="stylesheet" href="{{ asset('css/homepage-v2.css') }}?v=170">
     </head>
 <body class="homepage-v2">
         <!-- preloader begin -->
@@ -76,39 +76,42 @@
                 <div class="row g-0 justify-content-center hv2-hero-row">
                     <div class="col-xl-8 col-lg-8 col-md-8 hv2-hero-main">
                         <div class="hv2-hero-main-inner">
-                            @include('pages.homepage-v2._hero_scroll')
-                            <div class="banner-content hv2-hero-copy">
-                                <h3 class="sub-title" data-aos="fade-up" data-aos-delay="150" data-aos-duration="500" data-aos-easing="ease-in">Game Day Odds · Game Day Insights</h3>
-                                <h1 class="title hv2-hero-title" data-aos="fade-up" data-aos-delay="300" data-aos-duration="500" data-aos-easing="ease-in">
-                                    <span class="hv2-hero-brandline">SportsData Odds</span>
-                                    <span class="hv2-hero-tagline">
-                                        Unfold Your<img
-                                            class="hv2-hero-edge-logo"
-                                            src="{{ asset('img/homepage-v2/edgeedge-logo.png') }}?v=4"
-                                            alt="EDGE"
-                                            width="251"
-                                            height="72"
-                                            loading="eager"
-                                        >
-                                    </span>
-                                </h1>
-                                @php
-                                    $cta1Label = trim((string) ($heroCta1Label ?? 'View Odds')) ?: 'View Odds';
-                                    $cta1Url = trim((string) ($heroCta1Url ?? '/odds')) ?: '/odds';
-                                    $cta2Label = trim((string) ($heroCta2Label ?? 'Explore Blog')) ?: 'Explore Blog';
-                                    $cta2Url = trim((string) ($heroCta2Url ?? '/blog')) ?: '/blog';
-                                    $cta1Href = \Illuminate\Support\Str::startsWith($cta1Url, ['http://', 'https://', '//']) ? $cta1Url : url(ltrim($cta1Url, '/'));
-                                    $cta2Href = \Illuminate\Support\Str::startsWith($cta2Url, ['http://', 'https://', '//']) ? $cta2Url : url(ltrim($cta2Url, '/'));
-                                @endphp
-                                <div class="all-btn" data-aos="fade-up" data-aos-delay="350" data-aos-duration="500" data-aos-easing="ease-in">
-                                    <a class="prd-btn-1" href="{{ $cta1Href }}">{{ $cta1Label }} <i class="fa-duotone fa-arrow-right"></i></a>
-                                    <a class="prd-btn-4" href="{{ $cta2Href }}">{{ $cta2Label }} <i class="fa-duotone fa-arrow-right"></i></a>
+                            {{-- Same banner subtitle type as before, one line above the scroll --}}
+                            <h3 class="sub-title hv2-hero-eyebrow" data-aos="fade-up" data-aos-delay="150" data-aos-duration="500" data-aos-easing="ease-in">Game Day Odds · Game Day Insights</h3>
+                            <div class="hv2-hero-main-body">
+                                @include('pages.homepage-v2._hero_scroll')
+                                <div class="banner-content hv2-hero-copy">
+                                    <h1 class="title hv2-hero-title" data-aos="fade-up" data-aos-delay="300" data-aos-duration="500" data-aos-easing="ease-in">
+                                        <span class="hv2-hero-brandline">SportsData Odds</span>
+                                        <span class="hv2-hero-tagline">
+                                            Unfold Your<img
+                                                class="hv2-hero-edge-logo"
+                                                src="{{ asset('img/homepage-v2/edgeedge-logo.png') }}?v=4"
+                                                alt="EDGE"
+                                                width="251"
+                                                height="72"
+                                                loading="eager"
+                                            >
+                                        </span>
+                                    </h1>
+                                    @php
+                                        $cta1Label = trim((string) ($heroCta1Label ?? 'View Odds')) ?: 'View Odds';
+                                        $cta1Url = trim((string) ($heroCta1Url ?? '/odds')) ?: '/odds';
+                                        $cta2Label = trim((string) ($heroCta2Label ?? 'Explore Blog')) ?: 'Explore Blog';
+                                        $cta2Url = trim((string) ($heroCta2Url ?? '/blog')) ?: '/blog';
+                                        $cta1Href = \Illuminate\Support\Str::startsWith($cta1Url, ['http://', 'https://', '//']) ? $cta1Url : url(ltrim($cta1Url, '/'));
+                                        $cta2Href = \Illuminate\Support\Str::startsWith($cta2Url, ['http://', 'https://', '//']) ? $cta2Url : url(ltrim($cta2Url, '/'));
+                                    @endphp
+                                    <div class="all-btn" data-aos="fade-up" data-aos-delay="350" data-aos-duration="500" data-aos-easing="ease-in">
+                                        <a class="prd-btn-1" href="{{ $cta1Href }}">{{ $cta1Label }} <i class="fa-duotone fa-arrow-right"></i></a>
+                                        <a class="prd-btn-4" href="{{ $cta2Href }}">{{ $cta2Label }} <i class="fa-duotone fa-arrow-right"></i></a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="col-xl-4 col-lg-4 col-md-4 col-12 hv2-hero-visual">
-                        <div class="hv2-hero-visual-stack">
+                        <div class="hv2-hero-visual-stack hv2-hero-spotlight">
                             <div class="part-img hv2-hero__visual">
                                 <img
                                     src="{{ $heroJumbotronUrl ?? asset('img/homepage-v2/jumbotron-underside.jpg') }}"

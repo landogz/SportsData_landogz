@@ -191,8 +191,8 @@ class InmateExchangeExportService
     }
 
     /**
-     * Generate combined All-leagues TXT (admin Inmate Exchange All), save under
-     * insidescore/inmate-exchange/{date}/all.txt for generation history.
+     * Generate combined All-leagues TXT for history — finals only (FScore/ATS).
+     * Open / Public% slate games are omitted. Used by API + 2:00/3:30 AM schedule.
      *
      * @return array{
      *   date: string,
@@ -215,7 +215,7 @@ class InmateExchangeExportService
 
         foreach ($dates as $exportDate) {
             foreach (self::allLeagues() as $league) {
-                $text = $this->leagueText($league, $exportDate);
+                $text = $this->leagueTextFinalsOnly($league, $exportDate);
                 if ($text !== '') {
                     $parts[] = $text;
                 }
@@ -225,7 +225,7 @@ class InmateExchangeExportService
         $dateLabel = implode(' + ', $dates);
         $empty = $parts === [];
         $full = $empty
-            ? "MSG\n\nNo odds for {$dateLabel} (All leagues)\n\nthanks and be safe"
+            ? "MSG\n\nNo finals for {$dateLabel} (All leagues)\n\nthanks and be safe"
             : "MSG\n\n".implode("\n\n", $parts)."\n\nthanks and be safe";
 
         $relativeDir = self::RELATIVE_ROOT.'/'.$date;
@@ -454,6 +454,27 @@ class InmateExchangeExportService
             } else {
                 return $this->leagueTextCache[$cacheKey] = '';
             }
+        }
+
+        return $this->leagueTextCache[$cacheKey] = $this->stripThanksAndBeSafe($text);
+    }
+
+    /**
+     * League block for All / history: finished games only (FScore + ATS columns).
+     */
+    private function leagueTextFinalsOnly(string $league, string $date): string
+    {
+        $cacheKey = strtoupper($league).'|'.$date.'|finals';
+        if (array_key_exists($cacheKey, $this->leagueTextCache)) {
+            return $this->leagueTextCache[$cacheKey];
+        }
+
+        $text = $this->oddsController->generateOddsText($league, $date, 158, true, true);
+        if (strpos($text, 'Unknown league') !== false) {
+            return $this->leagueTextCache[$cacheKey] = '';
+        }
+        if (! $this->hasOddsData($text)) {
+            return $this->leagueTextCache[$cacheKey] = '';
         }
 
         return $this->leagueTextCache[$cacheKey] = $this->stripThanksAndBeSafe($text);

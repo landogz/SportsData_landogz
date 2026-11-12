@@ -751,7 +751,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
      *
      * @return array{0: array, 1: string} [filtered pairs, league abbrev]
      */
-    public function getFilteredOddsPairsForInmateExchange(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true): array
+    public function getFilteredOddsPairsForInmateExchange(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true, bool $finalsOnly = false): array
     {
         $leagueMap = [
             'NFL' => 'nfl', 'NBA' => 'nba', 'NCAAB' => 'cbk', 'CBB' => 'cbk',
@@ -789,7 +789,19 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         usort($filtered, function ($a, $b) {
             return ($a[0]->rot ?? 0) <=> ($b[0]->rot ?? 0);
         });
-        if (! $includeFinalScore) {
+        if ($finalsOnly) {
+            // History / All export: only games that already have a final score.
+            $filtered = array_values(array_filter($filtered, function ($pair) {
+                foreach ($pair as $row) {
+                    $fs = $row->final_score ?? null;
+                    if ($fs !== null && $fs !== '' && (string) $fs !== 'N/A') {
+                        return true;
+                    }
+                }
+
+                return false;
+            }));
+        } elseif (! $includeFinalScore) {
             $filtered = array_values(array_filter($filtered, function ($pair) {
                 foreach ($pair as $row) {
                     $fs = $row->final_score ?? null;
@@ -811,7 +823,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         return [$filtered, $leagueAbbrev];
     }
 
-    public function generateOddsText(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true)
+    public function generateOddsText(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true, bool $finalsOnly = false)
     {
         $leagueMap = [
             'NFL' => 'nfl', 'NBA' => 'nba', 'NCAAB' => 'cbk', 'CBB' => 'cbk',
@@ -823,7 +835,11 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             return "Unknown league: {$leagueKey}\n";
         }
 
-        [$filtered, $leagueAbbrev] = $this->getFilteredOddsPairsForInmateExchange($leagueKey, $date, $sportsbook_id, $includeFinalScore);
+        if ($finalsOnly) {
+            $includeFinalScore = true;
+        }
+
+        [$filtered, $leagueAbbrev] = $this->getFilteredOddsPairsForInmateExchange($leagueKey, $date, $sportsbook_id, $includeFinalScore, $finalsOnly);
         $targetDate = Carbon::parse($date, 'America/New_York')->startOfDay();
         $dateFormatted = $targetDate->format('m.d.y');
         $formatLeague = strtoupper($leagueKey);
