@@ -37,7 +37,7 @@ class CorrlinksAccountGroupService
         $exportDates = $this->exchangeExport->resolveExportDates($date);
         $earlyMorning = count($exportDates) > 1;
         $morningWeeklyWindow = $this->exchangeExport->isMorningWeeklyWindow();
-        // 8 AM–1 PM ET: generate shared CFB weekly file(s) for Corrlinks senders.
+        // 7 AM–2 PM ET: generate shared CFB weekly file(s) for Corrlinks senders.
         $cfbWeekly = $this->exchangeExport->exportCfbWeeklyForCorrlinks();
 
         $inmates = [];

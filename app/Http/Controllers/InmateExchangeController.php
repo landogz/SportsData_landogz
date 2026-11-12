@@ -435,11 +435,11 @@ class InmateExchangeController extends Controller
                 $infos[] = 'Early morning (1–6 AM ET): included yesterday + today ('.implode(' + ', $exportDates).').';
             }
             if ($nflWeeklyAppended && $nhlOmitted) {
-                $infos[] = '8 AM–1 PM ET: NFL Weekly appended; NHL omitted to stay under '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars.';
+                $infos[] = '7 AM–2 PM ET: NFL Weekly appended; NHL omitted to stay under '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars.';
             } elseif ($nflWeeklyAppended) {
-                $infos[] = '8 AM–1 PM ET: NFL Weekly Update appended at the bottom (under '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars).';
+                $infos[] = '7 AM–2 PM ET: NFL Weekly Update appended at the bottom (under '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars).';
             } elseif ($exportService->isNflWeeklyAppendWindow() && in_array('NFL', $leagues, true)) {
-                $infos[] = '8 AM–1 PM ET: NFL Weekly Update omitted (kept NHL; still over '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars, or no weekly games).';
+                $infos[] = '7 AM–2 PM ET: NFL Weekly Update omitted (kept NHL; still over '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars, or no weekly games).';
             }
             if ($infos !== []) {
                 $flash['ie_info'] = implode(' ', $infos);

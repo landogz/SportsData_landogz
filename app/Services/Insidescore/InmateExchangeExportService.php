@@ -14,7 +14,7 @@ class InmateExchangeExportService
     public const MAX_CHARS = 12750;
 
     /**
-     * Soft cap for appending NFL weekly at 8 AM–1 PM ET.
+     * Soft cap for appending NFL weekly at 7 AM–2 PM ET.
      * If daily + weekly would reach this size, omit weekly from the generated output.
      */
     public const NFL_WEEKLY_APPEND_CHAR_LIMIT = 12700;
@@ -78,17 +78,17 @@ class InmateExchangeExportService
     }
 
     /**
-     * 8:00 AM–12:59 PM America/New_York —
+     * 7:00 AM–1:59 PM America/New_York —
      * NFL weekly may append under the daily slate; CFB weekly ships as its own Corrlinks file.
      */
     public function isNflWeeklyAppendWindow(?Carbon $now = null): bool
     {
         $now = $now ?: Carbon::now('America/New_York');
 
-        return $now->hour >= 8 && $now->hour < 13;
+        return $now->hour >= 7 && $now->hour < 14;
     }
 
-    /** Alias for the shared 8 AM–1 PM ET weekly window. */
+    /** Alias for the shared 7 AM–2 PM ET weekly window. */
     public function isMorningWeeklyWindow(?Carbon $now = null): bool
     {
         return $this->isNflWeeklyAppendWindow($now);
@@ -131,7 +131,7 @@ class InmateExchangeExportService
     }
 
     /**
-     * 8 AM–1 PM ET only: write CFB Weekly as its own Corrlinks file(s), split at MAX_CHARS.
+     * 7 AM–2 PM ET only: write CFB Weekly as its own Corrlinks file(s), split at MAX_CHARS.
      * Returns null outside the window.
      *
      * @return array{
@@ -224,7 +224,7 @@ class InmateExchangeExportService
     }
 
     /**
-     * During 8 AM–1 PM ET, append NFL weekly at the bottom under {@see NFL_WEEKLY_APPEND_CHAR_LIMIT}:
+     * During 7 AM–2 PM ET, append NFL weekly at the bottom under {@see NFL_WEEKLY_APPEND_CHAR_LIMIT}:
      * 1) all leagues + NFL weekly — keep if under limit
      * 2) else drop NHL, keep NFL weekly — keep if under limit
      * 3) else restore NHL and omit NFL weekly
@@ -334,7 +334,7 @@ class InmateExchangeExportService
 
         $nflWeeklyAppended = false;
         $nhlOmitted = false;
-        // 8 AM–1 PM ET: NFL weekly at bottom (may drop NHL to fit under 12,700).
+        // 7 AM–2 PM ET: NFL weekly at bottom (may drop NHL to fit under 12,700).
         if ($blocks !== [] && in_array('NFL', $leagues, true)) {
             [$blocks, $nflWeeklyAppended, $nhlOmitted] = $this->applyNflWeeklyAppend($blocks, $now);
         }
