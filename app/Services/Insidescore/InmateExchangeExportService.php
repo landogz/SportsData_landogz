@@ -285,7 +285,8 @@ class InmateExchangeExportService
     }
 
     /**
-     * Upcoming slate week Tue–Mon (ET). Monday rolls to tomorrow (Tue).
+     * Current slate week Tue–Mon (ET).
+     * Mon rolls forward to tomorrow (new Tue). Tue–Sun = week starting this / most recent Tue.
      * Same window as /insidescore/inmate-exchange NFL/CFB Weekly Update.
      *
      * @return list<string>
@@ -294,11 +295,11 @@ class InmateExchangeExportService
     {
         $today = ($now ?: Carbon::now('America/New_York'))->copy()->startOfDay();
         if ($today->isMonday()) {
+            // Week just ended Monday — pull the slate that opens tomorrow.
             $start = $today->copy()->addDay();
-        } elseif ($today->isTuesday()) {
-            $start = $today->copy();
         } else {
-            $start = $today->copy()->next('Tuesday');
+            // Tue–Sun: current week began on this / the most recent Tuesday.
+            $start = $today->copy()->startOfWeek(Carbon::TUESDAY);
         }
 
         $dates = [];
