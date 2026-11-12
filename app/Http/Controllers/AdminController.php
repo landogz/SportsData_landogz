@@ -2121,6 +2121,118 @@ public function setyesterday_nfl4(Request $request)
     }
 }
 
+/**
+ * Reverse the Play On column on the NFL 4 Core board.
+ *
+ * Marc, 2026-11-12 01:01: "I need to reverse the Play on ... we Reverse the
+ * 2nd half - Regression. so whats good - we Play against. so whats bad - we
+ * Play on." Same inversion the MLB board runs as Pokieman: a team the matrix
+ * likes becomes the fade, a team it dislikes becomes the play.
+ *
+ * The board cannot work out which side is good on its own - that is Marc's
+ * read, not a computed value - so this does not try. It flips the one thing
+ * the reverse actually changes: which of the row's two teams sits in Play On.
+ *
+ *   foe (Play On) == the row's own team  ->  becomes foe_play (the Foe)
+ *   anything else                        ->  becomes the row's own team
+ *
+ * So a row reading "play the foe" starts reading "play against", and back
+ * again on a second press. Pressing twice returns the row to where it was,
+ * which is what makes this safe to hand to Marc - a reverse he can undo is a
+ * reverse he will use. A stale Play On left over from an earlier week (Denver
+ * sitting on the New Orleans row) is not preserved: the first press replaces
+ * it with the row's own team, which is the value he was trying to enter when
+ * the self-foe guard was still rejecting it.
+ *
+ * nfl4s.team_id and nfl4s.foe are both in the teams.id space - see the note
+ * in pages/partials/team-row.blade.php. Do not reach for teams.team_id here.
+ *
+ * Only rows whose value actually changes are written, and the response says
+ * how many, so a second identical press is visibly a no-op.
+ */
+public function nfl4ReversePlayOn(Request $request)
+{
+    $validated = $request->validate([
+        'id' => 'nullable', // a single nfl4s row; omit (or 'all') for every row on today's board
+    ]);
+
+    $target = $validated['id'] ?? 'all';
+
+    try {
+        $rows = DB::table('nfl4s')
+            ->where('game', 'today')
+            ->when($target !== 'all', fn ($q) => $q->where('id', $target))
+            ->get(['id', 'team_id', 'foe', 'foe_play']);
+
+        if ($rows->isEmpty()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No rows on today\'s board to reverse.',
+            ], 404);
+        }
+
+        // Prefetch every team the response could name, so the logo/name lookup
+        // is not a query inside the row loop.
+        $teamIds = $rows->pluck('team_id')
+            ->merge($rows->pluck('foe_play'))
+            ->filter(fn ($v) => $v !== null && $v !== '')
+            ->unique();
+
+        $teams = DB::table('teams')
+            ->whereIn('id', $teamIds)
+            ->get(['id', 'team_name', 'logo'])
+            ->keyBy('id');
+
+        $changed = [];
+        $unchanged = 0;
+
+        foreach ($rows as $row) {
+            $own = $row->team_id;
+            $foePlay = ($row->foe_play === null || $row->foe_play === '') ? null : $row->foe_play;
+            $foe = ($row->foe === null || $row->foe === '') ? null : $row->foe;
+
+            // A row with neither side filled is not in play - Reverse All must
+            // not turn 29 empty rows into "Play On: itself". Only rows Marc has
+            // actually entered get flipped.
+            if ($foe === null && $foePlay === null) {
+                $unchanged++;
+                continue;
+            }
+
+            // Already playing against itself -> flip to the foe. Otherwise -> the row's own team.
+            $next = ((int) $foe === (int) $own) ? $foePlay : $own;
+
+            if ((string) $next === (string) $foe) {
+                $unchanged++;
+                continue;
+            }
+
+            DB::table('nfl4s')->where('id', $row->id)->update(['foe' => $next]);
+
+            $team = $next !== null ? ($teams[$next] ?? null) : null;
+
+            $changed[] = [
+                'id' => $row->id,
+                'foe' => $next,
+                'team_name' => $team->team_name ?? null,
+                'logo' => $team ? asset($team->logo) : null,
+            ];
+        }
+
+        return response()->json([
+            'success' => true,
+            'reversed' => count($changed),
+            'unchanged' => $unchanged,
+            'rows' => $changed,
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Could not reverse Play On: ' . $e->getMessage(),
+        ], 500);
+    }
+}
+
 public function nfl4update(Request $request)
 {
 

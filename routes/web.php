@@ -525,6 +525,7 @@ Route::prefix('api/v1/register')->name('api.v1.register.')->group(function () {
 	Route::get('/nfl4test', [AdminController::class, 'nfl4test'])->name('nfl4test')->middleware('auth');
 	Route::post('/nfl4/nfl4update', 'AdminController@nfl4update')->name('nfl4.nfl4update')->middleware('auth');
 	Route::post('/nfl4/nfl4clear', 'AdminController@nfl4clear')->name('nfl4.nfl4clear')->middleware('auth');
+	Route::post('/nfl4/reverse-play-on', 'AdminController@nfl4ReversePlayOn')->name('nfl4.reversePlayOn')->middleware('auth');
 	Route::post('/nfl4/setyesterday_nfl4', 'AdminController@setyesterday_nfl4')->name('nfl4.setyesterday_nfl4')->middleware('auth');
 	Route::get('/fetchSettings_nfl4', [AdminController::class, 'fetchSettings_nfl4'])->name('fetchSettings_nfl4')->middleware('auth');
 	Route::get('/editSettings_nfl4', [AdminController::class, 'editSettings_nfl4'])->name('editSettings_nfl4')->middleware('auth');
