@@ -497,6 +497,7 @@ Route::prefix('api/v1/register')->name('api.v1.register.')->group(function () {
 
 	Route::get('/nba4', [AdminController::class, 'nba4'])->name('nba4')->middleware('auth');
 	Route::post('/nba4/nba4update', 'AdminController@nba4update')->name('nba4.nba4update')->middleware('auth');
+	Route::post('/nba4/reverse-play-on', 'AdminController@nba4ReversePlayOn')->name('nba4.reversePlayOn')->middleware('auth');
 	Route::post('/nba4/nba4clear', 'AdminController@nba4clear')->name('nba4.nba4clear')->middleware('auth');
 	Route::post('/nba4/setyesterday_nba4', 'AdminController@setyesterday_nba4')->name('nba4.setyesterday_nba4')->middleware('auth');
 	Route::get('/fetchSettings_nba4', [AdminController::class, 'fetchSettings_nba4'])->name('fetchSettings_nba4')->middleware('auth');
