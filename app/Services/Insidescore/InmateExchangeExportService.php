@@ -738,6 +738,8 @@ class InmateExchangeExportService
 
     /**
      * Split text into chunks ≤ $maxChars, preferring blank-line / newline boundaries.
+     * Never leave a league title (e.g. "NBA\t\t11.12.26") alone at the end of a part —
+     * that title moves with its game rows into the next file.
      *
      * @return list<string>
      */
@@ -767,21 +769,149 @@ class InmateExchangeExportService
                 $chunk = substr($remaining, 0, $maxChars);
                 $breakAt = strlen($chunk);
             }
-            $chunks[] = $chunk;
+
+            // Peel orphan league title off the end so it stays with details in the next part.
+            // Keep original $breakAt (title was inside this cut); prepend peeled title onto remaining.
+            [$kept, $orphan] = $this->peelTrailingOrphanLeagueHeaders($chunk);
+            if ($kept === '') {
+                // Title alone filled the window — hard-split so we still progress.
+                $kept = $chunk;
+                $orphan = '';
+            }
+
+            $chunks[] = $kept;
             $remaining = ltrim(substr($remaining, $breakAt), "\n");
+            if ($orphan !== '') {
+                $remaining = $orphan.($remaining !== '' ? "\n\n".$remaining : '');
+            }
         }
 
         return $chunks;
     }
 
+    /**
+     * League title line: "NBA\t\t11.12.26" / "NFL\t\t11.10.26".
+     */
+    private function isLeagueTitleLine(string $line): bool
+    {
+        return (bool) preg_match('/^[A-Z]{2,12}\t+\d{1,2}\.\d{1,2}\.\d{2}\s*$/', trim($line));
+    }
+
+    /**
+     * True when text is only a league title (plus blank lines) — no game rows yet.
+     */
+    private function isOnlyOrphanLeagueHeader(string $text): bool
+    {
+        $lines = preg_split("/\r\n|\n|\r/", $text) ?: [];
+        $seenTitle = false;
+        foreach ($lines as $line) {
+            if (trim($line) === '') {
+                continue;
+            }
+            if ($this->isLeagueTitleLine($line)) {
+                $seenTitle = true;
+                continue;
+            }
+
+            return false;
+        }
+
+        return $seenTitle;
+    }
+
+    /**
+     * Move trailing orphan league title block(s) out of $chunk so the next part keeps title + details together.
+     *
+     * @return array{0: string, 1: string} [keptChunk, orphanToPrepend]
+     */
+    private function peelTrailingOrphanLeagueHeaders(string $chunk): array
+    {
+        $trimmed = rtrim($chunk, "\n");
+        if ($trimmed === '' || ! $this->isOnlyOrphanLeagueHeader($this->trailingBlock($trimmed))) {
+            // May still end with title after a blank line — check last non-empty line.
+            $lines = preg_split("/\r\n|\n|\r/", $trimmed) ?: [];
+            $i = count($lines) - 1;
+            while ($i >= 0 && trim((string) $lines[$i]) === '') {
+                $i--;
+            }
+            if ($i < 0 || ! $this->isLeagueTitleLine((string) $lines[$i])) {
+                return [$chunk, ''];
+            }
+            // Peel consecutive trailing title-only stretch (title + blanks after previous content).
+            $titleStart = $i;
+            while ($titleStart > 0 && trim((string) $lines[$titleStart - 1]) === '') {
+                // keep blanks with previous content — stop before blank run
+                break;
+            }
+            // Include only the title line and any blanks after it (none if title is last).
+            $keptLines = array_slice($lines, 0, $titleStart);
+            while (count($keptLines) > 0 && trim((string) end($keptLines)) === '') {
+                array_pop($keptLines);
+            }
+            if ($keptLines === []) {
+                return [$chunk, ''];
+            }
+            $orphanLines = array_slice($lines, $titleStart);
+            // Drop leading blanks from orphan so next file starts on the title.
+            while (count($orphanLines) > 0 && trim((string) $orphanLines[0]) === '') {
+                array_shift($orphanLines);
+            }
+
+            return [implode("\n", $keptLines), implode("\n", $orphanLines)];
+        }
+
+        // Whole trailing double-newline block is title-only — peel that block.
+        $pos = strrpos($trimmed, "\n\n");
+        if ($pos === false) {
+            return [$chunk, ''];
+        }
+        $kept = rtrim(substr($trimmed, 0, $pos), "\n");
+        $orphan = ltrim(substr($trimmed, $pos + 2), "\n");
+        if ($kept === '' || $orphan === '') {
+            return [$chunk, ''];
+        }
+
+        return [$kept, $orphan];
+    }
+
+    /**
+     * Text after the last blank-line boundary (or whole string).
+     */
+    private function trailingBlock(string $text): string
+    {
+        $pos = strrpos($text, "\n\n");
+        if ($pos === false) {
+            return $text;
+        }
+
+        return substr($text, $pos + 2);
+    }
+
     private function bestBreakOffset(string $window): int
     {
-        $markers = ["\n\n", "\n"];
-        foreach ($markers as $marker) {
-            $pos = strrpos($window, $marker);
-            if ($pos !== false && $pos > (int) (strlen($window) * 0.4)) {
-                return $pos + strlen($marker);
+        $minPos = (int) (strlen($window) * 0.4);
+
+        // Prefer \n\n breaks that do not leave only a league title in the tail of this window.
+        $pos = strlen($window);
+        while ($pos > $minPos) {
+            $chunk = substr($window, 0, $pos);
+            $double = strrpos($chunk, "\n\n");
+            if ($double === false || $double < $minPos) {
+                break;
             }
+            $tail = substr($window, $double + 2);
+            if ($this->isOnlyOrphanLeagueHeader(rtrim($tail, "\n"))) {
+                // This break would orphan the title at end of part — try an earlier \n\n.
+                $pos = $double;
+                continue;
+            }
+
+            return $double + 2;
+        }
+
+        $newline = strrpos($window, "\n");
+        if ($newline !== false && $newline > $minPos) {
+            return $newline + 1;
         }
 
         return strlen($window);
