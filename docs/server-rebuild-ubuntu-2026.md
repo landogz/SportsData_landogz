@@ -293,7 +293,13 @@ SSH in as `ubuntu`.
   Two differences are expected and need no action. `bz2`, `pdo_sqlite` and
   `sqlite3` are on the old server, but the code does not use them (checked
   2026-11-05). `Zend OPcache` is only on the new server, because the old one never
-  had it; it makes PHP faster and needs no app changes.
+  had it; it makes PHP faster and needs no app changes. It is listed twice
+  because `php -m` shows it under both PHP modules and Zend modules.
+
+  The real diff (2026-11-13) also showed three more modules only on the new
+  server. All are normal and need no action: `random` (built into PHP since 8.2),
+  `sodium` and `FFI` (both ship with Ubuntu's base PHP package; FFI is off for
+  web requests by default).
 - [ ] **Confirm the PHP2Shell fix is in the installed package.** The version
   string stays `8.3.6` even when patched, so check the changelog:
   ```bash
@@ -902,7 +908,7 @@ Fill in during Phase 0 and the build. Date each entry.
 | Size of uploaded files (2026-11-06) | `storage/app/public` 31M, `public/img/blog` 4.0M, `logos` 5.6M, `helmets` 9.0M. |
 | `sd_api_details.hostname` (2026-11-06) | `172.31.69.168`, the private IP of `playbook-api`. |
 | Outbound IP allow-lists (2026-11-06) | None known (Eric); Don Best has never raised one. Not verified with the provider. The Elastic IP moves at cutover, so this only matters during testing, when Don Best commands are not run anyway. |
-| New instance ID / private IP / public IP | |
+| New instance ID / private IP / public IP | / `172.31.39.253` (2026-11-13) / |
 | PHP package revision with the PHP2Shell fix | |
 | Dump load errors and fixes | |
 | Cutover date and time | |
