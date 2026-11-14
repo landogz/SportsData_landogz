@@ -188,10 +188,16 @@ Write the results into [Recorded values](#recorded-values).
     what an attacker could read from the instance metadata service if the app were
     ever compromised.
   - **Advanced details → Termination protection: Enable.**
-- [ ] **Daily snapshots.** EC2 console → Lifecycle Manager → EBS snapshot policy,
-  targeting this instance's volume by tag: one snapshot a day, keep 7. This is
-  the only automatic backup of the database until the S3 job in
-  [Follow-ups](#follow-ups) exists.
+- [ ] **Daily snapshots.** This is the only automatic backup of the database
+  until the S3 job in [Follow-ups](#follow-ups) exists, so it must be in place
+  before cutover.
+  1. Add a tag to the instance: `Backup` = `daily`. The policy finds the server
+     by this tag, not by its name, because Phase 11 renames the instance.
+  2. EC2 console → Elastic Block Store → Lifecycle Manager → Create lifecycle
+     policy → EBS snapshot policy.
+  3. Target resource type **Instance**, target tag `Backup` = `daily`, default
+     IAM role.
+  4. Schedule: daily at 09:00 UTC (4 am Eastern). Retention: count, 7.
 - [ ] **New security group** `sportsdataodds-web`:
   - 22/tcp from the admin IP only
   - 80/tcp and 443/tcp from the **admin IP only until cutover**, then
@@ -199,8 +205,15 @@ Write the results into [Recorded values](#recorded-values).
 - [ ] Do **not** attach an Elastic IP yet. The production EIP `34.225.0.167`
   moves over at cutover.
 - [ ] **Record the new private IP** (`172.31.x.x`).
-- [ ] **`sportsdatadb-2` security group:** allow 3306/tcp from
-  `sportsdataodds-web` (security group reference, not an IP).
+- [ ] **Let the new server reach RDS `sportsdatadb-2`.** The app's second
+  database connection (`sports_db`, used for Picks grading) lives there, and RDS
+  refuses connections from servers its security group does not list. RDS console
+  → Databases → `sportsdatadb-2` → Connectivity & security → click the VPC
+  security group → Edit inbound rules → Add rule: type **MYSQL/Aurora** (3306),
+  source **Custom**, then pick the security group `sportsdataodds-web` from the
+  list. Choosing the group, not an IP address, means the rule keeps working if
+  the server's IP ever changes. Note how the old server is allowed there, so
+  that rule can be removed after cutover.
 - [ ] **`playbook-api` firewall:** add the new private IP to its `ufw` allow-list
   **now**. Leave the old IP until after cutover. If this is missed, every API call
   from the new server is refused the moment it goes live.
@@ -330,17 +343,34 @@ SSH in as `ubuntu`.
   ```bash
   sudo systemctl restart mariadb
   ```
-- [ ] **Database and user.** Use the **same username and password** as
-  `DB_USERNAME` / `DB_PASSWORD` in the old `.env`, so `.env` needs fewer edits:
+- [ ] **Check the install is already locked down.** `mariadb-secure-installation`
+  is not needed on Ubuntu 24.04, because the package ships with its changes
+  already made. Confirm instead of assuming:
   ```bash
+  sudo mariadb -e "SELECT User, Host FROM mysql.user; SHOW DATABASES; SELECT @@bind_address; SHOW GRANTS FOR root@localhost;"
+  ```
+  Expect: only `mariadb.sys`, `mysql` and `root`, all on `localhost`, and no
+  user with an empty name. No `test` database. `bind_address` is `127.0.0.1`, so
+  the database is not reachable from the network. The `root` grant ends in
+  `USING 'invalid' OR unix_socket`, which means root has no usable password and
+  can only log in through `sudo mariadb`. If any of these differ, run
+  `sudo mariadb-secure-installation`.
+- [ ] **Database and user.** The old server's app connected as MySQL `root`
+  (found 2026-11-13). Do not carry that over: the app gets its own user,
+  **`odds_prod`**, with rights on its one database only. The name follows the
+  `<app>_<environment>` pattern already used on RDS (`odds_stg`, `pbapi_stg`).
+  Generate a new password on the server, so it never passes through chat or email:
+  ```bash
+  openssl rand -hex 24        # letters and digits only, so it needs no quoting in .env
   sudo mariadb
   ```
   ```sql
   CREATE DATABASE sports_odds CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-  CREATE USER '<DB_USERNAME>'@'localhost' IDENTIFIED BY '<DB_PASSWORD>';
-  GRANT ALL PRIVILEGES ON sports_odds.* TO '<DB_USERNAME>'@'localhost';
+  CREATE USER 'odds_prod'@'localhost' IDENTIFIED BY '<the generated password>';
+  GRANT ALL PRIVILEGES ON sports_odds.* TO 'odds_prod'@'localhost';
   ```
-  `ALL` on the one database is needed because developers run migrations.
+  `ALL` on the one database is needed because deploys run migrations. Put the
+  password straight into `.env` in Phase 5, and into the password manager.
 
 ## Phase 5: Application
 
@@ -394,6 +424,8 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
   | Key | New value |
   |---|---|
   | `DB_HOST` | `127.0.0.1` |
+  | `DB_USERNAME` | `odds_prod` (was `root` on the old server) |
+  | `DB_PASSWORD` | the password generated in Phase 4 |
   | `SPORTS_DB_SSL_CA` | `/etc/ssl/certs/rds-global-bundle.pem` |
   | `MAIL_MAILER` | **`log` until cutover**, so test runs cannot email anyone. Note the original value here: ______ |
   | `APP_ENV` / `APP_DEBUG` | `production` / `false` |
@@ -909,7 +941,7 @@ Fill in during Phase 0 and the build. Date each entry.
 | `sd_api_details.hostname` (2026-11-06) | `172.31.69.168`, the private IP of `playbook-api`. |
 | Outbound IP allow-lists (2026-11-06) | None known (Eric); Don Best has never raised one. Not verified with the provider. The Elastic IP moves at cutover, so this only matters during testing, when Don Best commands are not run anyway. |
 | New instance ID / private IP / public IP | / `172.31.39.253` (2026-11-13) / |
-| PHP package revision with the PHP2Shell fix | |
+| PHP package revision with the PHP2Shell fix (2026-11-13) | `8.3.6-0ubuntu0.24.04.13`, all 13 `php8.3-*` packages. Changelog lists `CVE-2026-109618_109619.patch`. |
 | Dump load errors and fixes | |
 | Cutover date and time | |
 
