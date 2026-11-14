@@ -181,7 +181,7 @@ Write the results into [Recorded values](#recorded-values).
   subnet in **us-east-1d**, 30 GB gp3 root volume, and a **new key pair** created in the launch wizard (for
   example `sportsdataodds-2026`). Do not reuse the old shared key pair: this key
   becomes the emergency login, and the whole team has the old one.
-  Name it `SportsDataOdds-ubuntu` (rename after cutover). In the launch wizard
+  Name it `sdodds-prod` (the name used on 2026-11-13). In the launch wizard
   also set:
   - **Storage → Encrypted: yes** (default `aws/ebs` key).
   - **Advanced details → Metadata version: V2 only (token required).** This limits
@@ -192,13 +192,13 @@ Write the results into [Recorded values](#recorded-values).
   until the S3 job in [Follow-ups](#follow-ups) exists, so it must be in place
   before cutover.
   1. Add a tag to the instance: `Backup` = `daily`. The policy finds the server
-     by this tag, not by its name, because Phase 11 renames the instance.
+     by this tag, not by its name, so renaming the instance cannot stop them.
   2. EC2 console → Elastic Block Store → Lifecycle Manager → Create lifecycle
      policy → EBS snapshot policy.
   3. Target resource type **Instance**, target tag `Backup` = `daily`, default
      IAM role.
   4. Schedule: daily at 09:00 UTC (4 am Eastern). Retention: count, 7.
-- [ ] **New security group** `sportsdataodds-web`:
+- [ ] **New security group** `sdodds-prod-sg`:
   - 22/tcp from the admin IP only
   - 80/tcp and 443/tcp from the **admin IP only until cutover**, then
     `0.0.0.0/0` and `::/0`
@@ -207,13 +207,16 @@ Write the results into [Recorded values](#recorded-values).
 - [ ] **Record the new private IP** (`172.31.x.x`).
 - [ ] **Let the new server reach RDS `sportsdatadb-2`.** The app's second
   database connection (`sports_db`, used for Picks grading) lives there, and RDS
-  refuses connections from servers its security group does not list. RDS console
-  → Databases → `sportsdatadb-2` → Connectivity & security → click the VPC
-  security group → Edit inbound rules → Add rule: type **MYSQL/Aurora** (3306),
-  source **Custom**, then pick the security group `sportsdataodds-web` from the
-  list. Choosing the group, not an IP address, means the rule keeps working if
-  the server's IP ever changes. Note how the old server is allowed there, so
-  that rule can be removed after cutover.
+  refuses connections from servers it does not recognise. `sportsdatadb-2` uses
+  the pair of security groups AWS creates for this: the database carries
+  `rds-ec2-2` (`sg-0e6bd85ec7ca9fab0`), which accepts port 3306 only from servers
+  carrying `ec2-rds-2` (`sg-03efc95b52b4b5d2c`) (seen 2026-11-13). So give the new
+  server that second group; do not edit the database's own group. EC2 console →
+  the instance → Actions → Security → Change security groups → add `ec2-rds-2`,
+  **keeping `sdodds-prod-sg`** → Save. Then test from the new server:
+  ```bash
+  nc -zv -w 5 sportsdatadb-2.cwsfw78yvwwm.us-east-1.rds.amazonaws.com 3306   # must say "succeeded"
+  ```
 - [ ] **`playbook-api` firewall:** add the new private IP to its `ufw` allow-list
   **now**. Leave the old IP until after cutover. If this is missed, every API call
   from the new server is refused the moment it goes live.
@@ -792,7 +795,7 @@ members who need to know. Logging back in is all that is required.
   address (`ssh-keygen -R 34.225.0.167` clears it). The old server loses that
   address; look up its new public IP in the EC2 console before you need it for a
   rollback.
-- [ ] **Open the site:** security group `sportsdataodds-web`, set 80/443 to
+- [ ] **Open the site:** security group `sdodds-prod-sg`, set 80/443 to
   `0.0.0.0/0` and `::/0`.
 - [ ] **Verify from outside** (no hosts-file entry):
   ```bash
@@ -853,8 +856,8 @@ one. Dump `sports_odds` from the new server first if that matters.
   ```
 - [ ] **Update the AWS environment document:** instance ID, AZ, private IP, OS,
   PHP, `sportsdatadb-2` consumers (add SportsDataOdds via `sd_experts_stgdb`).
-- [ ] **Rename** the instance to `SportsDataOdds`, and the old one to
-  `SportsDataOdds-AL2-retired`.
+- [ ] **Rename** the old instance to `SportsDataOdds-AL2-retired`. The new one
+  keeps the name `sdodds-prod`.
 
 ### Deploys after cutover
 
@@ -886,7 +889,7 @@ sudo install -d -m 700 -o ian -g ian /home/ian/.ssh
 sudo install -m 600 -o ian -g ian ian.pub /home/ian/.ssh/authorized_keys
 ```
 
-Their IP must also be allowed on port 22 in security group `sportsdataodds-web`.
+Their IP must also be allowed on port 22 in security group `sdodds-prod-sg`.
 This account can log in, read the code and run the deploy script. It cannot read
 `.env`, change code or run `artisan`.
 
@@ -904,7 +907,7 @@ For when Eric is unavailable and something cannot wait.
 1. **Get the emergency key** from MJR. It is the AWS launch key, which logs in
    as `ubuntu` with full `sudo`. Location: ______
 2. **Open SSH for your IP.** Someone with AWS console access (Eric or MJR): EC2 →
-   Security Groups → `sportsdataodds-web` → Edit inbound rules → Add rule: SSH,
+   Security Groups → `sdodds-prod-sg` → Edit inbound rules → Add rule: SSH,
    source "My IP", with a description saying who and why.
 3. **Log in:** `ssh -i <key file> ubuntu@34.225.0.167`
 4. **Afterwards:** remove the security group rule, tell Eric what was done, and
@@ -940,7 +943,9 @@ Fill in during Phase 0 and the build. Date each entry.
 | Size of uploaded files (2026-11-06) | `storage/app/public` 31M, `public/img/blog` 4.0M, `logos` 5.6M, `helmets` 9.0M. |
 | `sd_api_details.hostname` (2026-11-06) | `172.31.69.168`, the private IP of `playbook-api`. |
 | Outbound IP allow-lists (2026-11-06) | None known (Eric); Don Best has never raised one. Not verified with the provider. The Elastic IP moves at cutover, so this only matters during testing, when Don Best commands are not run anyway. |
-| New instance ID / private IP / public IP | / `172.31.39.253` (2026-11-13) / |
+| New server's security groups (2026-11-13) | `sdodds-prod-sg` (`sg-04bb16eb143009e62`) for SSH and web, plus `ec2-rds-2` (`sg-03efc95b52b4b5d2c`) for RDS. |
+| RDS endpoint for `sports_db` (2026-11-13) | `sportsdatadb-2.cwsfw78yvwwm.us-east-1.rds.amazonaws.com`, port 3306. Reachable from the new server (`nc` test passed). |
+| New instance (2026-11-13) | `i-0d1a4a3efe6d2fe8d`, named `sdodds-prod`, t3.medium, us-east-1d, private IP `172.31.39.253`, IMDSv2 required, root volume encrypted. Temporary public IP `13.222.201.228`, which changes on stop/start and is replaced by the Elastic IP at cutover. |
 | PHP package revision with the PHP2Shell fix (2026-11-13) | `8.3.6-0ubuntu0.24.04.13`, all 13 `php8.3-*` packages. Changelog lists `CVE-2026-109618_109619.patch`. |
 | Dump load errors and fixes | |
 | Cutover date and time | |
