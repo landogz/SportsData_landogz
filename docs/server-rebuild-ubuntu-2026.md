@@ -634,7 +634,11 @@ often as needed. It takes about two minutes.
   pm.max_spare_servers = 5
   pm.max_requests = 500
   ```
+  Change each setting where it already is in the file, so there is only one
+  definition of each. `pm.max_requests` ships commented out (`;pm.max_requests`);
+  remove the `;`. Then print the values php-fpm will actually use, and restart:
   ```bash
+  sudo php-fpm8.3 -tt 2>&1 | grep -E 'pm(\.| =)'     # dynamic, 12, 3, 2, 5, 500
   sudo php-fpm8.3 -t && sudo systemctl restart php8.3-fpm
   ```
 - [ ] **Catch-all that answers nothing.** Scanners mostly hit the bare IP, and
