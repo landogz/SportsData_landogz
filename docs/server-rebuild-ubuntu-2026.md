@@ -585,7 +585,16 @@ often as needed. It takes about two minutes.
   cd /var/www/sportsdata-odds && sudo tar xzf ~/uploads-*.tgz
   sudo chown -R www-data:www-data storage/app/public storage/app/romper*.json
   sudo chown -R deploy:www-data public/img
-  sudo -u deploy git status --porcelain     # files that are in git and changed on the old server show here
+  sudo -u deploy git status --porcelain
+  ```
+  **No output is the expected result** (as on 2026-11-16). It means no file that
+  is in git had been changed on the old server. The server-only uploads are in
+  folders git ignores, so check those directly, and compare the first line with
+  the same command on the old server:
+  ```bash
+  sudo du -sh storage/app/public && sudo find storage/app/public -type f | wc -l
+  ls -la storage/app/romper*.json     # four files, owned by www-data
+  ls -la public/storage               # a link to storage/app/public
   ```
 
 ## Phase 7: php-fpm and nginx
