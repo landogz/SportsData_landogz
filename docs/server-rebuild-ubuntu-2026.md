@@ -736,9 +736,14 @@ often as needed. It takes about two minutes.
   sudo ln -s /etc/nginx/sites-available/sportsdata-odds /etc/nginx/sites-enabled/
   ```
   `nginx -t` fails until the certificate exists (Phase 8).
-- [ ] **Confirm** `snippets/fastcgi-php.conf` still contains
-  `try_files $fastcgi_script_name =404;` (the Ubuntu default). Without it,
+- [ ] **Confirm the nginx PHP snippet is intact.** The site config includes
+  nginx's own file `/etc/nginx/snippets/fastcgi-php.conf`, which must contain the
+  line `try_files $fastcgi_script_name =404;` (the Ubuntu default). Without it,
   php-fpm can be tricked into running uploaded files as PHP.
+  ```bash
+  grep -n 'try_files' /etc/nginx/snippets/fastcgi-php.conf
+  ```
+  It should print one line: `try_files $fastcgi_script_name =404;`
 
 ## Phase 8: TLS certificate
 
