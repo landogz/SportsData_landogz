@@ -350,12 +350,21 @@ SSH in as `ubuntu`.
   max_connections         = 50
   performance_schema      = OFF
   table_open_cache        = 400
+  # Hash joins. The app's queries were written against MySQL 8, which uses a
+  # hash join when a join has no index. MariaDB only does that at level 3 and up
+  # (default 2). Without this the homepage took 3.8 s instead of 0.9 s (2026-11-16).
+  join_cache_level        = 8
+  # Record queries slower than 1 second, to catch other MySQL/MariaDB differences.
+  slow_query_log          = ON
+  slow_query_log_file     = /var/log/mysql/mariadb-slow.log
+  long_query_time         = 1
   # Binary logging is off by default in Ubuntu's MariaDB. Leave it off unless
   # replication or point-in-time recovery is set up deliberately
   # (see incident-2026-09-21-binlog-growth.md).
   ```
   ```bash
   sudo systemctl restart mariadb
+  sudo mariadb -e "SELECT @@join_cache_level, @@slow_query_log, @@long_query_time;"   # 8, 1, 1.000000
   ```
 - [ ] **Check the install is already locked down.** `mariadb-secure-installation`
   is not needed on Ubuntu 24.04, because the package ships with its changes
@@ -1014,7 +1023,8 @@ Fill in during Phase 0 and the build. Date each entry.
 | RDS endpoint for `sports_db` (2026-11-13) | `sportsdatadb-2.cwsfw78yvwwm.us-east-1.rds.amazonaws.com`, port 3306. Reachable from the new server (`nc` test passed). |
 | New instance (2026-11-13) | `i-0d1a4a3efe6d2fe8d`, named `sdodds-prod`, t3.medium, us-east-1d, private IP `172.31.39.253`, IMDSv2 required, root volume encrypted. Temporary public IP `13.222.201.228`, which changes on stop/start and is replaced by the Elastic IP at cutover. |
 | PHP package revision with the PHP2Shell fix (2026-11-13) | `8.3.6-0ubuntu0.24.04.13`, all 13 `php8.3-*` packages. Changelog lists `CVE-2026-109618_109619.patch`. |
-| Dump load errors and fixes | |
+| Homepage response time, measured on each server itself (2026-11-16) | Old server 1.35 s. New server 3.8 s as first built, then 0.88 s with `join_cache_level = 8`. |
+| Dump load errors and fixes (2026-11-16) | One stored procedure needed its collation and definer rewritten; the load command had to move its rewrites into a sed file. Both are fixed in Phase 6. |
 | Cutover date and time | |
 
 ## Follow-ups
@@ -1096,6 +1106,12 @@ Not part of this change. Listed so they are not lost.
   test, and commit the new `composer.lock`. Wait until after cutover, so the
   lock file is resolved for PHP 8.3 only. What remains afterwards is the case for
   the Laravel upgrade. Re-run `composer audit` to see.
+- **Missing join indexes (developers).** Several scoreboard queries join
+  `scores` and `odds` on columns with no usable index (for example
+  `CfbConferenceScoreboardService`, joining on `event_id` and `team_id`). MySQL 8
+  hid this with hash joins, and the new server's `join_cache_level = 8` does the
+  same. Proper indexes are the real fix. `/var/log/mysql/mariadb-slow.log` on the
+  new server lists queries that take over a second.
 - **Leftover stored procedure (developers).** `sports_odds` contains one stored
   procedure, `_add_col_if_missing`, that nothing in the repo calls. It was
   probably created by hand for a one-off change. It is copied across as is;
