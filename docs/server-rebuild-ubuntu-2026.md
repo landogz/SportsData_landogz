@@ -523,29 +523,59 @@ often as needed. It takes about two minutes.
   hosts cannot reach each other).
 - [ ] **Check the dump before loading it** on the new server:
   ```bash
-  zgrep -c 'utf8mb4_0900' sports_odds-*.sql.gz      # must print 0
-  zgrep -c 'DEFINER=' sports_odds-*.sql.gz          # if not 0, see below
+  zgrep -n -E 'utf8mb4_0900|DEFINER=' sports_odds-*.sql.gz | cut -c1-300
   ```
-  If `DEFINER=` appears, views, triggers or routines name a MySQL user that will
-  not exist on MariaDB. Note which ones before going further.
-- [ ] **Load it.** This strips a MySQL 8-only clause that MariaDB rejects:
+  Expect exactly two lines (as on 2026-11-16), both belonging to one stored
+  procedure, `_add_col_if_missing`: a `SET collation_connection =
+  utf8mb4_0900_ai_ci` line and a `CREATE DEFINER=...sportsdata_odds... PROCEDURE`
+  line. MariaDB 10.11 does not know that collation, and that MySQL user does not
+  exist here, so the load command below rewrites both. **If more lines appear,
+  stop and read them:** the rewrite is a plain text replacement, and it must not
+  touch table data.
+- [ ] **Load it.** This strips a MySQL 8-only clause that MariaDB rejects, and
+  rewrites the two lines above:
+  The rewrites go in a file. Typed on the command line, the `!` in the first one
+  makes an interactive bash shell fail with "event not found" (this happened on
+  2026-11-16).
   ```bash
-  zcat sports_odds-*.sql.gz \
-    | sed -e "s#/\*!80016 DEFAULT ENCRYPTION='N' \*/##g" \
-    | sudo mariadb sports_odds
+  vi ~/fix-dump.sed
   ```
+  ```text
+  s#/\*!80016 DEFAULT ENCRYPTION='N' \*/##g
+  s/utf8mb4_0900_ai_ci/utf8mb4_unicode_ci/g
+  s/DEFINER=`[^`]*`@`[^`]*`/DEFINER=`odds_prod`@`localhost`/g
+  ```
+  ```bash
+  zcat sports_odds-*.sql.gz | sed -f ~/fix-dump.sed | sudo mariadb sports_odds
+  sudo mariadb -e "SHOW PROCEDURE STATUS WHERE Db='sports_odds'\G" | grep -E 'Name|Definer'
+  ```
+  No output from the load means it worked. The last command should show
+  `_add_col_if_missing` with definer `odds_prod@localhost`. If a load fails part
+  way, drop and recreate the database (the command is in Phase 10) and load again.
   Record any error, fix it here in this runbook, and reload.
-- [ ] **Compare row counts** between old and new. Run on **both** servers
-  (`sudo mysql` on the old one, `sudo mariadb` on the new one), then diff the two
-  files:
+- [ ] **Compare row counts** between old and new. On the **old** server (each
+  command asks for the MySQL root password):
   ```bash
-  sudo mysql -N -e "SELECT CONCAT('SELECT ''', table_name, ''', COUNT(*) FROM \`', table_name, '\`;') FROM information_schema.tables WHERE table_schema='sports_odds' AND table_type='BASE TABLE' ORDER BY table_name" \
-    | sudo mysql -N sports_odds > counts-$(hostname).txt
+  mysql -u root -p -N -e "SELECT CONCAT('SELECT ''', table_name, ''', COUNT(*) FROM \`', table_name, '\`;') FROM information_schema.tables WHERE table_schema='sports_odds' AND table_type='BASE TABLE' ORDER BY table_name" > ~/count-queries.sql
+  mysql -u root -p -N sports_odds < ~/count-queries.sql > ~/counts-old.txt
   ```
-  On the old server, if `sudo mysql` is refused, use `mysql -u root -p` in both
-  places (it asks for the password twice).
-  Busy tables may differ by a few rows if the site kept writing between the dump
-  and the count. Anything else is a problem.
+  On the **new** server:
+  ```bash
+  sudo mariadb -N -e "SELECT CONCAT('SELECT ''', table_name, ''', COUNT(*) FROM \`', table_name, '\`;') FROM information_schema.tables WHERE table_schema='sports_odds' AND table_type='BASE TABLE' ORDER BY table_name" > ~/count-queries.sql
+  sudo mariadb -N sports_odds < ~/count-queries.sql > ~/counts-new.txt
+  ```
+  Copy `counts-old.txt` to the new server (it holds only table names and counts),
+  then compare. A plain `diff` reports every line, because the two databases sort
+  names differently and copying changes the spacing, so tidy both sides first:
+  ```bash
+  wc -l ~/counts-old.txt ~/counts-new.txt
+  diff <(awk '{print $1, $2}' ~/counts-old.txt | sort) <(awk '{print $1, $2}' ~/counts-new.txt | sort)
+  ```
+  Both files must have the same number of lines, one per table (80 on
+  2026-11-16). Busy tables may be a few rows higher on the old server, because
+  the site kept writing after the dump: on 2026-11-16 only `last_hour`, `odds`,
+  `open_odds` and `scores` differed, by 4 to 6 rows. Anything else is a problem:
+  a missing table, a zero on the new side, or the new side being higher.
 - [ ] **Copy uploaded files** that are not in git (paths from Phase 0):
   ```bash
   # on the old server
@@ -1048,6 +1078,10 @@ Not part of this change. Listed so they are not lost.
   test, and commit the new `composer.lock`. Wait until after cutover, so the
   lock file is resolved for PHP 8.3 only. What remains afterwards is the case for
   the Laravel upgrade. Re-run `composer audit` to see.
+- **Leftover stored procedure (developers).** `sports_odds` contains one stored
+  procedure, `_add_col_if_missing`, that nothing in the repo calls. It was
+  probably created by hand for a one-off change. It is copied across as is;
+  confirm it is unused and drop it.
 - **Stray controller file (developers).** `app/Http/Controllers/Nba4s.php`
   declares the class `TestAdminController`, which already exists in its own
   correctly named file. Composer skips the stray copy with a warning on every
