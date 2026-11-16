@@ -1037,6 +1037,8 @@ Fill in during Phase 0 and the build. Date each entry.
 | PHP package revision with the PHP2Shell fix (2026-11-13) | `8.3.6-0ubuntu0.24.04.13`, all 13 `php8.3-*` packages. Changelog lists `CVE-2026-109618_109619.patch`. |
 | Homepage response time, measured on each server itself (2026-11-16) | Old server 1.35 s. New server 3.8 s as first built, then 0.88 s with `join_cache_level = 8`. |
 | `/nfltouchdown2026` and `/cfbplayoffs2026` response times, three loads each, measured on each server itself (2026-11-16) | `/nfltouchdown2026`: old 1.07 s each; new 0.52, 0.75, 1.95 s. `/cfbplayoffs2026`: old 3.13–3.16 s; new 2.24–2.96 s. Slow on both servers, so not caused by the move. |
+| Phase 9 checks (2026-11-16) | `schedule:list`, `picks:db-check` and `oddsscores:store` passed as `www-data`. Admin login and admin screens work. No errors in the Laravel log or nginx error log after testing. `LOG_DEPRECATIONS_CHANNEL=null`, so deprecation notices are discarded, as on the old server. Slow query log had no entries. |
+| Old server's 10 git stashes (2026-11-16) | Saved as patch files and copied off the server (`sdo-stashes-2026-11-16.tgz`, kept outside the repo). Stashes 1 (Romper marquee admin and login, 2026-08-31), 3 (revenge flags, NFL/CFB touchdown controllers, 2026-08-25) and 4 (CFB header wings views) need a developer to say whether anything is still wanted. Stash 5 is probably stale. Stashes 0, 2, 6, 7, 8 and 9 are stale, already in `main`, or file-permission changes only. |
 | Dump load errors and fixes (2026-11-16) | One stored procedure needed its collation and definer rewritten; the load command had to move its rewrites into a sed file. Both are fixed in Phase 6. |
 | Cutover date and time | |
 
