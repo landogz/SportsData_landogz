@@ -262,6 +262,17 @@ SSH in as `ubuntu`.
 - [ ] **Escrow the emergency key.** Store the AWS launch key (the `ubuntu` login)
   where MJR can reach it, and do not use it day to day. See
   [Emergency access](#emergency-access).
+- [ ] **Hostname.** The default is the private IP (`ip-172-31-39-253`), which
+  makes prompts and logs hard to tell apart from other servers:
+  ```bash
+  sudo hostnamectl set-hostname sdodds-prod
+  echo 'preserve_hostname: true' | sudo tee /etc/cloud/cloud.cfg.d/99-hostname.cfg
+  echo '127.0.1.1 sdodds-prod' | sudo tee -a /etc/hosts
+  hostnamectl --static
+  ```
+  The second line stops the cloud image's startup tooling from resetting the
+  name. The third stops `sudo` warning that it cannot resolve the host. The new
+  name shows in the prompt at the next login. The app does not use it.
 - [ ] **Timezone:** set it to whatever Phase 0 recorded for the old server:
   ```bash
   sudo timedatectl set-timezone UTC   # same as the old server (recorded 2026-11-05)
@@ -403,6 +414,11 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
   ```
   `--no-dev` leaves out PHPUnit and other development tools, which have no place
   on a public server.
+
+  Three warnings are expected and do not mean the install failed (seen
+  2026-11-16): `fruitcake/laravel-cors` and `swiftmailer/swiftmailer` are
+  "abandoned", and `TestAdminController` in `Nba4s.php` "does not comply with
+  psr-4". See [Follow-ups](#follow-ups) for both.
 - [ ] **Permissions:**
   ```bash
   sudo chown -R www-data:www-data storage bootstrap/cache
@@ -1006,4 +1022,26 @@ Not part of this change. Listed so they are not lost.
 - **`teams_name` is the only `latin1` table.** Convert it to `utf8mb4` in a
   migration once someone confirms what it holds.
 - **Laravel upgrade.** Laravel 8 has been out of support since 2023. Deprecation
-  notices collected in Phase 9 are the starting list.
+  notices collected in Phase 9 are the starting list. Composer also reports two
+  abandoned packages, `fruitcake/laravel-cors` and `swiftmailer/swiftmailer`.
+  Both are tied to Laravel 8 and go away with the upgrade (Laravel 9 and later
+  have CORS built in and use `symfony/mailer`), so do not replace them separately.
+- **Update the PHP packages (developers, after cutover).** `composer audit` on
+  2026-11-16 listed 56 advisories across 14 packages; the full list is in
+  `~/composer-audit-2026-11-16.txt` on the new server. The old server runs the
+  same packages, so this is not new and does not block the rebuild. Reading the
+  titles against the code: most do not apply (the app has no token-based login,
+  renders no Markdown, and uses no signed URLs), and the ones that do sit behind
+  the admin login (spreadsheet import, file uploads, email sending).
+  `CVE-2024-52301` (environment change through the URL) needs PHP's
+  `register_argc_argv` to be on, and it is `Off` for php-fpm on the new server
+  (checked 2026-11-16). A
+  `composer update` within the current version limits should clear most of them,
+  including Laravel `8.83.27` → the last 8.x patch release. Do it on a dev copy,
+  test, and commit the new `composer.lock`. Wait until after cutover, so the
+  lock file is resolved for PHP 8.3 only. What remains afterwards is the case for
+  the Laravel upgrade. Re-run `composer audit` to see.
+- **Stray controller file (developers).** `app/Http/Controllers/Nba4s.php`
+  declares the class `TestAdminController`, which already exists in its own
+  correctly named file. Composer skips the stray copy with a warning on every
+  install. It looks like a leftover duplicate; confirm and delete it.
