@@ -362,10 +362,15 @@ SSH in as `ubuntu`.
   # replication or point-in-time recovery is set up deliberately
   # (see incident-2026-09-21-binlog-growth.md).
   ```
+  The folder for the slow query log does not exist on Ubuntu 24.04, and MariaDB
+  silently logs nothing without it. Create it before restarting:
   ```bash
+  sudo install -d -o mysql -g adm -m 2750 /var/log/mysql
   sudo systemctl restart mariadb
   sudo mariadb -e "SELECT @@join_cache_level, @@slow_query_log, @@long_query_time;"   # 8, 1, 1.000000
+  sudo ls -la /var/log/mysql/     # mariadb-slow.log must exist
   ```
+  Ubuntu's `/etc/logrotate.d/mariadb` already rotates this folder.
 - [ ] **Check the install is already locked down.** `mariadb-secure-installation`
   is not needed on Ubuntu 24.04, because the package ships with its changes
   already made. Confirm instead of assuming:
@@ -720,8 +725,15 @@ often as needed. It takes about two minutes.
       location ~ /\.(?!well-known) { deny all; }
 
       location / {
-          # Replaces "Redirect Trailing Slashes If Not A Folder" in public/.htaccess.
-          if (!-d $request_filename) { rewrite ^/(.+)/$ /$1 permanent; }
+          try_files $uri $uri/ /index.php?$query_string;
+      }
+
+      # Replaces "Redirect Trailing Slashes If Not A Folder" in public/.htaccess.
+      # Keep this in its own block. An "if" placed inside "location /" switches off
+      # try_files for every request it matches, and every page except the homepage
+      # returns 404 (this happened on 2026-11-16).
+      location ~ ^/(.+)/$ {
+          if (!-d $request_filename) { return 301 /$1$is_args$args; }
           try_files $uri $uri/ /index.php?$query_string;
       }
 
@@ -797,7 +809,7 @@ one would be writing to a test copy of the data.
 - [ ] **Artisan checks** (run as `www-data`):
   ```bash
   cd /var/www/sportsdata-odds
-  sudo -u www-data php artisan about
+  sudo -u www-data php artisan --version              # Laravel 8 has no "about" command
   sudo -u www-data php artisan schedule:list          # flags must render bare (see Kernel.php)
   sudo -u www-data php artisan picks:db-check         # RDS sportsdatadb-2 over TLS
   sudo -u www-data php artisan oddsscores:store       # playbook-api: ufw allow-list + OAuth
@@ -1024,6 +1036,7 @@ Fill in during Phase 0 and the build. Date each entry.
 | New instance (2026-11-13) | `i-0d1a4a3efe6d2fe8d`, named `sdodds-prod`, t3.medium, us-east-1d, private IP `172.31.39.253`, IMDSv2 required, root volume encrypted. Temporary public IP `13.222.201.228`, which changes on stop/start and is replaced by the Elastic IP at cutover. |
 | PHP package revision with the PHP2Shell fix (2026-11-13) | `8.3.6-0ubuntu0.24.04.13`, all 13 `php8.3-*` packages. Changelog lists `CVE-2026-109618_109619.patch`. |
 | Homepage response time, measured on each server itself (2026-11-16) | Old server 1.35 s. New server 3.8 s as first built, then 0.88 s with `join_cache_level = 8`. |
+| `/nfltouchdown2026` and `/cfbplayoffs2026` response times, three loads each, measured on each server itself (2026-11-16) | `/nfltouchdown2026`: old 1.07 s each; new 0.52, 0.75, 1.95 s. `/cfbplayoffs2026`: old 3.13–3.16 s; new 2.24–2.96 s. Slow on both servers, so not caused by the move. |
 | Dump load errors and fixes (2026-11-16) | One stored procedure needed its collation and definer rewritten; the load command had to move its rewrites into a sed file. Both are fixed in Phase 6. |
 | Cutover date and time | |
 
@@ -1111,7 +1124,9 @@ Not part of this change. Listed so they are not lost.
   `CfbConferenceScoreboardService`, joining on `event_id` and `team_id`). MySQL 8
   hid this with hash joins, and the new server's `join_cache_level = 8` does the
   same. Proper indexes are the real fix. `/var/log/mysql/mariadb-slow.log` on the
-  new server lists queries that take over a second.
+  new server lists queries that take over a second. `/cfbplayoffs2026` is the
+  slowest page found in testing: about 3.1 s on the old server and 2.2–3.0 s on
+  the new one.
 - **Leftover stored procedure (developers).** `sports_odds` contains one stored
   procedure, `_add_col_if_missing`, that nothing in the repo calls. It was
   probably created by hand for a one-off change. It is copied across as is;
