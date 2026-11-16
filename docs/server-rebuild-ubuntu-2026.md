@@ -446,7 +446,7 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
   | `DB_USERNAME` | `odds_prod` (was `root` on the old server) |
   | `DB_PASSWORD` | the password generated in Phase 4 |
   | `SPORTS_DB_SSL_CA` | `/etc/ssl/certs/rds-global-bundle.pem` |
-  | `MAIL_MAILER` | **`log` until cutover**, so test runs cannot email anyone. Note the original value here: ______ |
+  | `MAIL_MAILER` | **`log` until cutover**, so test runs cannot email anyone. It must be lowercase: Laravel does not recognise `LOG`. The original value is `smtp`. |
   | `APP_ENV` / `APP_DEBUG` | `production` / `false` |
 
   Leave everything else as on the old server.
@@ -473,7 +473,7 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
 
   cd "$APP"
   before=$(sudo -H -u deploy git rev-parse HEAD)
-  sudo -H -u deploy git pull --ff-only
+  sudo -H -u deploy git pull --ff-only --quiet
   after=$(sudo -H -u deploy git rev-parse HEAD)
   if [ "$before" = "$after" ]; then echo "Already up to date."; exit 0; fi
 
@@ -501,8 +501,11 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
   ```bash
   sudo deploy-sportsdata-odds        # prints "Already up to date."
   ```
-  This script was written for this runbook and first runs here. If it fails, fix
-  it and correct this page.
+  That test passed on 2026-11-16, but it only covers the "nothing to do" path.
+  The composer, migration and config steps first run when a new commit lands. If
+  one fails, fix the script and correct this page. **Do not run the script again
+  until the data is loaded in Phase 6:** with a new commit it would run every
+  migration against the empty database.
 
 ## Phase 6: Copy the data (test copy)
 
@@ -1019,6 +1022,10 @@ Not part of this change. Listed so they are not lost.
 - **AWS console logins.** MJR needs his own IAM user so the AWS root login is no
   longer used day to day, and the root login needs MFA. Developers have no AWS
   access today.
+- **Staging names on a production path.** Production reads Picks data from RDS
+  as user `odds_stg`, in database `sd_experts_stgdb`. Both names say "staging".
+  Rename them when the experts production database is built, and change the user
+  and database together so the names do not end up half-fixed.
 - **`teams_name` is the only `latin1` table.** Convert it to `utf8mb4` in a
   migration once someone confirms what it holds.
 - **Laravel upgrade.** Laravel 8 has been out of support since 2023. Deprecation
