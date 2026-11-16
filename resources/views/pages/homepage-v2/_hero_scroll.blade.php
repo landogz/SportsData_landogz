@@ -15,7 +15,7 @@
             <nav class="hv2-hero-scroll__nav" aria-label="What's inside">
                 <ul class="hv2-hero-scroll__links">
                     {{-- Classic 2 Minutes until Ian ships the 2 Mins platform --}}
-                    <li><a href="{{ url('nfl2mins') }}">2 Mins</a></li>
+                    <li><a href="{{ url('cfb2mins') }}">2 Mins</a></li>
                     <li><a href="{{ url('nba4core') }}">4 Core</a></li>
                     <li><a href="{{ url('romper-marquee') }}">Marquee</a></li>
                 </ul>
