@@ -791,15 +791,15 @@ body.homepage-v2 .banner-9.hv2-hero .header-9 {
   display: none !important;
 }
 
-/* ——— Hero escape strip (Login | Register | SDXperts | Odds → menu) ——— */
+/* ——— Hero escape strip (menu | Member | SDXperts | Odds | LOGIN / Hi Name) ——— */
 body.homepage-v2 .hv2-hero-escape {
   position: relative;
   z-index: 30;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
+  justify-content: flex-start;
+  gap: 0.35rem 0.75rem;
   width: 100%;
   min-height: 52px;
   margin: 0 0 0.75rem;
@@ -846,7 +846,8 @@ body.homepage-v2 .hv2-hero-escape__menu {
   align-items: center;
   gap: 0.35rem;
   flex-shrink: 0;
-  margin-left: auto;
+  margin-left: 0;
+  order: 0;
 }
 
 body.homepage-v2 .hv2-hero-escape__arrow {
@@ -871,7 +872,20 @@ body.homepage-v2 .hv2-hero-escape__arrow-glyph {
 
 @keyframes hv2-escape-nudge {
   0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(4px); }
+  50% { transform: translateX(-4px); }
+}
+
+body.homepage-v2 .hv2-hero-escape__auth.is-out {
+  color: #e8474c;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body.homepage-v2 .hv2-hero-escape__auth.is-in {
+  color: #2e2a5a;
+  max-width: 11rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 @media (prefers-reduced-motion: reduce) {
