@@ -1,9 +1,13 @@
-<div class="form-card mt-4">
-    <div class="card-head"><i class="bi bi-clock-history me-2"></i>Payment history</div>
-    <div class="card-body p-0">
-        @include('auth.admin.insidescore.inmate-accounts.partials.payment-history-table', [
-            'paymentHistories' => $paymentHistories,
-            'paymentMethodChoices' => $paymentMethodChoices,
-        ])
+<section class="ia-card" aria-labelledby="ia-sec-history">
+  <div class="ia-card-section-head">
+    <span class="ia-card-section-icon" aria-hidden="true"><i class="bi bi-clock-history"></i></span>
+    <div>
+      <h2 class="ia-title" id="ia-sec-history">Payment history</h2>
+      <p class="ia-card-section-sub">Automatic ledger of payment field changes</p>
     </div>
-</div>
+  </div>
+  @include('auth.admin.insidescore.inmate-accounts.partials.payment-history-table', [
+    'paymentHistories' => $paymentHistories,
+    'paymentMethodChoices' => $paymentMethodChoices,
+  ])
+</section>

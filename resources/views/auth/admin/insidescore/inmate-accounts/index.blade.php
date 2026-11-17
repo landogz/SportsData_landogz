@@ -18,6 +18,7 @@
       }
       return $q;
   };
+  $listReturnUrl = route('inmate-accounts.index', $focusQuery($focusActive !== '' ? $focusActive : null));
 @endphp
 
 <style>
@@ -269,7 +270,7 @@
             <i class="bi bi-download" aria-hidden="true"></i> Export CSV
           </a>
         @endif
-        <a href="{{ route('inmate-accounts.create') }}" class="ia-btn ia-btn-primary">
+        <a href="{{ route('inmate-accounts.create', ['return' => $listReturnUrl]) }}" class="ia-btn ia-btn-primary">
           <i class="bi bi-plus-lg" aria-hidden="true"></i> Add account
         </a>
       </div>
@@ -379,12 +380,13 @@
                     data-name="{{ $item->name }}">
                     <i class="bi bi-clock-history" aria-hidden="true"></i>
                   </button>
-                  <a href="{{ route('inmate-accounts.edit', $item) }}" class="ia-icon-btn" title="Edit" aria-label="Edit">
+                  <a href="{{ route('inmate-accounts.edit', ['inmateAccount' => $item, 'return' => $listReturnUrl]) }}" class="ia-icon-btn" title="Edit" aria-label="Edit">
                     <i class="bi bi-pencil" aria-hidden="true"></i>
                   </a>
                   <form action="{{ route('inmate-accounts.destroy', $item) }}" method="POST" class="d-inline insidescore-delete-form">
                     @csrf
                     @method('DELETE')
+                    <input type="hidden" name="return" value="{{ $listReturnUrl }}">
                     <button type="submit" class="ia-icon-btn is-danger" title="Delete" aria-label="Delete">
                       <i class="bi bi-trash" aria-hidden="true"></i>
                     </button>
@@ -396,7 +398,7 @@
             <tr>
               <td colspan="13" class="ia-empty">
                 No accounts in this view.
-                <a href="{{ route('inmate-accounts.create') }}">Add one</a>
+                <a href="{{ route('inmate-accounts.create', ['return' => $listReturnUrl]) }}">Add one</a>
                 @if($focusActive !== '')
                   · <a href="{{ route('inmate-accounts.index') }}">Show all</a>
                 @endif
