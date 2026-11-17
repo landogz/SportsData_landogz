@@ -135,7 +135,7 @@
         <p class="ia-card-section-sub">Facility and Corrlinks accounts</p>
       </div>
     </div>
-    <div class="ia-form-grid is-3">
+    <div class="ia-form-grid">
       <div class="ia-field">
         <label for="inmate_facility_id" class="ia-form-label">Inmate Facility</label>
         <select class="form-select @error('inmate_facility_id') is-invalid @enderror" id="inmate_facility_id" name="inmate_facility_id">

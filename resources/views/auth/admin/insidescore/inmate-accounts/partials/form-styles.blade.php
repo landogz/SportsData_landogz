@@ -63,6 +63,7 @@
     min-height:44px;border-radius:10px;border-color:var(--ia-line);
     color:var(--ia-ink);font-size:.92rem;box-shadow:none;
   }
+  .ia-field select.form-select{text-align:center;text-align-last:center}
   .ia-field textarea.form-control{min-height:96px;padding-top:.7rem}
   .ia-field input.form-control:focus,
   .ia-field select.form-select:focus,
@@ -124,12 +125,32 @@
   .ia-field .select2-container .select2-selection--single,
   .ia-field .select2-container .select2-selection--multiple{
     min-height:44px;border-radius:10px;border-color:var(--ia-line);
+    position:relative;
   }
   .ia-field .select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered{
-    line-height:42px;padding-left:.75rem;
+    line-height:42px;
+    padding-left:1rem !important;
+    padding-right:3.75rem !important; /* room for clear + arrow */
+    text-align:center !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+    white-space:nowrap !important;
+    display:block !important;
+    max-width:100%;
+  }
+  .ia-field .select2-container--bootstrap-5 .select2-selection--single .select2-selection__clear{
+    float:none !important;position:absolute !important;
+    right:2.15rem !important;top:50% !important;transform:translateY(-50%);
+    margin:0 !important;height:auto !important;z-index:2;
   }
   .ia-field .select2-container--bootstrap-5 .select2-selection--single .select2-selection__arrow{
-    height:42px;
+    height:42px;width:1.75rem;
+  }
+  .ia-field .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem;padding:.35rem .5rem;
+  }
+  .select2-container--bootstrap-5 .select2-dropdown .select2-results__option{
+    text-align:center;word-break:break-all;white-space:normal;
   }
   .ia-field .select2-container--bootstrap-5.select2-container--focus .select2-selection,
   .ia-field .select2-container--bootstrap-5.select2-container--open .select2-selection{
