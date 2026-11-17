@@ -1,11 +1,12 @@
 <style>
   .ia-page{
     --ia-ink:#0b2545;--ia-muted:#64748b;--ia-line:#e2e8f0;--ia-soft:#f8fafc;--ia-accent:#ff6b2c;
+    min-width:0;overflow-x:hidden;
   }
-  .ia-page{min-width:0;overflow-x:hidden}
   .ia-form-page{
-    max-width:960px;margin:0 auto;padding-bottom:2.5rem;min-width:0;
+    max-width:1180px;margin:0 auto;padding-bottom:2.5rem;min-width:0;
   }
+  .ia-form-page > .ia-card{margin-top:1rem}
   .ia-field{min-width:0}
   .ia-btn{
     appearance:none;border:0;border-radius:10px;min-height:44px;padding:.55rem 1.05rem;
@@ -24,26 +25,31 @@
     background:#f1f5f9 !important;color:#0b2545 !important;-webkit-text-fill-color:#0b2545 !important;
     border:1px solid #e2e8f0;
   }
+  .ia-form-columns{
+    display:grid;grid-template-columns:1fr;gap:.85rem;align-items:start;
+  }
+  @media (min-width:992px){
+    .ia-form-columns{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:1rem}
+  }
+  .ia-form-col{min-width:0;display:flex;flex-direction:column;gap:.85rem}
+  .ia-form-col > .ia-card{margin-bottom:0}
   .ia-card{
-    background:#fff;border:1px solid var(--ia-line);border-radius:16px;
-    box-shadow:0 2px 12px rgba(0,0,0,.05);padding:1.15rem 1.25rem;margin-bottom:1rem;
+    background:#fff;border:1px solid var(--ia-line);border-radius:14px;
+    box-shadow:0 2px 12px rgba(0,0,0,.05);padding:.95rem 1.05rem;
   }
   .ia-card-section-head{
-    display:flex;align-items:center;gap:.55rem;margin:0 0 1rem;
+    display:flex;align-items:center;gap:.5rem;margin:0 0 .75rem;
   }
   .ia-card-section-icon{
-    width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
-    background:#fff7f2;color:var(--ia-accent);font-size:1rem;flex:0 0 auto;
+    width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+    background:#fff7f2;color:var(--ia-accent);font-size:.95rem;flex:0 0 auto;
   }
   .ia-title{
-    font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
     color:var(--ia-muted);margin:0;
   }
-  .ia-card-section-sub{
-    font-size:.8rem;color:var(--ia-muted);margin:.15rem 0 0;font-weight:500;letter-spacing:0;text-transform:none;
-  }
   .ia-form-grid{
-    display:grid;grid-template-columns:1fr;gap:.85rem;
+    display:grid;grid-template-columns:1fr;gap:.7rem;
   }
   @media (min-width:640px){
     .ia-form-grid.is-2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -54,17 +60,17 @@
   }
   .ia-form-grid .ia-span-2{grid-column:1 / -1}
   .ia-form-label{
-    font-size:.78rem;font-weight:700;color:var(--ia-muted);margin-bottom:.3rem;display:block;
+    font-size:.75rem;font-weight:700;color:var(--ia-muted);margin-bottom:.25rem;display:block;
   }
   .ia-form-label .ia-req{color:#dc2626;font-weight:800}
   .ia-field input.form-control,
   .ia-field select.form-select,
   .ia-field textarea.form-control{
     min-height:44px;border-radius:10px;border-color:var(--ia-line);
-    color:var(--ia-ink);font-size:.92rem;box-shadow:none;
+    color:var(--ia-ink);font-size:.9rem;box-shadow:none;
   }
   .ia-field select.form-select{text-align:center;text-align-last:center}
-  .ia-field textarea.form-control{min-height:96px;padding-top:.7rem}
+  .ia-field textarea.form-control{min-height:120px;padding-top:.7rem}
   .ia-field input.form-control:focus,
   .ia-field select.form-select:focus,
   .ia-field textarea.form-control:focus{
@@ -86,8 +92,8 @@
   .ia-banner-close:hover{background:rgba(4,120,87,.08)}
   .ia-form-actions{
     display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;justify-content:stretch;
-    margin:0 0 1rem;padding:.75rem .9rem;
-    background:#fff;border:1px solid var(--ia-line);border-radius:16px;
+    margin:0 0 .85rem;padding:.7rem .9rem;
+    background:#fff;border:1px solid var(--ia-line);border-radius:14px;
     box-shadow:0 2px 12px rgba(0,0,0,.05);
   }
   .ia-form-actions-top{
@@ -120,7 +126,7 @@
   .ia-history-table .ia-empty{
     color:var(--ia-muted);text-align:center;padding:1.5rem .75rem;white-space:normal;
   }
-  /* Select2 alignment with ia inputs */
+  /* Select2 — left-align long emails so more characters show */
   .ia-field .select2-container{width:100%!important}
   .ia-field .select2-container .select2-selection--single,
   .ia-field .select2-container .select2-selection--multiple{
@@ -129,14 +135,17 @@
   }
   .ia-field .select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered{
     line-height:42px;
-    padding-left:1rem !important;
-    padding-right:3.75rem !important; /* room for clear + arrow */
-    text-align:center !important;
+    padding-left:.85rem !important;
+    padding-right:3.75rem !important;
+    text-align:left !important;
     overflow:hidden !important;
     text-overflow:ellipsis !important;
     white-space:nowrap !important;
     display:block !important;
     max-width:100%;
+  }
+  .ia-field .select2-container--bootstrap-5 .select2-selection--single .select2-selection__placeholder{
+    text-align:center;
   }
   .ia-field .select2-container--bootstrap-5 .select2-selection--single .select2-selection__clear{
     float:none !important;position:absolute !important;
@@ -147,10 +156,10 @@
     height:42px;width:1.75rem;
   }
   .ia-field .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered{
-    display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem;padding:.35rem .5rem;
+    display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.25rem;padding:.35rem .5rem;
   }
   .select2-container--bootstrap-5 .select2-dropdown .select2-results__option{
-    text-align:center;word-break:break-all;white-space:normal;
+    text-align:left;word-break:break-all;white-space:normal;
   }
   .ia-field .select2-container--bootstrap-5.select2-container--focus .select2-selection,
   .ia-field .select2-container--bootstrap-5.select2-container--open .select2-selection{
@@ -158,6 +167,7 @@
     box-shadow:0 0 0 3px rgba(255,107,44,.18);
   }
   @media (max-width:767px){
-    .ia-card{padding:1rem}
+    .ia-card{padding:.9rem}
+    .ia-form-columns{gap:.75rem}
   }
 </style>
