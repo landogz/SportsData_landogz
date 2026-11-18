@@ -496,7 +496,11 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
       sudo -H -u deploy composer install --no-dev --optimize-autoloader --no-interaction
   fi
 
-  sudo -u www-data php artisan migrate --force
+  # Migrations are reported, not run (decided 2026-11-18): production's
+  # migrations table does not match its schema, so "migrate" would try to redo
+  # changes already made by hand. Developers run migrations themselves, as before.
+  pending=$(sudo -u www-data php artisan migrate:status | grep -c '| No' || true)
+  if [ "$pending" -gt 0 ]; then echo "NOTE: $pending migration(s) not run. Developers run these by hand."; fi
   sudo -u www-data php artisan config:cache
 
   echo "$(date -u '+%F %T') $WHO $before -> $after" >> "$LOG"
@@ -1121,6 +1125,18 @@ Not part of this change. Listed so they are not lost.
   test, and commit the new `composer.lock`. Wait until after cutover, so the
   lock file is resolved for PHP 8.3 only. What remains afterwards is the case for
   the Laravel upgrade. Re-run `composer audit` to see.
+- **Migrations out of step with the schema (developers).** Found 2026-11-18,
+  when the deploy script's `migrate` failed on `create_nfl4s_table` ("table
+  already exists"). Production's `migrations` table has no record of 23
+  migrations dated 2025-08-20 to 2026-09-23. A check against the live schema
+  showed most of their tables and columns exist (applied some other way), but
+  these do **not**: the Job Jar tables (`2026_09_14_225500`, `2026_09_23_232600`),
+  `live_chat_reactions` (`2026_01_28_170000`) and the Q3 SU/OU columns on
+  `team_situational_records` (`2026_08_07_083004`, checked by `q3_ou_away_w`).
+  Index changes were not checked. Two of them delete duplicate rows
+  (`2026_07_20_100000`, `2026_07_30_000000`), so neither may simply be re-run.
+  Until a developer records the applied ones and runs the missing ones, the
+  deploy script only reports pending migrations and does not run them.
 - **Missing join indexes (developers).** Several scoreboard queries join
   `scores` and `odds` on columns with no usable index (for example
   `CfbConferenceScoreboardService`, joining on `event_id` and `team_id`). MySQL 8
