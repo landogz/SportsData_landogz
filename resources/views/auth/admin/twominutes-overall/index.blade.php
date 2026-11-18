@@ -89,6 +89,14 @@
     background:#f8fafc;border:1px solid var(--tmo-line);font-size:.74rem;font-weight:700;color:#334155;
   }
   .tmo-sport-pill.is-default{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+  .tmo-type-pill{
+    display:inline-flex;align-items:center;padding:.2rem .55rem;border-radius:999px;
+    background:#f8fafc;border:1px solid var(--tmo-line);font-size:.74rem;font-weight:700;color:#334155;
+    letter-spacing:.04em;
+  }
+  .tmo-type-pill.is-ats{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+  .tmo-type-pill.is-ou{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
+  .tmo-type-pill.is-su{background:#fff7ed;border-color:#fed7aa;color:#c2410c}
   .tmo-profit.is-up{color:var(--tmo-ok);font-weight:700}
   .tmo-profit.is-down{color:var(--tmo-danger);font-weight:700}
   .tmo-actions{display:flex;gap:.15rem;justify-content:flex-end;align-items:center}
@@ -212,6 +220,15 @@
         </select>
       </div>
       <div class="tmo-field tmo-field-compact">
+        <label class="tmo-field-label" for="tmoFilterType">Type</label>
+        <select class="form-select form-select-sm" id="tmoFilterType">
+          <option value="all">All types</option>
+          @foreach($types as $type)
+            <option value="{{ $type }}">{{ $type }}</option>
+          @endforeach
+        </select>
+      </div>
+      <div class="tmo-field tmo-field-compact">
         <label class="tmo-field-label" for="tmoFilterSeason">Season</label>
         <select class="form-select form-select-sm" id="tmoFilterSeason">
           <option value="">All seasons</option>
@@ -237,6 +254,7 @@
             <th class="tmo-num">Loss</th>
             <th class="tmo-num">Profit</th>
             <th>Sport</th>
+            <th>Type</th>
             <th class="text-end">Actions</th>
           </tr>
         </thead>
@@ -267,6 +285,14 @@
                 <option value="">Select sport</option>
                 @foreach($sports as $sport)
                   <option value="{{ $sport }}">{{ $sport }}</option>
+                @endforeach
+              </select>
+            </div>
+            <div class="tmo-field">
+              <label class="tmo-field-label" for="tmoAddType">Type</label>
+              <select class="form-select" id="tmoAddType" required>
+                @foreach($types as $type)
+                  <option value="{{ $type }}" @selected($type === 'ATS')>{{ $type }}</option>
                 @endforeach
               </select>
             </div>
@@ -314,6 +340,14 @@
               <select class="form-select" id="tmoEditSport" required>
                 @foreach($sports as $sport)
                   <option value="{{ $sport }}">{{ $sport }}</option>
+                @endforeach
+              </select>
+            </div>
+            <div class="tmo-field">
+              <label class="tmo-field-label" for="tmoEditType">Type</label>
+              <select class="form-select" id="tmoEditType" required>
+                @foreach($types as $type)
+                  <option value="{{ $type }}">{{ $type }}</option>
                 @endforeach
               </select>
             </div>
@@ -384,5 +418,5 @@
     csrfToken: @json(csrf_token()),
   };
 </script>
-<script src="{{ asset('js/modules/twominutes-overall/twominutes-overall.js') }}?v=2"></script>
+<script src="{{ asset('js/modules/twominutes-overall/twominutes-overall.js') }}?v=3"></script>
 @endpush

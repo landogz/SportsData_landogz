@@ -21,6 +21,7 @@ class UpdateTwoMinutesOverallRequest extends FormRequest
             'loss' => ['required', 'integer', 'min:0'],
             'profit' => ['required', 'integer'],
             'sport_name' => ['required', 'string', Rule::in(TwoMinutesOverallService::SPORTS)],
+            'wager_type' => ['required', 'string', Rule::in(TwoMinutesOverallService::TYPES)],
         ];
     }
 }

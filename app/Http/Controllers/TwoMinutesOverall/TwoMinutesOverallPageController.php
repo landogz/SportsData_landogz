@@ -18,6 +18,7 @@ class TwoMinutesOverallPageController extends Controller
         return view('auth.admin.twominutes-overall.index', [
             'payload' => $this->service->index(),
             'sports' => TwoMinutesOverallService::SPORTS,
+            'types' => TwoMinutesOverallService::TYPES,
         ]);
     }
 }

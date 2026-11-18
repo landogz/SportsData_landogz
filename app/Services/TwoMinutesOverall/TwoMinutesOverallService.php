@@ -15,18 +15,30 @@ class TwoMinutesOverallService
     /** @var array<int, string> */
     public const SPORTS = ['NBA', 'NFL', 'NCAAF', 'NCAAB', 'MLB'];
 
+    /** Marc wager types — ATS · OU · SU. @var array<int, string> */
+    public const TYPES = ['ATS', 'OU', 'SU'];
+
     public function __construct(
         private TwoMinutesOverallRepository $repository,
         private TwoMinsLedgerService $ledger
     ) {}
 
-    public function index(?string $sport = null, ?int $season = null): array
+    public function index(?string $sport = null, ?int $season = null, ?string $type = null): array
     {
         $sport = $this->normaliseSportFilter($sport);
-        $summary = $this->repository->summary($sport === 'all' ? null : $sport, $season);
+        $type = $this->normaliseTypeFilter($type);
+        $summary = $this->repository->summary(
+            $sport === 'all' ? null : $sport,
+            $season,
+            $type === 'all' ? null : $type
+        );
 
         return [
-            'entries' => $this->repository->list($sport === 'all' ? null : $sport, $season)
+            'entries' => $this->repository->list(
+                $sport === 'all' ? null : $sport,
+                $season,
+                $type === 'all' ? null : $type
+            )
                 ->map(fn ($row) => $this->formatEntry($row))
                 ->values()
                 ->all(),
@@ -34,9 +46,11 @@ class TwoMinutesOverallService
             'default_sport' => $this->repository->defaultSport() ?? 'all',
             'seasons' => $this->repository->seasons(),
             'sports' => self::SPORTS,
+            'types' => self::TYPES,
             'filters' => [
                 'sport' => $sport,
                 'season' => $season,
+                'type' => $type,
             ],
         ];
     }
@@ -60,6 +74,7 @@ class TwoMinutesOverallService
             'loss' => $data['loss'],
             'profit' => $data['profit'],
             'sport_name' => $data['sport_name'],
+            'wager_type' => $data['wager_type'] ?? 'ATS',
         ]);
 
         return $this->formatEntry($row);
@@ -73,6 +88,7 @@ class TwoMinutesOverallService
             'loss' => $data['loss'],
             'profit' => $data['profit'],
             'sport_name' => $data['sport_name'],
+            'wager_type' => $data['wager_type'] ?? 'ATS',
         ]);
 
         return $this->formatEntry($row);
@@ -102,6 +118,10 @@ class TwoMinutesOverallService
     private function formatEntry(object $row): array
     {
         $profit = (int) ($row->profit ?? 0);
+        $wagerType = strtoupper((string) ($row->wager_type ?? 'ATS')) ?: 'ATS';
+        if (! in_array($wagerType, self::TYPES, true)) {
+            $wagerType = 'ATS';
+        }
 
         return [
             'id' => (int) $row->id,
@@ -113,6 +133,8 @@ class TwoMinutesOverallService
             'profit_display' => $this->formatProfit($profit),
             'sport_name' => (string) ($row->sport_name ?? ''),
             'sport_label' => $row->sport_name ? (string) $row->sport_name : '—',
+            'wager_type' => $wagerType,
+            'type_label' => $wagerType,
             'is_default' => (int) ($row->default ?? 0) === 1,
             'season_year' => $row->season_year ? (int) $row->season_year : null,
         ];
@@ -149,5 +171,16 @@ class TwoMinutesOverallService
         }
 
         return in_array($sport, self::SPORTS, true) ? $sport : 'all';
+    }
+
+    private function normaliseTypeFilter(?string $type): string
+    {
+        if (! $type || $type === 'all') {
+            return 'all';
+        }
+
+        $type = strtoupper(trim($type));
+
+        return in_array($type, self::TYPES, true) ? $type : 'all';
     }
 }
