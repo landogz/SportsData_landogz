@@ -198,6 +198,8 @@ Write the results into [Recorded values](#recorded-values).
   3. Target resource type **Instance**, target tag `Backup` = `daily`, default
      IAM role.
   4. Schedule: daily at 09:00 UTC (4 am Eastern). Retention: count, 7.
+  5. The day after, check EC2 → Snapshots for a new snapshot tagged with the
+     instance's ID. Until one appears, the policy is untested.
 - [ ] **New security group** `sdodds-prod-sg`:
   - 22/tcp from the admin IP only
   - 80/tcp and 443/tcp from the **admin IP only until cutover**, then
@@ -863,10 +865,16 @@ members who need to know. Logging back in is all that is required.
   ```
   Wait for any running `artisan` processes to finish: `pgrep -af artisan`.
 - [ ] **Final data copy:** repeat Phase 6 (dump, copy, load, row counts,
-  uploads). On the new server, drop and recreate the database first:
+  uploads). On the new server, first move the test copy's files out of the way:
+  the Phase 6 commands use `sports_odds-*.sql.gz` and `uploads-*.tgz`, which
+  would otherwise load the old test dump as well. Then drop and recreate the
+  database:
   ```bash
+  mkdir -p ~/test-copy && mv ~/sports_odds-*.sql.gz ~/uploads-*.tgz ~/test-copy/
   sudo mariadb -e "DROP DATABASE sports_odds; CREATE DATABASE sports_odds CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
   ```
+  After the load, `migrate:status` should list 23 pending migrations, not 24
+  (see the migrations follow-up). The deploy script does not run them.
   Row counts must now match **exactly**, because nothing is writing.
 - [ ] **New server: go live.**
   ```bash
@@ -1044,7 +1052,9 @@ Fill in during Phase 0 and the build. Date each entry.
 | Phase 9 checks (2026-11-16) | `schedule:list`, `picks:db-check` and `oddsscores:store` passed as `www-data`. Admin login and admin screens work. No errors in the Laravel log or nginx error log after testing. `LOG_DEPRECATIONS_CHANNEL=null`, so deprecation notices are discarded, as on the old server. Slow query log had no entries. |
 | Old server's 10 git stashes (2026-11-16) | Saved as patch files and copied off the server (`sdo-stashes-2026-11-16.tgz`, kept outside the repo). Stashes 1 (Romper marquee admin and login, 2026-08-31), 3 (revenge flags, NFL/CFB touchdown controllers, 2026-08-25) and 4 (CFB header wings views) need a developer to say whether anything is still wanted. Stash 5 is probably stale. Stashes 0, 2, 6, 7, 8 and 9 are stale, already in `main`, or file-permission changes only. |
 | Dump load errors and fixes (2026-11-16) | One stored procedure needed its collation and definer rewritten; the load command had to move its rewrites into a sed file. Both are fixed in Phase 6. |
-| Cutover date and time | |
+| Daily snapshot policy (2026-11-18) | `policy-0051332545857ec74`, "Daily Snapshots": instances tagged `Backup` = `daily`, every 24 h from 09:00 UTC, keep 7. Tag confirmed on `sdodds-prod`. First snapshot expected 2026-11-19 09:00 UTC. |
+| Certificate after cutover (2026-11-19 UTC) | Re-issued on the new server with the webroot method (`/var/www/letsencrypt`), key type kept as RSA (`--key-type rsa`), deploy hook `systemctl reload nginx`. Expires 2027-02-17; `certbot renew --dry-run` passed; renewed automatically by `certbot.timer` (twice daily). |
+| Cutover date and time | 2026-11-18 evening, Eastern (2026-11-19 UTC). Final copy: 80 tables, row counts identical, 23 pending migrations as expected. New server's scheduler first ran about 20:55 Eastern (01:55 UTC); EIP `34.225.0.167` moved to `sdodds-prod` shortly after. `sportsdataodds.com` and `sportsdata.com` answer 200 from nginx, `/.env` 403. |
 
 ## Follow-ups
 
