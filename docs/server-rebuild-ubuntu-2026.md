@@ -1147,6 +1147,18 @@ Not part of this change. Listed so they are not lost.
   (`2026_07_20_100000`, `2026_07_30_000000`), so neither may simply be re-run.
   Until a developer records the applied ones and runs the missing ones, the
   deploy script only reports pending migrations and does not run them.
+- **Weather 422s for stadiums without coordinates (developers).** Found
+  2026-11-19 in the nginx access log: many `GET /api/weather/{id}` requests
+  return 422. `Api/WeatherForecast::weather()` looks up the team's next game,
+  takes the **home** team, and returns 422 when that team has no `lat`/`long`
+  in `teams` (for example team 175, Western Ky, plays at Liberty, team 280,
+  which has none). A code comment says 84 of the 212 CFB teams on the 2026
+  board lack coordinates. The 422 is returned before the payload cache, so
+  every card on every page load repeats the lookup query (which also uses
+  `whereDate()`) and logs another 422. Fix: fill in the missing coordinates,
+  and cache the "no coordinates" answer like a forecast. Not related to the
+  "Sign in to view weather" message, which only means the visitor is not
+  logged in.
 - **Missing join indexes (developers).** Several scoreboard queries join
   `scores` and `odds` on columns with no usable index (for example
   `CfbConferenceScoreboardService`, joining on `event_id` and `team_id`). MySQL 8
