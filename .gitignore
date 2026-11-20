@@ -17,3 +17,5 @@ yarn-error.log
 /docs/Aris
 .DS_Store
 *.bak
+# Graphify knowledge graph (local; rebuild with graphify update .)
+/graphify-out/
