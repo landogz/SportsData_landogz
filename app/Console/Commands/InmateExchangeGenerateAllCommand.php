@@ -28,10 +28,11 @@ class InmateExchangeGenerateAllCommand extends Command
         $result = $service->generate($date);
 
         $this->info(sprintf(
-            'Inmate Exchange All · date=%s · dates=%s · early_morning=%s · empty=%s · file=%s',
+            'Inmate Exchange All · date=%s · dates=%s · early_morning=%s · evening_tomorrow=%s · empty=%s · file=%s',
             $result['date'],
             implode(',', $result['dates']),
             $result['early_morning_window'] ? 'yes' : 'no',
+            ! empty($result['evening_tomorrow_window']) ? 'yes' : 'no',
             $result['empty'] ? 'yes' : 'no',
             $result['file']
         ));

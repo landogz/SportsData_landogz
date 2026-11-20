@@ -16,7 +16,8 @@ class InmateExchangeAllController extends Controller
 
     /**
      * Generate Inmate Exchange All history file — finals only (FScore/ATS).
-     * Query: ?date=YYYY-MM-DD (defaults to today ET). Same 1–6 AM ET yesterday+today rule.
+     * Query: ?date=YYYY-MM-DD (defaults to today ET).
+     * Same windows as corrlinks-accounts: 1–6 AM ET yesterday+today; 5:30–6:30 PM ET → tomorrow.
      */
     public function store(Request $request): JsonResponse
     {

@@ -370,9 +370,13 @@ class InmateExchangeController extends Controller
         // Old MAIN always prints finals (FScore). Do not hide finished Today games.
         $includeFinalScore = true;
         $exportService = app(InmateExchangeExportService::class);
-        // 1:00–5:59 AM ET + date=today → yesterday then today (same as corrlinks-accounts API).
-        $exportDates = $exportService->resolveExportDates($date);
-        $prependPriorDay = count($exportDates) > 1;
+        // Same date windows as corrlinks-accounts API (early morning / evening tomorrow).
+        $nowEt = Carbon::now('America/New_York');
+        $requestDate = Carbon::parse($date, 'America/New_York')->toDateString();
+        $todayEt = $nowEt->copy()->startOfDay()->toDateString();
+        $exportDates = $exportService->resolveExportDates($date, $nowEt);
+        $prependPriorDay = $exportService->isEarlyMorningWindow($nowEt) && $requestDate === $todayEt;
+        $eveningTomorrow = $exportService->isEveningTomorrowWindow($nowEt) && $requestDate === $todayEt;
 
         $blocks = [];
         foreach ($exportDates as $exportDate) {
@@ -399,20 +403,23 @@ class InmateExchangeController extends Controller
         }
 
         $displayLeague = count($leagues) === count(self::allLeagues()) ? 'ALL' : implode(', ', $leagues);
+        $displayDate = $eveningTomorrow ? ($exportDates[0] ?? $date) : $date;
 
         $flash = [
             'generated_text'    => $text,
             'generated_league'  => $displayLeague,
             'generated_leagues' => $leagues,
-            'generated_date'    => $date,
+            'generated_date'    => $displayDate,
             'generated_swoop'   => null,
             'wnba4core_sync'    => $wnbaSyncStats,
             'feed_wnba4core'    => $feedWnba4Core,
         ];
         if ($text === '') {
-            $empty = $this->buildEmptyOddsNotice($leagues, $date);
+            $empty = $this->buildEmptyOddsNotice($leagues, $displayDate);
             if ($prependPriorDay) {
                 $empty = 'Early morning (1–6 AM ET) tried yesterday + today, but no game rows were found. '.$empty;
+            } elseif ($eveningTomorrow) {
+                $empty = 'Evening (5:30–6:30 PM ET) used tomorrow’s slate ('.$displayDate.'), but no game rows were found. '.$empty;
             }
             $flash['ie_notice'] = $empty;
         } else {
@@ -420,6 +427,8 @@ class InmateExchangeController extends Controller
             if ($prependPriorDay) {
                 // Info only — not an error (UI used to toast this as "No odds generated").
                 $infos[] = 'Early morning (1–6 AM ET): included yesterday + today ('.implode(' + ', $exportDates).').';
+            } elseif ($eveningTomorrow) {
+                $infos[] = 'Evening (5:30–6:30 PM ET): generating tomorrow’s games ('.$displayDate.').';
             }
             if ($nflWeeklyAppended && $nhlOmitted) {
                 $infos[] = '7 AM–2 PM ET: NFL Weekly appended; NHL omitted to stay under '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars.';
@@ -477,8 +486,9 @@ class InmateExchangeController extends Controller
         $oddsController = app(OddsController::class);
         $includeFinalScore = true;
         $exportService = app(InmateExchangeExportService::class);
-        // Same early-morning rule as preview / corrlinks-accounts API (1–6 AM ET).
-        $exportDates = $exportService->resolveExportDates($date);
+        // Same date windows as preview / corrlinks-accounts API.
+        $nowEt = Carbon::now('America/New_York');
+        $exportDates = $exportService->resolveExportDates($date, $nowEt);
 
         $blocks = [];
         foreach ($exportDates as $exportDate) {
@@ -494,15 +504,16 @@ class InmateExchangeController extends Controller
         }
         $parts = array_column($blocks, 'text');
         $text = count($parts) > 0 ? $exportService->composeMessage($parts) : '';
+        $fileDate = $exportDates[0] ?? $date;
         if ($text === '') {
             return redirect()->route('inmate-exchange.index')
                 ->withInput()
-                ->with('ie_notice', $this->buildEmptyOddsNotice($leagues, $date));
+                ->with('ie_notice', $this->buildEmptyOddsNotice($leagues, $fileDate));
         }
         $slug = count($leagues) === 1 ? $leagues[0] : 'multi';
         $dateSlug = count($exportDates) > 1
             ? str_replace('-', '', $exportDates[0]).'-'.str_replace('-', '', $exportDates[1])
-            : str_replace('-', '', $date);
+            : str_replace('-', '', $fileDate);
         $filename = 'odds-' . preg_replace('/[^a-z0-9]/i', '-', $slug) . '-' . $dateSlug . '.txt';
         return Response::make($text, 200, [
             'Content-Type'        => 'text/plain; charset=UTF-8',
