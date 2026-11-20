@@ -961,16 +961,42 @@ one. Dump `sports_odds` from the new server first if that matters.
 
 ### Deploys after cutover
 
-Merge to `main` on GitLab, then on the server:
+1. **Merge to `main` on GitLab.** The server only deploys `main`; work on other
+   branches (for example `ROLAN`) does not reach it.
+2. **Note any new migrations** in the merge: files added under
+   `database/migrations/`. The developer usually names them.
+3. **Deploy:**
+   ```bash
+   sudo deploy-sportsdata-odds
+   ```
+   It pulls `main`, runs `composer install` if `composer.lock` changed,
+   rebuilds the config cache, and records who deployed which commit in
+   `/var/log/sportsdata-odds/deploy.log`. It does **not** run migrations. It
+   prints `NOTE: N migration(s) not run`; N includes the 23 old unrecorded
+   ones (see [Follow-ups](#follow-ups)) plus any new ones.
+4. **Run each new migration by name, straight away.** Until it runs, any page
+   that needs the new column or table may error. `--force` skips the
+   production-mode confirmation:
+   ```bash
+   cd /var/www/sportsdata-odds
+   sudo -u www-data php artisan migrate --force --path=database/migrations/<file>.php
+   ```
+   Never run a plain `php artisan migrate` on production. It would try to run
+   the 23 old ones too, and it fails on the first (`create_nfl4s_table`, "table
+   already exists"). Two of them delete duplicate rows.
+5. **Check:** the count of pending migrations is back to what it was before the
+   deploy (23 until the old ones are reconciled), and the site still loads:
+   ```bash
+   sudo -u www-data php artisan migrate:status | grep -c '| No'
+   ```
 
-```bash
-sudo deploy-sportsdata-odds
-```
+Before running a migration you have not seen before, read it. Additive changes
+(a new nullable column, a new table) are routine. Anything that drops,
+deletes or rewrites data should be confirmed with the developer and run right
+after a fresh daily snapshot, or after a manual `mysqldump`.
 
-It pulls `main`, runs `composer install` if `composer.lock` changed, runs new
-migrations, rebuilds the config cache, and records who deployed which commit in
-`/var/log/sportsdata-odds/deploy.log`. Do not edit code on the server: a hand
-edit blocks the next pull, which is how the old server collected ten stashes.
+Do not edit code on the server: a hand edit blocks the next pull, which is how
+the old server collected ten stashes.
 
 After changing `.env` by hand, run `sudo -u www-data php artisan config:cache`.
 
