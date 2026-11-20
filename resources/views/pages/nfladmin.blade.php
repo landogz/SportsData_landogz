@@ -153,6 +153,8 @@
 }
 </style>
 
+@include('partials.twomins-board-modal-styles')
+
 <div class="container-fluid">
     <!-- Professional Header -->
     <div class="page-header">
@@ -456,92 +458,98 @@
     <!-- Main content -->
     <section class="content">
   {{-- new employee modal --}}
-<div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+<div class="modal fade tmm-modal" id="addEmployeeModal" tabindex="-1" aria-labelledby="addEmployeeModalLabel"
   data-bs-backdrop="static" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Add New NFL2Mins</h5>
+        <h5 class="modal-title" id="addEmployeeModalLabel">Add NFL2Mins</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-
-
       <form action="#" method="POST" id="add_employee_form" enctype="multipart/form-data">
         @csrf
-        <div class="modal-body p-4 bg-light">
-          <div class="row mb-4">
-            <div class="col-lg">
-              <label for="team_id">Team</label>
-              <select name="team_id" class="form-control" required>
+        <div class="modal-body tmm-modal__body">
+          <div class="tmm-modal__section">
+            <p class="tmm-modal__section-title">Matchup</p>
+            <div class="tmm-modal__grid tmm-modal__grid--2">
+              <div class="tmm-modal__field">
+                <label for="team_id">Team</label>
+                <select name="team_id" id="team_id" class="form-control " required>
+                  <option value="">Select Team</option>
                 @foreach($teamsData as $teamName)
-                    <option value="{{ $teamName->id }}">{{  $teamName->team_fullname }} </option>
+                    <option value="{{ $teamName->id }}">{{ $teamName->team_fullname ?? $teamName->team_name }}</option>
                 @endforeach
-            </select>
+                </select>
+              </div>
+              <div class="tmm-modal__field">
+                <label for="category">Category</label>
+                <select name="category" id="category" class="form-control" required>
+                  <option value="The Good">The Good</option>
+                  <option value="The Bad">The Bad</option>
+                  <option value="The Ugly">The Ugly</option>
+                  <option value="Misc">Misc</option>
+                </select>
+              </div>
             </div>
-            <div class="col-lg">
-              <label for="category">Category</label>
-              <select name="category" class="form-control" required>
-                    <option value="The Good">The Good</option>
-                    <option value="The Bad">The Bad</option>
-                    <option value="The Ugly">The Ugly</option>
-                    <option value="Misc">Misc</option>
-            </select>
-            </div>
-
           </div>
-          <div class="row mb-4">
-            <div class="col-lg">
-              <label for="fname">MRT</label>
-               <input type="text" name="mrt" class="form-control" placeholder="MRT">
+          <div class="tmm-modal__section">
+            <p class="tmm-modal__section-title">Record</p>
+            <div class="tmm-modal__grid tmm-modal__grid--4">
+              <div class="tmm-modal__field">
+                <label for="mrt">MRT</label>
+                <input type="text" name="mrt" id="mrt" class="form-control" placeholder="0-0">
+              </div>
+              <div class="tmm-modal__field">
+                <label for="one_loss">One Loss</label>
+                <input type="text" name="one_loss" id="one_loss" class="form-control" placeholder="0-0">
+              </div>
+              <div class="tmm-modal__field">
+                <label for="two_loss">Two Loss</label>
+                <input type="text" name="two_loss" id="two_loss" class="form-control" placeholder="0-0">
+              </div>
+              <div class="tmm-modal__field">
+                <label for="type">Type</label>
+                <input type="text" name="type" id="type" class="form-control" placeholder="ATS">
+              </div>
             </div>
-            <div class="col-lg">
-              <label for="one_loss">One Loss</label>
-               <input type="text" name="one_loss" class="form-control" placeholder="One Loss" >
-            </div>
-            <div class="col-lg">
-              <label for="two_loss">Two Loss</label>
-               <input type="text" name="two_loss" class="form-control" placeholder="Two Loss" >
-            </div>
-            <div class="col-lg">
-              <label for="type">Type</label>
-               <input type="text" name="type" class="form-control" placeholder="Type" >
-            </div>            
           </div>
-
-          <div class="my-2 mb-4">
-            <label for="the_category">Middle Text</label>
-            <input type="text" name="the_category" class="form-control" placeholder="E-Middle Text" >
-          </div>
-
-
-          <div class="row mb-4">
-            <div class="col-lg">
-              <label for="line">LINE</label>
-               <input type="text" name="line" class="form-control" placeholder="LINE" >
+          <div class="tmm-modal__section">
+            <p class="tmm-modal__section-title">Note</p>
+            <div class="tmm-modal__field">
+              <label for="the_category">Middle Text</label>
+              <input type="text" name="the_category" id="the_category" class="form-control" placeholder="Middle text">
             </div>
-            <div class="col-lg">
-              <label for="avg_line">AVG LINE</label>
-               <input type="text" name="avg_line" class="form-control" placeholder="One Loss" >
-            </div>
-            <div class="col-lg">
-              <label for="avg_ldiff">AVG LDIFF</label>
-               <input type="text" name="avg_ldiff" class="form-control" placeholder="AVG LDIFF" >
-            </div>
-            <div class="col-lg">
-              <label for="ytd">YTD</label>
-               <input type="text" name="ytd" class="form-control" placeholder="YTD">
-            </div>            
           </div>
-
-          
-          <div class="row mb-4"> 
-
-            <div class="col-lg">
-              <label for="fname">Game Number</label>
-               <input type="text" name="game" id="game" class="form-control" placeholder="Game Rotation Number">
-            </div>          
+          <div class="tmm-modal__section">
+            <p class="tmm-modal__section-title">Line</p>
+            <div class="tmm-modal__grid tmm-modal__grid--4">
+              <div class="tmm-modal__field">
+                <label for="line">Line</label>
+                <input type="text" name="line" id="line" class="form-control" placeholder="0.0">
+              </div>
+              <div class="tmm-modal__field">
+                <label for="avg_line">Avg Line</label>
+                <input type="text" name="avg_line" id="avg_line" class="form-control" placeholder="0.0">
+              </div>
+              <div class="tmm-modal__field">
+                <label for="avg_ldiff">Avg LDiff</label>
+                <input type="text" name="avg_ldiff" id="avg_ldiff" class="form-control" placeholder="0.0">
+              </div>
+              <div class="tmm-modal__field">
+                <label for="ytd">YTD</label>
+                <input type="text" name="ytd" id="ytd" class="form-control" placeholder="0-0">
+              </div>
+            </div>
           </div>
-
+          <div class="tmm-modal__section">
+            <p class="tmm-modal__section-title">Game</p>
+            <div class="tmm-modal__grid tmm-modal__grid--2">
+              <div class="tmm-modal__field">
+                <label for="game">Game Number</label>
+                <input type="text" name="game" id="game" class="form-control" placeholder="Rotation number">
+              </div>
+            </div>
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -552,189 +560,179 @@
   </div>
 </div>
 
-
 {{-- edit header modal --}}
-<div class="modal fade" id="editheaderModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+<div class="modal fade tmm-modal" id="editheaderModal" tabindex="-1" aria-labelledby="editheaderModalLabel"
   data-bs-backdrop="static" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Edit Header values</h5>
+        <h5 class="modal-title" id="editheaderModalLabel">Edit Header</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-
-                        <div class="loadings" style="text-align:center;height: 200px;display: flex;align-items: center;justify-content: center;">
-                              <div class="spinner-grow" role="status">
-                                <span class="visually-hidden">Loading...</span>
-                              </div>
-                            </div>
+      <div class="loadings">
+        <div class="spinner-grow" role="status"><span class="visually-hidden">Loading...</span></div>
+      </div>
       <form action="#" method="POST" id="edit_header_form" enctype="multipart/form-data">
         @csrf
         <input type="hidden" name="header_id" id="header_id">
-         <div class="modal-body p-4 bg-light">
-          <div class="form-group">
+        <div class="modal-body tmm-modal__body">
+          <div class="tmm-modal__section">
+            <p class="tmm-modal__section-title">Board Date</p>
+            <div class="tmm-modal__field">
               <label for="date_settings">Date</label>
-              <input type="text" class="form-control" placeholder="Enter Date"  name="date_settings" id="date_settings">
+              <input type="text" class="form-control" placeholder="Enter date" name="date_settings" id="date_settings">
+            </div>
           </div>
-          <div class="row">
-                    <div class="col-sm-6">
-                      <!-- select -->
-                      <div class="form-group">
-                        <label>Yesterday W-L Tally</label>
-                         <input type="text" name="yesterday_1_settings" id="yesterday_1_settings" class="form-control" placeholder="">
-                      </div>
-                    </div>
-                    <div class="col-sm-6">
-                      <div class="form-group">
-                        <label>&nbsp</label>
-                          <input type="text" name="yesterday_2_settings" id="yesterday_2_settings" class="form-control" placeholder="" required>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="row">
-                    <div class="col-sm-6">
-                      <!-- select -->
-                      <div class="form-group">
-                        <label>Week W-L Tally</label>
-                            <input type="text" name="thisweek_1_settings" id="thisweek_1_settings" class="form-control" placeholder="">
-                      </div>
-                    </div>
-                    <div class="col-sm-6">
-                      <div class="form-group">
-                        <label>&nbsp</label>
-                <input type="text" name="thisweek_2_settings" id="thisweek_2_settings" class="form-control" placeholder="" required>
-                      </div>
-                    </div>
-                  </div>
-
-                   <div class="row">
-                    <div class="col-sm-12">
-                      <!-- select -->
-                      <div class="form-group">
-                        <label>Week W-L Tally Text</label>
-                            <input type="text" name="week_text" id="week_text" class="form-control" placeholder="">
-                      </div>
-                    </div>
-                  </div>
-          
-
+          <div class="tmm-modal__section">
+            <p class="tmm-modal__section-title">Yesterday W-L</p>
+            <div class="tmm-modal__grid tmm-modal__grid--2">
+              <div class="tmm-modal__field">
+                <label for="yesterday_1_settings">Tally</label>
+                <input type="text" name="yesterday_1_settings" id="yesterday_1_settings" class="form-control" placeholder="W-L">
+              </div>
+              <div class="tmm-modal__field">
+                <label for="yesterday_2_settings">Detail</label>
+                <input type="text" name="yesterday_2_settings" id="yesterday_2_settings" class="form-control" placeholder="Detail" required>
+              </div>
+            </div>
+          </div>
+          <div class="tmm-modal__section">
+            <p class="tmm-modal__section-title">Week W-L</p>
+            <div class="tmm-modal__grid tmm-modal__grid--2">
+              <div class="tmm-modal__field">
+                <label for="thisweek_1_settings">Tally</label>
+                <input type="text" name="thisweek_1_settings" id="thisweek_1_settings" class="form-control" placeholder="W-L">
+              </div>
+              <div class="tmm-modal__field">
+                <label for="thisweek_2_settings">Detail</label>
+                <input type="text" name="thisweek_2_settings" id="thisweek_2_settings" class="form-control" placeholder="Detail" required>
+              </div>
+            </div>
+            <div class="tmm-modal__field" style="margin-top: 0.75rem;">
+              <label for="week_text">Week W-L Text</label>
+              <input type="text" name="week_text" id="week_text" class="form-control" placeholder="Week label">
+            </div>
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="submit" id="edit_header_btn" class="btn btn-success">Update Header Settings</button>
+          <button type="submit" id="edit_header_btn" class="btn btn-success">Update Header</button>
         </div>
       </form>
     </div>
   </div>
 </div>
- 
+
 {{-- edit employee modal --}}
-<div class="modal fade" id="editEmployeeModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+<div class="modal fade tmm-modal" id="editEmployeeModal" tabindex="-1" aria-labelledby="editEmployeeModalLabel"
   data-bs-backdrop="static" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Edit NFL2Mins</h5>
+        <h5 class="modal-title" id="editEmployeeModalLabel">Edit NFL2Mins</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-
-                            <div class="loadings" style="text-align:center;height: 200px;display: flex;align-items: center;justify-content: center;">
-                              <div class="spinner-grow" role="status">
-                                <span class="visually-hidden">Loading...</span>
-                              </div>
-                            </div>
+      <div class="loadings">
+        <div class="spinner-grow" role="status"><span class="visually-hidden">Loading...</span></div>
+      </div>
       <form action="#" method="POST" id="edit_employee_form" enctype="multipart/form-data">
         @csrf
         <input type="hidden" name="emp_id" id="emp_id">
-         <div class="modal-body p-4 bg-light">
-          <div class="row mb-4">
-            <div class="col-lg">
-              <label for="team_update">Team</label>
-              <select name="team_update" id="team_update"  class="form-control" required>
-                <option value="">Select Team</option>
+        <div class="modal-body tmm-modal__body">
+          <div class="tmm-modal__section">
+            <p class="tmm-modal__section-title">Matchup</p>
+            <div class="tmm-modal__grid tmm-modal__grid--2">
+              <div class="tmm-modal__field">
+                <label for="team_update">Team</label>
+                <select name="team_update" id="team_update" class="form-control " required>
+                  <option value="">Select Team</option>
                 @foreach($teamsData as $teamName)
-                    <option value="{{ $teamName->id }}">{{  $teamName->team_fullname }} </option>
+                    <option value="{{ $teamName->id }}">{{ $teamName->team_fullname ?? $teamName->team_name }}</option>
                 @endforeach
-            </select>
+                </select>
+              </div>
+              <div class="tmm-modal__field">
+                <label for="category_update">Category</label>
+                <select name="category_update" id="category_update" class="form-control" required>
+                  <option value="The Good">The Good</option>
+                  <option value="The Bad">The Bad</option>
+                  <option value="The Ugly">The Ugly</option>
+                  <option value="Misc">Misc</option>
+                </select>
+              </div>
             </div>
-            <div class="col-lg">
-              <label for="fname">Category</label>
-              <select name="category_update" id="category_update" class="form-control" required>
-                    <option value="The Good">The Good</option>
-                    <option value="The Bad">The Bad</option>
-                    <option value="The Ugly">The Ugly</option>
-                    <option value="Misc">Misc</option>
-            </select>
-            </div>
-
           </div>
-          <div class="row mb-4">
-            <div class="col-lg">
-              <label for="fname">MRT</label>
-               <input type="text" name="mrt_update" id="mrt_update" class="form-control" placeholder="MRT">
+          <div class="tmm-modal__section">
+            <p class="tmm-modal__section-title">Record</p>
+            <div class="tmm-modal__grid tmm-modal__grid--4">
+              <div class="tmm-modal__field">
+                <label for="mrt_update">MRT</label>
+                <input type="text" name="mrt_update" id="mrt_update" class="form-control" placeholder="0-0">
+              </div>
+              <div class="tmm-modal__field">
+                <label for="one_loss_update">One Loss</label>
+                <input type="text" name="one_loss_update" id="one_loss_update" class="form-control" placeholder="0-0">
+              </div>
+              <div class="tmm-modal__field">
+                <label for="two_loss_update">Two Loss</label>
+                <input type="text" name="two_loss_update" id="two_loss_update" class="form-control" placeholder="0-0">
+              </div>
+              <div class="tmm-modal__field">
+                <label for="type_update">Type</label>
+                <input type="text" name="type_update" id="type_update" class="form-control" placeholder="ATS">
+              </div>
             </div>
-            <div class="col-lg">
-              <label for="one_loss">One Loss</label>
-               <input type="text" name="one_loss_update" id="one_loss_update" class="form-control" placeholder="One Loss" >
-            </div>
-            <div class="col-lg">
-              <label for="two_loss">Two Loss</label>
-               <input type="text" name="two_loss_update" id="two_loss_update" class="form-control" placeholder="Two Loss" >
-            </div>
-            <div class="col-lg">
-              <label for="type">Type</label>
-               <input type="text" name="type_update" id="type_update" class="form-control" placeholder="Type" >
-            </div>            
           </div>
-
-          <div class="my-2 mb-4">
-            <label for="the_category">Middle Text</label>
-            <input type="text" name="the_category_update" id="the_category_update" class="form-control" placeholder="E-Middle Text" required>
+          <div class="tmm-modal__section">
+            <p class="tmm-modal__section-title">Note</p>
+            <div class="tmm-modal__field">
+              <label for="the_category_update">Middle Text</label>
+              <input type="text" name="the_category_update" id="the_category_update" class="form-control" placeholder="Middle text" required>
+            </div>
           </div>
-
-
-          <div class="row mb-4">
-            <div class="col-lg">
-              <label for="line">LINE</label>
-               <input type="text" name="line_update" id="line_update" class="form-control" placeholder="LINE" >
+          <div class="tmm-modal__section">
+            <p class="tmm-modal__section-title">Line</p>
+            <div class="tmm-modal__grid tmm-modal__grid--4">
+              <div class="tmm-modal__field">
+                <label for="line_update">Line</label>
+                <input type="text" name="line_update" id="line_update" class="form-control" placeholder="0.0">
+              </div>
+              <div class="tmm-modal__field">
+                <label for="avg_line_update">Avg Line</label>
+                <input type="text" name="avg_line_update" id="avg_line_update" class="form-control" placeholder="0.0">
+              </div>
+              <div class="tmm-modal__field">
+                <label for="avg_ldiff_update">Avg LDiff</label>
+                <input type="text" name="avg_ldiff_update" id="avg_ldiff_update" class="form-control" placeholder="0.0">
+              </div>
+              <div class="tmm-modal__field">
+                <label for="ytd_update">YTD</label>
+                <input type="text" name="ytd_update" id="ytd_update" class="form-control" placeholder="0-0">
+              </div>
             </div>
-            <div class="col-lg">
-              <label for="avg_line">AVG LINE</label>
-               <input type="text" name="avg_line_update" id="avg_line_update" class="form-control" placeholder="One Loss" >
-            </div>
-            <div class="col-lg">
-              <label for="avg_ldiff">AVG LDIFF</label>
-               <input type="text" name="avg_ldiff_update"id="avg_ldiff_update" class="form-control" placeholder="AVG LDIFF" >
-            </div>
-            <div class="col-lg">
-              <label for="ytd">YTD</label>
-               <input type="text" name="ytd_update" id="ytd_update" class="form-control" placeholder="YTD">
-            </div>            
           </div>
+          <div class="tmm-modal__section">
+            <p class="tmm-modal__section-title">Game</p>
+            <div class="tmm-modal__grid tmm-modal__grid--2">
+              <div class="tmm-modal__field">
+                <label for="game_update">Game Number</label>
+                <input type="text" name="game_update" id="game_update" class="form-control" placeholder="Rotation number">
+              </div>
+              <div class="tmm-modal__field" id="stat">
+                <label for="team_status">Status</label>
+                <select name="team_status" id="team_status" class="form-control">
+                  <option value="">Select status</option>
+                  <option value="Win">Win</option>
+                  <option value="Loss">Loss</option>
+                  <option value="Rain">Rain</option>
+                  <option value="Rain1">Rain1</option>
+                  <option value="Push">Push</option>
+                  <option value="Ghost">Ghost</option>
 
-          
-          <div class="row mb-4"> 
-
-            <div class="col-lg">
-              <label for="fname">Game Number</label>
-               <input type="text" name="game_update" id="game_update" class="form-control" placeholder="Game Rotation Number">
-            </div>          
-          </div>
-          
-          <div class="col-lg" id="stat">
-              <label for="team_update">Status</label>
-              <select name="team_status" id="team_status"  class="form-control">
-                <option value="">Select Here</option>
-                    <option value="Win">Win</option>
-                    <option value="Loss">Loss</option>
-                    <option value="Rain">Rain</option>
-                    <option value="Rain1">Rain1</option>
-                    <option value="Push">Push</option>
-                    <option value="Ghost">Ghost</option>
-            </select>
+                </select>
+              </div>
             </div>
-
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -744,6 +742,7 @@
     </div>
   </div>
 </div>
+
  
     </section>
     <!-- /.content -->
@@ -770,11 +769,14 @@
           dataType: 'json',
           success: function(response) {
             if (response.status == 200) {
-              Swal.fire(
-                'Added!',
-                'Team Added Successfully!',
-                'success'
-              )
+              Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: 'Team Added Successfully!',
+                showConfirmButton: false,
+                timer: 2200
+              })
               fetchAllEmployees();
             }
             $("#add_employee_btn").text('Add NFL2Mins');
@@ -833,11 +835,14 @@
           dataType: 'json',
           success: function(response) {
             if (response.status == 200) {
-              Swal.fire(
-                'Updated!',
-                'Team Updated Successfully!',
-                'success'
-              )
+              Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: 'Team Updated Successfully!',
+                showConfirmButton: false,
+                timer: 2200
+              })
               fetchAllEmployees();
             }
             $("#edit_employee_btn").text('Update NFL2Mins');
@@ -866,11 +871,14 @@
           dataType: 'json',
           success: function(response) {
             if (response.status == 200) {
-              Swal.fire(
-                'Updated!',
-                'Header Updated Successfully!',
-                'success'
-              )
+              Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: 'Header Updated Successfully!',
+                showConfirmButton: false,
+                timer: 2200
+              })
       fetchSettings();
             }
             $("#edit_header_btn").text('Update Header Settings');
@@ -907,11 +915,14 @@
               },
               success: function(response) {
                 console.log(response);
-                Swal.fire(
-                  'Deleted!',
-                  'Your file has been deleted.',
-                  'success'
-                )
+                Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: 'Your file has been deleted.',
+                showConfirmButton: false,
+                timer: 2200
+              })
                 fetchAllEmployees();
               }
             });
@@ -953,11 +964,14 @@ $(document).on('click', '.set_ghost', function(e) {
                 },
                 success: function(response) {
                     console.log(response);
-                    Swal.fire(
-                        'Success',
-                        'All Misc record set to Ghost Status ',
-                        'success'
-                    )
+                    Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: 'All Misc record set to Ghost Status ',
+                showConfirmButton: false,
+                timer: 2200
+              })
                     // fetch all  ajax request
                     fetchAllEmployees();
                     fetchSettings();
@@ -965,11 +979,14 @@ $(document).on('click', '.set_ghost', function(e) {
                 error: function(xhr, textStatus, errorThrown) {
                     // Handle error
                     console.error(xhr.responseText);
-                    Swal.fire(
-                        'Error!',
-                        'An error occurred while processing your request.',
-                        'error'
-                    )
+                    Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'error',
+                title: 'An error occurred while processing your request.',
+                showConfirmButton: false,
+                timer: 3200
+              })
                 }
             });
         }
@@ -1009,11 +1026,14 @@ $(document).on('click', '.set_yesterday', function(e) {
                 },
                 success: function(response) {
                     console.log(response);
-                    Swal.fire(
-                        'Deleted!',
-                        'Your file has been deleted.',
-                        'success'
-                    )
+                    Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: 'Your file has been deleted.',
+                showConfirmButton: false,
+                timer: 2200
+              })
                     // fetch all  ajax request
                     fetchAllEmployees();
                     fetchSettings();
@@ -1021,11 +1041,14 @@ $(document).on('click', '.set_yesterday', function(e) {
                 error: function(xhr, textStatus, errorThrown) {
                     // Handle error
                     console.error(xhr.responseText);
-                    Swal.fire(
-                        'Error!',
-                        'An error occurred while processing your request.',
-                        'error'
-                    )
+                    Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'error',
+                title: 'An error occurred while processing your request.',
+                showConfirmButton: false,
+                timer: 3200
+              })
                 }
             });
         }

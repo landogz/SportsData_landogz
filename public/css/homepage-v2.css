@@ -987,10 +987,22 @@ body.homepage-v2 .hv2-hero-eyebrow {
 body.homepage-v2 .hv2-hero-main-body {
   display: flex;
   flex-direction: row;
-  align-items: center;
+  align-items: stretch;
   gap: 1.25rem 1.75rem;
   width: 100%;
   min-width: 0;
+}
+
+/* Right stack: title/CTAs on top, sport strip pinned to clipboard bottom */
+body.homepage-v2 .hv2-hero-copy-col {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.85rem;
+  align-self: stretch;
 }
 
 body.homepage-v2 .hv2-hero-scroll {
@@ -1000,7 +1012,7 @@ body.homepage-v2 .hv2-hero-scroll {
   width: 15.5rem;
   min-width: 14rem;
   max-width: 17.5rem;
-  align-self: center;
+  align-self: stretch;
   margin-left: 0;
   display: flex;
   flex-direction: column;
@@ -1029,19 +1041,20 @@ body.homepage-v2 .hv2-hero-scroll__board {
   object-position: center top;
 }
 
-/* Lower half of the board — type starts on the black, chalk stays above */
+/* Lower half of the board — 2 columns: Whats Inside? | links */
 body.homepage-v2 .hv2-hero-scroll__body {
   position: absolute;
   left: 0;
   right: 0;
-  top: 58%;
+  top: 66%;
   bottom: 0;
   z-index: 1;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 0.05rem;
-  padding: 0.15rem 0.9rem 0.2rem;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.35rem 0.85rem 0.45rem;
   line-height: normal;
   background: linear-gradient(
     180deg,
@@ -1052,9 +1065,11 @@ body.homepage-v2 .hv2-hero-scroll__body {
 }
 
 body.homepage-v2 .hv2-hero-scroll__teaser-line {
+  flex: 0 1 48%;
+  min-width: 0;
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   font-weight: 700;
   color: #fff;
   line-height: 1.08;
@@ -1063,18 +1078,19 @@ body.homepage-v2 .hv2-hero-scroll__teaser-line {
 }
 
 body.homepage-v2 .hv2-hero-scroll__nav {
-  width: 100%;
+  flex: 0 1 48%;
+  min-width: 0;
+  width: auto;
 }
 
 body.homepage-v2 .hv2-hero-scroll__links {
   list-style: none;
   margin: 0;
-  margin-top: 0.2rem;
-  padding: 0.2rem 0 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 0.05rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  border-top: none;
 }
 
 body.homepage-v2 .hv2-hero-scroll__links a {
@@ -1082,13 +1098,14 @@ body.homepage-v2 .hv2-hero-scroll__links a {
   align-items: center;
   justify-content: flex-start;
   min-height: 25px;
-  padding: 0.1rem 0.15rem;
+  padding: 0.05rem 0.1rem;
   color: #fff;
   font-size: 0.98rem;
   font-weight: 700;
   text-decoration: none;
   border-radius: 8px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
 }
 
 body.homepage-v2 .hv2-hero-scroll__links a:hover,
@@ -1099,11 +1116,12 @@ body.homepage-v2 .hv2-hero-scroll__links a:focus {
 }
 
 body.homepage-v2 .hv2-hero-copy {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
 }
 
@@ -1114,6 +1132,7 @@ body.homepage-v2 .hv2-hero-copy {
     max-width: 15.5rem;
     margin-left: clamp(-0.75rem, -2vw, 0rem);
   }
+
 }
 
 @media (max-width: 991.98px) {
@@ -1125,7 +1144,20 @@ body.homepage-v2 .hv2-hero-copy {
   }
 
   body.homepage-v2 .hv2-hero-scroll__teaser-line {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
+  }
+
+  body.homepage-v2 .hv2-hero-scroll__links a {
+    font-size: 0.9rem;
+  }
+
+  body.homepage-v2 .hv2-hero-sport-nav__league,
+  body.homepage-v2 .hv2-hero-sport-nav__label {
+    font-size: 0.72rem;
+  }
+
+  body.homepage-v2 .hv2-hero-sport-nav__item {
+    min-width: 4.4rem;
   }
 }
 
@@ -1150,12 +1182,32 @@ body.homepage-v2 .hv2-hero-copy {
     align-self: stretch;
   }
 
+  body.homepage-v2 .hv2-hero-copy-col {
+    order: 1;
+    gap: 0.75rem;
+  }
+
+  body.homepage-v2 .hv2-hero-scroll__body {
+    gap: 1rem;
+    padding: 0.4rem 1rem 0.55rem;
+  }
+
   body.homepage-v2 .hv2-hero-scroll__teaser-line {
-    font-size: 1.25rem;
+    font-size: 1.55rem;
   }
 
   body.homepage-v2 .hv2-hero-scroll__links a {
     min-height: 44px;
+    font-size: 1.05rem;
+  }
+
+  body.homepage-v2 .hv2-hero-scroll__board {
+    min-height: 0;
+    height: auto;
+  }
+
+  body.homepage-v2 .hv2-hero-sport-nav-wrap {
+    margin-top: 0.35rem;
   }
 }
 
@@ -1168,6 +1220,170 @@ body.homepage-v2 .banner-9 .banner-content {
 
 body.homepage-v2 .banner-9 .banner-content .all-btn {
   margin-top: 0.35rem;
+}
+
+/* —— Hero sport strip (old nav: CFB / CBB / NBA / NFL only) —— */
+body.homepage-v2 .hv2-hero-sport-nav-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  margin-top: auto;
+  flex: 0 0 auto;
+}
+
+body.homepage-v2 .hv2-hero-sport-nav {
+  width: 100%;
+  max-width: 100%;
+}
+
+body.homepage-v2 .hv2-hero-sport-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0.55rem 0.35rem;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0;
+  background: #2a2a2a;
+  border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+body.homepage-v2 .hv2-hero-sport-nav__list::-webkit-scrollbar {
+  display: none;
+}
+
+body.homepage-v2 .hv2-hero-sport-nav__item {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 4.75rem;
+  display: flex;
+}
+
+body.homepage-v2 .hv2-hero-sport-nav__item + .hv2-hero-sport-nav__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 3.4rem;
+  background: rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+
+body.homepage-v2 .hv2-hero-sport-nav__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12rem;
+  width: 100%;
+  min-height: 5.25rem;
+  padding: 0.35rem 0.55rem;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+body.homepage-v2 .hv2-hero-sport-nav__link:hover,
+body.homepage-v2 .hv2-hero-sport-nav__link:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+body.homepage-v2 .hv2-hero-sport-nav__league,
+body.homepage-v2 .hv2-hero-sport-nav__label {
+  display: block;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+body.homepage-v2 .hv2-hero-sport-nav__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.2rem;
+  min-height: 1.75rem;
+  line-height: 1;
+}
+
+body.homepage-v2 .hv2-hero-sport-nav__emoji {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+body.homepage-v2 .hv2-hero-sport-nav__icon img {
+  display: block;
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+@media (max-width: 991.98px) {
+  body.homepage-v2 .hv2-hero-sport-nav__league,
+  body.homepage-v2 .hv2-hero-sport-nav__label {
+    font-size: 0.72rem;
+  }
+
+  body.homepage-v2 .hv2-hero-sport-nav__item {
+    min-width: 4.4rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  body.homepage-v2 .hv2-hero-copy-col {
+    gap: 0.75rem;
+  }
+
+  body.homepage-v2 .hv2-hero-sport-nav-wrap {
+    margin-top: 0.35rem;
+  }
+
+  body.homepage-v2 .hv2-hero-scroll__board {
+    min-height: 0;
+    height: auto;
+  }
+
+  body.homepage-v2 .hv2-hero-sport-nav__list {
+    padding: 0.4rem 0.25rem;
+  }
+
+  body.homepage-v2 .hv2-hero-sport-nav__link {
+    min-height: 4.75rem;
+    padding: 0.4rem 0.45rem;
+  }
+
+  body.homepage-v2 .hv2-hero-sport-nav__league,
+  body.homepage-v2 .hv2-hero-sport-nav__label {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 419.98px) {
+  body.homepage-v2 .hv2-hero-sport-nav__list {
+    justify-content: flex-start;
+  }
+
+  body.homepage-v2 .hv2-hero-sport-nav__item {
+    flex: 0 0 auto;
+    min-width: 5.1rem;
+  }
+
+  body.homepage-v2 .hv2-hero-sport-nav__link {
+    min-height: 5rem;
+  }
 }
 
 body.homepage-v2 .banner-9 .container,
