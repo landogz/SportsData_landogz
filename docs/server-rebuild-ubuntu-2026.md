@@ -1080,6 +1080,7 @@ Fill in during Phase 0 and the build. Date each entry.
 | Dump load errors and fixes (2026-11-16) | One stored procedure needed its collation and definer rewritten; the load command had to move its rewrites into a sed file. Both are fixed in Phase 6. |
 | Daily snapshot policy (2026-11-18) | `policy-0051332545857ec74`, "Daily Snapshots": instances tagged `Backup` = `daily`, every 24 h from 09:00 UTC, keep 7. Tag confirmed on `sdodds-prod`. First snapshot expected 2026-11-19 09:00 UTC. |
 | Certificate after cutover (2026-11-19 UTC) | Re-issued on the new server with the webroot method (`/var/www/letsencrypt`), key type kept as RSA (`--key-type rsa`), deploy hook `systemctl reload nginx`. Expires 2027-02-17; `certbot renew --dry-run` passed; renewed automatically by `certbot.timer` (twice daily). |
+| First deploy after cutover (2026-11-20) | `cb1ad04e`, merge of branch `ROLAN`. The script printed `NOTE: 25 migration(s) not run`, skipped composer (lock unchanged), rebuilt the config cache. The two new `play_on` migrations were then run by name with `--path`; pending count back to 23. |
 | Cutover date and time | 2026-11-18 evening, Eastern (2026-11-19 UTC). Final copy: 80 tables, row counts identical, 23 pending migrations as expected. New server's scheduler first ran about 20:55 Eastern (01:55 UTC); EIP `34.225.0.167` moved to `sdodds-prod` shortly after. `sportsdataodds.com` and `sportsdata.com` answer 200 from nginx, `/.env` 403. |
 
 ## Follow-ups
