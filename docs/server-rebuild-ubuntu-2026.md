@@ -1197,9 +1197,9 @@ Not part of this change. Listed so they are not lost.
 - **`/nfltouchdown` errors (developers).** The 2025 view expects `$weatherData`,
   which the controller never passes ("Undefined variable $weatherData"). It
   errored on the old server too (12 times on 2026-11-18).
-- **Laravel keeps one day of logs (developers).** `config/logging.php` sets
-  `'days' => 1` for the daily channel, so yesterday's errors are already gone.
-  14 days, or a value read from `.env`, would allow investigating problems.
+- **Laravel log retention: done 2026-11-20 (ops).** `config/logging.php` kept
+  one day of logs (set deliberately in 2024, probably for disk space). Now 14
+  days, or `LOG_DAILY_DAYS` in `.env`. A day is about 250 KB on the new server.
 - **Weather 422s for stadiums without coordinates (developers).** Found
   2026-11-19 in the nginx access log: many `GET /api/weather/{id}` requests
   return 422. `Api/WeatherForecast::weather()` looks up the team's next game,
