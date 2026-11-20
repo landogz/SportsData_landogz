@@ -19,3 +19,7 @@ yarn-error.log
 *.bak
 # Graphify knowledge graph (local; rebuild with graphify update .)
 /graphify-out/
+
+# Local AI agent skills (never push)
+/.agents/
+/.skills.json
