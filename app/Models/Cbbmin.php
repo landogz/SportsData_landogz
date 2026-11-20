@@ -17,6 +17,7 @@ class Cbbmin extends Model
         'type',
         'the_category',
         'line',
+        'play_on',
         'avg_line',
         'avg_ldiff',
         'ytd',

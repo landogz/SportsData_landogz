@@ -6387,6 +6387,7 @@ public function fetchAll_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -6433,6 +6434,7 @@ public function fetchAll_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -6482,6 +6484,7 @@ public function fetchAll_tvbad_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -6528,6 +6531,7 @@ public function fetchAll_tvbad_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -6578,6 +6582,7 @@ public function fetchAll_tvgood_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -6624,6 +6629,7 @@ public function fetchAll_tvgood_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -6673,6 +6679,7 @@ public function fetchAll_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -6719,6 +6726,7 @@ public function fetchAll_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -6768,6 +6776,7 @@ public function fetchAll_tvgood_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -6814,6 +6823,7 @@ public function fetchAll_tvgood_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -6865,6 +6875,7 @@ public function fetchAll_tvbad_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -6911,6 +6922,7 @@ public function fetchAll_tvbad_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -6960,6 +6972,7 @@ public function fetchAll_bad_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -7006,6 +7019,7 @@ public function fetchAll_bad_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -7057,6 +7071,7 @@ public function fetchAll_bad_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -7103,6 +7118,7 @@ public function fetchAll_bad_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -7153,6 +7169,7 @@ public function fetchAll_ugly_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -7199,6 +7216,7 @@ public function fetchAll_ugly_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -7250,6 +7268,7 @@ public function fetchAll_ugly_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -7296,6 +7315,7 @@ public function fetchAll_ugly_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -7348,6 +7368,7 @@ public function fetchAll_misc_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -7394,6 +7415,7 @@ public function fetchAll_misc_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -7444,6 +7466,7 @@ public function fetchAll_misc_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -7490,6 +7513,7 @@ public function fetchAll_misc_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -7542,6 +7566,7 @@ public function fetchAll_misc_cfb_ou() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -7588,6 +7613,7 @@ public function fetchAll_misc_cfb_ou() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -7637,6 +7663,7 @@ public function fetchAll_misc_cbb_ou() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -7683,6 +7710,7 @@ public function fetchAll_misc_cbb_ou() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -7733,6 +7761,7 @@ public function fetchAll_misc_cfb_ou_yday() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -7779,6 +7808,7 @@ public function fetchAll_misc_cfb_ou_yday() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -7827,6 +7857,7 @@ public function fetchAll_misc_cbb_ou_yday() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -7873,6 +7904,7 @@ public function fetchAll_misc_cbb_ou_yday() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -7924,6 +7956,7 @@ public function fetchAll_yday_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -7972,6 +8005,7 @@ public function fetchAll_yday_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -8022,6 +8056,7 @@ public function fetchAll_tvbad_yday_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -8070,6 +8105,7 @@ public function fetchAll_tvbad_yday_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -8119,6 +8155,7 @@ public function fetchAll_tvgood_yday_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -8167,6 +8204,7 @@ public function fetchAll_tvgood_yday_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -8218,6 +8256,7 @@ public function fetchAll_yday_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -8266,6 +8305,7 @@ public function fetchAll_yday_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -8315,6 +8355,7 @@ public function fetchAll_tvgood_yday_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -8363,6 +8404,7 @@ public function fetchAll_tvgood_yday_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -8413,6 +8455,7 @@ public function fetchAll_tvbad_yday_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -8461,6 +8504,7 @@ public function fetchAll_tvbad_yday_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -8510,6 +8554,7 @@ public function fetchAll_bad_yday_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -8558,6 +8603,7 @@ public function fetchAll_bad_yday_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -8608,6 +8654,7 @@ public function fetchAll_bad_yday_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -8656,6 +8703,7 @@ public function fetchAll_bad_yday_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -8705,6 +8753,7 @@ public function fetchAll_ugly_yday_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -8754,6 +8803,7 @@ public function fetchAll_ugly_yday_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -8804,6 +8854,7 @@ public function fetchAll_ugly_yday_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -8853,6 +8904,7 @@ public function fetchAll_ugly_yday_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -8903,6 +8955,7 @@ public function fetchAll_misc_yday_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -8952,6 +9005,7 @@ public function fetchAll_misc_yday_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -9003,6 +9057,7 @@ public function fetchAll_misc_yday_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -9052,6 +9107,7 @@ public function fetchAll_misc_yday_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -9250,6 +9306,7 @@ public function store_cfb(Request $request) {
         'type' => $request->type,
         'the_category' => $request->the_category,
         'line' => $request->line,
+        'play_on' => $request->play_on,
         'avg_line' => $request->avg_line,
         'avg_ldiff' => $request->avg_ldiff,
         'Game_Number' => $request->game,
@@ -9274,6 +9331,7 @@ public function store_cbb(Request $request) {
         'type' => $request->type,
         'the_category' => $request->the_category,
         'line' => $request->line,
+        'play_on' => $request->play_on,
         'avg_line' => $request->avg_line,
         'avg_ldiff' => $request->avg_ldiff,
         'Game_Number' => $request->game,
@@ -9324,6 +9382,7 @@ public function update_cfb(Request $request) {
         'type' => $request->type_update,
         'the_category' => $request->the_category_update,
         'line' => $request->line_update,
+        'play_on' => $request->play_on_update,
         'avg_line' => $request->avg_line_update,
         'avg_ldiff' => $request->avg_ldiff_update,
         'ytd' => $request->ytd_update,
@@ -9351,6 +9410,7 @@ public function update_cbb(Request $request) {
         'type' => $request->type_update,
         'the_category' => $request->the_category_update,
         'line' => $request->line_update,
+        'play_on' => $request->play_on_update,
         'avg_line' => $request->avg_line_update,
         'avg_ldiff' => $request->avg_ldiff_update,
         'ytd' => $request->ytd_update,
@@ -9670,6 +9730,7 @@ public function fetchAll_overs_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -9716,6 +9777,7 @@ public function fetchAll_overs_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -9767,6 +9829,7 @@ public function fetchAll_overs_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -9813,6 +9876,7 @@ public function fetchAll_overs_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -9863,6 +9927,7 @@ public function fetchAll_unders_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -9912,6 +9977,7 @@ public function fetchAll_unders_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -9961,6 +10027,7 @@ public function fetchAll_unders_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -10010,6 +10077,7 @@ public function fetchAll_unders_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -10060,6 +10128,7 @@ public function fetchAll_overs_yday_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -10109,6 +10178,7 @@ public function fetchAll_overs_yday_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -10157,6 +10227,7 @@ public function fetchAll_overs_yday_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -10206,6 +10277,7 @@ public function fetchAll_overs_yday_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -10255,6 +10327,7 @@ public function fetchAll_unders_yday_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -10303,6 +10376,7 @@ public function fetchAll_unders_yday_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -10352,6 +10426,7 @@ public function fetchAll_unders_yday_cbb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Play On</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -10400,6 +10475,7 @@ public function fetchAll_unders_yday_cbb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>' . ((isset($rs->play_on) && $rs->play_on !== '') ? (DB::table('teams')->where('id', $rs->play_on)->value('team_name') ?? $rs->play_on) : '') . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>

@@ -183,6 +183,10 @@ a:hover{
    display: flex;
    align-items: center;
    justify-content: center;
+   border: none !important;
+   border-width: 0 !important;
+   padding-top: 0 !important;
+   padding-bottom: 0 !important;
 }
 .playon-cell {
    flex: 0 0 auto;
