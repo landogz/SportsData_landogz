@@ -28,22 +28,26 @@ class CorrlinksAccountGroupService
      */
     public function groupedAccounts(?string $date = null): array
     {
+        $now = Carbon::now('America/New_York');
         $date = Carbon::parse(
-            $date ?: Carbon::now('America/New_York')->toDateString(),
+            $date ?: $now->toDateString(),
             'America/New_York'
         )->toDateString();
+        $today = $now->copy()->startOfDay()->toDateString();
 
         $this->exchangeExport->resetCache();
-        $exportDates = $this->exchangeExport->resolveExportDates($date);
-        $earlyMorning = count($exportDates) > 1;
-        $morningWeeklyWindow = $this->exchangeExport->isMorningWeeklyWindow();
+        $exportDates = $this->exchangeExport->resolveExportDates($date, $now);
+        $earlyMorning = $this->exchangeExport->isEarlyMorningWindow($now) && $date === $today;
+        $eveningTomorrow = $this->exchangeExport->isEveningTomorrowWindow($now) && $date === $today;
+        $exchangeDate = $eveningTomorrow ? ($exportDates[0] ?? $date) : $date;
+        $morningWeeklyWindow = $this->exchangeExport->isMorningWeeklyWindow($now);
         // 7 AM–2 PM ET: generate shared CFB weekly file(s) for Corrlinks senders.
         $cfbWeekly = $this->exchangeExport->exportCfbWeeklyForCorrlinks();
 
         $inmates = [];
         $seen = [];
-        $directory = 'storage/insidescore/inmate-exchange/'.$date;
-        $directoryUrl = asset('storage/insidescore/inmate-exchange/'.$date);
+        $directory = 'storage/insidescore/inmate-exchange/'.$exchangeDate;
+        $directoryUrl = asset('storage/insidescore/inmate-exchange/'.$exchangeDate);
 
         foreach ($this->repository->groupedWithActiveInmates() as $account) {
             foreach ($account->inmateAccounts as $inmate) {
@@ -62,9 +66,10 @@ class CorrlinksAccountGroupService
 
         return [
             'inmate_count' => count($inmates),
-            'exchange_date' => $date,
+            'exchange_date' => $exchangeDate,
             'exchange_dates' => $exportDates,
             'early_morning_window' => $earlyMorning,
+            'evening_tomorrow_window' => $eveningTomorrow,
             'nfl_weekly_append_window' => $morningWeeklyWindow,
             'morning_weekly_window' => $morningWeeklyWindow,
             'nfl_weekly_append_char_limit' => InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT,
