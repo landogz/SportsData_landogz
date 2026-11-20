@@ -470,7 +470,7 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
   sudo -u deploy php artisan storage:link   # as deploy: it writes the public/storage symlink, and public/ belongs to deploy
   ```
 - [ ] **Deploy script.** Every deploy runs through this, so files always end up
-  with the right owner and `config:cache` is never forgotten:
+  with the right owner and no step is forgotten:
   ```bash
   sudo mkdir -p /var/log/sportsdata-odds && sudo chown www-data:www-data /var/log/sportsdata-odds
   sudo vi /usr/local/sbin/deploy-sportsdata-odds
@@ -503,7 +503,8 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
   # changes already made by hand. Developers run migrations themselves, as before.
   pending=$(sudo -u www-data php artisan migrate:status | grep -c '| No' || true)
   if [ "$pending" -gt 0 ]; then echo "NOTE: $pending migration(s) not run. Developers run these by hand."; fi
-  sudo -u www-data php artisan config:cache
+  # Config is NOT cached (2026-11-20): app code calls env() directly, which returns nothing once config is cached. Matches the old server.
+  sudo -u www-data php artisan config:clear
 
   echo "$(date -u '+%F %T') $WHO $before -> $after" >> "$LOG"
   echo "Deployed $after"
@@ -880,7 +881,7 @@ members who need to know. Logging back in is all that is required.
   ```bash
   sudo -u deploy vi /var/www/sportsdata-odds/.env     # MAIL_MAILER back to the original value
   cd /var/www/sportsdata-odds
-  sudo -u www-data php artisan config:cache       # not route:cache: Laravel 8 refuses it while routes use closures
+  sudo -u www-data php artisan config:clear       # never config:cache or route:cache, see "Config is not cached" below
   sudo crontab -u www-data -e
   ```
   ```cron
@@ -970,7 +971,7 @@ one. Dump `sports_odds` from the new server first if that matters.
    sudo deploy-sportsdata-odds
    ```
    It pulls `main`, runs `composer install` if `composer.lock` changed,
-   rebuilds the config cache, and records who deployed which commit in
+   clears any config cache, and records who deployed which commit in
    `/var/log/sportsdata-odds/deploy.log`. It does **not** run migrations. It
    prints `NOTE: N migration(s) not run`; N includes the 23 old unrecorded
    ones (see [Follow-ups](#follow-ups)) plus any new ones.
@@ -998,7 +999,14 @@ after a fresh daily snapshot, or after a manual `mysqldump`.
 Do not edit code on the server: a hand edit blocks the next pull, which is how
 the old server collected ten stashes.
 
-After changing `.env` by hand, run `sudo -u www-data php artisan config:cache`.
+**Config is not cached** (decided 2026-11-20). Several parts of the app read
+`.env` with `env()` outside the `config/` files, and once Laravel's config is
+cached those calls return nothing. On the new server that broke `/picks` (500
+on every request from cutover until 2026-11-20) and the WeatherAPI key. The old
+server never cached its config, so this matches it. Do **not** run
+`php artisan config:cache` here until the developers have moved those settings
+into `config/` (see [Follow-ups](#follow-ups)). A hand edit to `.env` takes
+effect on the next request, with no command needed.
 
 Until developer accounts exist, deploys go through Eric.
 
@@ -1080,7 +1088,7 @@ Fill in during Phase 0 and the build. Date each entry.
 | Dump load errors and fixes (2026-11-16) | One stored procedure needed its collation and definer rewritten; the load command had to move its rewrites into a sed file. Both are fixed in Phase 6. |
 | Daily snapshot policy (2026-11-18) | `policy-0051332545857ec74`, "Daily Snapshots": instances tagged `Backup` = `daily`, every 24 h from 09:00 UTC, keep 7. Tag confirmed on `sdodds-prod`. First snapshot expected 2026-11-19 09:00 UTC. |
 | Certificate after cutover (2026-11-19 UTC) | Re-issued on the new server with the webroot method (`/var/www/letsencrypt`), key type kept as RSA (`--key-type rsa`), deploy hook `systemctl reload nginx`. Expires 2027-02-17; `certbot renew --dry-run` passed; renewed automatically by `certbot.timer` (twice daily). |
-| First deploy after cutover (2026-11-20) | `cb1ad04e`, merge of branch `ROLAN`. The script printed `NOTE: 25 migration(s) not run`, skipped composer (lock unchanged), rebuilt the config cache. The two new `play_on` migrations were then run by name with `--path`; pending count back to 23. |
+| First deploy after cutover (2026-11-20) | `cb1ad04e`, merge of branch `ROLAN`. The script printed `NOTE: 25 migration(s) not run`, skipped composer (lock unchanged), rebuilt the config cache (later found to break `/picks`; the script now clears it instead). The two new `play_on` migrations were then run by name with `--path`; pending count back to 23. |
 | Cutover date and time | 2026-11-18 evening, Eastern (2026-11-19 UTC). Final copy: 80 tables, row counts identical, 23 pending migrations as expected. New server's scheduler first ran about 20:55 Eastern (01:55 UTC); EIP `34.225.0.167` moved to `sdodds-prod` shortly after. `sportsdataodds.com` and `sportsdata.com` answer 200 from nginx, `/.env` 403. |
 
 ## Follow-ups
@@ -1174,6 +1182,24 @@ Not part of this change. Listed so they are not lost.
   (`2026_07_20_100000`, `2026_07_30_000000`), so neither may simply be re-run.
   Until a developer records the applied ones and runs the missing ones, the
   deploy script only reports pending migrations and does not run them.
+- **`env()` calls outside `config/` (developers).** These read `.env` directly
+  and return nothing when config is cached, which is why the server does not
+  cache it: `GET_SD_PICKS` (`PicksController`, broke `/picks` until
+  2026-11-20), `WEATHERAPI_KEY` and `WEATHERAPI_BASE_URL`
+  (`Services/Weather/WeatherApiService`), `ENABLE_HEADERS` (60 CFB team-page
+  views), `AUTOMATION_TOKEN` (`routes/web.php`), `WEATHER_API_CONTACT`
+  (`Api/WeatherForecast`, has a default). Fix: add each to a `config/` file and
+  read it with `config()`. Then config caching can go back into the deploy
+  script.
+- **Remove `/run-2026-schedule-automation` (developers).** A one-time route in
+  `routes/web.php` that runs migrations and data jobs over the web when given
+  `AUTOMATION_TOKEN`. Its own comment says to remove it once used.
+- **`/nfltouchdown` errors (developers).** The 2025 view expects `$weatherData`,
+  which the controller never passes ("Undefined variable $weatherData"). It
+  errored on the old server too (12 times on 2026-11-18).
+- **Laravel keeps one day of logs (developers).** `config/logging.php` sets
+  `'days' => 1` for the daily channel, so yesterday's errors are already gone.
+  14 days, or a value read from `.env`, would allow investigating problems.
 - **Weather 422s for stadiums without coordinates (developers).** Found
   2026-11-19 in the nginx access log: many `GET /api/weather/{id}` requests
   return 422. `Api/WeatherForecast::weather()` looks up the team's next game,
