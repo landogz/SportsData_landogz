@@ -192,20 +192,16 @@ a{text-decoration:none;}
 .sports-card.active::before{content:'';position:absolute;inset:0;border-radius:2px;background:radial-gradient(ellipse at top left,rgba(232,93,4,0.08),transparent 60%);pointer-events:none;}
 
 .card-label{font-family:'Oswald',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--orange);margin-bottom:5px;}
-.card-title{font-family:'Oswald',sans-serif;font-size:clamp(15px,3vw,20px);color:#fff;margin-bottom:12px;line-height:1.2;padding-right:50px;}
+.card-title{font-family:'Oswald',sans-serif;font-size:clamp(15px,3vw,20px);color:#fff;margin-bottom:12px;line-height:1.2;}
 .card-price{font-family:'Oswald',sans-serif;font-size:clamp(24px,4.5vw,36px);font-weight:700;color:var(--orange);line-height:1;margin-bottom:2px;}
-.card-price-note{font-size:11px;color:#777;margin-bottom:14px;}
+.card-price-note{font-size:11px;color:#777;margin-bottom:14px;line-height:1.45;word-break:break-word;}
 .sports-card ul{list-style:none;font-size:12px;color:#999;line-height:1.95;flex:1;}
 .sports-card ul li{display:flex;align-items:flex-start;gap:6px;}
 .sports-card ul li::before{content:"▸";color:var(--orange);flex-shrink:0;}
 
-.badge-corner{position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;letter-spacing:0.5px;padding:3px 8px;text-transform:uppercase;border-radius:20px;}
-.badge-corner.soon{background:#3a3a3a;color:#888;}
-.badge-corner.auto{background:rgba(31,128,128,0.2);color:var(--teal-light);border:1px solid rgba(31,128,128,0.4);}
-
-.btn-sports{display:block;margin-top:16px;background:var(--orange);color:#fff;font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;text-align:center;padding:10px;text-transform:uppercase;letter-spacing:0.5px;transition:background 0.2s,box-shadow 0.2s,transform 0.15s;border-radius:1px;}
-.btn-sports:hover{background:var(--orange-light);box-shadow:0 4px 18px rgba(232,93,4,0.4);transform:translateY(-1px);}
-.btn-disabled{display:block;margin-top:16px;background:#2e2e2e;color:#555;font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;text-align:center;padding:10px;text-transform:uppercase;letter-spacing:0.5px;cursor:not-allowed;border:1px solid #3a3a3a;border-radius:1px;}
+.btn-sports{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:16px;background:var(--orange);color:#fff;font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;text-align:center;padding:12px 16px;text-transform:uppercase;letter-spacing:0.5px;transition:background 0.2s,box-shadow 0.2s,transform 0.15s;border-radius:1px;-webkit-tap-highlight-color:transparent;}
+.btn-sports:hover,.btn-sports:focus-visible{background:var(--orange-light);box-shadow:0 4px 18px rgba(232,93,4,0.4);}
+.btn-sports:active{transform:translateY(0);background:var(--orange-light);}
 
 /* Sports icons row */
 .sports-icons{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(18px,3vw,26px);padding-top:clamp(16px,3vw,22px);border-top:1px solid #2a2a2a;}
@@ -253,23 +249,29 @@ a{text-decoration:none;}
 .reveal.visible{opacity:1;transform:none;}
 
 /* ============================================================  RESPONSIVE  */
+@media(max-width:991px){
+  .sports-tiers{grid-template-columns:1fr;}
+  .sports-card:hover{transform:none;}
+}
 @media(max-width:768px){
   .header-nav{display:none;}
   .hamburger{display:flex;}
-  .sports-tiers{grid-template-columns:repeat(2,1fr);}
   .email-cards{grid-template-columns:repeat(2,1fr);}
   .footer-grid{grid-template-columns:1fr 1fr;}
   .footer-col:first-child{grid-column:1/-1;}
+  .compare-table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
   .compare-table th.col-plan,.compare-table th.col-vip{font-size:11px;padding:8px 8px;}
-  .compare-table td{padding:8px 10px;}
+  .compare-table td{padding:8px 10px;word-break:break-word;}
+  .btn-signup{min-height:44px;display:inline-flex;align-items:center;justify-content:center;}
 }
 @media(max-width:600px){
   .plan-label{clip-path:none;width:clamp(100px,26vw,140px);min-width:95px;padding:12px 14px 12px 12px;}
   .plan-price{width:72px;min-width:70px;}
   .plan-cta{width:74px;min-width:70px;}
-  .btn-signup{font-size:11px;padding:8px 4px;}
+  .btn-signup{font-size:11px;padding:10px 8px;min-height:44px;}
   .hero-stats{gap:10px;}
   .stat-pill{padding:6px 10px;}
+  .promo-text{font-size:12px;line-height:1.45;word-break:break-word;}
 }
 @media(max-width:520px){
   .plan-row{flex-direction:column;}
@@ -280,17 +282,13 @@ a{text-decoration:none;}
   .plan-price{width:100%;min-width:100%;flex-direction:row;align-items:center;gap:10px;padding:10px 16px;border-left:none;border-top:1px solid var(--border);background:#f9f9f9;}
   .price-per,.price-note{margin-top:0;}
   .plan-cta{width:100%;min-width:100%;flex-direction:row;align-items:center;gap:12px;padding:12px 16px;border-left:none;border-top:1px solid var(--border);}
-  .btn-signup{max-width:160px;font-size:13px;padding:10px 16px;}
-  .sports-tiers{grid-template-columns:1fr 1fr;}
+  .btn-signup{max-width:100%;width:100%;font-size:13px;padding:12px 16px;min-height:44px;}
   .trust-inner{flex-direction:column;align-items:flex-start;gap:14px;}
 }
 @media(max-width:420px){
-  .sports-tiers{grid-template-columns:1fr;}
   .email-cards{grid-template-columns:1fr;}
   .promo-banner{flex-direction:column;align-items:flex-start;gap:6px;}
   .footer-grid{grid-template-columns:1fr;}
-  .badge-corner{position:static;display:inline-block;margin-bottom:8px;}
-  .card-title{padding-right:0;}
   .footer-bottom{flex-direction:column;align-items:flex-start;}
   .sports-icons{gap:6px;}
 }
@@ -299,6 +297,7 @@ a{text-decoration:none;}
   .plan-tier{font-size:26px;}
   .price-amount{font-size:22px;}
   .hero h1{font-size:18px;}
+  .card-price-note{font-size:10px;}
 }
 @media print{
   .site-header,.hamburger,.mobile-nav,.ticker-wrap{display:none !important;}
@@ -362,7 +361,7 @@ a{text-decoration:none;}
 <!-- PROMO BANNER -->
 <div class="promo-banner reveal">
   <div class="promo-badge">🎉 Limited Perk</div>
-  <div class="promo-text">VIP Members unlock exclusive rewards • Free Teddy Bear* • 33% Shipping Discounts • $5 Sports Services Perk</div>
+  <div class="promo-text">VIP Members unlock exclusive rewards • Free Teddy Bear* • Shipping Discounts • Basic Package <strong>$5/mo</strong> VIP rate</div>
 </div>
 
 <div class="page-wrap">
@@ -396,7 +395,7 @@ a{text-decoration:none;}
         <div>
           <div class="plan-name">Member</div>
           <div class="plan-sub">All Year Long</div>
-          <div class="plan-note">Monthly Scores $7</div>
+          <div class="plan-note">Basic Package $7/mo</div>
         </div>
       </div>
       <div class="plan-benefits">
@@ -434,7 +433,7 @@ a{text-decoration:none;}
         <div class="plan-tier">$25</div>
         <div>
           <div class="plan-name">VIP</div>
-          <div class="plan-sub">Monthly Scores $5</div>
+          <div class="plan-sub">Basic Package $5/mo</div>
           <div class="badge-best">⭐ Best Value</div>
         </div>
       </div>
@@ -479,65 +478,57 @@ a{text-decoration:none;}
         <tr><td>50% off ANY shipping (2nd purchase onward)</td><td class="col-plan dash">—</td><td class="col-vip check-orange">✔</td></tr>
         <tr><td>Refer a new member &amp; earn rewards</td><td class="col-plan dash">—</td><td class="col-vip check-orange">✔</td></tr>
         <tr><td>Free teddy bear ($28 value, pay diff + S&amp;H)</td><td class="col-plan dash">—</td><td class="col-vip check-orange">✔</td></tr>
-        <tr><td>Sports data 9-pack add-on</td><td class="col-plan" style="font-size:12px;color:#888">$7 annually</td><td class="col-vip" style="font-size:12px;color:var(--orange);font-weight:700">$5 annually</td></tr>
+        <tr><td>Basic Package add-on (30-day)</td><td class="col-plan" style="font-size:12px;color:#888">$7/mo</td><td class="col-vip" style="font-size:12px;color:var(--orange);font-weight:700">$5/mo</td></tr>
       </tbody>
     </table>
   </section>
 
-  <!-- SPORTS DATA SECTION -->
+  <!-- SPORTS DATA SECTION — May 2026: Basic $9 · Stats $19 · Exotics $29 (30 days) -->
   <section class="sports-section reveal" id="sports-data">
-    <div class="section-label" style="color:var(--orange);opacity:0.8;">Sports Data Add-On</div>
+    <div class="section-label" style="color:var(--orange);opacity:0.8;">Sports Data Packages</div>
     <h2>Powered by <a href="https://sportsdata.com" target="_blank" rel="noopener">SportsData.com</a></h2>
-    <p class="sub-desc">Daily sports headlines, match-ups, lines, scores, over/unders, league charts, injury reports &amp; statistical data delivered straight to your inbox. <a href="https://sportsdata.com" target="_blank" rel="noopener">Explore full coverage →</a></p>
+    <p class="sub-desc"><strong>30-day (1 month)</strong> donations — schedules, scores, lines, and more delivered to your inbox. Member &amp; VIP rates apply on Basic. <a href="https://sportsdata.com" target="_blank" rel="noopener">Explore full coverage →</a></p>
 
     <div class="sports-tiers">
 
       <div class="sports-card active reveal">
         <div class="card-label">✅ Available Now</div>
-        <div class="card-title">9 Sports Package</div>
-        <div class="card-price">$7<span style="font-size:16px;font-weight:400"> annually</span></div>
-        <div class="card-price-note">Member rate &nbsp;|&nbsp; <strong style="color:var(--orange)">$5 annually</strong> VIP</div>
+        <div class="card-title">Basic Package</div>
+        <div class="card-price">$9<span style="font-size:16px;font-weight:400"> / month</span></div>
+        <div class="card-price-note">Member <strong>$7/mo</strong> &nbsp;|&nbsp; VIP <strong style="color:var(--orange)">$5/mo</strong></div>
         <ul>
-          <li>Daily scores &amp; match-ups</li>
-          <li>Lines &amp; over/unders</li>
-          <li>League standings &amp; charts</li>
-          <li>Injury reports</li>
-          <li>Daily statistical recap</li>
-          <li>9 core sports covered</li>
+          <li>Schedules</li>
+          <li>Lines</li>
+          <li>Scores</li>
+          <li>Finals</li>
         </ul>
-        <a href="https://sportsdata.com" target="_blank" rel="noopener" class="btn-sports">Add to Membership</a>
+        <a href="https://sportsdata.com/insidescorepricing" class="btn-sports">Choose Basic</a>
       </div>
 
       <div class="sports-card reveal">
-        <span class="badge-corner soon">Filling Out</span>
-        <div class="card-label">🔧 Coming Soon</div>
-        <div class="card-title">19 Sports Package</div>
-        <div class="card-price" style="color:#555">TBD</div>
-        <div class="card-price-note" style="color:#555">Pricing to be announced</div>
+        <div class="card-label">✅ Available Now</div>
+        <div class="card-title">Stats Package</div>
+        <div class="card-price">$19<span style="font-size:16px;font-weight:400"> / month</span></div>
+        <div class="card-price-note">30-day term &nbsp;|&nbsp; Standings &amp; more</div>
         <ul>
-          <li>Everything in 9 Sports</li>
-          <li>10 additional sports</li>
-          <li>Expanded league coverage</li>
-          <li>More daily data points</li>
-          <li>Member &amp; VIP rates apply</li>
+          <li>Stats</li>
+          <li>Standings</li>
+          <li>Rankings</li>
+          <li>Pitchers</li>
         </ul>
-        <div class="btn-disabled">Coming Soon</div>
+        <a href="https://sportsdata.com/insidescorepricing" class="btn-sports">Choose Stats</a>
       </div>
 
       <div class="sports-card reveal">
-        <span class="badge-corner auto">Auto</span>
-        <div class="card-label">⚙ Future Tier</div>
-        <div class="card-title">29 Sports Package</div>
-        <div class="card-price" style="color:#555">TBD</div>
-        <div class="card-price-note" style="color:#555">Automation-delivered</div>
+        <div class="card-label">✅ Available Now</div>
+        <div class="card-title">Exotics Package</div>
+        <div class="card-price">$29<span style="font-size:16px;font-weight:400"> / month</span></div>
+        <div class="card-price-note">30-day term &nbsp;|&nbsp; Picks &amp; bobos</div>
         <ul>
-          <li>Everything in 19 Sports</li>
-          <li>Full 29-sport automation</li>
-          <li>Real-time data pipeline</li>
-          <li>Personalized daily digest</li>
-          <li>Exclusive VIP member perk</li>
+          <li>Picks</li>
+          <li>Bobos</li>
         </ul>
-        <div class="btn-disabled">Automation Pending</div>
+        <a href="https://sportsdata.com/insidescorepricing" class="btn-sports">Choose Exotics</a>
       </div>
 
     </div>
