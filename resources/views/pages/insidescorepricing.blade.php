@@ -113,13 +113,32 @@ a{text-decoration:none;}
 .civilians-box{border:3px solid #f97316;border-radius:4px;background:#fffbe9;padding:6px 8px;max-width:170px;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
 .civilians-box-inner{border:2px solid #333;padding:6px 8px;font-size:11px;line-height:1.35;font-weight:600;font-family:'Source Sans 3',sans-serif;color:#222;text-align:center;}
 .civilians-box-inner em{display:block;font-style:normal;font-weight:700;}
-.payments-box{text-align:right;font-size:11px;color:#555;flex:1;}
+.payments-box{text-align:right;font-size:11px;color:#555;flex:1;min-width:0;}
 .payments-box .label{font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;display:block;}
 .payments-logos{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px;font-size:11px;}
 .payments-pill{border-radius:3px;padding:3px 6px;background:#f1f5f9;color:#111;font-weight:600;}
 .card-networks{display:grid;grid-template-columns:repeat(2,auto);gap:4px;padding:4px 6px;border-radius:4px;background:#f1f5f9;align-items:center;}
 .payments-logos img{height:26px;width:auto;display:block;}
 .card-networks img{height:22px;width:auto;display:block;}
+.payments-details{margin-top:8px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;}
+.payments-details a.pay-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;background:#f8f8f8;border:1px solid #e8e8e8;border-radius:6px;text-decoration:none;color:var(--dark);font-size:12px;line-height:1.25;transition:border-color 0.15s,background 0.15s,box-shadow 0.15s;-webkit-tap-highlight-color:transparent;}
+.payments-details a.pay-chip:hover,.payments-details a.pay-chip:focus-visible{background:#fff;border-color:#ccc;box-shadow:0 2px 8px rgba(0,0,0,0.06);outline:none;}
+.payments-details a.pay-chip:active{transform:translateY(0);}
+.payments-details .pay-chip-label{font-size:10px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#888;flex-shrink:0;}
+.payments-details .pay-chip-value{font-weight:700;font-size:13px;white-space:nowrap;}
+.payments-details a.pay-chip-cash .pay-chip-value{color:#00c244;}
+.payments-details a.pay-chip-zelle .pay-chip-value{color:#6d1ed4;}
+.payments-details .pay-chip-meta{font-size:11px;font-weight:500;color:#777;white-space:nowrap;}
+.payments-details a.pay-chip.is-copied{border-color:var(--orange);background:#fff9f6;}
+.payments-details a.pay-chip.is-copied .pay-chip-meta{color:var(--orange);font-weight:700;}
+@media(max-width:600px){
+  .main-header-top{flex-direction:column;align-items:flex-start;}
+  .payments-box{text-align:left;width:100%;}
+  .payments-logos{justify-content:flex-start;}
+  .payments-details{justify-content:flex-start;}
+  .payments-details a.pay-chip{min-height:44px;max-width:100%;}
+  .payments-details .pay-chip-meta{white-space:normal;}
+}
 
 .plan-row{display:flex;align-items:stretch;border-bottom:1px solid var(--border);transition:background 0.18s,box-shadow 0.18s;position:relative;}
 .plan-row:last-child{border-bottom:none;}
@@ -384,6 +403,17 @@ a{text-decoration:none;}
               <img src="{{ asset('img/payment-method/discover.png') }}" alt="Discover" style="height:20px;width:auto;">
             </div>
           </div>
+          <div class="payments-details" aria-label="Payment destinations">
+            <a class="pay-chip pay-chip-cash" href="https://cash.app/$wts247" target="_blank" rel="noopener noreferrer" title="Open Cash App → $wts247">
+              <span class="pay-chip-label">Cash App</span>
+              <span class="pay-chip-value">$wts247</span>
+            </a>
+            <a class="pay-chip pay-chip-zelle" href="#" id="zelle-pay-link" title="Copy Zelle number" data-zelle="9542923096" aria-label="Copy Zelle number 954-292-3096 Mog Enterprises LLC">
+              <span class="pay-chip-label">Zelle</span>
+              <span class="pay-chip-value">954-292-3096</span>
+              <span class="pay-chip-meta" id="zelle-pay-hint">Mog Enterprises LLC</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -606,6 +636,29 @@ document.addEventListener('click', (e) => {
   if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) closeMobileNav();
 });
 window.addEventListener('resize', () => { if (window.innerWidth > 768) closeMobileNav(); });
+
+// ── Zelle: no public deep-link — copy number for bank / Zelle app ──
+const zellePayLink = document.getElementById('zelle-pay-link');
+const zellePayHint = document.getElementById('zelle-pay-hint');
+if (zellePayLink) {
+  zellePayLink.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const num = zellePayLink.getAttribute('data-zelle') || '9542923096';
+    const resetHint = () => {
+      zellePayLink.classList.remove('is-copied');
+      if (zellePayHint) zellePayHint.textContent = 'Mog Enterprises LLC';
+    };
+    try {
+      await navigator.clipboard.writeText(num);
+      zellePayLink.classList.add('is-copied');
+      if (zellePayHint) zellePayHint.textContent = 'Copied';
+      setTimeout(resetHint, 2000);
+    } catch (_) {
+      if (zellePayHint) zellePayHint.textContent = 'Copy failed';
+      setTimeout(resetHint, 2000);
+    }
+  });
+}
 
 // ── Scroll reveal ──
 const revealEls = document.querySelectorAll('.reveal');
