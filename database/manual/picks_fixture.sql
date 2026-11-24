@@ -47,43 +47,25 @@ CREATE TABLE `ecappers` (
   PRIMARY KEY (`ecapper_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- photo_uri holds the real file under public/img/headshots/, because that is
--- what reads it: PicksRepository selects `e.photo_uri as expert_photo`, and
--- RomperMarqueeExpertsService::headshotPath() passes a value through unchanged
--- when it already starts with "/". So these paths resolve on a local server.
---
--- Five are confirmed by config/romper_marquee.php purchase_special, which
--- already pins a file to a capper - James Patrick, Rob Vinciletti, Damian
--- Sosh, Dionne D'Amico and Brian Bitler. That config is also where the full
--- name "Rob Vinciletti" comes from; the Marquee ledger only ever says "rob v".
---
--- The rest are matched from the filenames in public/img/headshots and are a
--- guess, reasonable but unconfirmed: feist.png, kthomas-sm.jpg,
--- kevinrogers.jpg, jdamico.png, Nellys_sm.png, rocketman_sm.jpg,
--- louLacerna.jpg, DocSports.jpg, cd.jpg, mfsports_sm.png, MLC_sm.png.
--- Check them against the real ecappers rows when the dump arrives.
---
--- Vic King and Robbie Gainous have no file in that folder, so they carry NULL
--- rather than a path that would 404.
 INSERT INTO `ecappers` (`ecapper_id`, `name_text`, `photo_uri`, `photo_lrg`, `short_text`, `bio_text`) VALUES
-  ('jimfeist',      'Jim Feist',          '/img/headshots/feist.png',          '/img/headshots/feist.png',          'Sides and totals, all four majors.',     'Placeholder biography for the local fixture.'),
-  ('kevinthomas',   'Kevin Thomas',       '/img/headshots/kthomas-sm.jpg',     '/img/headshots/kthomas-sm.jpg',     'College football and basketball sides.', 'Placeholder biography for the local fixture.'),
-  ('kevinrogers',   'Kevin Rogers',       '/img/headshots/kevinrogers.jpg',    '/img/headshots/kevinrogers.jpg',    'NBA totals.',                            'Placeholder biography for the local fixture.'),
-  ('brianbitler',   'Brian Bitler',       '/img/headshots/bitler.png',         '/img/headshots/bitler.png',         'NFL sides.',                             'Placeholder biography for the local fixture.'),
-  ('damiansosh',    'Damian Sosh',        '/img/headshots/ds_sm.jpg',          '/img/headshots/ds_sm.jpg',          'Early-week college numbers.',            'Placeholder biography for the local fixture.'),
-  ('robv',          'Rob Vinciletti',     '/img/headshots/rvinci_sm.png',      '/img/headshots/rvinci_sm.png',      'Totals across the board.',               'Placeholder biography for the local fixture.'),
-  ('robbiegainous', 'Robbie Gainous',     NULL,                                NULL,                                'NFL and college football.',              'Placeholder biography for the local fixture.'),
-  ('nelly',         'Nelly',              '/img/headshots/Nellys_sm.png',      '/img/headshots/Nellys_sm.png',      'NBA sides and player angles.',           'Placeholder biography for the local fixture.'),
-  ('cdsports',      'CD Sports',          '/img/headshots/cd.jpg',             '/img/headshots/cd.jpg',             'Service plays, all sports.',             'Placeholder biography for the local fixture.'),
-  ('mattfargo',     'Matt Fargo',         '/img/headshots/mfsports_sm.png',    '/img/headshots/mfsports_sm.png',    'Totals specialist.',                     'Placeholder biography for the local fixture.'),
-  ('jamespatrick',  'James Patrick',      '/img/headshots/jamesp.png',         '/img/headshots/jamesp.png',         'NFL sides and teasers.',                 'Placeholder biography for the local fixture.'),
-  ('rocketman',     'Rocketman',          '/img/headshots/rocketman_sm.jpg',   '/img/headshots/rocketman_sm.jpg',   'College basketball.',                    'Placeholder biography for the local fixture.'),
-  ('biglou',        'Big Lou',            '/img/headshots/louLacerna.jpg',     '/img/headshots/louLacerna.jpg',     'NFL underdogs.',                         'Placeholder biography for the local fixture.'),
-  ('dionnedamico',  'Dionne D''Amico',    '/img/headshots/ddamico-sm.jpg',     '/img/headshots/ddamico-sm.jpg',     'NBA and WNBA.',                          'Placeholder biography for the local fixture.'),
-  ('joedamico',     'Joe D''Amico',       '/img/headshots/jdamico.png',        '/img/headshots/jdamico.png',        'Baseball and college football.',         'Placeholder biography for the local fixture.'),
-  ('docsports',     'Doc Sports',         '/img/headshots/DocSports.jpg',      '/img/headshots/DocSports.jpg',      'Long-running service, all majors.',      'Placeholder biography for the local fixture.'),
-  ('vicking',       'Vic King',           NULL,                                NULL,                                'NFL and college sides.',                 'Placeholder biography for the local fixture.'),
-  ('marclawrence',  'Marc Lawrence',      '/img/headshots/MLC_sm.png',         '/img/headshots/MLC_sm.png',         'Situational angles and trends.',         'Placeholder biography for the local fixture.');
+  ('jimfeist',      'Jim Feist',       '/img/cappers/jimfeist.jpg',      '/img/cappers/jimfeist-lg.jpg',      'Sides and totals, all four majors.',        'Placeholder biography for the local fixture.'),
+  ('kevinthomas',   'Kevin Thomas',    '/img/cappers/kevinthomas.jpg',   '/img/cappers/kevinthomas-lg.jpg',   'College football and basketball sides.',    'Placeholder biography for the local fixture.'),
+  ('kevinrogers',   'Kevin Rogers',    '/img/cappers/kevinrogers.jpg',   '/img/cappers/kevinrogers-lg.jpg',   'NBA totals.',                               'Placeholder biography for the local fixture.'),
+  ('brianbitler',   'Brian Bitler',    '/img/cappers/brianbitler.jpg',   '/img/cappers/brianbitler-lg.jpg',   'NFL sides.',                                'Placeholder biography for the local fixture.'),
+  ('damiansosh',    'Damian Sosh',     '/img/cappers/damiansosh.jpg',    '/img/cappers/damiansosh-lg.jpg',    'Early-week college numbers.',               'Placeholder biography for the local fixture.'),
+  ('robv',          'Rob V',           '/img/cappers/robv.jpg',          '/img/cappers/robv-lg.jpg',          'Totals across the board.',                  'Placeholder biography for the local fixture.'),
+  ('robbiegainous', 'Robbie Gainous',  '/img/cappers/robbiegainous.jpg', '/img/cappers/robbiegainous-lg.jpg', 'NFL and college football.',                 'Placeholder biography for the local fixture.'),
+  ('nelly',         'Nelly',           '/img/cappers/nelly.jpg',         '/img/cappers/nelly-lg.jpg',         'NBA sides and player angles.',              'Placeholder biography for the local fixture.'),
+  ('cdsports',      'CD Sports',       '/img/cappers/cdsports.jpg',      '/img/cappers/cdsports-lg.jpg',      'Service plays, all sports.',                'Placeholder biography for the local fixture.'),
+  ('mattfargo',     'Matt Fargo',      '/img/cappers/mattfargo.jpg',     '/img/cappers/mattfargo-lg.jpg',     'Totals specialist.',                        'Placeholder biography for the local fixture.'),
+  ('jamespatrick',  'James Patrick',   '/img/cappers/jamespatrick.jpg',  '/img/cappers/jamespatrick-lg.jpg',  'NFL sides and teasers.',                    'Placeholder biography for the local fixture.'),
+  ('rocketman',     'Rocketman',       '/img/cappers/rocketman.jpg',     '/img/cappers/rocketman-lg.jpg',     'College basketball.',                       'Placeholder biography for the local fixture.'),
+  ('biglou',        'Big Lou',         '/img/cappers/biglou.jpg',        '/img/cappers/biglou-lg.jpg',        'NFL underdogs.',                            'Placeholder biography for the local fixture.'),
+  ('dionnedamico',  'Dionne D''Amico', '/img/cappers/dionnedamico.jpg',  '/img/cappers/dionnedamico-lg.jpg',  'NBA and WNBA.',                             'Placeholder biography for the local fixture.'),
+  ('joedamico',     'Joe D''Amico',    '/img/cappers/joedamico.jpg',     '/img/cappers/joedamico-lg.jpg',     'Baseball and college football.',            'Placeholder biography for the local fixture.'),
+  ('docsports',     'Doc Sports',      '/img/cappers/docsports.jpg',     '/img/cappers/docsports-lg.jpg',     'Long-running service, all majors.',         'Placeholder biography for the local fixture.'),
+  ('vicking',       'Vic King',        '/img/cappers/vicking.jpg',       '/img/cappers/vicking-lg.jpg',       'NFL and college sides.',                    'Placeholder biography for the local fixture.'),
+  ('marclawrence',  'Marc Lawrence',   '/img/cappers/marclawrence.jpg',  '/img/cappers/marclawrence-lg.jpg',  'Situational angles and trends.',            'Placeholder biography for the local fixture.');
 
 -- ---------------------------------------------------------------------------
 -- picks
@@ -193,44 +175,3 @@ INSERT INTO `sport_status` (`league_id`, `league_abbreviation`, `league_name`) V
   ('NCAABB', 'NCAABB', 'College Basketball'),
   ('MLB',    'MLB',    'Pro Baseball'),
   ('NHL',    'NHL',    'Pro Hockey');
-
--- ---------------------------------------------------------------------------
--- users - the picks database's own accounts table, not Laravel's.
---
--- PicksRepository joins it when it exists and takes the expert's name from
--- COALESCE(u.FirstName, e.name_text, p.ecapper_id); without it the name falls
--- back to ecappers. Both branches work, but the one that runs in production is
--- the join, so it is the one worth exercising locally. Note the column names:
--- UserId and FirstName, not the snake_case the rest of this repo uses.
---
--- UserId carries the same value as picks.ecapper_id, which is how the join
--- matches. FirstName here is the capper's display name rather than a given
--- name, which is what makes it win the COALESCE.
--- ---------------------------------------------------------------------------
-DROP TABLE IF EXISTS `users`;
-CREATE TABLE `users` (
-  `UserId`    varchar(32) NOT NULL,
-  `FirstName` varchar(64) DEFAULT NULL,
-  `LastName`  varchar(64) DEFAULT NULL,
-  PRIMARY KEY (`UserId`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-INSERT INTO `users` (`UserId`, `FirstName`, `LastName`) VALUES
-  ('jimfeist',      'Jim',     'Feist'),
-  ('kevinthomas',   'Kevin',   'Thomas'),
-  ('kevinrogers',   'Kevin',   'Rogers'),
-  ('brianbitler',   'Brian',   'Bitler'),
-  ('damiansosh',    'Damian',  'Sosh'),
-  ('robv',          'Rob',     'Vinciletti'),
-  ('robbiegainous', 'Robbie',  'Gainous'),
-  ('nelly',         'Nelly',   NULL),
-  ('cdsports',      'CD',      'Sports'),
-  ('mattfargo',     'Matt',    'Fargo'),
-  ('jamespatrick',  'James',   'Patrick'),
-  ('rocketman',     'Rocketman', NULL),
-  ('biglou',        'Lou',     'Lacerna'),
-  ('dionnedamico',  'Dionne',  'D''Amico'),
-  ('joedamico',     'Joe',     'D''Amico'),
-  ('docsports',     'Doc',     'Sports'),
-  ('vicking',       'Vic',     'King'),
-  ('marclawrence',  'Marc',    'Lawrence');
