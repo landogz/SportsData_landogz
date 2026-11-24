@@ -23,7 +23,7 @@ class TwoMinutesOverallRepository
     /**
      * Ledger rows, newest date first.
      */
-    public function list(?string $sport = null, ?int $season = null): Collection
+    public function list(?string $sport = null, ?int $season = null, ?string $type = null): Collection
     {
         $query = $this->query()
             ->select([
@@ -33,6 +33,7 @@ class TwoMinutesOverallRepository
                 'loss',
                 'profit',
                 'sport_name',
+                'wager_type',
                 'default',
                 'season_year',
                 'created_at',
@@ -41,13 +42,7 @@ class TwoMinutesOverallRepository
             ->orderByDesc('date')
             ->orderByDesc('id');
 
-        if ($sport && $sport !== 'all') {
-            $query->where('sport_name', $sport);
-        }
-
-        if ($season) {
-            $query->whereYear('date', $season);
-        }
+        $this->applyFilters($query, $sport, $season, $type);
 
         return $query->get();
     }
@@ -92,17 +87,10 @@ class TwoMinutesOverallRepository
     /**
      * @return array{win: int, loss: int, profit: int, entries: int}
      */
-    public function summary(?string $sport = null, ?int $season = null): array
+    public function summary(?string $sport = null, ?int $season = null, ?string $type = null): array
     {
         $query = $this->query();
-
-        if ($sport && $sport !== 'all') {
-            $query->where('sport_name', $sport);
-        }
-
-        if ($season) {
-            $query->whereYear('date', $season);
-        }
+        $this->applyFilters($query, $sport, $season, $type);
 
         $row = $query
             ->selectRaw('SUM(win) as win, SUM(loss) as loss, SUM(profit) as profit, COUNT(*) as entries')
@@ -128,5 +116,20 @@ class TwoMinutesOverallRepository
             ->pluck('year')
             ->map(static fn ($year) => (int) $year)
             ->all();
+    }
+
+    private function applyFilters($query, ?string $sport, ?int $season, ?string $type): void
+    {
+        if ($sport && $sport !== 'all') {
+            $query->where('sport_name', $sport);
+        }
+
+        if ($season) {
+            $query->whereYear('date', $season);
+        }
+
+        if ($type && $type !== 'all') {
+            $query->where('wager_type', $type);
+        }
     }
 }

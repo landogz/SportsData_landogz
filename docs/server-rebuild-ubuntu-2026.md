@@ -198,6 +198,8 @@ Write the results into [Recorded values](#recorded-values).
   3. Target resource type **Instance**, target tag `Backup` = `daily`, default
      IAM role.
   4. Schedule: daily at 09:00 UTC (4 am Eastern). Retention: count, 7.
+  5. The day after, check EC2 → Snapshots for a new snapshot tagged with the
+     instance's ID. Until one appears, the policy is untested.
 - [ ] **New security group** `sdodds-prod-sg`:
   - 22/tcp from the admin IP only
   - 80/tcp and 443/tcp from the **admin IP only until cutover**, then
@@ -262,6 +264,17 @@ SSH in as `ubuntu`.
 - [ ] **Escrow the emergency key.** Store the AWS launch key (the `ubuntu` login)
   where MJR can reach it, and do not use it day to day. See
   [Emergency access](#emergency-access).
+- [ ] **Hostname.** The default is the private IP (`ip-172-31-39-253`), which
+  makes prompts and logs hard to tell apart from other servers:
+  ```bash
+  sudo hostnamectl set-hostname sdodds-prod
+  echo 'preserve_hostname: true' | sudo tee /etc/cloud/cloud.cfg.d/99-hostname.cfg
+  echo '127.0.1.1 sdodds-prod' | sudo tee -a /etc/hosts
+  hostnamectl --static
+  ```
+  The second line stops the cloud image's startup tooling from resetting the
+  name. The third stops `sudo` warning that it cannot resolve the host. The new
+  name shows in the prompt at the next login. The app does not use it.
 - [ ] **Timezone:** set it to whatever Phase 0 recorded for the old server:
   ```bash
   sudo timedatectl set-timezone UTC   # same as the old server (recorded 2026-11-05)
@@ -339,13 +352,27 @@ SSH in as `ubuntu`.
   max_connections         = 50
   performance_schema      = OFF
   table_open_cache        = 400
+  # Hash joins. The app's queries were written against MySQL 8, which uses a
+  # hash join when a join has no index. MariaDB only does that at level 3 and up
+  # (default 2). Without this the homepage took 3.8 s instead of 0.9 s (2026-11-16).
+  join_cache_level        = 8
+  # Record queries slower than 1 second, to catch other MySQL/MariaDB differences.
+  slow_query_log          = ON
+  slow_query_log_file     = /var/log/mysql/mariadb-slow.log
+  long_query_time         = 1
   # Binary logging is off by default in Ubuntu's MariaDB. Leave it off unless
   # replication or point-in-time recovery is set up deliberately
   # (see incident-2026-09-21-binlog-growth.md).
   ```
+  The folder for the slow query log does not exist on Ubuntu 24.04, and MariaDB
+  silently logs nothing without it. Create it before restarting:
   ```bash
+  sudo install -d -o mysql -g adm -m 2750 /var/log/mysql
   sudo systemctl restart mariadb
+  sudo mariadb -e "SELECT @@join_cache_level, @@slow_query_log, @@long_query_time;"   # 8, 1, 1.000000
+  sudo ls -la /var/log/mysql/     # mariadb-slow.log must exist
   ```
+  Ubuntu's `/etc/logrotate.d/mariadb` already rotates this folder.
 - [ ] **Check the install is already locked down.** `mariadb-secure-installation`
   is not needed on Ubuntu 24.04, because the package ships with its changes
   already made. Confirm instead of assuming:
@@ -403,6 +430,11 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
   ```
   `--no-dev` leaves out PHPUnit and other development tools, which have no place
   on a public server.
+
+  Three warnings are expected and do not mean the install failed (seen
+  2026-11-16): `fruitcake/laravel-cors` and `swiftmailer/swiftmailer` are
+  "abandoned", and `TestAdminController` in `Nba4s.php` "does not comply with
+  psr-4". See [Follow-ups](#follow-ups) for both.
 - [ ] **Permissions:**
   ```bash
   sudo chown -R www-data:www-data storage bootstrap/cache
@@ -430,7 +462,7 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
   | `DB_USERNAME` | `odds_prod` (was `root` on the old server) |
   | `DB_PASSWORD` | the password generated in Phase 4 |
   | `SPORTS_DB_SSL_CA` | `/etc/ssl/certs/rds-global-bundle.pem` |
-  | `MAIL_MAILER` | **`log` until cutover**, so test runs cannot email anyone. Note the original value here: ______ |
+  | `MAIL_MAILER` | **`log` until cutover**, so test runs cannot email anyone. It must be lowercase: Laravel does not recognise `LOG`. The original value is `smtp`. |
   | `APP_ENV` / `APP_DEBUG` | `production` / `false` |
 
   Leave everything else as on the old server.
@@ -438,7 +470,7 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
   sudo -u deploy php artisan storage:link   # as deploy: it writes the public/storage symlink, and public/ belongs to deploy
   ```
 - [ ] **Deploy script.** Every deploy runs through this, so files always end up
-  with the right owner and `config:cache` is never forgotten:
+  with the right owner and no step is forgotten:
   ```bash
   sudo mkdir -p /var/log/sportsdata-odds && sudo chown www-data:www-data /var/log/sportsdata-odds
   sudo vi /usr/local/sbin/deploy-sportsdata-odds
@@ -457,7 +489,7 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
 
   cd "$APP"
   before=$(sudo -H -u deploy git rev-parse HEAD)
-  sudo -H -u deploy git pull --ff-only
+  sudo -H -u deploy git pull --ff-only --quiet
   after=$(sudo -H -u deploy git rev-parse HEAD)
   if [ "$before" = "$after" ]; then echo "Already up to date."; exit 0; fi
 
@@ -466,8 +498,13 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
       sudo -H -u deploy composer install --no-dev --optimize-autoloader --no-interaction
   fi
 
-  sudo -u www-data php artisan migrate --force
-  sudo -u www-data php artisan config:cache
+  # Migrations are reported, not run (decided 2026-11-18): production's
+  # migrations table does not match its schema, so "migrate" would try to redo
+  # changes already made by hand. Developers run migrations themselves, as before.
+  pending=$(sudo -u www-data php artisan migrate:status | grep -c '| No' || true)
+  if [ "$pending" -gt 0 ]; then echo "NOTE: $pending migration(s) not run. Developers run these by hand."; fi
+  # Config is NOT cached (2026-11-20): app code calls env() directly, which returns nothing once config is cached. Matches the old server.
+  sudo -u www-data php artisan config:clear
 
   echo "$(date -u '+%F %T') $WHO $before -> $after" >> "$LOG"
   echo "Deployed $after"
@@ -485,8 +522,11 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
   ```bash
   sudo deploy-sportsdata-odds        # prints "Already up to date."
   ```
-  This script was written for this runbook and first runs here. If it fails, fix
-  it and correct this page.
+  That test passed on 2026-11-16, but it only covers the "nothing to do" path.
+  The composer, migration and config steps first run when a new commit lands. If
+  one fails, fix the script and correct this page. **Do not run the script again
+  until the data is loaded in Phase 6:** with a new commit it would run every
+  migration against the empty database.
 
 ## Phase 6: Copy the data (test copy)
 
@@ -504,29 +544,59 @@ often as needed. It takes about two minutes.
   hosts cannot reach each other).
 - [ ] **Check the dump before loading it** on the new server:
   ```bash
-  zgrep -c 'utf8mb4_0900' sports_odds-*.sql.gz      # must print 0
-  zgrep -c 'DEFINER=' sports_odds-*.sql.gz          # if not 0, see below
+  zgrep -n -E 'utf8mb4_0900|DEFINER=' sports_odds-*.sql.gz | cut -c1-300
   ```
-  If `DEFINER=` appears, views, triggers or routines name a MySQL user that will
-  not exist on MariaDB. Note which ones before going further.
-- [ ] **Load it.** This strips a MySQL 8-only clause that MariaDB rejects:
+  Expect exactly two lines (as on 2026-11-16), both belonging to one stored
+  procedure, `_add_col_if_missing`: a `SET collation_connection =
+  utf8mb4_0900_ai_ci` line and a `CREATE DEFINER=...sportsdata_odds... PROCEDURE`
+  line. MariaDB 10.11 does not know that collation, and that MySQL user does not
+  exist here, so the load command below rewrites both. **If more lines appear,
+  stop and read them:** the rewrite is a plain text replacement, and it must not
+  touch table data.
+- [ ] **Load it.** This strips a MySQL 8-only clause that MariaDB rejects, and
+  rewrites the two lines above:
+  The rewrites go in a file. Typed on the command line, the `!` in the first one
+  makes an interactive bash shell fail with "event not found" (this happened on
+  2026-11-16).
   ```bash
-  zcat sports_odds-*.sql.gz \
-    | sed -e "s#/\*!80016 DEFAULT ENCRYPTION='N' \*/##g" \
-    | sudo mariadb sports_odds
+  vi ~/fix-dump.sed
   ```
+  ```text
+  s#/\*!80016 DEFAULT ENCRYPTION='N' \*/##g
+  s/utf8mb4_0900_ai_ci/utf8mb4_unicode_ci/g
+  s/DEFINER=`[^`]*`@`[^`]*`/DEFINER=`odds_prod`@`localhost`/g
+  ```
+  ```bash
+  zcat sports_odds-*.sql.gz | sed -f ~/fix-dump.sed | sudo mariadb sports_odds
+  sudo mariadb -e "SHOW PROCEDURE STATUS WHERE Db='sports_odds'\G" | grep -E 'Name|Definer'
+  ```
+  No output from the load means it worked. The last command should show
+  `_add_col_if_missing` with definer `odds_prod@localhost`. If a load fails part
+  way, drop and recreate the database (the command is in Phase 10) and load again.
   Record any error, fix it here in this runbook, and reload.
-- [ ] **Compare row counts** between old and new. Run on **both** servers
-  (`sudo mysql` on the old one, `sudo mariadb` on the new one), then diff the two
-  files:
+- [ ] **Compare row counts** between old and new. On the **old** server (each
+  command asks for the MySQL root password):
   ```bash
-  sudo mysql -N -e "SELECT CONCAT('SELECT ''', table_name, ''', COUNT(*) FROM \`', table_name, '\`;') FROM information_schema.tables WHERE table_schema='sports_odds' AND table_type='BASE TABLE' ORDER BY table_name" \
-    | sudo mysql -N sports_odds > counts-$(hostname).txt
+  mysql -u root -p -N -e "SELECT CONCAT('SELECT ''', table_name, ''', COUNT(*) FROM \`', table_name, '\`;') FROM information_schema.tables WHERE table_schema='sports_odds' AND table_type='BASE TABLE' ORDER BY table_name" > ~/count-queries.sql
+  mysql -u root -p -N sports_odds < ~/count-queries.sql > ~/counts-old.txt
   ```
-  On the old server, if `sudo mysql` is refused, use `mysql -u root -p` in both
-  places (it asks for the password twice).
-  Busy tables may differ by a few rows if the site kept writing between the dump
-  and the count. Anything else is a problem.
+  On the **new** server:
+  ```bash
+  sudo mariadb -N -e "SELECT CONCAT('SELECT ''', table_name, ''', COUNT(*) FROM \`', table_name, '\`;') FROM information_schema.tables WHERE table_schema='sports_odds' AND table_type='BASE TABLE' ORDER BY table_name" > ~/count-queries.sql
+  sudo mariadb -N sports_odds < ~/count-queries.sql > ~/counts-new.txt
+  ```
+  Copy `counts-old.txt` to the new server (it holds only table names and counts),
+  then compare. A plain `diff` reports every line, because the two databases sort
+  names differently and copying changes the spacing, so tidy both sides first:
+  ```bash
+  wc -l ~/counts-old.txt ~/counts-new.txt
+  diff <(awk '{print $1, $2}' ~/counts-old.txt | sort) <(awk '{print $1, $2}' ~/counts-new.txt | sort)
+  ```
+  Both files must have the same number of lines, one per table (80 on
+  2026-11-16). Busy tables may be a few rows higher on the old server, because
+  the site kept writing after the dump: on 2026-11-16 only `last_hour`, `odds`,
+  `open_odds` and `scores` differed, by 4 to 6 rows. Anything else is a problem:
+  a missing table, a zero on the new side, or the new side being higher.
 - [ ] **Copy uploaded files** that are not in git (paths from Phase 0):
   ```bash
   # on the old server
@@ -536,7 +606,16 @@ often as needed. It takes about two minutes.
   cd /var/www/sportsdata-odds && sudo tar xzf ~/uploads-*.tgz
   sudo chown -R www-data:www-data storage/app/public storage/app/romper*.json
   sudo chown -R deploy:www-data public/img
-  sudo -u deploy git status --porcelain     # files that are in git and changed on the old server show here
+  sudo -u deploy git status --porcelain
+  ```
+  **No output is the expected result** (as on 2026-11-16). It means no file that
+  is in git had been changed on the old server. The server-only uploads are in
+  folders git ignores, so check those directly, and compare the first line with
+  the same command on the old server:
+  ```bash
+  sudo du -sh storage/app/public && sudo find storage/app/public -type f | wc -l
+  ls -la storage/app/romper*.json     # four files, owned by www-data
+  ls -la public/storage               # a link to storage/app/public
   ```
 
 ## Phase 7: php-fpm and nginx
@@ -576,7 +655,11 @@ often as needed. It takes about two minutes.
   pm.max_spare_servers = 5
   pm.max_requests = 500
   ```
+  Change each setting where it already is in the file, so there is only one
+  definition of each. `pm.max_requests` ships commented out (`;pm.max_requests`);
+  remove the `;`. Then print the values php-fpm will actually use, and restart:
   ```bash
+  sudo php-fpm8.3 -tt 2>&1 | grep -E 'pm(\.| =)'     # dynamic, 12, 3, 2, 5, 500
   sudo php-fpm8.3 -t && sudo systemctl restart php8.3-fpm
   ```
 - [ ] **Catch-all that answers nothing.** Scanners mostly hit the bare IP, and
@@ -649,8 +732,15 @@ often as needed. It takes about two minutes.
       location ~ /\.(?!well-known) { deny all; }
 
       location / {
-          # Replaces "Redirect Trailing Slashes If Not A Folder" in public/.htaccess.
-          if (!-d $request_filename) { rewrite ^/(.+)/$ /$1 permanent; }
+          try_files $uri $uri/ /index.php?$query_string;
+      }
+
+      # Replaces "Redirect Trailing Slashes If Not A Folder" in public/.htaccess.
+      # Keep this in its own block. An "if" placed inside "location /" switches off
+      # try_files for every request it matches, and every page except the homepage
+      # returns 404 (this happened on 2026-11-16).
+      location ~ ^/(.+)/$ {
+          if (!-d $request_filename) { return 301 /$1$is_args$args; }
           try_files $uri $uri/ /index.php?$query_string;
       }
 
@@ -674,9 +764,14 @@ often as needed. It takes about two minutes.
   sudo ln -s /etc/nginx/sites-available/sportsdata-odds /etc/nginx/sites-enabled/
   ```
   `nginx -t` fails until the certificate exists (Phase 8).
-- [ ] **Confirm** `snippets/fastcgi-php.conf` still contains
-  `try_files $fastcgi_script_name =404;` (the Ubuntu default). Without it,
+- [ ] **Confirm the nginx PHP snippet is intact.** The site config includes
+  nginx's own file `/etc/nginx/snippets/fastcgi-php.conf`, which must contain the
+  line `try_files $fastcgi_script_name =404;` (the Ubuntu default). Without it,
   php-fpm can be tricked into running uploaded files as PHP.
+  ```bash
+  grep -n 'try_files' /etc/nginx/snippets/fastcgi-php.conf
+  ```
+  It should print one line: `try_files $fastcgi_script_name =404;`
 
 ## Phase 8: TLS certificate
 
@@ -721,7 +816,7 @@ one would be writing to a test copy of the data.
 - [ ] **Artisan checks** (run as `www-data`):
   ```bash
   cd /var/www/sportsdata-odds
-  sudo -u www-data php artisan about
+  sudo -u www-data php artisan --version              # Laravel 8 has no "about" command
   sudo -u www-data php artisan schedule:list          # flags must render bare (see Kernel.php)
   sudo -u www-data php artisan picks:db-check         # RDS sportsdatadb-2 over TLS
   sudo -u www-data php artisan oddsscores:store       # playbook-api: ufw allow-list + OAuth
@@ -771,16 +866,22 @@ members who need to know. Logging back in is all that is required.
   ```
   Wait for any running `artisan` processes to finish: `pgrep -af artisan`.
 - [ ] **Final data copy:** repeat Phase 6 (dump, copy, load, row counts,
-  uploads). On the new server, drop and recreate the database first:
+  uploads). On the new server, first move the test copy's files out of the way:
+  the Phase 6 commands use `sports_odds-*.sql.gz` and `uploads-*.tgz`, which
+  would otherwise load the old test dump as well. Then drop and recreate the
+  database:
   ```bash
+  mkdir -p ~/test-copy && mv ~/sports_odds-*.sql.gz ~/uploads-*.tgz ~/test-copy/
   sudo mariadb -e "DROP DATABASE sports_odds; CREATE DATABASE sports_odds CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
   ```
+  After the load, `migrate:status` should list 23 pending migrations, not 24
+  (see the migrations follow-up). The deploy script does not run them.
   Row counts must now match **exactly**, because nothing is writing.
 - [ ] **New server: go live.**
   ```bash
   sudo -u deploy vi /var/www/sportsdata-odds/.env     # MAIL_MAILER back to the original value
   cd /var/www/sportsdata-odds
-  sudo -u www-data php artisan config:cache       # not route:cache: Laravel 8 refuses it while routes use closures
+  sudo -u www-data php artisan config:clear       # never config:cache or route:cache, see "Config is not cached" below
   sudo crontab -u www-data -e
   ```
   ```cron
@@ -846,6 +947,7 @@ one. Dump `sports_odds` from the new server first if that matters.
   ```
   ```text
   /var/log/sportsdata-odds/*.log {
+      su www-data www-data
       weekly
       rotate 8
       compress
@@ -854,6 +956,9 @@ one. Dump `sports_odds` from the new server first if that matters.
       copytruncate
   }
   ```
+  The folder belongs to `www-data`, so logrotate needs the `su` line to rotate
+  there. Dry run, which changes nothing:
+  `sudo logrotate -d /etc/logrotate.d/sportsdata-odds` (no `error:` lines).
 - [ ] **Update the AWS environment document:** instance ID, AZ, private IP, OS,
   PHP, `sportsdatadb-2` consumers (add SportsDataOdds via `sd_experts_stgdb`).
 - [ ] **Rename** the old instance to `SportsDataOdds-AL2-retired`. The new one
@@ -861,18 +966,51 @@ one. Dump `sports_odds` from the new server first if that matters.
 
 ### Deploys after cutover
 
-Merge to `main` on GitLab, then on the server:
+1. **Merge to `main` on GitLab.** The server only deploys `main`; work on other
+   branches (for example `ROLAN`) does not reach it.
+2. **Note any new migrations** in the merge: files added under
+   `database/migrations/`. The developer usually names them.
+3. **Deploy:**
+   ```bash
+   sudo deploy-sportsdata-odds
+   ```
+   It pulls `main`, runs `composer install` if `composer.lock` changed,
+   clears any config cache, and records who deployed which commit in
+   `/var/log/sportsdata-odds/deploy.log`. It does **not** run migrations. It
+   prints `NOTE: N migration(s) not run`; N includes the 23 old unrecorded
+   ones (see [Follow-ups](#follow-ups)) plus any new ones.
+4. **Run each new migration by name, straight away.** Until it runs, any page
+   that needs the new column or table may error. `--force` skips the
+   production-mode confirmation:
+   ```bash
+   cd /var/www/sportsdata-odds
+   sudo -u www-data php artisan migrate --force --path=database/migrations/<file>.php
+   ```
+   Never run a plain `php artisan migrate` on production. It would try to run
+   the 23 old ones too, and it fails on the first (`create_nfl4s_table`, "table
+   already exists"). Two of them delete duplicate rows.
+5. **Check:** the count of pending migrations is back to what it was before the
+   deploy (23 until the old ones are reconciled), and the site still loads:
+   ```bash
+   sudo -u www-data php artisan migrate:status | grep -c '| No'
+   ```
 
-```bash
-sudo deploy-sportsdata-odds
-```
+Before running a migration you have not seen before, read it. Additive changes
+(a new nullable column, a new table) are routine. Anything that drops,
+deletes or rewrites data should be confirmed with the developer and run right
+after a fresh daily snapshot, or after a manual `mysqldump`.
 
-It pulls `main`, runs `composer install` if `composer.lock` changed, runs new
-migrations, rebuilds the config cache, and records who deployed which commit in
-`/var/log/sportsdata-odds/deploy.log`. Do not edit code on the server: a hand
-edit blocks the next pull, which is how the old server collected ten stashes.
+Do not edit code on the server: a hand edit blocks the next pull, which is how
+the old server collected ten stashes.
 
-After changing `.env` by hand, run `sudo -u www-data php artisan config:cache`.
+**Config is not cached** (decided 2026-11-20). Several parts of the app read
+`.env` with `env()` outside the `config/` files, and once Laravel's config is
+cached those calls return nothing. On the new server that broke `/picks` (500
+on every request from cutover until 2026-11-20) and the WeatherAPI key. The old
+server never cached its config, so this matches it. Do **not** run
+`php artisan config:cache` here until the developers have moved those settings
+into `config/` (see [Follow-ups](#follow-ups)). A hand edit to `.env` takes
+effect on the next request, with no command needed.
 
 Until developer accounts exist, deploys go through Eric.
 
@@ -947,8 +1085,17 @@ Fill in during Phase 0 and the build. Date each entry.
 | RDS endpoint for `sports_db` (2026-11-13) | `sportsdatadb-2.cwsfw78yvwwm.us-east-1.rds.amazonaws.com`, port 3306. Reachable from the new server (`nc` test passed). |
 | New instance (2026-11-13) | `i-0d1a4a3efe6d2fe8d`, named `sdodds-prod`, t3.medium, us-east-1d, private IP `172.31.39.253`, IMDSv2 required, root volume encrypted. Temporary public IP `13.222.201.228`, which changes on stop/start and is replaced by the Elastic IP at cutover. |
 | PHP package revision with the PHP2Shell fix (2026-11-13) | `8.3.6-0ubuntu0.24.04.13`, all 13 `php8.3-*` packages. Changelog lists `CVE-2026-109618_109619.patch`. |
-| Dump load errors and fixes | |
-| Cutover date and time | |
+| Homepage response time, measured on each server itself (2026-11-16) | Old server 1.35 s. New server 3.8 s as first built, then 0.88 s with `join_cache_level = 8`. |
+| `/nfltouchdown2026` and `/cfbplayoffs2026` response times, three loads each, measured on each server itself (2026-11-16) | `/nfltouchdown2026`: old 1.07 s each; new 0.52, 0.75, 1.95 s. `/cfbplayoffs2026`: old 3.13–3.16 s; new 2.24–2.96 s. Slow on both servers, so not caused by the move. |
+| Phase 9 checks (2026-11-16) | `schedule:list`, `picks:db-check` and `oddsscores:store` passed as `www-data`. Admin login and admin screens work. No errors in the Laravel log or nginx error log after testing. `LOG_DEPRECATIONS_CHANNEL=null`, so deprecation notices are discarded, as on the old server. Slow query log had no entries. |
+| Old server's 10 git stashes (2026-11-16) | Saved as patch files and copied off the server (`sdo-stashes-2026-11-16.tgz`, kept outside the repo). Stashes 1 (Romper marquee admin and login, 2026-08-31), 3 (revenge flags, NFL/CFB touchdown controllers, 2026-08-25) and 4 (CFB header wings views) need a developer to say whether anything is still wanted. Stash 5 is probably stale. Stashes 0, 2, 6, 7, 8 and 9 are stale, already in `main`, or file-permission changes only. |
+| Dump load errors and fixes (2026-11-16) | One stored procedure needed its collation and definer rewritten; the load command had to move its rewrites into a sed file. Both are fixed in Phase 6. |
+| Daily snapshot policy (2026-11-18) | `policy-0051332545857ec74`, "Daily Snapshots": instances tagged `Backup` = `daily`, every 24 h from 09:00 UTC, keep 7. Tag confirmed on `sdodds-prod`. First snapshot expected 2026-11-19 09:00 UTC. |
+| Certificate after cutover (2026-11-19 UTC) | Re-issued on the new server with the webroot method (`/var/www/letsencrypt`), key type kept as RSA (`--key-type rsa`), deploy hook `systemctl reload nginx`. Expires 2027-02-17; `certbot renew --dry-run` passed; renewed automatically by `certbot.timer` (twice daily). |
+| First deploy after cutover (2026-11-20) | `cb1ad04e`, merge of branch `ROLAN`. The script printed `NOTE: 25 migration(s) not run`, skipped composer (lock unchanged), rebuilt the config cache (later found to break `/picks`; the script now clears it instead). The two new `play_on` migrations were then run by name with `--path`; pending count back to 23. |
+| Phase 11 (2026-11-20) | First two daily snapshots confirmed (2026-11-19 and 11-20). Old server (`i-0985dc2d21fb6a9ee`) stopped, final snapshot `snap-03c523beafbde7e04` (20 GiB) taken, renamed `SportsDataOdds-AL2-retired`, tagged `Terminate-after` = `2026-12-04`. `playbook-api` ufw: rule for `172.31.1.121` removed (backup `/etc/ufw/user.rules.bak-2026-11-20`); remaining consumers `isc`, experts staging, `sdodds-prod`. |
+| Data copies cleaned up (2026-11-20) | `sports_odds` dumps and `uploads` archives removed from `sdodds-prod` (home directory and `~/test-copy`) and the 2026-11-16 test copy from Eric's workstation. The final cutover copy (`sports_odds-2026-11-19-0133.sql.gz`, `uploads-2026-11-19.tgz`) stays on Eric's workstation until 2026-12-04, then is deleted with the old server. The old server's copy goes when it is terminated. |
+| Cutover date and time | 2026-11-18 evening, Eastern (2026-11-19 UTC). Final copy: 80 tables, row counts identical, 23 pending migrations as expected. New server's scheduler first ran about 20:55 Eastern (01:55 UTC); EIP `34.225.0.167` moved to `sdodds-prod` shortly after. `sportsdataodds.com` and `sportsdata.com` answer 200 from nginx, `/.env` 403. |
 
 ## Follow-ups
 
@@ -1003,7 +1150,87 @@ Not part of this change. Listed so they are not lost.
 - **AWS console logins.** MJR needs his own IAM user so the AWS root login is no
   longer used day to day, and the root login needs MFA. Developers have no AWS
   access today.
+- **Staging names on a production path.** Production reads Picks data from RDS
+  as user `odds_stg`, in database `sd_experts_stgdb`. Both names say "staging".
+  Rename them when the experts production database is built, and change the user
+  and database together so the names do not end up half-fixed.
 - **`teams_name` is the only `latin1` table.** Convert it to `utf8mb4` in a
   migration once someone confirms what it holds.
 - **Laravel upgrade.** Laravel 8 has been out of support since 2023. Deprecation
-  notices collected in Phase 9 are the starting list.
+  notices collected in Phase 9 are the starting list. Composer also reports two
+  abandoned packages, `fruitcake/laravel-cors` and `swiftmailer/swiftmailer`.
+  Both are tied to Laravel 8 and go away with the upgrade (Laravel 9 and later
+  have CORS built in and use `symfony/mailer`), so do not replace them separately.
+- **Update the PHP packages (developers, after cutover).** `composer audit` on
+  2026-11-16 listed 56 advisories across 14 packages; the full list is in
+  `~/composer-audit-2026-11-16.txt` on the new server. The old server runs the
+  same packages, so this is not new and does not block the rebuild. Reading the
+  titles against the code: most do not apply (the app has no token-based login,
+  renders no Markdown, and uses no signed URLs), and the ones that do sit behind
+  the admin login (spreadsheet import, file uploads, email sending).
+  `CVE-2024-52301` (environment change through the URL) needs PHP's
+  `register_argc_argv` to be on, and it is `Off` for php-fpm on the new server
+  (checked 2026-11-16). A
+  `composer update` within the current version limits should clear most of them,
+  including Laravel `8.83.27` → the last 8.x patch release. Do it on a dev copy,
+  test, and commit the new `composer.lock`. Wait until after cutover, so the
+  lock file is resolved for PHP 8.3 only. What remains afterwards is the case for
+  the Laravel upgrade. Re-run `composer audit` to see.
+- **Migrations out of step with the schema (developers).** Found 2026-11-18,
+  when the deploy script's `migrate` failed on `create_nfl4s_table` ("table
+  already exists"). Production's `migrations` table has no record of 23
+  migrations dated 2025-08-20 to 2026-09-23. A check against the live schema
+  showed most of their tables and columns exist (applied some other way), but
+  these do **not**: the Job Jar tables (`2026_09_14_225500`, `2026_09_23_232600`),
+  `live_chat_reactions` (`2026_01_28_170000`) and the Q3 SU/OU columns on
+  `team_situational_records` (`2026_08_07_083004`, checked by `q3_ou_away_w`).
+  Index changes were not checked. Two of them delete duplicate rows
+  (`2026_07_20_100000`, `2026_07_30_000000`), so neither may simply be re-run.
+  Until a developer records the applied ones and runs the missing ones, the
+  deploy script only reports pending migrations and does not run them.
+- **`env()` calls outside `config/` (developers).** These read `.env` directly
+  and return nothing when config is cached, which is why the server does not
+  cache it: `GET_SD_PICKS` (`PicksController`, broke `/picks` until
+  2026-11-20), `WEATHERAPI_KEY` and `WEATHERAPI_BASE_URL`
+  (`Services/Weather/WeatherApiService`), `ENABLE_HEADERS` (60 CFB team-page
+  views), `AUTOMATION_TOKEN` (`routes/web.php`), `WEATHER_API_CONTACT`
+  (`Api/WeatherForecast`, has a default). Fix: add each to a `config/` file and
+  read it with `config()`. Then config caching can go back into the deploy
+  script.
+- **Remove `/run-2026-schedule-automation` (developers).** A one-time route in
+  `routes/web.php` that runs migrations and data jobs over the web when given
+  `AUTOMATION_TOKEN`. Its own comment says to remove it once used.
+- **`/nfltouchdown` errors (developers).** The 2025 view expects `$weatherData`,
+  which the controller never passes ("Undefined variable $weatherData"). It
+  errored on the old server too (12 times on 2026-11-18).
+- **Laravel log retention: done 2026-11-20 (ops).** `config/logging.php` kept
+  one day of logs (set deliberately in 2024, probably for disk space). Now 14
+  days, or `LOG_DAILY_DAYS` in `.env`. A day is about 250 KB on the new server.
+- **Weather 422s for stadiums without coordinates (developers).** Found
+  2026-11-19 in the nginx access log: many `GET /api/weather/{id}` requests
+  return 422. `Api/WeatherForecast::weather()` looks up the team's next game,
+  takes the **home** team, and returns 422 when that team has no `lat`/`long`
+  in `teams` (for example team 175, Western Ky, plays at Liberty, team 280,
+  which has none). A code comment says 84 of the 212 CFB teams on the 2026
+  board lack coordinates. The 422 is returned before the payload cache, so
+  every card on every page load repeats the lookup query (which also uses
+  `whereDate()`) and logs another 422. Fix: fill in the missing coordinates,
+  and cache the "no coordinates" answer like a forecast. Not related to the
+  "Sign in to view weather" message, which only means the visitor is not
+  logged in.
+- **Missing join indexes (developers).** Several scoreboard queries join
+  `scores` and `odds` on columns with no usable index (for example
+  `CfbConferenceScoreboardService`, joining on `event_id` and `team_id`). MySQL 8
+  hid this with hash joins, and the new server's `join_cache_level = 8` does the
+  same. Proper indexes are the real fix. `/var/log/mysql/mariadb-slow.log` on the
+  new server lists queries that take over a second. `/cfbplayoffs2026` is the
+  slowest page found in testing: about 3.1 s on the old server and 2.2–3.0 s on
+  the new one.
+- **Leftover stored procedure (developers).** `sports_odds` contains one stored
+  procedure, `_add_col_if_missing`, that nothing in the repo calls. It was
+  probably created by hand for a one-off change. It is copied across as is;
+  confirm it is unused and drop it.
+- **Stray controller file (developers).** `app/Http/Controllers/Nba4s.php`
+  declares the class `TestAdminController`, which already exists in its own
+  correctly named file. Composer skips the stray copy with a warning on every
+  install. It looks like a leftover duplicate; confirm and delete it.

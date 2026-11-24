@@ -1,14 +1,24 @@
-{{-- Hero escape strip — labels/URLs/enabled from home_settings; auth swaps login/register --}}
+{{-- Hero escape strip — menu first, then Member | SDXperts | Odds | LOGIN / Hi Name --}}
 @php
     $isAuth = auth()->check();
+    $user = auth()->user();
+    $hiName = '';
+    if ($isAuth && $user) {
+        $rawName = trim((string) ($user->name ?? ''));
+        $first = $rawName !== '' ? preg_split('/\s+/', $rawName)[0] : '';
+        $hiName = $first !== '' ? $first : 'Member';
+        if (\Illuminate\Support\Str::length($hiName) > 18) {
+            $hiName = \Illuminate\Support\Str::limit($hiName, 18, '…');
+        }
+    }
+
+    // SDXperts + Odds from home_settings slots 3–4 (Login/Register slots unused — auth chip handles that)
     $escapeDefaults = [
-        1 => ['label' => 'Login', 'url' => '/login'],
-        2 => ['label' => 'Register', 'url' => '/register'],
         3 => ['label' => 'SDXperts', 'url' => 'https://www.playbooksports.com/sdexperts/'],
         4 => ['label' => 'Odds', 'url' => '/odds'],
     ];
     $escapeLinks = $heroEscapeLinks ?? [];
-    $resolved = [];
+    $midLinks = [];
     foreach ($escapeDefaults as $i => $fallback) {
         $row = $escapeLinks[$i] ?? [];
         $enabled = array_key_exists('enabled', $row) ? (bool) $row['enabled'] : true;
@@ -20,54 +30,15 @@
         $href = \Illuminate\Support\Str::startsWith($url, ['http://', 'https://', '//'])
             ? $url
             : url(ltrim($url, '/'));
-        $path = strtolower(parse_url($href, PHP_URL_PATH) ?: '');
-        $isAuthGate = in_array($path, ['/login', '/register'], true)
-            || preg_match('#/(login|register)/?$#', $path);
-        $resolved[] = [
+        $midLinks[] = [
             'label' => $label,
             'href' => $href,
             'external' => \Illuminate\Support\Str::startsWith($url, ['http://', 'https://', '//']),
-            'is_auth_gate' => (bool) $isAuthGate,
         ];
     }
 @endphp
 <nav class="hv2-hero-escape" aria-label="Quick exits">
-    <div class="hv2-hero-escape__links">
-        @php $printed = 0; @endphp
-        @if($isAuth)
-            <a class="hv2-hero-escape__link" href="{{ url('member') }}">Member</a>
-            @php $printed++; @endphp
-            <span class="hv2-hero-escape__sep" aria-hidden="true">|</span>
-            <a class="hv2-hero-escape__link" href="{{ url('logout') }}"
-               onclick="event.preventDefault(); document.getElementById('hv2-escape-logout-form').submit();">
-                Sign out
-            </a>
-            <form id="hv2-escape-logout-form" action="{{ url('logout') }}" method="POST" class="d-none">
-                @csrf
-            </form>
-            @php $printed++; @endphp
-        @endif
-
-        @foreach($resolved as $link)
-            @if($isAuth && !empty($link['is_auth_gate']))
-                @continue
-            @endif
-            @if($printed > 0)
-                <span class="hv2-hero-escape__sep" aria-hidden="true">|</span>
-            @endif
-            <a
-                class="hv2-hero-escape__link"
-                href="{{ $link['href'] }}"
-                @if(!empty($link['external'])) target="_blank" rel="noopener" @endif
-            >{{ $link['label'] }}</a>
-            @php $printed++; @endphp
-        @endforeach
-    </div>
     <div class="hv2-hero-escape__menu">
-        <span class="hv2-hero-escape__arrow" aria-hidden="true">
-            <span class="hv2-hero-escape__arrow-label">menu</span>
-            <span class="hv2-hero-escape__arrow-glyph">→</span>
-        </span>
         <button
             class="hv2-hero-escape__burger nav-btn menu-btn"
             type="button"
@@ -78,5 +49,31 @@
         >
             <img src="{{ asset('peredion/assets/img/icon/nav-btn.png') }}" alt="" width="28" height="28">
         </button>
+        <span class="hv2-hero-escape__arrow" aria-hidden="true">
+            <span class="hv2-hero-escape__arrow-glyph">←</span>
+            <span class="hv2-hero-escape__arrow-label">menu</span>
+        </span>
+    </div>
+
+    <div class="hv2-hero-escape__links">
+        <a class="hv2-hero-escape__link" href="{{ url('member') }}">Member</a>
+
+        @foreach($midLinks as $link)
+            <span class="hv2-hero-escape__sep" aria-hidden="true">|</span>
+            <a
+                class="hv2-hero-escape__link"
+                href="{{ $link['href'] }}"
+                @if(!empty($link['external'])) target="_blank" rel="noopener" @endif
+            >{{ $link['label'] }}</a>
+        @endforeach
+
+        <span class="hv2-hero-escape__sep" aria-hidden="true">|</span>
+        @if($isAuth)
+            <a class="hv2-hero-escape__link hv2-hero-escape__auth is-in" href="{{ url('member') }}" title="{{ $user->name ?? 'Member' }}">
+                Hi {{ $hiName }}
+            </a>
+        @else
+            <a class="hv2-hero-escape__link hv2-hero-escape__auth is-out" href="{{ url('login') }}">LOGIN</a>
+        @endif
     </div>
 </nav>

@@ -24,7 +24,8 @@ class TwoMinutesOverallController extends Controller
         return $this->envelope(
             fn () => $this->service->index(
                 $request->get('sport'),
-                $season
+                $season,
+                $request->get('type')
             ),
             'Ledger loaded.'
         );

@@ -38,7 +38,36 @@ a:hover{
 .nba-container07{
     background-color: #369434  !important;
 }
+.playon-header {
+   flex: 0 0 auto;
+   width: 8% !important;
+   height: 40px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   border: none !important;
+   border-width: 0 !important;
+   padding-top: 0 !important;
+   padding-bottom: 0 !important;
+}
+.playon-cell {
+   flex: 0 0 auto;
+   width: 8% !important;
+   height: 60px;
+   display: flex;
+   align-items: center;
+   padding-top: 30px;
+   padding-bottom: 30px;
+   justify-content: center;
+}
 @media (max-width: 767px) {
+   .playon-header,
+   .playon-cell {
+      width: 9% !important;
+   }
+   .playon-header .nba-text025 {
+      font-size: 10px;
+   }
    .team-name-custom-font-size{
       font-size: 9px;
    }
@@ -206,8 +235,8 @@ a:hover{
       <div class="nba-container17">
          <h1 class="nba-text025">YTD</h1>
       </div>
-      <div class="nba-container08 dupimage">
-         <h1 class="nba-text025"></h1>
+      <div class="nba-container22 playon-header">
+         <h1 class="nba-text025">Play</h1>
       </div>
    </div>
 @endif 
@@ -239,6 +268,16 @@ a:hover{
                   $image_display = $data->logo; // You can set a default image here if needed
                   break;
           }
+        @endphp
+        @php
+            $playOnTeam = null;
+            if (!empty($data->play_on)) {
+                $playOnTeam = DB::table('teams')
+                    ->leftJoin('teams_name', 'teams_name.team_id', '=', 'teams.team_id')
+                    ->select('teams.id', 'teams.team_name', 'teams.team_abbreviation', 'teams.logo', 'teams_name.team_nickname')
+                    ->where('teams.id', $data->play_on)
+                    ->first();
+            }
         @endphp
    <div class="nba-container18">
       <div class="nba-container19">
@@ -293,11 +332,17 @@ a:hover{
          <h1 class="nba-text060">{{ $data->ytd }}
          </h1>
       </div>
-      <div class="nba-container19 dupimage">
-      <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
-      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
-      @endif
+      <div class="nba-container19 playon-cell">
+         @if($playOnTeam)
+            <div>
+               <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
+                  <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_nickname ?? $playOnTeam->team_name }}">{{ $playOnTeam->team_nickname ?? preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
+               </div>
+            </div>
+         @else
+            <h1 class="nba-text048"></h1>
+         @endif
       </div>
    </div>
         @endif
@@ -360,8 +405,8 @@ a:hover{
       <div class="nba-container17">
          <h1 class="nba-text025">YTD</h1>
       </div>
-      <div class="nba-container08 dupimage">
-         <h1 class="nba-text025"></h1>
+      <div class="nba-container22 playon-header">
+         <h1 class="nba-text025">Play</h1>
       </div>
    </div>
 @endif 
@@ -393,6 +438,16 @@ a:hover{
                   $image_display = $data->logo; // You can set a default image here if needed
                   break;
           }
+        @endphp
+        @php
+            $playOnTeam = null;
+            if (!empty($data->play_on)) {
+                $playOnTeam = DB::table('teams')
+                    ->leftJoin('teams_name', 'teams_name.team_id', '=', 'teams.team_id')
+                    ->select('teams.id', 'teams.team_name', 'teams.team_abbreviation', 'teams.logo', 'teams_name.team_nickname')
+                    ->where('teams.id', $data->play_on)
+                    ->first();
+            }
         @endphp
    <div class="nba-container18">
       <div class="nba-container19">
@@ -447,11 +502,17 @@ a:hover{
          <h1 class="nba-text060">{{ $data->ytd }}
          </h1>
       </div>
-      <div class="nba-container19 dupimage">
-      <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
-      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
-      @endif
+      <div class="nba-container19 playon-cell">
+         @if($playOnTeam)
+            <div>
+               <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
+                  <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_nickname ?? $playOnTeam->team_name }}">{{ $playOnTeam->team_nickname ?? preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
+               </div>
+            </div>
+         @else
+            <h1 class="nba-text048"></h1>
+         @endif
       </div>
    </div>
         @endif
@@ -515,8 +576,8 @@ a:hover{
       <div class="nba-container17">
          <h1 class="nba-text025">YTD</h1>
       </div>
-      <div class="nba-container08 dupimage">
-         <h1 class="nba-text025"></h1>
+      <div class="nba-container22 playon-header">
+         <h1 class="nba-text025">Play</h1>
       </div>
    </div>
 @endif 
@@ -548,6 +609,16 @@ a:hover{
                   $image_display = $data->logo; // You can set a default image here if needed
                   break;
           }
+        @endphp
+        @php
+            $playOnTeam = null;
+            if (!empty($data->play_on)) {
+                $playOnTeam = DB::table('teams')
+                    ->leftJoin('teams_name', 'teams_name.team_id', '=', 'teams.team_id')
+                    ->select('teams.id', 'teams.team_name', 'teams.team_abbreviation', 'teams.logo', 'teams_name.team_nickname')
+                    ->where('teams.id', $data->play_on)
+                    ->first();
+            }
         @endphp
    <div class="nba-container18">
       <div class="nba-container19">
@@ -602,11 +673,17 @@ a:hover{
          <h1 class="nba-text060">{{ $data->ytd }}
          </h1>
       </div>
-      <div class="nba-container19 dupimage">
-      <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
-      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
-      @endif
+      <div class="nba-container19 playon-cell">
+         @if($playOnTeam)
+            <div>
+               <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
+                  <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_nickname ?? $playOnTeam->team_name }}">{{ $playOnTeam->team_nickname ?? preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
+               </div>
+            </div>
+         @else
+            <h1 class="nba-text048"></h1>
+         @endif
       </div>
    </div>
         @endif
@@ -668,8 +745,8 @@ a:hover{
          <div class="nba-container17">
             <h1 class="nba-text025">YTD</h1>
          </div>
-         <div class="nba-container08 dupimage">
-            <h1 class="nba-text025"></h1>
+         <div class="nba-container22 playon-header">
+            <h1 class="nba-text025">Play</h1>
          </div>
       </div>
    @endif 
@@ -701,6 +778,16 @@ a:hover{
                      $image_display = $data->logo; // You can set a default image here if needed
                      break;
              }
+           @endphp
+           @php
+            $playOnTeam = null;
+            if (!empty($data->play_on)) {
+                $playOnTeam = DB::table('teams')
+                    ->leftJoin('teams_name', 'teams_name.team_id', '=', 'teams.team_id')
+                    ->select('teams.id', 'teams.team_name', 'teams.team_abbreviation', 'teams.logo', 'teams_name.team_nickname')
+                    ->where('teams.id', $data->play_on)
+                    ->first();
+            }
            @endphp
       <div class="nba-container18">
          <div class="nba-container19">
@@ -755,10 +842,16 @@ a:hover{
             <h1 class="nba-text060">{{ $data->ytd }}
             </h1>
          </div>
-         <div class="nba-container19 dupimage">
-         <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
-         @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-               <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+         <div class="nba-container19 playon-cell">
+         @if($playOnTeam)
+            <div>
+               <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
+                  <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_nickname ?? $playOnTeam->team_name }}">{{ $playOnTeam->team_nickname ?? preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
+               </div>
+            </div>
+         @else
+            <h1 class="nba-text048"></h1>
          @endif
          </div>
       </div>
@@ -824,8 +917,8 @@ a:hover{
          <div class="nba-container17">
             <h1 class="nba-text025">YTD</h1>
          </div>
-         <div class="nba-container08 dupimage">
-            <h1 class="nba-text025"></h1>
+         <div class="nba-container22 playon-header">
+            <h1 class="nba-text025">Play</h1>
          </div>
       </div>
    @endif 
@@ -857,6 +950,16 @@ a:hover{
                      $image_display = $data->logo; // You can set a default image here if needed
                      break;
              }
+           @endphp
+           @php
+            $playOnTeam = null;
+            if (!empty($data->play_on)) {
+                $playOnTeam = DB::table('teams')
+                    ->leftJoin('teams_name', 'teams_name.team_id', '=', 'teams.team_id')
+                    ->select('teams.id', 'teams.team_name', 'teams.team_abbreviation', 'teams.logo', 'teams_name.team_nickname')
+                    ->where('teams.id', $data->play_on)
+                    ->first();
+            }
            @endphp
       <div class="nba-container18">
          <div class="nba-container19">
@@ -911,10 +1014,16 @@ a:hover{
             <h1 class="nba-text060">{{ $data->ytd }}
             </h1>
          </div>
-         <div class="nba-container19 dupimage">
-         <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
-         @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-               <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+         <div class="nba-container19 playon-cell">
+         @if($playOnTeam)
+            <div>
+               <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
+                  <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_nickname ?? $playOnTeam->team_name }}">{{ $playOnTeam->team_nickname ?? preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
+               </div>
+            </div>
+         @else
+            <h1 class="nba-text048"></h1>
          @endif
          </div>
       </div>
@@ -980,8 +1089,8 @@ a:hover{
       <div class="nba-container17">
          <h1 class="nba-text025">YTD</h1>
       </div>
-      <div class="nba-container08 dupimage">
-         <h1 class="nba-text025"></h1>
+      <div class="nba-container22 playon-header">
+         <h1 class="nba-text025">Play</h1>
       </div>
    </div>
 @endif 
@@ -1013,6 +1122,16 @@ a:hover{
                   $image_display = $data->logo; // You can set a default image here if needed
                   break;
           }
+        @endphp
+        @php
+            $playOnTeam = null;
+            if (!empty($data->play_on)) {
+                $playOnTeam = DB::table('teams')
+                    ->leftJoin('teams_name', 'teams_name.team_id', '=', 'teams.team_id')
+                    ->select('teams.id', 'teams.team_name', 'teams.team_abbreviation', 'teams.logo', 'teams_name.team_nickname')
+                    ->where('teams.id', $data->play_on)
+                    ->first();
+            }
         @endphp
    <div class="nba-container18">
       <div class="nba-container19">
@@ -1067,11 +1186,17 @@ a:hover{
          <h1 class="nba-text060">{{ $data->ytd }}
          </h1>
       </div>
-      <div class="nba-container19 dupimage">
-      <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
-      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
-      @endif
+      <div class="nba-container19 playon-cell">
+         @if($playOnTeam)
+            <div>
+               <div class="nba-container19 dupimage" style="width: 100% !important;flex-direction: column;justify-content: flex-start;">
+                  <img alt="image" src="{{ asset($playOnTeam->logo) }}" class="nba-image1 image-left">
+                  <span class="team-name team-name-custom-font-size desktop" title="{{ $playOnTeam->team_nickname ?? $playOnTeam->team_name }}">{{ $playOnTeam->team_nickname ?? preg_replace('/^.*\s/u', '', $playOnTeam->team_name) }}</span>
+               </div>
+            </div>
+         @else
+            <h1 class="nba-text048"></h1>
+         @endif
       </div>
    </div>
         @endif

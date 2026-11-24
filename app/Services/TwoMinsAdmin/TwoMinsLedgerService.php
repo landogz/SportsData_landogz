@@ -25,7 +25,10 @@ use RuntimeException;
 class TwoMinsLedgerService
 {
     /** The ledger's own fields, as opposed to bookkeeping columns. */
-    private const FIELDS = ['date', 'win', 'loss', 'profit', 'sport_name'];
+    private const FIELDS = ['date', 'win', 'loss', 'profit', 'sport_name', 'wager_type'];
+
+    /** @var array<int, string> */
+    public const WAGER_TYPES = ['ATS', 'OU', 'SU'];
 
     public function __construct(
         private TwoMinutesService $twoMinutes
@@ -44,6 +47,7 @@ class TwoMinsLedgerService
                 'category' => '2minutes',
                 'sport' => '2minutes',
                 'sport_name' => $data['sport_name'] ?? null,
+                'wager_type' => $this->normaliseWagerType($data['wager_type'] ?? null),
                 // The legacy form never set this, so new rows landed with a null
                 // season and dropped out of every season-scoped read.
                 'season_year' => $this->seasonFor($date),
@@ -74,7 +78,11 @@ class TwoMinsLedgerService
                     continue;
                 }
 
-                $new = $field === 'date' ? $this->normaliseDate($data[$field]) : $data[$field];
+                $new = match ($field) {
+                    'date' => $this->normaliseDate($data[$field]),
+                    'wager_type' => $this->normaliseWagerType($data[$field]),
+                    default => $data[$field],
+                };
                 $old = $row->getAttribute($field);
 
                 if ((string) $old !== (string) $new) {
@@ -176,5 +184,15 @@ class TwoMinsLedgerService
         }
 
         return Carbon::parse($date)->toDateString();
+    }
+
+    /**
+     * Marc terms only: ATS · OU · SU. Blank / unknown → ATS.
+     */
+    private function normaliseWagerType($type): string
+    {
+        $type = strtoupper(trim((string) ($type ?? '')));
+
+        return in_array($type, self::WAGER_TYPES, true) ? $type : 'ATS';
     }
 }

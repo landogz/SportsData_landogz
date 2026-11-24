@@ -89,6 +89,14 @@
     background:#f8fafc;border:1px solid var(--tmo-line);font-size:.74rem;font-weight:700;color:#334155;
   }
   .tmo-sport-pill.is-default{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+  .tmo-type-pill{
+    display:inline-flex;align-items:center;padding:.2rem .55rem;border-radius:999px;
+    background:#f8fafc;border:1px solid var(--tmo-line);font-size:.74rem;font-weight:700;color:#334155;
+    letter-spacing:.04em;
+  }
+  .tmo-type-pill.is-ats{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+  .tmo-type-pill.is-ou{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
+  .tmo-type-pill.is-su{background:#fff7ed;border-color:#fed7aa;color:#c2410c}
   .tmo-profit.is-up{color:var(--tmo-ok);font-weight:700}
   .tmo-profit.is-down{color:var(--tmo-danger);font-weight:700}
   .tmo-actions{display:flex;gap:.15rem;justify-content:flex-end;align-items:center}
@@ -138,9 +146,45 @@
     background:var(--tmo-soft)!important;color:var(--tmo-ink)!important;border-color:#cbd5e1!important;
   }
   #tmoLedgerTable_wrapper .dataTables_paginate .paginate_button.disabled{opacity:.45}
-  .tmo-modal-grid{display:grid;grid-template-columns:1fr;gap:.75rem}
-  @media (min-width:640px){.tmo-modal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .tmo-modal-grid .span-2{grid-column:1/-1}
+  /* Ledger Add / Edit modal — meta + result strips */
+  .tmo-modal .modal-content{border:1px solid var(--tmo-line);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(15,23,42,.14)}
+  .tmo-modal .modal-header{
+    padding:1rem 1.15rem;border-bottom:1px solid var(--tmo-line);background:#fff;
+  }
+  .tmo-modal .modal-title{font-size:1.05rem;font-weight:800;color:var(--tmo-ink);letter-spacing:-.01em}
+  .tmo-modal .modal-body{padding:1.1rem 1.15rem 1.25rem;background:#fafbfc}
+  .tmo-modal .modal-footer{
+    padding:.85rem 1.15rem;border-top:1px solid var(--tmo-line);background:#fff;gap:.5rem;
+  }
+  .tmo-form{display:flex;flex-direction:column;gap:1rem;min-width:0}
+  .tmo-form-section{
+    background:#fff;border:1px solid var(--tmo-line);border-radius:12px;padding:.85rem .9rem .95rem;min-width:0;
+  }
+  .tmo-form-section-title{
+    margin:0 0 .7rem;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b;
+  }
+  .tmo-form-meta,.tmo-form-result{
+    display:grid;grid-template-columns:1fr;gap:.7rem .75rem;min-width:0;
+  }
+  @media (min-width:480px){
+    .tmo-form-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tmo-form-meta .tmo-field:last-child{grid-column:1/-1}
+    .tmo-form-result{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (min-width:768px){
+    .tmo-form-meta{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .tmo-form-meta .tmo-field:last-child{grid-column:auto}
+  }
+  .tmo-form .tmo-field{min-width:0}
+  .tmo-form .form-control,.tmo-form .form-select{
+    min-height:44px;border-radius:10px;border-color:#e2e8f0;font-size:.9rem;font-weight:600;color:var(--tmo-ink);
+  }
+  .tmo-form .form-control:focus,.tmo-form .form-select:focus{
+    border-color:var(--tmo-primary);box-shadow:0 0 0 3px rgba(37,99,235,.14);
+  }
+  .tmo-input-num{font-variant-numeric:tabular-nums;text-align:right}
+  .tmo-modal .modal-dialog{width:calc(100% - 1.25rem);max-width:560px;margin:.75rem auto}
+  @media (min-width:768px){.tmo-modal .modal-dialog{max-width:640px;margin:1.75rem auto}}
   .tmo-sport-radios{display:flex;flex-wrap:wrap;gap:.45rem .65rem}
   .tmo-sport-radios .form-check{margin:0;min-height:44px;display:flex;align-items:center}
   .tmo-context{
@@ -212,6 +256,15 @@
         </select>
       </div>
       <div class="tmo-field tmo-field-compact">
+        <label class="tmo-field-label" for="tmoFilterType">Type</label>
+        <select class="form-select form-select-sm" id="tmoFilterType">
+          <option value="all">All types</option>
+          @foreach($types as $type)
+            <option value="{{ $type }}">{{ $type }}</option>
+          @endforeach
+        </select>
+      </div>
+      <div class="tmo-field tmo-field-compact">
         <label class="tmo-field-label" for="tmoFilterSeason">Season</label>
         <select class="form-select form-select-sm" id="tmoFilterSeason">
           <option value="">All seasons</option>
@@ -237,6 +290,7 @@
             <th class="tmo-num">Loss</th>
             <th class="tmo-num">Profit</th>
             <th>Sport</th>
+            <th>Type</th>
             <th class="text-end">Actions</th>
           </tr>
         </thead>
@@ -247,8 +301,8 @@
 </div>
 
 {{-- Add report --}}
-<div class="modal fade tmo-page" id="tmoAddModal" tabindex="-1" aria-labelledby="tmoAddTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
+<div class="modal fade tmo-page tmo-modal" id="tmoAddModal" tabindex="-1" aria-labelledby="tmoAddTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="tmoAddTitle">Add ledger report</h5>
@@ -256,33 +310,10 @@
       </div>
       <form id="tmoAddForm">
         <div class="modal-body">
-          <div class="tmo-modal-grid">
-            <div class="tmo-field">
-              <label class="tmo-field-label" for="tmoAddDate">Date</label>
-              <input type="date" class="form-control" id="tmoAddDate" required>
-            </div>
-            <div class="tmo-field">
-              <label class="tmo-field-label" for="tmoAddSport">Sport</label>
-              <select class="form-select" id="tmoAddSport" required>
-                <option value="">Select sport</option>
-                @foreach($sports as $sport)
-                  <option value="{{ $sport }}">{{ $sport }}</option>
-                @endforeach
-              </select>
-            </div>
-            <div class="tmo-field">
-              <label class="tmo-field-label" for="tmoAddWin">Win</label>
-              <input type="number" class="form-control" id="tmoAddWin" min="0" step="1" required>
-            </div>
-            <div class="tmo-field">
-              <label class="tmo-field-label" for="tmoAddLoss">Loss</label>
-              <input type="number" class="form-control" id="tmoAddLoss" min="0" step="1" required>
-            </div>
-            <div class="tmo-field span-2">
-              <label class="tmo-field-label" for="tmoAddProfit">Profit</label>
-              <input type="number" class="form-control" id="tmoAddProfit" step="1" required>
-            </div>
-          </div>
+          @include('auth.admin.twominutes-overall.partials.ledger-form-fields', [
+            'idPrefix' => 'tmoAdd',
+            'sportPlaceholder' => true,
+          ])
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
@@ -294,8 +325,8 @@
 </div>
 
 {{-- Edit report --}}
-<div class="modal fade tmo-page" id="tmoEditModal" tabindex="-1" aria-labelledby="tmoEditTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
+<div class="modal fade tmo-page tmo-modal" id="tmoEditModal" tabindex="-1" aria-labelledby="tmoEditTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="tmoEditTitle">Edit ledger report</h5>
@@ -304,32 +335,10 @@
       <form id="tmoEditForm">
         <input type="hidden" id="tmoEditId">
         <div class="modal-body">
-          <div class="tmo-modal-grid">
-            <div class="tmo-field">
-              <label class="tmo-field-label" for="tmoEditDate">Date</label>
-              <input type="date" class="form-control" id="tmoEditDate" required>
-            </div>
-            <div class="tmo-field">
-              <label class="tmo-field-label" for="tmoEditSport">Sport</label>
-              <select class="form-select" id="tmoEditSport" required>
-                @foreach($sports as $sport)
-                  <option value="{{ $sport }}">{{ $sport }}</option>
-                @endforeach
-              </select>
-            </div>
-            <div class="tmo-field">
-              <label class="tmo-field-label" for="tmoEditWin">Win</label>
-              <input type="number" class="form-control" id="tmoEditWin" min="0" step="1" required>
-            </div>
-            <div class="tmo-field">
-              <label class="tmo-field-label" for="tmoEditLoss">Loss</label>
-              <input type="number" class="form-control" id="tmoEditLoss" min="0" step="1" required>
-            </div>
-            <div class="tmo-field span-2">
-              <label class="tmo-field-label" for="tmoEditProfit">Profit</label>
-              <input type="number" class="form-control" id="tmoEditProfit" step="1" required>
-            </div>
-          </div>
+          @include('auth.admin.twominutes-overall.partials.ledger-form-fields', [
+            'idPrefix' => 'tmoEdit',
+            'sportPlaceholder' => false,
+          ])
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
@@ -384,5 +393,5 @@
     csrfToken: @json(csrf_token()),
   };
 </script>
-<script src="{{ asset('js/modules/twominutes-overall/twominutes-overall.js') }}?v=2"></script>
+<script src="{{ asset('js/modules/twominutes-overall/twominutes-overall.js') }}?v=3"></script>
 @endpush

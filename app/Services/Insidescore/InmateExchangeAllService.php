@@ -14,7 +14,7 @@ class InmateExchangeAllService
      * Generate All leagues (same as /insidescore/inmate-exchange All) and
      * return the history-friendly payload: date + file.
      *
-     * @return array{date: string, file: string, url: string, filename: string, empty: bool, dates: list<string>, early_morning_window: bool}
+     * @return array{date: string, file: string, url: string, filename: string, empty: bool, dates: list<string>, early_morning_window: bool, evening_tomorrow_window: bool}
      */
     public function generate(?string $date = null): array
     {
@@ -34,6 +34,7 @@ class InmateExchangeAllService
             'empty' => $result['empty'],
             'dates' => $result['dates'],
             'early_morning_window' => $result['early_morning_window'],
+            'evening_tomorrow_window' => $result['evening_tomorrow_window'],
         ];
     }
 

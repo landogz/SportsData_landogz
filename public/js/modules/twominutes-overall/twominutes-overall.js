@@ -105,9 +105,17 @@
     if (label) label.textContent = defaultSportLabel(sport);
   }
 
+  function typePillClass(type) {
+    var t = String(type || 'ATS').toUpperCase();
+    if (t === 'OU') return 'tmo-type-pill is-ou';
+    if (t === 'SU') return 'tmo-type-pill is-su';
+    return 'tmo-type-pill is-ats';
+  }
+
   function rowHtml(entry) {
     var sportClass = entry.is_default ? ' tmo-sport-pill is-default' : ' tmo-sport-pill';
     var sportLabel = entry.sport_label + (entry.is_default ? ' · Default' : '');
+    var wagerType = entry.wager_type || entry.type_label || 'ATS';
 
     return '<tr data-tmo-id="' + entry.id + '">' +
       '<td data-order="' + escapeHtml(entry.date || '') + '">' + escapeHtml(entry.date_label) + '</td>' +
@@ -116,6 +124,7 @@
       '<td class="tmo-num"><span class="tmo-profit' + profitClass(entry.profit) + '">' +
         escapeHtml(entry.profit_display) + '</span></td>' +
       '<td class="tmo-sport-cell"><span class="' + sportClass.trim() + '">' + escapeHtml(sportLabel) + '</span></td>' +
+      '<td><span class="' + typePillClass(wagerType) + '">' + escapeHtml(wagerType) + '</span></td>' +
       '<td class="text-end">' +
         '<div class="tmo-actions">' +
           '<button type="button" class="tmo-icon-btn" data-tmo-edit="' + entry.id + '" title="Edit" aria-label="Edit report">' +
@@ -151,7 +160,7 @@
     destroyTable();
 
     if (!entries || !entries.length) {
-      body.innerHTML = '<tr><td colspan="6" class="tmo-empty">No ledger reports match these filters.</td></tr>';
+      body.innerHTML = '<tr><td colspan="7" class="tmo-empty">No ledger reports match these filters.</td></tr>';
       return;
     }
 
@@ -169,7 +178,7 @@
       autoWidth: false,
       order: [[0, 'desc']],
       columnDefs: [
-        { targets: [5], orderable: false, searchable: false },
+        { targets: [6], orderable: false, searchable: false },
       ],
       language: {
         search: '',
@@ -192,6 +201,9 @@
     var sportSelect = $('tmoFilterSport');
     if (sportSelect && filters.sport) sportSelect.value = filters.sport;
 
+    var typeSelect = $('tmoFilterType');
+    if (typeSelect && filters.type) typeSelect.value = filters.type;
+
     seasonOptions(state.payload.seasons || []);
     var seasonSelect = $('tmoFilterSeason');
     if (seasonSelect && filters.season) seasonSelect.value = String(filters.season);
@@ -203,8 +215,9 @@
 
   function filterParams() {
     var sport = $('tmoFilterSport') ? $('tmoFilterSport').value : 'all';
+    var type = $('tmoFilterType') ? $('tmoFilterType').value : 'all';
     var season = $('tmoFilterSeason') ? $('tmoFilterSeason').value : '';
-    var params = { sport: sport };
+    var params = { sport: sport, type: type || 'all' };
     if (season) params.season = season;
     return params;
   }
@@ -228,6 +241,7 @@
     var form = $('tmoAddForm');
     if (form) form.reset();
     if ($('tmoAddDate')) $('tmoAddDate').value = new Date().toISOString().slice(0, 10);
+    if ($('tmoAddType')) $('tmoAddType').value = 'ATS';
     if (modal && window.bootstrap) {
       bootstrap.Modal.getOrCreateInstance(modal).show();
     }
@@ -241,6 +255,7 @@
         $('tmoEditId').value = entry.id;
         $('tmoEditDate').value = entry.date || '';
         $('tmoEditSport').value = entry.sport_name || '';
+        if ($('tmoEditType')) $('tmoEditType').value = entry.wager_type || 'ATS';
         $('tmoEditWin').value = entry.win;
         $('tmoEditLoss').value = entry.loss;
         $('tmoEditProfit').value = entry.profit;
@@ -259,6 +274,7 @@
     axios.post(API, {
       date: $('tmoAddDate').value,
       sport_name: $('tmoAddSport').value,
+      wager_type: $('tmoAddType') ? $('tmoAddType').value : 'ATS',
       win: parseInt($('tmoAddWin').value, 10) || 0,
       loss: parseInt($('tmoAddLoss').value, 10) || 0,
       profit: parseInt($('tmoAddProfit').value, 10) || 0,
@@ -284,6 +300,7 @@
     axios.put(API + '/' + id, {
       date: $('tmoEditDate').value,
       sport_name: $('tmoEditSport').value,
+      wager_type: $('tmoEditType') ? $('tmoEditType').value : 'ATS',
       win: parseInt($('tmoEditWin').value, 10) || 0,
       loss: parseInt($('tmoEditLoss').value, 10) || 0,
       profit: parseInt($('tmoEditProfit').value, 10) || 0,
@@ -381,6 +398,9 @@
 
     if ($('tmoFilterSport')) {
       $('tmoFilterSport').addEventListener('change', load);
+    }
+    if ($('tmoFilterType')) {
+      $('tmoFilterType').addEventListener('change', load);
     }
     if ($('tmoFilterSeason')) {
       $('tmoFilterSeason').addEventListener('change', load);

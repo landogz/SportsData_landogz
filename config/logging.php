@@ -64,7 +64,9 @@ return [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),
             'level' => env('LOG_LEVEL', 'debug'),
-            'days' => 1,
+            // 2026-11-20 (ops): was 1 day, too short to investigate problems.
+            // A day is ~250 KB on the new server. Override with LOG_DAILY_DAYS in .env.
+            'days' => env('LOG_DAILY_DAYS', 14),
         ],
 
         'slack' => [

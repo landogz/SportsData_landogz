@@ -78,6 +78,17 @@ class InmateExchangeExportService
     }
 
     /**
+     * 5:30–6:30 PM America/New_York (inclusive): Corrlinks daily file is tomorrow's games.
+     */
+    public function isEveningTomorrowWindow(?Carbon $now = null): bool
+    {
+        $now = $now ?: Carbon::now('America/New_York');
+        $minutes = ($now->hour * 60) + $now->minute;
+
+        return $minutes >= (17 * 60 + 30) && $minutes <= (18 * 60 + 30);
+    }
+
+    /**
      * 7:00 AM–1:59 PM America/New_York —
      * NFL weekly may append under the daily slate; CFB weekly ships as its own Corrlinks file.
      */
@@ -276,8 +287,9 @@ class InmateExchangeExportService
     }
 
     /**
-     * Dates to generate for a request date. Between 1:00–5:59 AM ET, when the
-     * request date is "today", prepend yesterday.
+     * Dates to generate for a request date.
+     * - 1:00–5:59 AM ET + today → [yesterday, today]
+     * - 5:30–6:30 PM ET + today → [tomorrow]
      *
      * @return list<string>
      */
@@ -293,6 +305,10 @@ class InmateExchangeExportService
             return [$yesterday, $date];
         }
 
+        if ($this->isEveningTomorrowWindow($now) && $date === $today) {
+            return [$now->copy()->addDay()->toDateString()];
+        }
+
         return [$date];
     }
 
@@ -303,6 +319,7 @@ class InmateExchangeExportService
      *   date: string,
      *   dates: list<string>,
      *   early_morning_window: bool,
+     *   evening_tomorrow_window: bool,
      *   nfl_weekly_append_window: bool,
      *   nfl_weekly_appended: bool,
      *   nhl_omitted_for_nfl_weekly: bool,
@@ -318,12 +335,16 @@ class InmateExchangeExportService
     {
         $now = Carbon::now('America/New_York');
         $date = Carbon::parse($date, 'America/New_York')->toDateString();
+        $today = $now->copy()->startOfDay()->toDateString();
         $dates = $this->resolveExportDates($date, $now);
-        $earlyMorning = count($dates) > 1;
+        $earlyMorning = $this->isEarlyMorningWindow($now) && $date === $today;
+        $eveningTomorrow = $this->isEveningTomorrowWindow($now) && $date === $today;
+        // Evening remap: store under tomorrow so folder matches the slate.
+        $storageDate = $eveningTomorrow ? ($dates[0] ?? $date) : $date;
         $leagues = $this->leaguesFromSubOptions($inmate->sub_options);
         $blocks = [];
 
-        // Yesterday first (when in 1–6 AM ET window), then today / request date.
+        // Yesterday first (when in 1–6 AM ET window), then today / tomorrow / request date.
         foreach ($dates as $exportDate) {
             foreach ($leagues as $league) {
                 $text = $this->leagueText($league, $exportDate);
@@ -346,7 +367,7 @@ class InmateExchangeExportService
             ? "MSG\n\nNo odds for {$dateLabel} (leagues: ".implode(', ', $leagues ?: ['none']).")\n\nthanks and be safe"
             : $this->composeMessage($parts);
 
-        $relativeDir = self::RELATIVE_ROOT.'/'.$date;
+        $relativeDir = self::RELATIVE_ROOT.'/'.$storageDate;
         Storage::disk(self::DISK)->makeDirectory($relativeDir);
 
         $slug = $this->inmateSlug($inmate);
@@ -379,9 +400,10 @@ class InmateExchangeExportService
         }
 
         return [
-            'date' => $date,
+            'date' => $storageDate,
             'dates' => $dates,
             'early_morning_window' => $earlyMorning,
+            'evening_tomorrow_window' => $eveningTomorrow,
             'nfl_weekly_append_window' => $this->isNflWeeklyAppendWindow($now),
             'nfl_weekly_appended' => $nflWeeklyAppended,
             'nhl_omitted_for_nfl_weekly' => $nhlOmitted,
@@ -417,6 +439,7 @@ class InmateExchangeExportService
      *   date: string,
      *   dates: list<string>,
      *   early_morning_window: bool,
+     *   evening_tomorrow_window: bool,
      *   empty: bool,
      *   character_count: int,
      *   filename: string,
@@ -428,8 +451,11 @@ class InmateExchangeExportService
     {
         $now = Carbon::now('America/New_York');
         $date = Carbon::parse($date, 'America/New_York')->toDateString();
+        $today = $now->copy()->startOfDay()->toDateString();
         $dates = $this->resolveExportDates($date, $now);
-        $earlyMorning = count($dates) > 1;
+        $earlyMorning = $this->isEarlyMorningWindow($now) && $date === $today;
+        $eveningTomorrow = $this->isEveningTomorrowWindow($now) && $date === $today;
+        $storageDate = $eveningTomorrow ? ($dates[0] ?? $date) : $date;
         $parts = [];
 
         foreach ($dates as $exportDate) {
@@ -447,7 +473,7 @@ class InmateExchangeExportService
             ? "MSG\n\nNo finals for {$dateLabel} (All leagues)\n\nthanks and be safe"
             : "MSG\n\n".implode("\n\n", $parts)."\n\nthanks and be safe";
 
-        $relativeDir = self::RELATIVE_ROOT.'/'.$date;
+        $relativeDir = self::RELATIVE_ROOT.'/'.$storageDate;
         Storage::disk(self::DISK)->makeDirectory($relativeDir);
 
         $filename = 'all.txt';
@@ -455,9 +481,10 @@ class InmateExchangeExportService
         Storage::disk(self::DISK)->put($relativePath, $full);
 
         return [
-            'date' => $date,
+            'date' => $storageDate,
             'dates' => $dates,
             'early_morning_window' => $earlyMorning,
+            'evening_tomorrow_window' => $eveningTomorrow,
             'empty' => $empty,
             'character_count' => strlen($full),
             'filename' => $filename,

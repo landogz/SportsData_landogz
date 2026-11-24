@@ -48,6 +48,46 @@ class InmateAccountsController extends Controller
         ];
     }
 
+    /**
+     * Only allow return paths back to the inmate-accounts list (keeps focus/mode).
+     * Accepts absolute or relative URLs; blocks open redirects.
+     */
+    protected function safeListReturnUrl(?string $return): string
+    {
+        $fallback = route('inmate-accounts.index');
+        if ($return === null || trim($return) === '') {
+            return $fallback;
+        }
+
+        $return = trim($return);
+        $path = parse_url($return, PHP_URL_PATH);
+        $query = parse_url($return, PHP_URL_QUERY);
+
+        if (!is_string($path) || $path === '') {
+            return $fallback;
+        }
+
+        $allowedPath = parse_url(route('inmate-accounts.index'), PHP_URL_PATH);
+        if ($path !== $allowedPath) {
+            return $fallback;
+        }
+
+        // Reject host-switching absolute URLs
+        $host = parse_url($return, PHP_URL_HOST);
+        if (is_string($host) && $host !== '' && $host !== request()->getHost()) {
+            return $fallback;
+        }
+
+        return $query ? ($path . '?' . $query) : $path;
+    }
+
+    protected function listReturnFromRequest(Request $request): string
+    {
+        return $this->safeListReturnUrl(
+            $request->input('return', $request->query('return'))
+        );
+    }
+
     public function index(Request $request)
     {
         $focus = strtolower(trim((string) $request->query('focus', '')));
@@ -252,14 +292,21 @@ class InmateAccountsController extends Controller
         ];
     }
 
-    public function create()
+    public function create(Request $request)
     {
         $inmateFacilities = InmateFacility::orderBy('name')->get();
         $corrlinksAccounts = CorrlinksAccount::orderBy('username')->get();
         $subOptionChoices = static::subOptionChoices();
         $paymentMethodChoices = static::paymentMethodChoices();
+        $returnUrl = $this->listReturnFromRequest($request);
 
-        return view('auth.admin.insidescore.inmate-accounts.create', compact('inmateFacilities', 'corrlinksAccounts', 'subOptionChoices', 'paymentMethodChoices'));
+        return view('auth.admin.insidescore.inmate-accounts.create', compact(
+            'inmateFacilities',
+            'corrlinksAccounts',
+            'subOptionChoices',
+            'paymentMethodChoices',
+            'returnUrl'
+        ));
     }
 
     public function store(Request $request)
@@ -308,15 +355,17 @@ class InmateAccountsController extends Controller
         $account = InmateAccount::create($validated);
         app(InmateAccountPaymentHistoryService::class)->recordAfterCreate($account);
 
-        return redirect()->route('inmate-accounts.index')->with('success', 'Inmate account created successfully.');
+        return redirect($this->listReturnFromRequest($request))
+            ->with('success', 'Inmate account created successfully.');
     }
 
-    public function edit(InmateAccount $inmateAccount)
+    public function edit(Request $request, InmateAccount $inmateAccount)
     {
         $inmateFacilities = InmateFacility::orderBy('name')->get();
         $corrlinksAccounts = CorrlinksAccount::orderBy('username')->get();
         $subOptionChoices = static::subOptionChoices();
         $paymentMethodChoices = static::paymentMethodChoices();
+        $returnUrl = $this->listReturnFromRequest($request);
 
         $inmateAccount->load(['paymentHistories.user']);
         $paymentHistories = $inmateAccount->paymentHistories;
@@ -327,7 +376,8 @@ class InmateAccountsController extends Controller
             'corrlinksAccounts',
             'subOptionChoices',
             'paymentMethodChoices',
-            'paymentHistories'
+            'paymentHistories',
+            'returnUrl'
         ));
     }
 
@@ -381,7 +431,8 @@ class InmateAccountsController extends Controller
         $inmateAccount->refresh();
         $historyService->recordAfterUpdate($inmateAccount, $previousPayment);
 
-        return redirect()->route('inmate-accounts.index')->with('success', 'Inmate account updated successfully.');
+        return redirect($this->listReturnFromRequest($request))
+            ->with('success', 'Inmate account updated successfully.');
     }
 
     public function paymentHistory(InmateAccount $inmateAccount)
@@ -395,9 +446,10 @@ class InmateAccountsController extends Controller
         ));
     }
 
-    public function destroy(InmateAccount $inmateAccount)
+    public function destroy(Request $request, InmateAccount $inmateAccount)
     {
         $inmateAccount->delete();
-        return redirect()->route('inmate-accounts.index')->with('success', 'Inmate account deleted successfully.');
+        return redirect($this->listReturnFromRequest($request))
+            ->with('success', 'Inmate account deleted successfully.');
     }
 }

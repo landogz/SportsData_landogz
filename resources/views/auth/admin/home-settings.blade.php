@@ -505,8 +505,8 @@
                     ];
                 @endphp
                 <p class="text-muted small mb-3">
-                    Top strip on the homepage: <strong>Login | Register | SDXperts | Odds</strong>.
-                    Path (<code>/odds</code>) or full <code>https://</code> URL. Turn a link off to hide it. Logged-in visitors see Member / Sign out instead of Login / Register slots.
+                    Top strip on the homepage: <strong>menu | Member | SDXperts | Odds | LOGIN / Hi Name</strong>.
+                    Link 3–4 control SDXperts and Odds (path or full <code>https://</code> URL). Link 1–2 (Login/Register) are unused — auth is a single chip: <em>LOGIN</em> when logged out, <em>Hi FirstName</em> when logged in. Sign out lives in the side menu only.
                 </p>
                 <div class="row">
                     @foreach($escapeDefaults as $slot => $fallback)

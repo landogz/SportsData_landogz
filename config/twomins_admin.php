@@ -83,7 +83,7 @@ return [
     /*
     | Fields that hold a team id rather than free text. The legacy admin showed
     | these as a team dropdown labelled "Select Opponent", so the new admin does
-    | too. `play_on` is the foe, and only nbamins carries the column.
+    | too. `play_on` is the foe (nbamins + cfbmins + cbbmins).
     */
     'team_fields' => ['play_on'],
 
@@ -141,7 +141,7 @@ return [
             'league_id' => 2,
             // No whitelist: the legacy admin offers every team in the league.
             'team_ids' => [],
-            'extra_fields' => [],
+            'extra_fields' => ['play_on'],
             'sections' => [
                 'ats' => ['The Good', 'The Bad', 'The Ugly', 'The TV Good', 'The TV Bad', 'Misc'],
                 'ou' => ['The Overs', 'The Unders', 'Misc_ou'],
@@ -156,7 +156,7 @@ return [
             'sport_id' => 2,
             'league_id' => 4,
             'team_ids' => [],
-            'extra_fields' => [],
+            'extra_fields' => ['play_on'],
             'sections' => [
                 'ats' => ['The Good', 'The Bad', 'The Ugly', 'The TV Good', 'The TV Bad', 'Misc'],
                 'ou' => ['The Overs', 'The Unders', 'Misc_ou'],

@@ -18,6 +18,7 @@ class alltime extends Model
         'category',
         'sport',
         'sport_name',
+        'wager_type',
         'season_year',
         'default'
     ];
