@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Services\Picks\StorefrontCatalogueService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class StorefrontPurchaseController extends Controller
 {
@@ -15,9 +16,7 @@ class StorefrontPurchaseController extends Controller
 
     public function record(Request $request): JsonResponse
     {
-        $validated = $request->validate([
-            'order_ref' => 'nullable|string|max:64',
-            'member_ref' => 'nullable|string|max:64',
+        $itemRules = [
             'pick_id' => 'nullable',
             'group_key' => 'nullable|string|max:64',
             'purchase_type' => 'required|string|in:PAW,PREPAID',
@@ -32,9 +31,39 @@ class StorefrontPurchaseController extends Controller
             'bought_at' => 'nullable|string|max:64',
             'last_hour' => 'nullable|string|max:128',
             'closing_line' => 'nullable|string|max:128',
-        ]);
+        ];
 
-        $result = $this->catalogue->recordPurchase($validated);
+        // Prefer one cart payload (avoids throttle:10,1 mid-checkout). Single-item body still works.
+        if ($request->has('items')) {
+            $validated = $request->validate([
+                'items' => 'required|array|min:1|max:40',
+                'items.*.pick_id' => $itemRules['pick_id'],
+                'items.*.group_key' => $itemRules['group_key'],
+                'items.*.purchase_type' => $itemRules['purchase_type'],
+                'items.*.amount_cents' => $itemRules['amount_cents'],
+                'items.*.currency' => $itemRules['currency'],
+                'items.*.payment_ref' => $itemRules['payment_ref'],
+                'items.*.channel' => $itemRules['channel'],
+                'items.*.play' => $itemRules['play'],
+                'items.*.rating_number' => $itemRules['rating_number'],
+                'items.*.rating_type' => $itemRules['rating_type'],
+                'items.*.bought_at' => $itemRules['bought_at'],
+                'items.*.last_hour' => $itemRules['last_hour'],
+                'items.*.closing_line' => $itemRules['closing_line'],
+            ]);
+            $rows = $validated['items'];
+        } else {
+            $validated = $request->validate($itemRules);
+            $rows = [$validated];
+        }
+
+        $user = Auth::user();
+        // Always bind member from session — never trust client member_ref.
+        $memberRef = $user
+            ? (string) ($user->id ?? $user->email ?? 'member')
+            : 'guest';
+
+        $result = $this->catalogue->recordPurchases($rows, $memberRef);
 
         return response()->json([
             'status' => $result['status'],
@@ -56,6 +85,14 @@ class StorefrontPurchaseController extends Controller
             'last_hour' => 'nullable|string|max:128',
             'closing_line' => 'nullable|string|max:128',
         ]);
+
+        $user = Auth::user();
+        if ($user) {
+            $validated['member_ref'] = (string) ($user->id ?? $user->email ?? '');
+            if (empty($validated['name'])) {
+                $validated['name'] = (string) ($user->name ?? $user->email ?? 'Member');
+            }
+        }
 
         $result = $this->catalogue->askForHelp($validated);
 

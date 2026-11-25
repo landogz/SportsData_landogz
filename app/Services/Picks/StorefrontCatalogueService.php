@@ -142,13 +142,49 @@ class StorefrontCatalogueService
     }
 
     /**
+     * Record a full cart in one call (one HTTP hit under throttle:10,1).
+     *
+     * @param  list<array<string, mixed>>  $items
+     * @return array{status: bool, message: string, data: array<string, mixed>}
+     */
+    public function recordPurchases(array $items, string $memberRef): array
+    {
+        $orders = [];
+        $failed = 0;
+
+        foreach ($items as $payload) {
+            $payload['member_ref'] = $memberRef;
+            $result = $this->recordPurchase($payload);
+            $orders[] = $result['data'];
+            if (! $result['status']) {
+                $failed++;
+            }
+        }
+
+        $ok = $failed === 0 && $orders !== [];
+
+        return [
+            'status' => $ok,
+            'message' => $ok
+                ? (count($orders) === 1 ? 'Purchase recorded.' : count($orders).' purchases recorded.')
+                : ($failed === count($orders) ? 'Purchase failed.' : 'Some purchases failed.'),
+            'data' => [
+                'orders' => $orders,
+                'recorded' => count($orders) - $failed,
+                'failed' => $failed,
+            ],
+        ];
+    }
+
+    /**
      * @param  array<string, mixed>  $payload
      * @return array{status: bool, message: string, data: array<string, mixed>}
      */
     public function recordPurchase(array $payload): array
     {
+        // order_ref is server-owned (see storeLocalPurchase). Client value is advisory only.
         $order = [
-            'order_ref' => (string) ($payload['order_ref'] ?? ('SD-'.uniqid())),
+            'order_ref' => (string) ($payload['order_ref'] ?? ''),
             'member_ref' => (string) ($payload['member_ref'] ?? 'guest'),
             'pick_id' => $payload['pick_id'] ?? null,
             'group_key' => $payload['group_key'] ?? null,
@@ -175,6 +211,8 @@ class StorefrontCatalogueService
             ];
         }
 
+        // shortcut: signs browser amount_cents/payment_ref until server-side payment confirm exists;
+        // do not flip PICKS_API_ACTIVE until Ian records purchases only after confirmed pay.
         $base = rtrim((string) config('picks.sdxperts_api_base'), '/');
         $key = (string) config('picks.storefront_api_key', '');
         $secret = (string) config('picks.storefront_signing_secret', '');

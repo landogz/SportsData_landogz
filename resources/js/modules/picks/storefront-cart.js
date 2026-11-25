@@ -801,6 +801,22 @@
     }
   }
 
+  function redirectToLogin(nextUrl) {
+    var shell = document.querySelector('.picks-shell');
+    var login = (shell && shell.getAttribute('data-login-url')) || '/login';
+    var sep = login.indexOf('?') >= 0 ? '&' : '?';
+    window.location.href = login + sep + 'redirect=' + encodeURIComponent(nextUrl || '/picks');
+  }
+
+  function authRequired(err, nextUrl) {
+    var status = err && err.response && err.response.status;
+    if (status === 401 || status === 419) {
+      redirectToLogin(nextUrl);
+      return true;
+    }
+    return false;
+  }
+
   function goPurchaseCheckout(channel) {
     if (!readCart().length) {
       toast('Cart is empty', false);
@@ -810,10 +826,8 @@
     var url = '/picks/purchase?pay=' + encodeURIComponent(pay);
     var shell = document.querySelector('.picks-shell');
     if (shell && shell.getAttribute('data-auth') !== '1') {
-      var login = shell.getAttribute('data-login-url') || '/login';
-      var sep = login.indexOf('?') >= 0 ? '&' : '?';
       // Cart is in localStorage — survives login round-trip.
-      window.location.href = login + sep + 'redirect=' + encodeURIComponent(url);
+      redirectToLogin(url);
       return;
     }
     if (window.PicksTabs && typeof window.PicksTabs.show === 'function') {
@@ -847,37 +861,39 @@
       return;
     }
 
-    var chain = Promise.resolve();
-    list.forEach(function (item, i) {
-      chain = chain.then(function () {
-        var purchaseType = item.pricing === 'paw' ? 'PAW' : 'PREPAID';
-        var body = {
-          order_ref: 'SD-' + Date.now() + '-' + i,
-          member_ref: memberRef,
-          pick_id: item.pick_id || null,
-          group_key: item.group_key || null,
-          purchase_type: purchaseType,
-          amount_cents: Math.round(Number(item.price || 0) * 100),
-          currency: 'USD',
-          payment_ref: channel === 'token' ? ('tok_' + Date.now()) : ('pi_local_' + Date.now()),
-          channel: channel === 'token' ? 'token' : (purchaseType === 'PAW' ? 'paw' : 'card'),
-          play: item.line || '',
-          rating_number: Number(item.stars || 0),
-          rating_type: item.rating_type || '',
-          bought_at: item.bought_at || stampEt(),
-          last_hour: item.last_hour || null,
-          closing_line: item.closing_line || null,
-        };
-        return axios.post(recordUrl, body, {
+    var payNext = '/picks/purchase?pay=' + encodeURIComponent(channel === 'token' ? 'token' : 'card');
+    var paymentRef = channel === 'token' ? 'tok_' + Date.now() : 'pi_local_' + Date.now();
+    // One request for the whole cart — stays under throttle:10,1.
+    var items = list.map(function (item) {
+      var purchaseType = item.pricing === 'paw' ? 'PAW' : 'PREPAID';
+      return {
+        pick_id: item.pick_id || null,
+        group_key: item.group_key || null,
+        purchase_type: purchaseType,
+        amount_cents: Math.round(Number(item.price || 0) * 100),
+        currency: 'USD',
+        payment_ref: paymentRef,
+        channel: channel === 'token' ? 'token' : purchaseType === 'PAW' ? 'paw' : 'card',
+        play: item.line || '',
+        rating_number: Number(item.stars || 0),
+        rating_type: item.rating_type || '',
+        bought_at: item.bought_at || stampEt(),
+        last_hour: item.last_hour || null,
+        closing_line: item.closing_line || null,
+      };
+    });
+
+    axios
+      .post(
+        recordUrl,
+        { items: items },
+        {
           headers: {
             'X-CSRF-TOKEN': csrf,
             Accept: 'application/json',
           },
-        });
-      });
-    });
-
-    chain
+        }
+      )
       .then(function () {
         var cat = catalogueIndex();
         var stamped = list.map(function (row) {
@@ -910,7 +926,12 @@
         });
       })
       .catch(function (err) {
-        var msg = (err.response && err.response.data && err.response.data.message) || 'Checkout failed';
+        if (authRequired(err, payNext)) return;
+        var status = err.response && err.response.status;
+        var msg =
+          status === 429
+            ? 'Too many checkout attempts — wait a minute and try again.'
+            : (err.response && err.response.data && err.response.data.message) || 'Checkout failed';
         notifyCard({ icon: 'error', title: 'Checkout failed', html: escapeHtml(msg), confirmText: 'OK' });
       });
   }
@@ -1026,8 +1047,13 @@
           .then(function () {
             toast('Help request sent', true);
           })
-          .catch(function () {
-            toast('Help request failed', false);
+          .catch(function (err) {
+            if (authRequired(err, window.location.pathname + window.location.search)) return;
+            var status = err.response && err.response.status;
+            toast(
+              status === 429 ? 'Too many help requests — wait a minute.' : 'Help request failed',
+              false
+            );
           });
       });
       return;
