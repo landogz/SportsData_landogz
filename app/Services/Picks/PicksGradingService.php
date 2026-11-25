@@ -38,12 +38,20 @@ class PicksGradingService
      */
     public function datatable(Request $request): array
     {
+        $draw = (int) $request->input('draw', 1);
         $status = $this->picks->connectionStatus();
         if (! $status['ok']) {
+            // Soft empty so DataTables clears "Loading…" instead of hanging on 422.
             return [
-                'status'  => false,
-                'message' => $status['message'],
-                'errors'  => [],
+                'status'  => true,
+                'message' => $status['message'] ?: 'Picks database unavailable.',
+                'data'    => [
+                    'draw'            => $draw,
+                    'recordsTotal'    => 0,
+                    'recordsFiltered' => 0,
+                    'rows'            => [],
+                    'unavailable'     => true,
+                ],
             ];
         }
 
@@ -57,7 +65,7 @@ class PicksGradingService
                 'status'  => true,
                 'message' => 'Grading results loaded.',
                 'data'    => [
-                    'draw'            => (int) $request->input('draw', 1),
+                    'draw'            => $draw,
                     'recordsTotal'    => $result['total'],
                     'recordsFiltered' => $result['filtered'],
                     'rows'            => array_map(fn ($row) => $this->mapRow($row), $result['rows']),
@@ -65,11 +73,17 @@ class PicksGradingService
             ];
         } catch (\Throwable $e) {
             return [
-                'status'  => false,
+                'status'  => true,
                 'message' => config('app.debug')
                     ? $e->getMessage()
                     : 'Unable to load grading results.',
-                'errors'  => [],
+                'data'    => [
+                    'draw'            => $draw,
+                    'recordsTotal'    => 0,
+                    'recordsFiltered' => 0,
+                    'rows'            => [],
+                    'unavailable'     => true,
+                ],
             ];
         }
     }

@@ -105,6 +105,8 @@ return [
         'retail' => '$140',
         'prepaid' => '$98',
         'prepaid_note' => '30% off',
+        // Marc names the $ later — show the nugget seat on Your Picks / marquee.
+        'token_bonus' => 'Token Bonus TBD',
     ],
     'choices_note' => 'Visit to Picks Page',
     'tagline' => 'May The Ball Bounce Our Way',
