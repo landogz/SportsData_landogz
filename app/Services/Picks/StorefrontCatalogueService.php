@@ -147,8 +147,9 @@ class StorefrontCatalogueService
      */
     public function recordPurchase(array $payload): array
     {
+        // order_ref is server-owned (see storeLocalPurchase). Client value is advisory only.
         $order = [
-            'order_ref' => (string) ($payload['order_ref'] ?? ('SD-'.uniqid())),
+            'order_ref' => (string) ($payload['order_ref'] ?? ''),
             'member_ref' => (string) ($payload['member_ref'] ?? 'guest'),
             'pick_id' => $payload['pick_id'] ?? null,
             'group_key' => $payload['group_key'] ?? null,
@@ -175,6 +176,8 @@ class StorefrontCatalogueService
             ];
         }
 
+        // shortcut: signs browser amount_cents/payment_ref until server-side payment confirm exists;
+        // do not flip PICKS_API_ACTIVE until Ian records purchases only after confirmed pay.
         $base = rtrim((string) config('picks.sdxperts_api_base'), '/');
         $key = (string) config('picks.storefront_api_key', '');
         $secret = (string) config('picks.storefront_signing_secret', '');

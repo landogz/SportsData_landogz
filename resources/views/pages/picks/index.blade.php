@@ -104,7 +104,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="{{ asset('js/modules/picks/storefront-cart.js') }}?v=36"></script>
+<script src="{{ asset('js/modules/picks/storefront-cart.js') }}?v=37"></script>
 <script src="{{ asset('js/modules/picks/storefront-tabs.js') }}?v=6"></script>
 
 <script>

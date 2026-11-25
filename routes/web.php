@@ -271,8 +271,12 @@ Route::get('/picks', [App\Http\Controllers\Picks\PicksPageController::class, 'in
 Route::get('/picks/cart', [App\Http\Controllers\Picks\PicksPageController::class, 'cart'])->name('picks.cart');
 Route::get('/picks/purchase', [App\Http\Controllers\Picks\PicksPageController::class, 'purchase'])->name('picks.purchase');
 Route::post('/api/v1/picks/grading', [App\Http\Controllers\Api\Picks\PicksGradingController::class, 'datatable'])->name('api.v1.picks.grading');
-Route::post('/api/v1/picks/record-purchase', [App\Http\Controllers\Api\Picks\StorefrontPurchaseController::class, 'record'])->name('api.v1.picks.record-purchase');
-Route::post('/api/v1/picks/ask-help', [App\Http\Controllers\Api\Picks\StorefrontPurchaseController::class, 'help'])->name('api.v1.picks.ask-help');
+Route::post('/api/v1/picks/record-purchase', [App\Http\Controllers\Api\Picks\StorefrontPurchaseController::class, 'record'])
+    ->middleware(['auth', 'throttle:10,1'])
+    ->name('api.v1.picks.record-purchase');
+Route::post('/api/v1/picks/ask-help', [App\Http\Controllers\Api\Picks\StorefrontPurchaseController::class, 'help'])
+    ->middleware(['auth', 'throttle:10,1'])
+    ->name('api.v1.picks.ask-help');
 Route::get('/mlb2026', 'MLBmins@indexTest')->name('mlb2mins-test.index');
 Route::get('/mlb2026-matrix', [\App\Http\Controllers\Mlb2026Matrix\Mlb2026MatrixOverviewController::class, 'index'])->name('mlb2026-matrix.overview');
 Route::get('/mlb2minsy', 'MLBmins@index1');

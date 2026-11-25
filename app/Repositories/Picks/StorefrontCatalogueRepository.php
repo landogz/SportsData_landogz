@@ -58,15 +58,28 @@ class StorefrontCatalogueRepository
     }
 
     /**
+     * Tracked sample under resources/fixtures — never Storage::disk('local') (gitignored).
+     *
      * @return array{status: bool, source: string, picks: list<array<string, mixed>>}
      */
     public function sampleCatalogue(): array
     {
-        $path = (string) config('picks.storefront_sample_path', 'fixtures/picks/get_picks.sample.json');
-        $raw = Storage::disk('local')->get($path);
-        $json = json_decode($raw ?: '{}', true);
+        $empty = ['status' => false, 'source' => 'sample', 'picks' => []];
+        $relative = (string) config('picks.storefront_sample_path', 'fixtures/picks/get_picks.sample.json');
+        $path = resource_path($relative);
+
+        if (! is_readable($path)) {
+            return $empty;
+        }
+
+        $raw = @file_get_contents($path);
+        if ($raw === false || $raw === '') {
+            return $empty;
+        }
+
+        $json = json_decode($raw, true);
         if (! is_array($json)) {
-            return ['status' => false, 'source' => 'sample', 'picks' => []];
+            return $empty;
         }
 
         $picks = $json['picks'] ?? [];
@@ -80,6 +93,7 @@ class StorefrontCatalogueRepository
 
     /**
      * Local mirror while record_purchase API is off.
+     * File names are server-generated only — never use client order_ref as a path.
      *
      * @param  array<string, mixed>  $payload
      */
@@ -87,7 +101,9 @@ class StorefrontCatalogueRepository
     {
         $dir = 'fixtures/picks/purchases';
         Storage::disk('local')->makeDirectory($dir);
-        $orderRef = (string) ($payload['order_ref'] ?? ('SD-LOCAL-'.uniqid()));
+        // Server-owned id (safe path segment). Client order_ref is advisory only.
+        $orderRef = 'SD-'.now('America/New_York')->format('YmdHis').'-'.bin2hex(random_bytes(4));
+        $payload['client_order_ref'] = (string) ($payload['order_ref'] ?? '');
         $payload['order_ref'] = $orderRef;
         $payload['recorded_at'] = now('America/New_York')->toDateTimeString();
         $filename = $dir.'/'.$orderRef.'.json';
@@ -107,10 +123,11 @@ class StorefrontCatalogueRepository
     {
         $dir = 'fixtures/picks/help-requests';
         Storage::disk('local')->makeDirectory($dir);
-        $id = 'HELP-'.uniqid();
+        $id = 'HELP-'.now('America/New_York')->format('YmdHis').'-'.bin2hex(random_bytes(4));
         $row = [
             'id' => $id,
             'name' => (string) ($payload['name'] ?? 'Guest'),
+            'member_ref' => (string) ($payload['member_ref'] ?? ''),
             'pick_id' => $payload['pick_id'] ?? null,
             'note' => (string) ($payload['note'] ?? ''),
             // Triangulate a grade challenge: buy time · last hour · closing line

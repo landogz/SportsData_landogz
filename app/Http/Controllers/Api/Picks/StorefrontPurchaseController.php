@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Services\Picks\StorefrontCatalogueService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class StorefrontPurchaseController extends Controller
 {
@@ -34,6 +35,12 @@ class StorefrontPurchaseController extends Controller
             'closing_line' => 'nullable|string|max:128',
         ]);
 
+        $user = Auth::user();
+        // Always bind member from session — never trust client member_ref.
+        $validated['member_ref'] = $user
+            ? (string) ($user->id ?? $user->email ?? 'member')
+            : 'guest';
+
         $result = $this->catalogue->recordPurchase($validated);
 
         return response()->json([
@@ -56,6 +63,14 @@ class StorefrontPurchaseController extends Controller
             'last_hour' => 'nullable|string|max:128',
             'closing_line' => 'nullable|string|max:128',
         ]);
+
+        $user = Auth::user();
+        if ($user) {
+            $validated['member_ref'] = (string) ($user->id ?? $user->email ?? '');
+            if (empty($validated['name'])) {
+                $validated['name'] = (string) ($user->name ?? $user->email ?? 'Member');
+            }
+        }
 
         $result = $this->catalogue->askForHelp($validated);
 

@@ -74,6 +74,7 @@ return [
     'storefront_api_active' => filter_var(env('PICKS_API_ACTIVE', false), FILTER_VALIDATE_BOOLEAN),
     'storefront_api_key' => env('PICKS_STOREFRONT_API_KEY', ''),
     'storefront_signing_secret' => env('PICKS_STOREFRONT_SIGNING_SECRET', ''),
+    // Relative to resource_path() — tracked in git (not storage/app).
     'storefront_sample_path' => 'fixtures/picks/get_picks.sample.json',
 
     /*
