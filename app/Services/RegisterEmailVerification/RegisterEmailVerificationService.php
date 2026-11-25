@@ -7,6 +7,7 @@ use App\Models\EmailList;
 use App\Models\RegisterEmailVerification\RegisterEmailVerification;
 use App\Models\User;
 use App\Repositories\RegisterEmailVerification\RegisterEmailVerificationRepository;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -134,7 +135,8 @@ class RegisterEmailVerificationService
 
         $this->assertEmailAvailable($email);
 
-        DB::transaction(function () use ($name, $email, $password, $input, $row): void {
+        $user = null;
+        DB::transaction(function () use ($name, $email, $password, $input, $row, &$user): void {
             $user = User::create([
                 'name' => $name,
                 'email' => $email,
@@ -158,12 +160,28 @@ class RegisterEmailVerificationService
             $this->repository->markConsumed($row);
         });
 
+        if (! $user instanceof User) {
+            throw new InvalidArgumentException('Unable to create the account.');
+        }
+
+        Auth::login($user);
+        if (request()->hasSession()) {
+            request()->session()->regenerate();
+        }
+
+        $destination = $this->memberPostRegisterRedirect($input['redirect'] ?? null);
+
         return [
-            'message' => 'Account created. Please log in.',
-            'redirect' => $this->loginRedirect($input['redirect'] ?? null),
+            'message' => $destination === route('home')
+                ? 'Account created. Welcome!'
+                : 'Account created. Taking you back to checkout.',
+            'redirect' => $destination,
         ];
     }
 
+    /**
+     * Keep for callers that still deep-link to login with a return path.
+     */
     public function loginRedirect(?string $redirect): string
     {
         $url = route('login');
@@ -173,6 +191,43 @@ class RegisterEmailVerificationService
         }
 
         return $url;
+    }
+
+    /**
+     * Members land on homepage unless redirect is allowlisted checkout (/picks/purchase).
+     * Cart is localStorage — same browser keeps the slip.
+     */
+    public function memberPostRegisterRedirect(?string $requested): string
+    {
+        $fallback = route('home');
+        $url = trim((string) $requested);
+        if ($url === '') {
+            return $fallback;
+        }
+
+        if (str_starts_with($url, '/') && ! str_starts_with($url, '//')) {
+            $path = parse_url($url, PHP_URL_PATH) ?: (string) strtok($url, '?');
+
+            return $path === '/picks/purchase' ? $url : $fallback;
+        }
+
+        $host = parse_url($url, PHP_URL_HOST);
+        $appHost = parse_url((string) config('app.url'), PHP_URL_HOST);
+        $reqHost = request()->getHost();
+        $sameApp = ($host && $appHost && strcasecmp((string) $host, (string) $appHost) === 0)
+            || ($host && $reqHost && strcasecmp((string) $host, (string) $reqHost) === 0);
+        if (! $sameApp) {
+            return $fallback;
+        }
+
+        $path = (string) parse_url($url, PHP_URL_PATH);
+        if ($path !== '/picks/purchase') {
+            return $fallback;
+        }
+
+        $query = parse_url($url, PHP_URL_QUERY);
+
+        return $query ? $path.'?'.$query : $path;
     }
 
     private function assertEmailAvailable(string $email): void

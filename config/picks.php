@@ -68,6 +68,28 @@ return [
     'featured_api_url' => env('FEATURED_API_URL'),
 
     /*
+    | Storefront catalogue (GET api/get_picks). Off by default → sample JSON.
+    | Set PICKS_API_ACTIVE=true and PICKS_STOREFRONT_API_KEY when Ian turns the key on.
+    */
+    'storefront_api_active' => filter_var(env('PICKS_API_ACTIVE', false), FILTER_VALIDATE_BOOLEAN),
+    'storefront_api_key' => env('PICKS_STOREFRONT_API_KEY', ''),
+    'storefront_signing_secret' => env('PICKS_STOREFRONT_SIGNING_SECRET', ''),
+    'storefront_sample_path' => 'fixtures/picks/get_picks.sample.json',
+
+    /*
+    | Local headshot filenames under public/img/headshots/ when the API
+    | omits expert_photo. Keys: ecapper_id and lowercase expert_name.
+    */
+    'headshots' => [
+        '12' => 'jamesp.png',
+        'jp' => 'jamesp.png',
+        '18' => 'rvinci_sm.png',
+        'rv' => 'rvinci_sm.png',
+        '21' => 'cd.jpg',
+        'cd' => 'cd.jpg',
+    ],
+
+    /*
     | Days to keep released PENDING picks on Today's Picks after create date
     | (grading lists by created_date; event may already have started).
     */

@@ -34,7 +34,23 @@ The old `$99 Daily / $299 Weekly / $599 Monthly` ladder and the 1–2–3–4 st
 
 ## Buy
 
-Ian owns the product, the price, the days active, and who is assigned on the VIP screen. Eric is in the mix on that side with him. This box does not call that screen. When the price or the pack changes, update the code on `/romper-marquee`.
+Ian owns the product, the price, the days active, and who is assigned on the VIP screen. Eric is in the mix on that side with him.
+
+Buyer path on sportsdata.com: `/romper-marquee` pack box → `/picks` (display) → `/picks/cart` → `/picks/purchase` (Card or Token → `POST /api/v1/picks/record-purchase`). Catalogue is `GET api/get_picks` on Devexperts; while that key is off, the page reads `storage/app/fixtures/picks/get_picks.sample.json` (`PICKS_API_ACTIVE=false`).
+
+### Grade challenge wedge (Marc)
+
+When a buyer challenges a grade, triangulate three bookends — do not argue from memory:
+
+| Piece | Role |
+|-------|------|
+| **Time of buy** | Locks Play · Rating (grade at buy). Stamped when the pick hits the cart; stored on purchase + help. |
+| **Last hour** | Market grind before lock / kick. Sparks live here. |
+| **Closing line** | Where the world settled. |
+
+Display stays lean: **Play** · **Rating** · **Grade at time of buy**. Do **not** invent last hour or close on the card until the odds feed supplies them. Help / purchase payloads already reserve `last_hour` and `closing_line` (null until feed).
+
+VIP assignment stays on [devexperts VIP assignment](https://devexperts.sportsdataodds.com/admin/vip/assignment). Card numbers never land in this app.
 
 Month-end split stays with Ian. Pool is VIP income. Pay contributors by:
 
