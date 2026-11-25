@@ -968,6 +968,14 @@ one. Dump `sports_odds` from the new server first if that matters.
 
 1. **Merge to `main` on GitLab.** The server only deploys `main`; work on other
    branches (for example `ROLAN`) does not reach it.
+   **Check that `main` actually contains the commit you reviewed** before
+   deploying; don't rely on being told "it's merged". On 2026-11-25 the merge
+   request was still open when it was reported merged, and the deploy shipped
+   the version without the fixes. On a workstation clone:
+   ```bash
+   git fetch origin && git merge-base --is-ancestor <reviewed-commit> origin/main && echo "on main"
+   ```
+   Or open the commit in GitLab and check that its branch list includes `main`.
 2. **Note any new migrations** in the merge: files added under
    `database/migrations/`. The developer usually names them.
 3. **Deploy:**
@@ -994,6 +1002,59 @@ one. Dump `sports_odds` from the new server first if that matters.
    ```bash
    sudo -u www-data php artisan migrate:status | grep -c '| No'
    ```
+   Then, for any page the change touched, confirm a `200`:
+   ```bash
+   curl -s -o /dev/null -w '%{http_code}\n' https://sportsdata.com/<page>
+   ```
+
+#### Rolling back a deploy
+
+If a deploy breaks the site, put the previous commit back first and diagnose
+afterwards. Used on 2026-11-25 (`d61efc2c` → `ebfd9f6e`, `/picks` returned 500).
+
+1. **Find the previous commit.** The last line of the deploy log reads
+   `<date> <who> <before> -> <after>`; you want `<before>`:
+   ```bash
+   sudo tail -n 3 /var/log/sportsdata-odds/deploy.log
+   ```
+2. **Confirm the code directory has no local changes.** Expect no output. If
+   anything is listed, stop and find out what it is before continuing:
+   ```bash
+   cd /var/www/sportsdata-odds && sudo -H -u deploy git status --short
+   ```
+3. **Move the code back:**
+   ```bash
+   cd /var/www/sportsdata-odds && sudo -H -u deploy git reset --hard <before>
+   ```
+   This only moves the local `main` back. The next `sudo deploy-sportsdata-odds`
+   fast-forwards it again, because GitLab's `main` builds on `<before>`. So
+   **don't deploy again until the fix is on `main`**, or the broken version
+   comes straight back.
+4. **Clear compiled views and config:**
+   ```bash
+   cd /var/www/sportsdata-odds && sudo -u www-data php artisan view:clear && sudo -u www-data php artisan config:clear
+   ```
+5. **Check the page that broke.** Expect `200`:
+   ```bash
+   curl -s -o /dev/null -w '%{http_code}\n' https://sportsdata.com/<page>
+   ```
+6. **Record it in the deploy log:**
+   ```bash
+   echo "$(date -u '+%F %T') $USER <after> -> <before> ROLLBACK: <reason>" | sudo tee -a /var/log/sportsdata-odds/deploy.log
+   ```
+
+**When the rollback is not this simple:**
+- **`composer.lock` changed** between the two commits (the deploy printed
+  Composer output). After the reset, run
+  `sudo -H -u deploy composer install --no-dev --optimize-autoloader --no-interaction`
+  from `/var/www/sportsdata-odds`.
+- **A migration was run** for the bad deploy. Rolling the code back does not
+  undo it. Additive changes (a new table or nullable column) can usually stay
+  in place under the older code. Anything else needs the developer, and
+  possibly the latest daily snapshot.
+- **The broken version wrote files or data** (for example through a new
+  endpoint). Check what it created before deleting anything; the code rollback
+  doesn't remove it.
 
 Before running a migration you have not seen before, read it. Additive changes
 (a new nullable column, a new table) are routine. Anything that drops,
