@@ -142,6 +142,41 @@ class StorefrontCatalogueService
     }
 
     /**
+     * Record a full cart in one call (one HTTP hit under throttle:10,1).
+     *
+     * @param  list<array<string, mixed>>  $items
+     * @return array{status: bool, message: string, data: array<string, mixed>}
+     */
+    public function recordPurchases(array $items, string $memberRef): array
+    {
+        $orders = [];
+        $failed = 0;
+
+        foreach ($items as $payload) {
+            $payload['member_ref'] = $memberRef;
+            $result = $this->recordPurchase($payload);
+            $orders[] = $result['data'];
+            if (! $result['status']) {
+                $failed++;
+            }
+        }
+
+        $ok = $failed === 0 && $orders !== [];
+
+        return [
+            'status' => $ok,
+            'message' => $ok
+                ? (count($orders) === 1 ? 'Purchase recorded.' : count($orders).' purchases recorded.')
+                : ($failed === count($orders) ? 'Purchase failed.' : 'Some purchases failed.'),
+            'data' => [
+                'orders' => $orders,
+                'recorded' => count($orders) - $failed,
+                'failed' => $failed,
+            ],
+        ];
+    }
+
+    /**
      * @param  array<string, mixed>  $payload
      * @return array{status: bool, message: string, data: array<string, mixed>}
      */

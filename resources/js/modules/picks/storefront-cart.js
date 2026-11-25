@@ -861,38 +861,39 @@
       return;
     }
 
-    var chain = Promise.resolve();
-    list.forEach(function (item, i) {
-      chain = chain.then(function () {
-        var purchaseType = item.pricing === 'paw' ? 'PAW' : 'PREPAID';
-        // order_ref is generated server-side — do not send a path-ish client id.
-        var body = {
-          member_ref: memberRef,
-          pick_id: item.pick_id || null,
-          group_key: item.group_key || null,
-          purchase_type: purchaseType,
-          amount_cents: Math.round(Number(item.price || 0) * 100),
-          currency: 'USD',
-          payment_ref: channel === 'token' ? ('tok_' + Date.now()) : ('pi_local_' + Date.now()),
-          channel: channel === 'token' ? 'token' : (purchaseType === 'PAW' ? 'paw' : 'card'),
-          play: item.line || '',
-          rating_number: Number(item.stars || 0),
-          rating_type: item.rating_type || '',
-          bought_at: item.bought_at || stampEt(),
-          last_hour: item.last_hour || null,
-          closing_line: item.closing_line || null,
-        };
-        return axios.post(recordUrl, body, {
+    var payNext = '/picks/purchase?pay=' + encodeURIComponent(channel === 'token' ? 'token' : 'card');
+    var paymentRef = channel === 'token' ? 'tok_' + Date.now() : 'pi_local_' + Date.now();
+    // One request for the whole cart — stays under throttle:10,1.
+    var items = list.map(function (item) {
+      var purchaseType = item.pricing === 'paw' ? 'PAW' : 'PREPAID';
+      return {
+        pick_id: item.pick_id || null,
+        group_key: item.group_key || null,
+        purchase_type: purchaseType,
+        amount_cents: Math.round(Number(item.price || 0) * 100),
+        currency: 'USD',
+        payment_ref: paymentRef,
+        channel: channel === 'token' ? 'token' : purchaseType === 'PAW' ? 'paw' : 'card',
+        play: item.line || '',
+        rating_number: Number(item.stars || 0),
+        rating_type: item.rating_type || '',
+        bought_at: item.bought_at || stampEt(),
+        last_hour: item.last_hour || null,
+        closing_line: item.closing_line || null,
+      };
+    });
+
+    axios
+      .post(
+        recordUrl,
+        { items: items },
+        {
           headers: {
             'X-CSRF-TOKEN': csrf,
             Accept: 'application/json',
           },
-        });
-      });
-    });
-
-    var payNext = '/picks/purchase?pay=' + encodeURIComponent(channel === 'token' ? 'token' : 'card');
-    chain
+        }
+      )
       .then(function () {
         var cat = catalogueIndex();
         var stamped = list.map(function (row) {
