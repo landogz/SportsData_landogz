@@ -32,8 +32,30 @@ class SlateMetrics
     /**
      * A one-score game in Marc's terms: a touchdown and a two-point try still
      * ties it, so eight points is the ceiling.
+     *
+     * Football only. On a basketball board eight points is a comfortable
+     * margin, not a close game, and counting it that way would have reported
+     * most of an NBA slate as "one score". A possession there is three, so
+     * that is the ceiling for league 3.
+     *
+     * Three is a reading of Marc's own term rather than a number he has given
+     * us for basketball - if he wants the NBA tile at five, this constant and
+     * the tile's wording are the only two places to change.
      */
     public const ONE_SCORE = 8;
+
+    /** Margin that still counts as one score, by league. */
+    private const ONE_SCORE_BY_LEAGUE = [
+        1 => 8,   // NFL
+        2 => 8,   // CFB
+        3 => 3,   // NBA - one possession
+    ];
+
+    /** The one-score ceiling for a league, defaulting to the football one. */
+    public static function oneScoreFor(int $league): int
+    {
+        return self::ONE_SCORE_BY_LEAGUE[$league] ?? self::ONE_SCORE;
+    }
 
     /**
      * score_buzz_series carries no home/away flag, but upcoming_events marks a
@@ -58,7 +80,7 @@ class SlateMetrics
     {
         $slate = $this->slate($league, $games);
 
-        return $this->fromRows($slate) + ['streak' => $this->longestStreak($league)];
+        return $this->fromRows($slate, $league) + ['streak' => $this->longestStreak($league)];
     }
 
     /**
@@ -71,7 +93,7 @@ class SlateMetrics
      */
     public function forSeason(int $league, string $since = self::SEASON_START): array
     {
-        return $this->fromRows($this->slate($league, PHP_INT_MAX, $since));
+        return $this->fromRows($this->slate($league, PHP_INT_MAX, $since), $league);
     }
 
     /**
@@ -182,7 +204,7 @@ class SlateMetrics
      * @param  iterable<object>  $slate  de-duped score_buzz_series rows
      * @return array<string,mixed>
      */
-    public function fromRows(iterable $slate): array
+    public function fromRows(iterable $slate, int $league = 2): array
     {
         $atsW = $atsL = $atsP = 0;
         $suW = $suL = 0;
@@ -190,6 +212,7 @@ class SlateMetrics
         $homeW = $homeL = $homeP = $homeKnown = 0;
         $oneScore = 0;
         $decided = 0;
+        $oneScoreMax = self::oneScoreFor($league);
 
         $points = $posted = $ouGames = 0.0;
         $margins = $numbers = 0.0;
@@ -283,7 +306,7 @@ class SlateMetrics
             $margin = abs($teamScore - $foeScore);
             if ($margin > 0) {
                 $decided++;
-                if ($margin <= self::ONE_SCORE) {
+                if ($margin <= $oneScoreMax) {
                     $oneScore++;
                 }
             }
@@ -334,6 +357,10 @@ class SlateMetrics
                 'record' => self::record($over, $under, $ouP),
             ],
             'oneScore' => [
+                // The view says "decided by N or less", so the ceiling travels
+                // with the count instead of being written into the template -
+                // it is 8 for football and 3 for basketball.
+                'within' => $oneScoreMax,
                 'n' => $oneScore,
                 'of' => $decided,
                 'pct' => $decided > 0 ? (int) round($oneScore / $decided * 100) : 0,

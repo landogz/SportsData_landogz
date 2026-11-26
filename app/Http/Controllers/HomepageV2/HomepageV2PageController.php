@@ -104,10 +104,12 @@ class HomepageV2PageController extends Controller
      * (favorites ATS + SU, home teams, O/U, one-score games, scoring vs the
      * total, cover margin, longest streak) plus a short ticker of finals.
      *
-     * One pulse per sport, never a combined one. CFB and NFL do not behave
+     * One pulse per sport, never a combined one. The sports do not behave
      * alike — on the current slates CFB favourites are 57% ATS against the
      * NFL's 49%, and a third of CFB games finish inside one score against
-     * three fifths of NFL games — so averaging them describes neither.
+     * three fifths of NFL games — so averaging them describes neither. NBA is
+     * further apart still: its totals run near 230 against football's 45, and
+     * "one score" there is a three-point possession, not eight points.
      *
      * longestStreak() reads the whole game log, so the set is cached rather
      * than rebuilt for every visitor; a slate only moves when games finish.
@@ -121,16 +123,26 @@ class HomepageV2PageController extends Controller
         // shape changed; a cached pulse without 'ytd' would render blank
         // comparisons for ten minutes after a deploy.
         $pulses = Cache::remember(
-            'homepage_v2:score_buzz_pulses:v2',
+            // v3: NBA joined the set. A v2 entry holds only CFB and NFL, so
+            // the switch would be missing a tab for ten minutes after a deploy.
+            'homepage_v2:score_buzz_pulses:v3',
             now()->addMinutes(10),
             static function () {
                 $metrics = app(SlateMetrics::class);
 
                 $out = [];
 
-                foreach (['CFB' => 2, 'NFL' => 1] as $label => $league) {
-                    $out[$label] = $metrics->forLeague($league, SlateMetrics::DEFAULT_SLATE)
-                        + ['ytd' => $metrics->forSeason($league)];
+                // A sport with no graded games yet is left out rather than
+                // shown as a tab full of zeroes - the NBA feed only starts
+                // producing rows once its season is under way.
+                foreach (['CFB' => 2, 'NFL' => 1, 'NBA' => 3] as $label => $league) {
+                    $pulse = $metrics->forLeague($league, SlateMetrics::DEFAULT_SLATE);
+
+                    if ((int) ($pulse['games'] ?? 0) === 0) {
+                        continue;
+                    }
+
+                    $out[$label] = $pulse + ['ytd' => $metrics->forSeason($league)];
                 }
 
                 return $out;
