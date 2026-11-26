@@ -459,6 +459,14 @@
       <a class="prd-btn-1" href="{{ url('nfl-score-buzz') }}">
         NFL Score Buzz <i class="fa-duotone fa-arrow-right"></i>
       </a>
+      {{-- Tied to the pulse rather than always on, so the button arrives and
+           leaves with the NBA season exactly as its tab above does. Football
+           is on the board all year and stays unconditional. --}}
+      @if(! empty($pulses['NBA']))
+        <a class="prd-btn-1" href="{{ url('nba-score-buzz') }}">
+          NBA Score Buzz <i class="fa-duotone fa-arrow-right"></i>
+        </a>
+      @endif
     </div>
   </div>
 </section>

@@ -3,11 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\ScoreBuzzSeries;
+use App\Services\Nba\NbaBoardRoster;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Marc's national Score Buzz board (/score-buzz): the current-season CFB slate
- * of finals, filterable by conference and time, searchable by team/date.
+ * Marc's national Score Buzz board (/score-buzz): the current-season slate of
+ * finals, filterable by conference and time, searchable by team/date.
+ *
+ * One board, three sports: CFB (/score-buzz), NFL (/nfl-score-buzz) and NBA
+ * (/nba-score-buzz). Everything below is keyed off $sport / $league.
  *
  * Games come from score_buzz_series (the same table Score Buzz uses). Each game
  * is stored once per team's perspective, so we de-dupe to one row per matchup
@@ -16,6 +20,9 @@ use Illuminate\Support\Facades\DB;
 class ScoreBuzzBoardController extends Controller
 {
     private const SEASON_START = '2026-08-01';
+
+    /** Which league each board reads. */
+    private const LEAGUES = ['cfb' => 2, 'nfl' => 1, 'nba' => 3];
 
     /** Division display labels + badge colors for the NFL board (By conf = divisions). */
     private const NFL_DIVISIONS = [
@@ -31,11 +38,9 @@ class ScoreBuzzBoardController extends Controller
 
     public function index()
     {
-        // The same board drives CFB (/score-buzz) and NFL (/nfl-score-buzz or
-        // ?sport=nfl). Everything below is keyed off $sport / $league.
         $sport = request('sport', request()->route('sport'));
-        $sport = $sport === 'nfl' ? 'nfl' : 'cfb';
-        $league = $sport === 'nfl' ? 1 : 2;
+        $sport = in_array($sport, ['nfl', 'nba'], true) ? $sport : 'cfb';
+        $league = self::LEAGUES[$sport];
 
         $names = DB::table('teams')->where('league_id', $league)->pluck('team_name', 'team_id');
 
@@ -43,6 +48,8 @@ class ScoreBuzzBoardController extends Controller
             // Divisions stand in for conferences; derive both maps from the
             // board's own division roster so the NFL board needs no JSON files.
             [$confMap, $foeConf, $confs] = $this->nflMaps($names);
+        } elseif ($sport === 'nba') {
+            [$confMap, $foeConf, $confs] = $this->nbaMaps($names);
         } else {
             $confMap = $this->json('conference_map.json');   // ourTeamId => conf
             $foeConf = $this->json('foe_conf_map.json');     // normalized name => conf
@@ -70,9 +77,22 @@ class ScoreBuzzBoardController extends Controller
         if ($nowEt->lt($weekAnchor)) {
             $weekAnchor->subWeek();
         }
-        $helmets = $sport === 'nfl'
-            ? app(\App\Services\NflHelmet\NflHelmetService::class)
-            : app(\App\Services\CfbHelmet\CfbHelmetService::class);
+        // Each sport's own art, behind one pathForOddsTeam() signature.
+        $helmets = match ($sport) {
+            'nfl' => app(\App\Services\NflHelmet\NflHelmetService::class),
+            'nba' => app(\App\Services\Nba\NbaLogoService::class),
+            default => app(\App\Services\CfbHelmet\CfbHelmetService::class),
+        };
+        $fallbackLogo = $sport === 'nba' ? 'img/logos/nba.png' : 'img/helmets/default.png';
+
+        // The NBA cannot be read by name: `teams` calls both the Lakers and
+        // the Clippers "Los Angeles", so a foe called "LOS ANGELES" is two
+        // teams at once - and their head-to-head, which this slate has twice,
+        // would render as "Los Angeles vs Los Angeles" with no way to pick a
+        // logo. The schedule pairs both sides of a game under one event_id, so
+        // the opponent's id is recoverable there: all 312 NBA rows resolve.
+        // Football is left on the name path it has always used.
+        $foeIds = $sport === 'nba' ? $this->opponentIds($league) : [];
 
         $seen = [];
         $games = [];
@@ -83,10 +103,29 @@ class ScoreBuzzBoardController extends Controller
             $date     = optional($r->game_date)->toDateString();
             if (! $date) { continue; }
 
+            // The opponent's id, where the schedule could give us one (NBA).
+            $foeId   = $foeIds[$date.'|'.$r->team_id] ?? null;
+            $foeName = $foeId !== null
+                ? ($names[$foeId] ?? $this->displayFoe($r->foe_name))
+                : $this->displayFoe($r->foe_name);
+
+            if ($sport === 'nba') {
+                $teamName = NbaBoardRoster::displayName((int) $r->team_id, $teamName);
+                $foeName  = NbaBoardRoster::displayName($foeId, $foeName);
+            }
+
             // One row per matchup regardless of which side we stored it under.
-            $pair = [$teamKey, $foeKey];
-            sort($pair);
-            $key = $date.'|'.implode('~', $pair);
+            // Ids where we have them: two teams sharing a name would otherwise
+            // pair with themselves and drop a real game off the board.
+            if ($foeId !== null) {
+                $pair = [(int) $r->team_id, (int) $foeId];
+                sort($pair);
+                $key = $date.'|'.implode('~', $pair);
+            } else {
+                $pair = [$teamKey, $foeKey];
+                sort($pair);
+                $key = $date.'|'.implode('~', $pair);
+            }
             if (isset($seen[$key])) { continue; }
             $seen[$key] = true;
 
@@ -110,8 +149,9 @@ class ScoreBuzzBoardController extends Controller
                 'site'     => $site,
                 'team'     => $teamName,
                 'teamConf' => $confMap[(string) $r->team_id] ?? 'Ind',
-                'foe'      => $this->displayFoe($r->foe_name),
-                'foeConf'  => $foeConf[$foeKey] ?? 'Ind',
+                'foe'      => $foeName,
+                'foeConf'  => ($foeId !== null ? ($confMap[(string) $foeId] ?? null) : null)
+                    ?? $foeConf[$foeKey] ?? 'Ind',
                 'ts'       => (int) $r->team_score,
                 'fs'       => (int) $r->foe_score,
                 'line'     => $r->line === null ? null : (float) $r->line,
@@ -119,8 +159,8 @@ class ScoreBuzzBoardController extends Controller
                 'su'       => $r->su,
                 'ats'      => $r->ats,
                 'ou'       => $r->ou_ats,
-                'teamLogo' => asset($helmets->pathForOddsTeam((int) $r->team_id, $teamName, null) ?: 'img/helmets/default.png'),
-                'foeLogo'  => asset($helmets->pathForOddsTeam(null, $r->foe_name, null) ?: 'img/helmets/default.png'),
+                'teamLogo' => asset($helmets->pathForOddsTeam((int) $r->team_id, $teamName, null) ?: $fallbackLogo),
+                'foeLogo'  => asset($helmets->pathForOddsTeam($foeId, $r->foe_name, null) ?: $fallbackLogo),
             ];
         }
 
@@ -163,23 +203,36 @@ class ScoreBuzzBoardController extends Controller
             ->distinct()
             ->orderBy('t.team_name')
             ->get()
-            ->map(function ($t) use ($helmets) {
-                $t->logo = $helmets->pathForOddsTeam((int) $t->team_id, $t->team_name, null) ?: 'img/helmets/default.png';
+            ->map(function ($t) use ($helmets, $fallbackLogo, $sport) {
+                if ($sport === 'nba') {
+                    $t->team_name = NbaBoardRoster::displayName((int) $t->team_id, $t->team_name);
+                }
+                $t->logo = $helmets->pathForOddsTeam((int) $t->team_id, $t->team_name, null) ?: $fallbackLogo;
 
                 return $t;
             });
 
+        // 56 is Ohio State, the CFB board's long-standing default; the other
+        // boards fall through to their first team below.
         $teamId = (int) request('team', 56);
         if (! $sbTeams->firstWhere('team_id', $teamId)) {
             $teamId = (int) ($sbTeams->first()->team_id ?? 0);
         }
         $sbTeamName  = $names[$teamId] ?? ('Team '.$teamId);
-        $sbTeamLogo  = asset($helmets->pathForOddsTeam($teamId, $sbTeamName, null) ?: 'img/helmets/default.png');
+        if ($sport === 'nba') {
+            $sbTeamName = NbaBoardRoster::displayName($teamId, $sbTeamName);
+        }
+        $sbTeamLogo  = asset($helmets->pathForOddsTeam($teamId, $sbTeamName, null) ?: $fallbackLogo);
         $sbTeamBoard = ScoreBuzzSeries::where('team_id', $teamId)->where('league', $league)
             ->orderBy('game_date')
             ->get()
             ->map(fn ($r) => [
-                'foe'    => $r->foe_name,
+                'foe'    => $sport === 'nba'
+                    ? NbaBoardRoster::displayName(
+                        $foeIds[optional($r->game_date)->format('Y-m-d').'|'.$r->team_id] ?? null,
+                        $names[$foeIds[optional($r->game_date)->format('Y-m-d').'|'.$r->team_id] ?? null] ?? $this->displayFoe($r->foe_name)
+                      )
+                    : $r->foe_name,
                 'date'   => optional($r->game_date)->format('Y-m-d'),
                 'line'   => $r->line,
                 'ts'     => (int) $r->team_score,
@@ -189,7 +242,11 @@ class ScoreBuzzBoardController extends Controller
                 'oul'    => $r->ou_line,
                 'ou'     => $r->ou_ats,
                 'played' => (bool) $r->played,
-                'foeLogo'=> asset($helmets->pathForOddsTeam(null, $r->foe_name, null) ?: 'img/helmets/default.png'),
+                'foeLogo'=> asset($helmets->pathForOddsTeam(
+                    $foeIds[optional($r->game_date)->format('Y-m-d').'|'.$r->team_id] ?? null,
+                    $r->foe_name,
+                    null
+                ) ?: $fallbackLogo),
             ])->values()->all();
 
         return view('pages.scorebuzz-board', [
@@ -204,9 +261,16 @@ class ScoreBuzzBoardController extends Controller
             'sbTeamLogo'  => $sbTeamLogo,
             'sbTeamBoard' => $sbTeamBoard,
             'sport'       => $sport,
-            'leagueLabel' => $sport === 'nfl' ? 'NFL' : 'CFB',
+            'leagueLabel' => strtoupper($sport),
+            // CFB groups by conference; the other two group by division.
+            'confWord'    => $sport === 'cfb' ? 'conference' : 'division',
+            'defaultLogo' => $fallbackLogo,
             'confs'       => $confs,
-            'boardUrl'    => $sport === 'nfl' ? url('score-buzz').'?sport=nfl' : url('score-buzz'),
+            'boardUrl'    => match ($sport) {
+                'nfl' => url('nfl-score-buzz'),
+                'nba' => url('nba-score-buzz'),
+                default => url('score-buzz'),
+            },
         ]);
     }
 
@@ -242,6 +306,74 @@ class ScoreBuzzBoardController extends Controller
         }
 
         return [$confMap, $foeConf, $confs];
+    }
+
+    /**
+     * NBA division maps + badge list, the same shape nflMaps() returns.
+     *
+     * @param  \Illuminate\Support\Collection<int,string>  $names
+     * @return array{0:array<string,string>,1:array<string,string>,2:list<array<string,string>>}
+     */
+    private function nbaMaps($names): array
+    {
+        $confMap = [];
+        $foeConf = [];
+        $confs   = [['code' => 'ALL', 'label' => 'All']];
+
+        foreach (NbaBoardRoster::DIVISION_TEAMS as $division => $teamIds) {
+            $confs[] = [
+                'code'  => $division,
+                'label' => $division,
+                'color' => NbaBoardRoster::DIVISION_COLORS[$division] ?? '#4a4a4a',
+            ];
+
+            foreach ($teamIds as $teamId) {
+                $confMap[(string) $teamId] = $division;
+
+                // The name map is a fallback only. Both LA teams normalise to
+                // the same key, so whichever is listed second would overwrite
+                // the first - harmless here because they share a division, but
+                // the id map above is what the board actually reads.
+                if ($name = ($names[$teamId] ?? null)) {
+                    $foeConf[$this->normKey($name)] = $division;
+                }
+            }
+        }
+
+        $confs[] = ['code' => 'Ind', 'label' => 'Ind', 'color' => '#4a4a4a'];
+
+        return [$confMap, $foeConf, $confs];
+    }
+
+    /**
+     * "date|team_id" => the opponent's team_id, from the schedule's own pairing.
+     *
+     * score_buzz_series records a foe by NAME only, which is enough for
+     * football and not for basketball: `teams` calls both the Lakers and the
+     * Clippers "Los Angeles". upcoming_events stores both sides of a game
+     * under one event_id, so joining it to itself recovers the opponent as an
+     * id - unambiguous, and no name matching involved.
+     *
+     * @return array<string,int>
+     */
+    private function opponentIds(int $league): array
+    {
+        $rows = DB::table('upcoming_events as a')
+            ->join('upcoming_events as b', function ($j) {
+                $j->on('a.event_id', '=', 'b.event_id')
+                  ->whereColumn('a.team_id', '!=', 'b.team_id');
+            })
+            ->where('a.league', $league)
+            ->whereNotNull('a.event_id')
+            ->get(['a.team_id', 'a.game_date', 'b.team_id as foe_id']);
+
+        $out = [];
+
+        foreach ($rows as $row) {
+            $out[substr((string) $row->game_date, 0, 10).'|'.$row->team_id] = (int) $row->foe_id;
+        }
+
+        return $out;
     }
 
     /** The CFB conference badges (kept identical to the long-standing board). */
