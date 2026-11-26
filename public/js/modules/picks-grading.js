@@ -6,6 +6,7 @@
   const csrf = section.dataset.csrf || '';
   const $table = jQuery('#picksGradingTable');
   const $form = jQuery('#picksGradingFilters');
+  if (jQuery.fn.dataTable.isDataTable($table)) return;
 
   function filterPayload() {
     return {
@@ -23,6 +24,29 @@
     return tone ? `${prefix}-${tone}` : '';
   }
 
+  function setGradingNote(msg, isError) {
+    let note = section.querySelector('.grading-boot-note');
+    if (!note) {
+      note = document.createElement('p');
+      note.className = 'grading-boot-note cart-note';
+      const wrap = section.querySelector('.grading-table-wrap');
+      if (wrap) section.insertBefore(note, wrap);
+      else section.appendChild(note);
+    }
+    note.hidden = !msg;
+    note.textContent = msg || '';
+    note.classList.toggle('is-error', !!isError);
+  }
+
+  function emptyAjax(draw) {
+    return JSON.stringify({
+      draw: Number(draw) || 1,
+      recordsTotal: 0,
+      recordsFiltered: 0,
+      data: [],
+    });
+  }
+
   const dt = $table.DataTable({
     processing: true,
     serverSide: true,
@@ -34,47 +58,59 @@
     ajax: {
       url,
       type: 'POST',
+      timeout: 12000,
       headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' },
       data(d) {
         return Object.assign(d, filterPayload());
       },
-      dataFilter(raw) {
+      dataFilter(raw, type) {
         try {
           const json = typeof raw === 'string' ? JSON.parse(raw) : raw;
-          if (!json || !json.status) {
+          const payload = (json && json.data) || {};
+          const draw = Number(payload.draw) || 1;
+          if (!json || json.status === false) {
             const msg = (json && json.message) || 'Unable to load grading results.';
-            console.error('[picks-grading]', msg);
-            return JSON.stringify({
-              draw: 0,
-              recordsTotal: 0,
-              recordsFiltered: 0,
-              data: [],
-            });
+            setGradingNote(msg, true);
+            return emptyAjax(draw);
           }
-          const payload = json.data || {};
+          if (payload.unavailable) {
+            setGradingNote(json.message || 'Picks database unavailable on this machine.', true);
+          } else {
+            setGradingNote('', false);
+          }
           return JSON.stringify({
-            draw: Number(payload.draw) || 0,
+            draw: draw,
             recordsTotal: Number(payload.recordsTotal) || 0,
             recordsFiltered: Number(payload.recordsFiltered) || 0,
             data: payload.rows || [],
           });
         } catch (e) {
           console.error('[picks-grading]', e);
-          return JSON.stringify({
-            draw: 0,
-            recordsTotal: 0,
-            recordsFiltered: 0,
-            data: [],
-          });
+          setGradingNote('Unable to parse grading response.', true);
+          return emptyAjax(1);
         }
       },
-      error(xhr) {
+      error(xhr, textStatus) {
         let msg = 'Grading results request failed.';
-        try {
-          const json = xhr.responseJSON;
-          msg = (json && json.message) || msg;
-        } catch (e) { /* ignore */ }
+        if (textStatus === 'timeout') {
+          msg = 'Grading timed out — picks DB not reachable from this machine.';
+        } else {
+          try {
+            const json = xhr.responseJSON;
+            msg = (json && json.message) || msg;
+          } catch (e) { /* ignore */ }
+        }
         console.error('[picks-grading]', msg, xhr);
+        setGradingNote(msg, true);
+        // Force-clear DataTables processing overlay.
+        try {
+          const settings = dt.settings()[0];
+          if (settings) {
+            settings._iDisplayStart = 0;
+            jQuery(settings.nTableWrapper).find('div.dataTables_processing').hide();
+          }
+          dt.clear().draw(false);
+        } catch (e) { /* ignore */ }
       },
     },
     columns: [
@@ -109,11 +145,13 @@
       },
     ],
     language: {
-      emptyTable: 'No graded picks found for these filters.',
+      emptyTable: 'No graded picks for these filters (or picks DB offline).',
       processing: 'Loading grading results…',
+      zeroRecords: 'No matching graded picks.',
       lengthMenu: 'Show _MENU_ entries',
       info: 'Showing _START_ to _END_ of _TOTAL_ entries',
       infoFiltered: '(filtered from _MAX_ total entries)',
+      infoEmpty: 'No grading rows',
       search: 'Search:',
       paginate: {
         first: 'First',

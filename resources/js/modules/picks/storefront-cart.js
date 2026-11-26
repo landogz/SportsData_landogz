@@ -1,0 +1,1169 @@
+(function () {
+  var KEY = 'sd_picks_cart_v1';
+  var DELIVERED_KEY = 'sd_picks_delivered_v1';
+  var main = document.querySelector('main.main');
+  if (!main) return;
+
+  var csrf = main.getAttribute('data-csrf') || '';
+  var memberRef = main.getAttribute('data-member-ref') || 'guest';
+  var buyerName = main.getAttribute('data-buyer-name') || 'Guest';
+  var recordUrl = main.getAttribute('data-record-url') || '/api/v1/picks/record-purchase';
+  var helpUrl = main.getAttribute('data-help-url') || '/api/v1/picks/ask-help';
+
+  function readCart() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeCart(list) {
+    localStorage.setItem(KEY, JSON.stringify(list));
+  }
+
+  function readDelivered() {
+    try {
+      var raw = localStorage.getItem(DELIVERED_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeDelivered(list) {
+    localStorage.setItem(DELIVERED_KEY, JSON.stringify(list));
+  }
+
+  // Local demo board: emptying the cart also drops staged + checked-out delivery cards.
+  function clearCartAndDelivery() {
+    writeCart([]);
+    writeDelivered([]);
+  }
+
+  function catalogueIndex() {
+    var el = document.getElementById('picks-delivery-catalogue');
+    if (!el) return {};
+    try {
+      var rows = JSON.parse(el.textContent || '[]');
+      var by = {};
+      (rows || []).forEach(function (row) {
+        var id = String(row.id || row.pick_id || row.group_key || '');
+        if (id) by[id] = row;
+        if (row.pick_id) by[String(row.pick_id)] = row;
+        if (row.group_key) by[String(row.group_key)] = row;
+      });
+      return by;
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function enrichDeliveryItem(item, cat) {
+    var hit = cat[String(item.id)] || cat[String(item.pick_id || '')] || cat[String(item.group_key || '')] || {};
+    return {
+      id: item.id,
+      pick_id: item.pick_id || hit.pick_id || null,
+      group_key: item.group_key || hit.group_key || null,
+      title: item.title || hit.title || '',
+      line: item.line || hit.line || '',
+      sport: item.sport || hit.sport || '',
+      expert: item.expert || hit.expert || '',
+      expert_photo: item.expert_photo || hit.expert_photo || '',
+      video_url: item.video_url || hit.video_url || '',
+      stars: Number(item.stars != null ? item.stars : hit.stars || 0),
+      rating_type: item.rating_type || hit.rating_type || '',
+      analysis: hit.analysis || item.analysis || '',
+      event_datetime: hit.event_datetime || item.event_datetime || '',
+      bought_at: item.bought_at || stampEt(),
+      pricing: item.pricing || 'prepaid',
+      price: item.price,
+      same_spot: !!item.same_spot,
+      l10: item.l10 || hit.l10 || '',
+      yday: item.yday || hit.yday || '',
+    };
+  }
+
+  /** shortcut: sample W-L only until Ian also-bought API */
+  function l10WinPct(l10) {
+    var m = String(l10 || '').match(/(\d+)\s*-\s*(\d+)/);
+    if (!m) return -1;
+    var w = Number(m[1]);
+    var l = Number(m[2]);
+    var t = w + l;
+    return t > 0 ? w / t : -1;
+  }
+
+  function mediaSlotHtml(row, size) {
+    var w = size || 40;
+    var video = String(row.video_url || '').trim();
+    var photo = String(row.expert_photo || '').trim();
+    if (video) {
+      return (
+        '<span class="upsell-media">' +
+        '<video class="upsell-media-video" src="' +
+        escapeAttr(video) +
+        '"' +
+        (photo ? ' poster="' + escapeAttr(photo) + '"' : '') +
+        ' muted playsinline preload="metadata" controls width="' +
+        w +
+        '" height="' +
+        w +
+        '"></video></span>'
+      );
+    }
+    if (photo) {
+      return (
+        '<span class="upsell-media"><img class="upsell-media-img" src="' +
+        escapeAttr(photo) +
+        '" alt="" width="' +
+        w +
+        '" height="' +
+        w +
+        '" loading="lazy" decoding="async"></span>'
+      );
+    }
+    var initial = String(row.expert || '?').charAt(0).toUpperCase();
+    return '<span class="upsell-media upsell-media-fallback" aria-hidden="true">' + escapeHtml(initial) + '</span>';
+  }
+
+  function upsellCardHtml(row, opts) {
+    opts = opts || {};
+    var metaParts = [];
+    if (row.expert) metaParts.push(String(row.expert));
+    if (row.sport) metaParts.push(String(row.sport));
+    if (row.yday) metaParts.push("Y'day " + String(row.yday));
+    if (row.l10) metaParts.push('L10 ' + String(row.l10));
+    var metaBits = metaParts
+      .map(function (bit) {
+        return escapeHtml(bit);
+      })
+      .join(' · ');
+    return (
+      '<div class="card-stripe" aria-hidden="true"></div>' +
+      '<div class="upsell-compact">' +
+      mediaSlotHtml(row, 36) +
+      '<div class="upsell-compact-body">' +
+      '<div class="upsell-compact-meta">' +
+      (metaBits || '—') +
+      '</div>' +
+      '<div class="upsell-compact-play">' +
+      escapeHtml(row.line || row.title || '') +
+      '</div>' +
+      '<div class="upsell-compact-rating"><span class="stars" aria-hidden="true">' +
+      renderStars(row.stars) +
+      '</span>' +
+      (row.rating_type
+        ? '<span class="rating-label">' + escapeHtml(String(row.rating_type).toUpperCase()) + '</span>'
+        : '') +
+      '</div></div>' +
+      '<div class="card-buy"><button type="button" class="btn-buy btn-prepaid js-add-cart" data-pricing="prepaid" data-pick-key="' +
+      escapeAttr(row.id) +
+      '" aria-label="Add ' +
+      escapeAttr(row.line || row.title || 'Play') +
+      ' to cart"><span class="buy-price">' +
+      money(row.price_prepaid || row.price) +
+      '</span><span class="buy-sub"><i class="fas fa-cart-plus buy-icon" aria-hidden="true"></i> Add</span></button></div>' +
+      '</div>'
+    );
+  }
+
+  function seedUpsellCard(card, row) {
+    card.setAttribute('role', 'listitem');
+    card.setAttribute('data-pick-id', row.pick_id != null ? String(row.pick_id) : '');
+    card.setAttribute('data-group-key', row.group_key != null ? String(row.group_key) : '');
+    card.setAttribute('data-title', row.title || '');
+    card.setAttribute('data-line', row.line || '');
+    card.setAttribute('data-expert', row.expert || '');
+    card.setAttribute('data-sport', row.sport || '');
+    card.setAttribute('data-stars', String(row.stars || 0));
+    card.setAttribute('data-rating-type', row.rating_type || '');
+    card.setAttribute('data-price', String(row.price || 0));
+    card.setAttribute('data-price-prepaid', String(row.price_prepaid || 0));
+    card.setAttribute('data-same-spot', '0');
+  }
+
+  function formatEventDate(iso) {
+    if (!iso) return '—';
+    try {
+      var d = new Date(String(iso).replace(' ', 'T'));
+      if (isNaN(d.getTime())) return String(iso).slice(0, 10);
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    } catch (e) {
+      return String(iso).slice(0, 10);
+    }
+  }
+
+  function formatEventTime(iso) {
+    if (!iso) return '—';
+    try {
+      var d = new Date(String(iso).replace(' ', 'T'));
+      if (isNaN(d.getTime())) return '—';
+      return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    } catch (e) {
+      return '—';
+    }
+  }
+
+  function gradeLineHtml(line) {
+    var raw = String(line || '').trim();
+    if (!raw) return '<span class="delivery-grade-play">—</span>';
+    var legs = raw.split(/\s*\/\s*/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (legs.length < 2) {
+      return '<span class="delivery-grade-play">' + escapeHtml(raw) + '</span>';
+    }
+    return (
+      '<ul class="delivery-grade-legs" aria-label="Legs at purchase">' +
+      legs
+        .map(function (leg) {
+          return '<li class="delivery-grade-leg">' + escapeHtml(leg) + '</li>';
+        })
+        .join('') +
+      '</ul>'
+    );
+  }
+
+  function deliveryCardHtml(item) {
+    var analysis = String(item.analysis || '').trim();
+    if (!analysis) analysis = 'Analysis posting soon.';
+    var clamp = analysis.length > 280;
+    var ratingType = item.rating_type ? String(item.rating_type).toUpperCase() : '';
+    var preview = !!item.is_cart_preview;
+    var bylineParts = [];
+    if (item.expert) bylineParts.push(escapeHtml(String(item.expert)));
+    if (item.sport) bylineParts.push(escapeHtml(String(item.sport)));
+    if (item.l10) bylineParts.push('L10 ' + escapeHtml(String(item.l10)));
+    if (item.yday) bylineParts.push("Y'day " + escapeHtml(String(item.yday)));
+    var stampLabel = preview ? 'Added' : 'Bought';
+    var lineLabel = preview ? 'Line in cart' : 'Line at purchase';
+    var lineTitle = preview
+      ? 'Line staged in cart — grades after checkout'
+      : 'Line at time of purchase — grade against this';
+    return (
+      '<article class="delivery-card' + (preview ? ' is-cart-preview' : '') + '">' +
+      '<div class="delivery-card-top">' +
+      '<div class="delivery-card-main">' +
+      '<div class="delivery-meta-table" role="group" aria-label="Play header">' +
+      '<div><span class="dm-label">Date</span><span class="dm-value">' + escapeHtml(formatEventDate(item.event_datetime)) + '</span></div>' +
+      '<div><span class="dm-label">Event</span><span class="dm-value">' + escapeHtml(item.sport || '—') + '</span></div>' +
+      '<div><span class="dm-label">Time</span><span class="dm-value">' + escapeHtml(formatEventTime(item.event_datetime)) + '</span></div>' +
+      '<div><span class="dm-label">Rating</span><span class="dm-value dm-rating"><span class="stars" aria-hidden="true">' +
+      renderStars(item.stars) +
+      '</span>' +
+      (ratingType ? '<span class="delivery-rating-chip">' + escapeHtml(ratingType) + '</span>' : '') +
+      '</span></div>' +
+      '</div>' +
+      '<h3 class="delivery-title">' + escapeHtml(item.title || 'Play') + '</h3>' +
+      '<div class="delivery-byline-row">' +
+      mediaSlotHtml(item, 44) +
+      '<p class="delivery-byline">' +
+      (bylineParts.join(' · ') || '—') +
+      '</p></div>' +
+      '</div>' +
+      '<div class="delivery-grade-line" title="' + escapeAttr(lineTitle) + '">' +
+      '<span class="delivery-grade-label">' + escapeHtml(lineLabel) + '</span>' +
+      gradeLineHtml(item.line) +
+      '<span class="grade-at-buy-chip">Grade at buy</span>' +
+      (item.bought_at
+        ? '<span class="delivery-bought"><span class="delivery-bought-label">' +
+          stampLabel +
+          '</span> ' +
+          escapeHtml(item.bought_at) +
+          '</span>'
+        : '') +
+      '</div>' +
+      '</div>' +
+      '<div class="delivery-analysis"><h4>Analysis</h4><p' +
+      (clamp ? ' class="is-clamped"' : '') +
+      '>' +
+      escapeHtml(analysis) +
+      '</p>' +
+      (clamp
+        ? '<button type="button" class="delivery-analysis-toggle" aria-expanded="false">Read more</button>'
+        : '') +
+      '</div>' +
+      '</article>'
+    );
+  }
+
+  function catalogueRows(cat) {
+    var seen = {};
+    var rows = [];
+    Object.keys(cat).forEach(function (key) {
+      var row = cat[key];
+      if (!row || !row.id || seen[String(row.id)]) return;
+      seen[String(row.id)] = true;
+      rows.push(row);
+    });
+    return rows;
+  }
+
+  function ownedKeys(delivered) {
+    var owned = {};
+    delivered.forEach(function (d) {
+      owned[String(d.id)] = true;
+      if (d.pick_id) owned[String(d.pick_id)] = true;
+      if (d.group_key) owned[String(d.group_key)] = true;
+    });
+    return owned;
+  }
+
+  function isOwned(row, owned) {
+    return (
+      owned[String(row.id)] ||
+      owned[String(row.pick_id || '')] ||
+      owned[String(row.group_key || '')]
+    );
+  }
+
+  function fillUpsellBox(box, emptyEl, rows) {
+    if (!box) return;
+    box.innerHTML = '';
+    if (!rows.length) {
+      if (emptyEl) emptyEl.hidden = false;
+      return;
+    }
+    if (emptyEl) emptyEl.hidden = true;
+    rows.forEach(function (row) {
+      var card = document.createElement('article');
+      card.className = 'pick-card delivery-upsell-card is-compact';
+      card.innerHTML = upsellCardHtml(row);
+      seedUpsellCard(card, row);
+      box.appendChild(card);
+    });
+  }
+
+  function renderDelivery() {
+    var box = document.getElementById('delivery-picks');
+    var empty = document.getElementById('delivery-empty');
+    var sameBox = document.getElementById('delivery-same-sport');
+    var sameEmpty = document.getElementById('delivery-same-sport-empty');
+    var alsoBox = document.getElementById('delivery-also-added');
+    var alsoEmpty = document.getElementById('delivery-also-added-empty');
+    if (!box) return;
+
+    var cat = catalogueIndex();
+    var delivered = readDelivered().map(function (row) {
+      return enrichDeliveryItem(row, cat);
+    });
+    // Cart lens: preview Plays + feed More/Also until checkout stamps real delivery.
+    var lens = delivered;
+    if (!lens.length) {
+      lens = readCart().map(function (row) {
+        var item = enrichDeliveryItem(row, cat);
+        item.is_cart_preview = true;
+        return item;
+      });
+    }
+
+    box.innerHTML = '';
+    if (!lens.length) {
+      if (empty) empty.hidden = false;
+      fillUpsellBox(sameBox, sameEmpty, []);
+      fillUpsellBox(alsoBox, alsoEmpty, []);
+      return;
+    }
+    if (empty) empty.hidden = true;
+    lens.forEach(function (item) {
+      var wrap = document.createElement('div');
+      wrap.innerHTML = deliveryCardHtml(item);
+      box.appendChild(wrap.firstChild);
+    });
+
+    var sports = {};
+    var experts = {};
+    lens.forEach(function (d) {
+      if (d.sport) sports[String(d.sport).toUpperCase()] = true;
+      if (d.expert) experts[String(d.expert).toUpperCase()] = true;
+    });
+    var owned = ownedKeys(lens);
+    var all = catalogueRows(cat);
+
+    var more = all.filter(function (row) {
+      if (isOwned(row, owned)) return false;
+      return !!sports[String(row.sport || '').toUpperCase()];
+    });
+    fillUpsellBox(sameBox, sameEmpty, more.slice(0, 6));
+
+    // Also added: buyers of this capper also added — prefer other cappers, rank by L10.
+    var sameIds = {};
+    more.slice(0, 6).forEach(function (m) {
+      sameIds[String(m.id)] = true;
+    });
+    var also = all
+      .filter(function (row) {
+        if (isOwned(row, owned)) return false;
+        if (sameIds[String(row.id)]) return false;
+        return true;
+      })
+      .sort(function (a, b) {
+        var aOther = experts[String(a.expert || '').toUpperCase()] ? 0 : 1;
+        var bOther = experts[String(b.expert || '').toUpperCase()] ? 0 : 1;
+        if (bOther !== aOther) return bOther - aOther;
+        return l10WinPct(b.l10) - l10WinPct(a.l10);
+      });
+    fillUpsellBox(alsoBox, alsoEmpty, also.slice(0, 6));
+  }
+
+  function money(n) {
+    return '$' + Number(n || 0).toFixed(2);
+  }
+
+  function toast(msg, ok) {
+    if (!window.Swal || !Swal.fire) return;
+    Swal.fire({
+      toast: true,
+      position: 'top-end',
+      icon: ok ? 'success' : 'error',
+      title: msg,
+      showConfirmButton: false,
+      timer: 2400,
+      timerProgressBar: true,
+      background: '#ffffff',
+      color: '#0e1528',
+      iconColor: ok ? '#1f9d63' : '#d64545',
+    });
+  }
+
+  function notifyCard(opts) {
+    if (!window.Swal || !Swal.fire) return Promise.resolve();
+    return Swal.fire({
+      icon: opts.icon || 'success',
+      title: opts.title || '',
+      html: opts.html || opts.text || '',
+      showCancelButton: !!opts.showCancel,
+      confirmButtonText: opts.confirmText || 'OK',
+      cancelButtonText: opts.cancelText || 'Close',
+      showDenyButton: !!opts.denyText,
+      denyButtonText: opts.denyText || '',
+      background: '#ffffff',
+      color: '#0e1528',
+      confirmButtonColor: '#e83a2c',
+      cancelButtonColor: '#e5e7eb',
+      denyButtonColor: '#ff7a3d',
+      customClass: {
+        popup: 'picks-notify-card',
+        title: 'picks-notify-title',
+        htmlContainer: 'picks-notify-body',
+      },
+    });
+  }
+
+  function stampEt() {
+    try {
+      return new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      })
+        .format(new Date())
+        .replace(',', '') + ' ET';
+    } catch (e) {
+      return new Date().toISOString();
+    }
+  }
+
+  function cardFromButton(btn) {
+    var card = btn.closest('article.pick-card');
+    if (!card) return null;
+    var pricing = btn.getAttribute('data-pricing') || 'prepaid';
+    var price = Number(card.getAttribute('data-price') || 0);
+    var prepaid = Number(card.getAttribute('data-price-prepaid') || 0);
+    var amount = pricing === 'paw' ? price : prepaid;
+    return {
+      id: card.getAttribute('data-pick-id') || card.getAttribute('data-group-key') || btn.getAttribute('data-pick-key'),
+      pick_id: card.getAttribute('data-pick-id') || null,
+      group_key: card.getAttribute('data-group-key') || null,
+      title: card.getAttribute('data-title') || '',
+      line: card.getAttribute('data-line') || '',
+      expert: card.getAttribute('data-expert') || '',
+      sport: card.getAttribute('data-sport') || '',
+      stars: Number(card.getAttribute('data-stars') || 0),
+      rating_type: card.getAttribute('data-rating-type') || '',
+      same_spot: card.getAttribute('data-same-spot') === '1',
+      pricing: pricing,
+      price: amount,
+      price_paw: price,
+      price_prepaid: prepaid,
+      // Grade-challenge wedge: buy time is real; last hour / close wait for feed.
+      bought_at: stampEt(),
+      last_hour: null,
+      closing_line: null,
+    };
+  }
+
+  function isPurchaseView() {
+    if (window.PicksTabs && typeof window.PicksTabs.current === 'function') {
+      return window.PicksTabs.current() === 'purchase';
+    }
+    return /\/picks\/purchase(?:\/|\?|$)/.test(window.location.pathname + window.location.search);
+  }
+
+  function cartRowMatches(row, item) {
+    if (!row || !item) return false;
+    if (row.id != null && item.id != null && String(row.id) === String(item.id)) return true;
+    if (row.pick_id && item.pick_id && String(row.pick_id) === String(item.pick_id)) return true;
+    if (row.group_key && item.group_key && String(row.group_key) === String(item.group_key)) return true;
+    return false;
+  }
+
+  function addItem(item) {
+    var list = readCart();
+    var already = list.some(function (row) {
+      return cartRowMatches(row, item);
+    });
+    if (already) {
+      toast('Already added', false);
+      return;
+    }
+    // Same-spot stays at the front.
+    if (item.same_spot) list.unshift(item);
+    else list.push(item);
+    writeCart(list);
+    render();
+    pulseBadges();
+    // Stay on /picks/purchase when adding from More Plays / Also added.
+    if (isPurchaseView()) {
+      var block = document.getElementById('purchase-checkout-block');
+      if (block) {
+        try {
+          block.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (e) {}
+      }
+    } else {
+      openSlip();
+    }
+    toast('Added to cart', true);
+  }
+
+  function removeItem(id) {
+    var next = readCart().filter(function (row) {
+      return String(row.id) !== String(id);
+    });
+    if (!next.length) {
+      clearCartAndDelivery();
+    } else {
+      writeCart(next);
+    }
+    render();
+  }
+
+  function renderStars(n) {
+    n = Math.max(0, Math.min(5, Number(n) || 0));
+    return '★'.repeat(n) + '☆'.repeat(5 - n);
+  }
+
+  function slipCardHtml(item) {
+    return (
+      '<div class="bs-card-header">' +
+      '<span class="bs-card-sport">' + escapeHtml(item.sport || 'Play') + ' · ' + escapeHtml(item.expert || '') + '</span>' +
+      '<div class="slct-place">' +
+      '<span class="team-name">' + escapeHtml(item.line || item.title || 'Play') + '</span>' +
+      '<span class="attherate">@</span>' +
+      '<span class="bet-ratio">' + money(item.price) + '</span>' +
+      '</div>' +
+      '<button type="button" class="slip-dlt btn-remove" data-id="' + escapeAttr(item.id) + '" aria-label="Remove play">' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '</button></div>' +
+      '<div class="slct-match">' +
+      '<span>' + escapeHtml(item.title || '') + '</span>' +
+      (item.same_spot ? '<span class="same-spot-chip">Same spot</span>' : '') +
+      '</div>' +
+      '<div class="bs-card-footer">' +
+      '<div class="bs-card-meta">' +
+      '<span class="grade-at-buy-chip">Grade at buy</span> ' +
+      '<span class="stars">' + renderStars(item.stars) + '</span>' +
+      (item.rating_type ? ' · ' + escapeHtml(String(item.rating_type).toUpperCase()) : '') +
+      ' · ' + escapeHtml(String(item.pricing || '').toUpperCase()) +
+      (item.bought_at ? '<div class="cart-bought-at">Added · ' + escapeHtml(item.bought_at) + '</div>' : '') +
+      '</div>' +
+      '<div class="return-amount"><span class="text">Stake</span><span class="number">' + money(item.price) + '</span></div>' +
+      '</div>'
+    );
+  }
+
+  function renderList(containerId, emptyId) {
+    var box = document.getElementById(containerId);
+    if (!box) return;
+    var list = readCart();
+    var empty = emptyId
+      ? document.getElementById(emptyId)
+      : box.closest('.all-bs-card') && box.closest('.all-bs-card').querySelector('.js-slip-empty');
+    var success = box.closest('.all-bs-card') && box.closest('.all-bs-card').querySelector('.js-slip-success');
+    box.innerHTML = '';
+    if (!list.length) {
+      if (empty) empty.hidden = false;
+      if (success) success.hidden = true;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    if (success) success.hidden = true;
+    list.forEach(function (item) {
+      var row = document.createElement('div');
+      row.className = 'single-bs-card' + (item.same_spot ? ' is-same-spot' : '');
+      row.setAttribute('data-match-id', String(item.id));
+      row.innerHTML = slipCardHtml(item);
+      box.appendChild(row);
+    });
+  }
+
+  function syncCheckoutEmptyCopy() {
+    var empty = document.getElementById('purchase-cart-empty');
+    var checkoutBlock = document.getElementById('purchase-checkout-block');
+    if (!empty) return;
+    var cartN = readCart().length;
+    var deliveredN = readDelivered().length;
+    empty.hidden = cartN > 0;
+    if (checkoutBlock) {
+      checkoutBlock.classList.toggle('is-empty-cart', cartN === 0);
+      checkoutBlock.classList.toggle('has-delivered', deliveredN > 0);
+    }
+    var title = empty.querySelector('.checkout-empty-title');
+    var note = empty.querySelector('.cart-note');
+    if (cartN > 0) return;
+    if (deliveredN > 0) {
+      if (title) title.textContent = 'Nothing left to pay';
+      if (note) {
+        note.textContent =
+          'Your Plays are delivered above. Add more from Today’s Picks anytime.';
+      }
+      return;
+    }
+    if (title) title.textContent = 'Cart empty';
+    if (note) note.textContent = 'Add Plays from Today’s Picks, then pay here.';
+  }
+
+  function renderPurchaseList() {
+    var box = document.getElementById('purchase-cart-lines');
+    var empty = document.getElementById('purchase-cart-empty');
+    if (!box) return;
+    var list = readCart();
+    box.innerHTML = '';
+    syncCheckoutEmptyCopy();
+    if (!list.length) {
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    list.forEach(function (item) {
+      var pricing = String(item.pricing || '').toUpperCase();
+      var metaBits = [];
+      if (item.expert) metaBits.push(escapeHtml(String(item.expert)));
+      if (item.sport) metaBits.push(escapeHtml(String(item.sport)));
+      var row = document.createElement('article');
+      row.className = 'cart-item' + (item.same_spot ? ' is-same-spot' : '');
+      row.innerHTML =
+        '<div class="cart-item-main">' +
+        '<div class="cart-item-title">' + escapeHtml(item.title || 'Play') + '</div>' +
+        '<div class="cart-item-play">' +
+        '<span class="pick-field-label">Play</span>' +
+        '<div class="cart-item-legs">' +
+        gradeLineHtml(item.line) +
+        '</div></div>' +
+        '<div class="cart-item-meta">' +
+        (metaBits.length ? '<span class="cart-item-byline">' + metaBits.join(' · ') + '</span>' : '') +
+        (pricing
+          ? '<span class="cart-pricing-chip is-' +
+            escapeAttr(String(item.pricing || '').toLowerCase()) +
+            '">' +
+            escapeHtml(pricing) +
+            '</span>'
+          : '') +
+        (item.same_spot ? '<span class="same-spot-chip">Same spot</span>' : '') +
+        '</div></div>' +
+        '<div class="cart-item-side">' +
+        '<div class="cart-item-price">' + money(item.price) + '</div>' +
+        '<button type="button" class="btn-remove" data-id="' +
+        escapeAttr(item.id) +
+        '" aria-label="Remove ' +
+        escapeAttr(item.title || 'play') +
+        ' from cart">' +
+        '<i class="fas fa-trash-alt" aria-hidden="true"></i>' +
+        '<span>Remove</span></button>' +
+        '</div>';
+      box.appendChild(row);
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function escapeAttr(s) {
+    return escapeHtml(s).replace(/'/g, '&#39;');
+  }
+
+  function updateTotals() {
+    var list = readCart();
+    var sub = list.reduce(function (sum, row) {
+      return sum + Number(row.price || 0);
+    }, 0);
+    var n = list.length;
+    var due = money(sub);
+    document.querySelectorAll('.js-slip-total').forEach(function (el) {
+      el.textContent = due;
+    });
+    document.querySelectorAll('.js-slip-count').forEach(function (el) {
+      el.textContent = String(n);
+    });
+    document.querySelectorAll('.js-slip-badge').forEach(function (el) {
+      el.textContent = String(n);
+      el.setAttribute('aria-label', n === 1 ? '1 play in cart' : n + ' plays in cart');
+    });
+    syncCheckoutEmptyCopy();
+    ['purchase-checkout-card', 'purchase-checkout-tokens'].forEach(function (id) {
+      var btn = document.getElementById(id);
+      if (!btn) return;
+      btn.disabled = n === 0;
+      btn.setAttribute('aria-disabled', n === 0 ? 'true' : 'false');
+    });
+  }
+
+  function pulseBadges() {
+    document.querySelectorAll('.js-slip-badge').forEach(function (el) {
+      el.classList.remove('is-pulse');
+      void el.offsetWidth;
+      el.classList.add('is-pulse');
+    });
+  }
+
+  function expandFloatingSlip() {
+    var slip = document.querySelector('.picks-bet-slip--floating');
+    if (!slip) return;
+    slip.classList.remove('is-collapsed');
+    var btn = slip.querySelector('.bet-slip-header');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+  }
+
+  function showSlipSuccess() {
+    document.querySelectorAll('.picks-bet-slip').forEach(function (slip) {
+      var empty = slip.querySelector('.js-slip-empty');
+      var success = slip.querySelector('.js-slip-success');
+      var list = slip.querySelector('.js-slip-list');
+      if (empty) empty.hidden = true;
+      if (list) list.innerHTML = '';
+      if (success) success.hidden = false;
+    });
+  }
+
+  function syncCardCartLinks() {
+    var list = readCart();
+    var n = list.length;
+    var shell = document.querySelector('.picks-shell');
+    if (shell) shell.classList.toggle('has-cart-items', n > 0);
+    document.querySelectorAll('.js-card-cart-link').forEach(function (link) {
+      link.hidden = n === 0;
+      var count = link.querySelector('.js-cart-count');
+      if (count) count.textContent = n > 0 ? String(n) : '';
+      link.setAttribute('aria-label', n > 0 ? 'View cart, ' + n + ' item' + (n === 1 ? '' : 's') : 'View cart');
+    });
+  }
+
+  function render() {
+    renderList('picks-slip-items');
+    renderPurchaseList();
+    renderDelivery();
+    updateTotals();
+    syncCardCartLinks();
+  }
+
+  function openSlip() {
+    var slip = document.querySelector('.picks-bet-slip--floating');
+    if (!slip) return;
+    slip.hidden = false;
+    expandFloatingSlip();
+    renderList('picks-slip-items');
+    updateTotals();
+    if (window.PicksTabs && typeof window.PicksTabs.show === 'function') {
+      var cur = window.PicksTabs.current && window.PicksTabs.current();
+      if (cur && cur !== 'active') window.PicksTabs.show('active');
+    }
+    try {
+      slip.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    } catch (e) {}
+    var header = slip.querySelector('.bet-slip-header');
+    if (header) {
+      try {
+        header.focus({ preventScroll: true });
+      } catch (eFocus) {}
+    }
+  }
+
+  function redirectToLogin(nextUrl) {
+    var shell = document.querySelector('.picks-shell');
+    var login = (shell && shell.getAttribute('data-login-url')) || '/login';
+    var sep = login.indexOf('?') >= 0 ? '&' : '?';
+    window.location.href = login + sep + 'redirect=' + encodeURIComponent(nextUrl || '/picks');
+  }
+
+  function authRequired(err, nextUrl) {
+    var status = err && err.response && err.response.status;
+    if (status === 401 || status === 419) {
+      redirectToLogin(nextUrl);
+      return true;
+    }
+    return false;
+  }
+
+  function goPurchaseCheckout(channel) {
+    if (!readCart().length) {
+      toast('Cart is empty', false);
+      return;
+    }
+    var pay = channel === 'token' ? 'token' : 'card';
+    var url = '/picks/purchase?pay=' + encodeURIComponent(pay);
+    var shell = document.querySelector('.picks-shell');
+    if (shell && shell.getAttribute('data-auth') !== '1') {
+      // Cart is in localStorage — survives login round-trip.
+      redirectToLogin(url);
+      return;
+    }
+    if (window.PicksTabs && typeof window.PicksTabs.show === 'function') {
+      window.PicksTabs.show('purchase');
+      try {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, '', url);
+        }
+      } catch (e) {}
+      var block = document.getElementById('purchase-checkout-block');
+      if (block) {
+        try {
+          block.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (e2) {
+          block.scrollIntoView(true);
+        }
+      }
+      return;
+    }
+    window.location.href = url;
+  }
+
+  function checkout(channel) {
+    var list = readCart();
+    if (!list.length) {
+      toast('Cart is empty', false);
+      return;
+    }
+    if (typeof axios === 'undefined') {
+      toast('Axios missing', false);
+      return;
+    }
+
+    var payNext = '/picks/purchase?pay=' + encodeURIComponent(channel === 'token' ? 'token' : 'card');
+    var paymentRef = channel === 'token' ? 'tok_' + Date.now() : 'pi_local_' + Date.now();
+    // One request for the whole cart — stays under throttle:10,1.
+    var items = list.map(function (item) {
+      var purchaseType = item.pricing === 'paw' ? 'PAW' : 'PREPAID';
+      return {
+        pick_id: item.pick_id || null,
+        group_key: item.group_key || null,
+        purchase_type: purchaseType,
+        amount_cents: Math.round(Number(item.price || 0) * 100),
+        currency: 'USD',
+        payment_ref: paymentRef,
+        channel: channel === 'token' ? 'token' : purchaseType === 'PAW' ? 'paw' : 'card',
+        play: item.line || '',
+        rating_number: Number(item.stars || 0),
+        rating_type: item.rating_type || '',
+        bought_at: item.bought_at || stampEt(),
+        last_hour: item.last_hour || null,
+        closing_line: item.closing_line || null,
+      };
+    });
+
+    axios
+      .post(
+        recordUrl,
+        { items: items },
+        {
+          headers: {
+            'X-CSRF-TOKEN': csrf,
+            Accept: 'application/json',
+          },
+        }
+      )
+      .then(function () {
+        var cat = catalogueIndex();
+        var stamped = list.map(function (row) {
+          return enrichDeliveryItem(row, cat);
+        });
+        // Dedupe: same Play checked out again replaces the prior delivery card.
+        var prior = readDelivered().filter(function (row) {
+          return !stamped.some(function (s) {
+            return cartRowMatches(row, s);
+          });
+        });
+        writeDelivered(stamped.concat(prior).slice(0, 40));
+        writeCart([]);
+        render();
+        showSlipSuccess();
+        notifyCard({
+          icon: 'success',
+          title: channel === 'token' ? 'Token checkout recorded' : 'Card checkout recorded',
+          html: 'Order saved. Your Picks delivery is ready — analysis + line at purchase.',
+          confirmText: 'Your Picks',
+          denyText: 'Keep browsing',
+        }).then(function (result) {
+          if (result.isConfirmed) {
+            if (window.PicksTabs && typeof window.PicksTabs.show === 'function') {
+              window.PicksTabs.show('purchase');
+            } else {
+              window.location.href = '/picks/purchase';
+            }
+          }
+        });
+      })
+      .catch(function (err) {
+        if (authRequired(err, payNext)) return;
+        var status = err.response && err.response.status;
+        var msg =
+          status === 429
+            ? 'Too many checkout attempts — wait a minute and try again.'
+            : (err.response && err.response.data && err.response.data.message) || 'Checkout failed';
+        notifyCard({ icon: 'error', title: 'Checkout failed', html: escapeHtml(msg), confirmText: 'OK' });
+      });
+  }
+
+  document.addEventListener('click', function (e) {
+    var analysisToggle = e.target.closest('.delivery-analysis-toggle');
+    if (analysisToggle) {
+      e.preventDefault();
+      var analysis = analysisToggle.closest('.delivery-analysis');
+      var para = analysis && analysis.querySelector('p');
+      if (!para) return;
+      var open = para.classList.toggle('is-clamped') === false;
+      analysisToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      analysisToggle.textContent = open ? 'Show less' : 'Read more';
+      return;
+    }
+
+    var addBtn = e.target.closest('.js-add-cart');
+    if (addBtn) {
+      e.preventDefault();
+      var item = cardFromButton(addBtn);
+      if (item) addItem(item);
+      return;
+    }
+
+    var removeBtn = e.target.closest('.btn-remove, .slip-dlt');
+    if (removeBtn && removeBtn.getAttribute('data-id')) {
+      e.preventDefault();
+      removeItem(removeBtn.getAttribute('data-id'));
+      return;
+    }
+
+    var clearBtn = e.target.closest('.js-slip-clear');
+    if (clearBtn) {
+      e.preventDefault();
+      if (!readCart().length && !readDelivered().length) {
+        toast('Cart is empty', false);
+        return;
+      }
+      clearCartAndDelivery();
+      render();
+      toast('Cart cleared', true);
+      return;
+    }
+
+    var openSlipBtn = e.target.closest('.js-open-slip, .js-card-cart-link');
+    if (openSlipBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      openSlip();
+      return;
+    }
+
+    var slipToggle = e.target.closest('.bet-slip-header');
+    if (slipToggle) {
+      e.preventDefault();
+      var slip = slipToggle.closest('.picks-bet-slip');
+      if (!slip) return;
+      var collapsed = slip.classList.toggle('is-collapsed');
+      slipToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      return;
+    }
+
+    var helpBtn = e.target.closest('.js-ask-help');
+    if (helpBtn) {
+      e.preventDefault();
+      if (!window.Swal || typeof axios === 'undefined') return;
+      var card = helpBtn.closest('article.pick-card');
+      var pickId = helpBtn.getAttribute('data-pick-id') || null;
+      var cartHit = readCart().find(function (row) {
+        return String(row.pick_id || row.id) === String(pickId) || (card && String(row.id) === String(card.getAttribute('data-group-key') || ''));
+      });
+      var wedge = {
+        play: card ? card.getAttribute('data-line') || '' : '',
+        rating_number: card ? Number(card.getAttribute('data-stars') || 0) : 0,
+        rating_type: card ? card.getAttribute('data-rating-type') || '' : '',
+        bought_at: cartHit && cartHit.bought_at ? cartHit.bought_at : null,
+        last_hour: cartHit && cartHit.last_hour ? cartHit.last_hour : null,
+        closing_line: cartHit && cartHit.closing_line ? cartHit.closing_line : null,
+      };
+      Swal.fire({
+        title: 'Ask for help',
+        input: 'textarea',
+        inputLabel: 'Short note (grade challenge uses buy time · last hour · close)',
+        inputPlaceholder: 'What do you need help with?',
+        inputAttributes: { 'aria-label': 'Help note' },
+        showCancelButton: true,
+        confirmButtonText: 'Send',
+        cancelButtonText: 'Cancel',
+        background: '#ffffff',
+        color: '#0e1528',
+        confirmButtonColor: '#e83a2c',
+        cancelButtonColor: '#e5e7eb',
+        customClass: { popup: 'picks-notify-card' },
+      }).then(function (result) {
+        if (!result.isConfirmed) return;
+        axios
+          .post(
+            helpUrl,
+            {
+              name: buyerName,
+              pick_id: pickId,
+              note: result.value || '',
+              play: wedge.play,
+              rating_number: wedge.rating_number,
+              rating_type: wedge.rating_type,
+              bought_at: wedge.bought_at,
+              last_hour: wedge.last_hour,
+              closing_line: wedge.closing_line,
+            },
+            { headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' } }
+          )
+          .then(function () {
+            toast('Help request sent', true);
+          })
+          .catch(function (err) {
+            if (authRequired(err, window.location.pathname + window.location.search)) return;
+            var status = err.response && err.response.status;
+            toast(
+              status === 429 ? 'Too many help requests — wait a minute.' : 'Help request failed',
+              false
+            );
+          });
+      });
+      return;
+    }
+
+    // Floating cart → Your Picks / checkout page (pay stays on purchase section)
+    if (
+      e.target.closest('#slip-checkout-card') ||
+      e.target.closest('.js-slip-checkout-card')
+    ) {
+      e.preventDefault();
+      goPurchaseCheckout('card');
+      return;
+    }
+    if (
+      e.target.closest('#slip-checkout-tokens') ||
+      e.target.closest('.js-slip-checkout-tokens')
+    ) {
+      e.preventDefault();
+      goPurchaseCheckout('token');
+      return;
+    }
+
+    if (
+      e.target.closest('#checkout-card') ||
+      e.target.closest('#purchase-checkout-card')
+    ) {
+      e.preventDefault();
+      checkout('card');
+      return;
+    }
+    if (
+      e.target.closest('#checkout-tokens') ||
+      e.target.closest('#purchase-checkout-tokens')
+    ) {
+      e.preventDefault();
+      checkout('token');
+    }
+  });
+
+  // Deep-link ?add=&pricing=
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var addId = params.get('add');
+    if (addId) {
+      var pricing = params.get('pricing') === 'paw' ? 'paw' : 'prepaid';
+      var card = document.querySelector(
+        'article.pick-card[data-pick-id="' + CSS.escape(addId) + '"], article.pick-card[data-group-key="' + CSS.escape(addId) + '"]'
+      );
+      if (card) {
+        var fakeBtn = card.querySelector('.js-add-cart[data-pricing="' + pricing + '"]') || card.querySelector('.js-add-cart');
+        if (fakeBtn) {
+          var item = cardFromButton(fakeBtn);
+          if (item) addItem(item);
+        }
+      }
+    }
+  } catch (e) {}
+
+  window.PicksCart = {
+    render: render,
+    read: readCart,
+    openSlip: openSlip,
+    clearStorage: function () {
+      clearCartAndDelivery();
+      render();
+    },
+  };
+
+  try {
+    var clearParams = new URLSearchParams(window.location.search);
+    if (clearParams.get('clear_storage') === '1' || clearParams.get('clear') === '1') {
+      clearCartAndDelivery();
+      clearParams.delete('clear_storage');
+      clearParams.delete('clear');
+      var cleanUrl = window.location.pathname;
+      var cleanQ = clearParams.toString();
+      if (cleanQ) cleanUrl += '?' + cleanQ;
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, '', cleanUrl);
+      }
+    }
+  } catch (eClear) {}
+
+  render();
+
+  try {
+    var bootParams = new URLSearchParams(window.location.search);
+    if (bootParams.get('slip') === '1') {
+      openSlip();
+    }
+    var pay = bootParams.get('pay');
+    if (pay === 'card' || pay === 'token') {
+      var payBtn = document.getElementById(
+        pay === 'token' ? 'purchase-checkout-tokens' : 'purchase-checkout-card'
+      );
+      var payBlock = document.getElementById('purchase-checkout-block');
+      if (payBlock) {
+        try {
+          payBlock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (eScroll) {}
+      }
+      if (payBtn) {
+        payBtn.classList.add('is-pay-target');
+        try {
+          payBtn.focus({ preventScroll: true });
+        } catch (eFocus) {
+          payBtn.focus();
+        }
+      }
+    }
+  } catch (e) {}
+})();

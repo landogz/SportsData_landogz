@@ -1,283 +1,122 @@
 @extends('layouts.default')
+
+@section('seo_title')
+@if(($view ?? 'active') === 'grading') Grading Results
+@elseif(($view ?? '') === 'purchase') Your Picks
+@else Today's Picks
+@endif — SportsData
+@endsection
+
 @section('content')
-<link rel="stylesheet" href="{{ asset('css/picks.css') }}">
-<!-- Picks begin -->
-<div class="picks">
-    <div class="container">
-        <div class="row">
-            <div class="col-xs-12 col-sm-12 col-md-8 col-lg-8 col-xl-8">
-                @if(isset($picks) && !empty($picks))
-                <div class="filters-container">
-                    <div class="filter-menu">
-                        <div class="row filter-row">
-                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
-                                <div class="form-group">
-                                    <select class="form-control">
-                                        <option>All Experts</option>
-                                        <option>Last 24 hours</option>
-                                        <option>Last 12 hours</option>
-                                        <option>Last 6 hours</option>
-                                        <option>Last 1 hours</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
-                                <div class="form-group">
-                                    <select class="form-control">
-                                        <option value="">All Sports</option>
-                                        @foreach($leagues as $league)
-                                        <option value="{{ $league->league_id }}">{{ Str::upper($league->league_abbreviation).' '.Str::title($league->sport_name) }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                @endif
-                @forelse($picks as $key => $pick)
-                <div class="row" id="{{ $key }}">
-                    <div class="col-lg-12">
-                        <!-- Sport Category -->
-                        <div class="picks-divider">
-                            <img src="{{ $pick['league_logo'] }}" height="30" alt="{{ $pick['league_abbreviation'] }} Logo">
-                            {{ $pick['league_abbreviation'].' '.Str::title($pick['sport_name']) }}
-                        </div>
+@include('pages.picks.partials.styles')
 
-                        <!-- Pick Cards -->
-                        <div class="row">
-                            <!-- Loop Every Pick -->
-                             @foreach($pick['details'] as $detailed_pick)
-                            <div class="col-12 col-xl-12 mb-4">
-                                <div class="card pick-card position-relative h-100">
-                                    <div class="card-header-container">
-                                        {{-- <div class="highlight-badge">HOT STREAK!</div> --}}
-                                        <div class="card-header">
-                                            <i class="fas fa-star me-2"></i>
-                                            {{ $detailed_pick->title }}
-                                        </div>
-                                    </div>
-                                    <div class="card-body">
-                                        <p class="expert-pick-text">
-                                            {!! trim($detailed_pick->teaser ?? '') !== '' ? $detailed_pick->teaser : $detailed_pick->body !!}
-                                        </p>
-                                    </div>
-                                    <div class="pricing-row">
-                                        {{-- <div class="price-options">
-                                            <div class="price regular-price">
-                                                Pay After Win: {{ $detailed_pick->price }}
-                                            </div>
-                                            <div class="price discounted">
-                                                Pre-paid: {{ $detailed_pick->discountedPrepaidPrice }}
-                                            </div>
-                                        </div> --}}
-                                        <div class="price-options">
-                                            <div class="pricing-option" onclick="selectOption(this, 'pay-after')">
-                                                <label class="radio-container">
-                                                    <input type="radio" name="pricing_{{ $detailed_pick->pick_id }}" class="custom-radio" value="pay-after" checked>
-                                                    <span class="radio-checkmark"></span>
-                                                </label>
-                                                <div class="price-info">
-                                                    <div class="price-type">Pay After Win: </div>
-                                                    <div class="price-amount">{{ $detailed_pick->price }}</div>
-                                                </div>
-                                            </div>
-                                            <div class="pricing-option" onclick="selectOption(this, 'pre-paid')">
-                                                <label class="radio-container">
-                                                    <input type="radio" name="pricing_{{ $detailed_pick->pick_id }}" class="custom-radio" value="pre-paid">
-                                                    <span class="radio-checkmark"></span>
-                                                </label>
-                                                <div class="price-info">
-                                                    <div class="price-type">Discount Pre-paid: </div>
-                                                    <div class="price-amount highlight">{{ $detailed_pick->discountedPrepaidPrice }}</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="buttons">
-                                            <button class="btn btn-buy">
-                                                <i class="fas fa-shopping-cart me-2"></i> BUY NOW
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-                @empty
-                <div class="error">
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-xl-6 col-lg-6">
-                                <div class="part-img">
-                                    <img src="assets/img/error.png" alt="">
-                                </div>
-                                <div class="part-text">
-                                    <h4>Sorry, No picks found!</h4>
-                                    <a href="{{ url('home') }}" class="back-to-home-btn">Back to home</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                @endforelse
-            </div>
-            <div class="col-lg-4">
-                <!-- Top Pickers Sidebar -->
-                <div class="card mb-4 sidebar-card">
-                    <div class="card-header bg-primary text-white">
-                        <i class="fas fa-trophy me-2"></i> TOP PICKERS
-                    </div>
-                    <div class="list-group list-group-flush">
-                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                            <div>
-                                <span class="fw-bold">Jim Feist</span>
-                                <span class="badge bg-success rounded-pill ms-2">HOT</span>
-                                <div class="text-muted small">NBA Specialist</div>
-                            </div>
-                            <span class="text-success fw-bold">66%</span>
-                        </a>
-                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                            <div>
-                                <span class="fw-bold">Big Mike</span>
-                                <div class="text-muted small">MIKRODATA™ Expert</div>
-                            </div>
-                            <span class="text-success fw-bold">71%</span>
-                        </a>
-                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                            <div>
-                                <span class="fw-bold">Alex Thompson</span>
-                                <div class="text-muted small">MLB Sharp</div>
-                            </div>
-                            <span class="text-success fw-bold">63%</span>
-                        </a>
-                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                            <div>
-                                <span class="fw-bold">Vegas Insider</span>
-                                <div class="text-muted small">All Sports</div>
-                            </div>
-                            <span class="text-success fw-bold">58%</span>
-                        </a>
-                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                            <div>
-                                <span class="fw-bold">Sarah Wilson</span>
-                                <div class="text-muted small">NFL Expert</div>
-                            </div>
-                            <span class="text-success fw-bold">62%</span>
-                        </a>
-                    </div>
-                    <div class="card-footer text-center">
-                        <a href="#" class="btn btn-sm btn-outline-primary">View All Experts</a>
-                    </div>
-                </div>
+@php $currentView = $view ?? 'active'; @endphp
 
-                <!-- Hot Game Picks Sidebar -->
-                <div class="card sidebar-card">
-                    <div class="card-header bg-danger text-white">
-                        <i class="fas fa-fire me-2"></i> HOT GAME PICKS
-                    </div>
-                    <div class="list-group list-group-flush">
-                        <a href="#" class="list-group-item list-group-item-action">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="badge bg-primary">NBA</span>
-                                <small class="text-muted">7:30 PM ET</small>
-                            </div>
-                            <div class="fw-bold">Celtics vs. Knicks</div>
-                            <div class="small">
-                                <i class="fas fa-users me-1 text-primary"></i> 124 Picks Available
-                            </div>
-                        </a>
-                        <a href="#" class="list-group-item list-group-item-action">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="badge bg-primary">NBA</span>
-                                <small class="text-muted">9:00 PM ET</small>
-                            </div>
-                            <div class="fw-bold">Nuggets vs. Timberwolves</div>
-                            <div class="small">
-                                <i class="fas fa-users me-1 text-primary"></i> 98 Picks Available
-                            </div>
-                        </a>
-                        <a href="#" class="list-group-item list-group-item-action">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="badge bg-success">MLB</span>
-                                <small class="text-muted">8:10 PM ET</small>
-                            </div>
-                            <div class="fw-bold">Yankees vs. Red Sox</div>
-                            <div class="small">
-                                <i class="fas fa-users me-1 text-primary"></i> 76 Picks Available
-                            </div>
-                        </a>
-                        <a href="#" class="list-group-item list-group-item-action">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="badge bg-success">MLB</span>
-                                <small class="text-muted">10:15 PM ET</small>
-                            </div>
-                            <div class="fw-bold">Dodgers vs. Giants</div>
-                            <div class="small">
-                                <i class="fas fa-users me-1 text-primary"></i> 65 Picks Available
-                            </div>
-                        </a>
-                        <a href="#" class="list-group-item list-group-item-action">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="badge bg-info">NHL</span>
-                                <small class="text-muted">7:00 PM ET</small>
-                            </div>
-                            <div class="fw-bold">Rangers vs. Hurricanes</div>
-                            <div class="small">
-                                <i class="fas fa-users me-1 text-primary"></i> 42 Picks Available
-                            </div>
-                        </a>
-                    </div>
-                    <div class="card-footer text-center">
-                        <a href="#" class="btn btn-sm btn-outline-danger">View All Games</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="picks-shell"
+     data-initial-view="{{ $currentView }}"
+     data-auth="{{ auth()->check() ? '1' : '0' }}"
+     data-login-url="{{ route('login') }}">
+@include('pages.picks.partials.page-tabs')
+
+<div class="filters-bar" @if($currentView !== 'active') hidden @endif>
+    <form method="GET" action="{{ route('picks.index') }}">
+        <input type="hidden" name="view" value="active">
+        <span class="filter-label">Filter:</span>
+
+        <select name="expert" class="filter-select" aria-label="Expert">
+            <option value="ALL" {{ (string) ($filters['expert'] ?? 'ALL') === 'ALL' ? 'selected' : '' }}>All Experts</option>
+            @foreach($experts as $exp)
+            <option value="{{ $exp['ecapper_id'] }}" {{ (string) ($filters['expert'] ?? 'ALL') === (string) $exp['ecapper_id'] ? 'selected' : '' }}>
+                {{ $exp['name_text'] ?: $exp['ecapper_id'] }}
+            </option>
+            @endforeach
+        </select>
+
+        <select name="sport" class="filter-select" aria-label="Sport">
+            <option value="ALL" {{ ($filters['sport'] ?? 'ALL') === 'ALL' ? 'selected' : '' }}>All Sports</option>
+            @foreach($sports as $sport)
+            <option value="{{ $sport }}" {{ ($filters['sport'] ?? 'ALL') === $sport ? 'selected' : '' }}>
+                {{ \App\Services\Picks\PicksPageService::sportIcon($sport) }} {{ $sport }}
+            </option>
+            @endforeach
+        </select>
+
+        <select name="type" class="filter-select" aria-label="Ticket type">
+            <option value="ALL" {{ ($filters['type'] ?? 'ALL') === 'ALL' ? 'selected' : '' }}>Solo + Multi</option>
+            <option value="SOLO" {{ ($filters['type'] ?? 'ALL') === 'SOLO' ? 'selected' : '' }}>Solo Only</option>
+            <option value="MULTI" {{ ($filters['type'] ?? 'ALL') === 'MULTI' ? 'selected' : '' }}>Multi-Game Only</option>
+        </select>
+
+        <button type="submit" class="btn-filter">Go</button>
+
+        <span class="results-count">{{ $soloCount }} solo · {{ $multiCount }} multi · {{ $catalogueSource ?? 'sample' }}</span>
+    </form>
 </div>
-<!-- Picks end -->
 
-<script type="text/javascript">
-   $(document).ready(function() {
-        // Function to handle option selection
-        window.selectOption = function(element, value) {
-            const $element = $(element);
-            const $card = $element.closest('.pick-card');
-            const radioName = $element.find('input[type="radio"]').attr('name');
+<main class="main"
+      data-member-ref="{{ e($buyer['member_ref'] ?? 'guest') }}"
+      data-buyer-name="{{ e($buyer['name'] ?? 'Guest') }}"
+      data-record-url="{{ url('/api/v1/picks/record-purchase') }}"
+      data-help-url="{{ url('/api/v1/picks/ask-help') }}"
+      data-csrf="{{ csrf_token() }}">
 
-            // Remove selected class from all options within this card only
-            $card.find('.pricing-option').removeClass('selected');
+    <div class="picks-panel" data-view="active" role="tabpanel" @if($currentView !== 'active') hidden @endif>
+        <p class="panel-lead">Play · Rating · Locks. Pre-Paid is charge now; Pay After Win is later.</p>
+        @if(empty($solos) && empty($multis))
+            <div class="empty-state empty-state-action">
+                <p class="empty-title">No active picks</p>
+                <p class="empty-copy">Nothing on the board right now. Check back soon.</p>
+            </div>
+        @endif
 
-            // Add selected class to the clicked option
-            $element.addClass('selected');
+        @if(!empty($multis) && ($filters['type'] ?? 'ALL') !== 'SOLO')
+            @include('pages.picks.partials.multi-section', ['multis' => $multis])
+        @endif
 
-            // Check the corresponding radio button
-            $card.find('input[name="' + radioName + '"][value="' + value + '"]').prop('checked', true);
-        };
+        @if(!empty($solos) && ($filters['type'] ?? 'ALL') !== 'MULTI')
+            @include('pages.picks.partials.solo-section', ['solos' => $solos])
+        @endif
+    </div>
 
-        // Click handler for pricing options (if not using the inline onclick attribute)
-        $('.pricing-option').on('click', function() {
-            if (!$(this).attr('onclick')) {
-            const value = $(this).find('input[type="radio"]').val();
-            selectOption(this, value);
-            }
-        });
+    <div class="picks-panel" data-view="purchase" role="tabpanel" @if($currentView !== 'purchase') hidden @endif>
+        @include('pages.picks.partials.purchase-section', [
+            'buyer' => $buyer ?? [],
+            'reportRows' => $reportRows ?? [],
+            'packTotalPaw' => $packTotalPaw ?? 0,
+            'packTotalPrepaid' => $packTotalPrepaid ?? 0,
+            'catalogueSource' => $catalogueSource ?? 'sample',
+            'apiActive' => $apiActive ?? false,
+            'vipAssignmentUrl' => $vipAssignmentUrl ?? '',
+            'marqueeUrl' => $marqueeUrl ?? url('/romper-marquee'),
+            'vipOffer' => $vipOffer ?? [],
+            'deliveryCatalogue' => $deliveryCatalogue ?? [],
+        ])
+    </div>
 
-        // Direct click handler for radio buttons
-        $('.custom-radio').on('change', function() {
-            const value = $(this).val();
-            selectOption($(this).closest('.pricing-option'), value);
-        });
+    <div class="picks-panel" data-view="grading" role="tabpanel" @if($currentView !== 'grading') hidden @endif>
+        @include('pages.picks.partials.grading-section', ['grading' => $grading ?? [], 'experts' => $experts ?? []])
+    </div>
 
-        // Initialize button text for all cards based on default selections
-        $('.pick-card').each(function() {
-            const $card = $(this);
-            const radioName = $card.find('.custom-radio').first().attr('name');
-            const initialValue = $card.find('input[name="' + radioName + '"]:checked').val();
-            $card.find('input[name="' + radioName + '"]:checked').closest('.pricing-option').addClass('selected');
-        });
+</main>
+
+@include('pages.picks.partials.bet-slip', ['slipHidden' => $currentView !== 'active'])
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="{{ asset('js/modules/picks/storefront-cart.js') }}?v=38"></script>
+<script src="{{ asset('js/modules/picks/storefront-tabs.js') }}?v=6"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const expiryTimes = @json($expiryPayload ?? []);
+    expiryTimes.forEach(function(item) {
+        if (!item.exp) return;
+        const msLeft = (item.exp * 1000) - Date.now();
+        if (msLeft > 0 && msLeft < 3600000) {
+            setTimeout(function() { location.reload(); }, msLeft + 2000);
+        }
     });
-  </script>
+});
+</script>
 @endsection

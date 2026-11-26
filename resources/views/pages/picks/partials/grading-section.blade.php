@@ -21,8 +21,8 @@
                 <select name="sport" id="gradingSport">
                     <option value="">All Sports</option>
                     @foreach(($grading['leagues'] ?? []) as $league)
-                    <option value="{{ $league['league_id'] ?? $league['league_abbreviation'] }}"
-                        @selected((string) request('sport') === (string) ($league['league_id'] ?? $league['league_abbreviation']))>
+                    @php $leagueVal = (string) ($league['league_id'] ?? $league['league_abbreviation'] ?? ''); @endphp
+                    <option value="{{ $leagueVal }}" {{ (string) request('sport') === $leagueVal ? 'selected' : '' }}>
                         {{ $league['league_abbreviation'] ?? $league['league_name'] }}
                     </option>
                     @endforeach
@@ -33,8 +33,7 @@
                 <select name="expert" id="gradingExpert">
                     <option value="">All Experts</option>
                     @foreach($experts as $exp)
-                    <option value="{{ $exp['ecapper_id'] }}"
-                        @selected((string) request('expert') === (string) $exp['ecapper_id'])>
+                    <option value="{{ $exp['ecapper_id'] }}" {{ (string) request('expert') === (string) $exp['ecapper_id'] ? 'selected' : '' }}>
                         {{ $exp['name_text'] ?: $exp['ecapper_id'] }}
                     </option>
                     @endforeach
@@ -45,7 +44,7 @@
                 <select name="result" id="gradingResult">
                     <option value="">All</option>
                     @foreach(($grading['results'] ?? []) as $result)
-                    <option value="{{ $result }}" @selected(request('result') === $result)>{{ $result }}</option>
+                    <option value="{{ $result }}" {{ (string) request('result') === (string) $result ? 'selected' : '' }}>{{ $result }}</option>
                     @endforeach
                 </select>
             </label>
@@ -54,7 +53,7 @@
                 <select name="rating_type" id="gradingRatingType">
                     <option value="">All</option>
                     @foreach(($grading['ratingTypes'] ?? []) as $type)
-                    <option value="{{ $type }}" @selected(request('rating_type') === $type)>{{ $type }}</option>
+                    <option value="{{ $type }}" {{ (string) request('rating_type') === (string) $type ? 'selected' : '' }}>{{ $type }}</option>
                     @endforeach
                 </select>
             </label>
@@ -63,7 +62,7 @@
                 <select name="wager" id="gradingWager">
                     <option value="">All</option>
                     @foreach(($grading['wagers'] ?? []) as $wager)
-                    <option value="{{ $wager }}" @selected(request('wager') === $wager)>{{ $wager }}</option>
+                    <option value="{{ $wager }}" {{ (string) request('wager') === (string) $wager ? 'selected' : '' }}>{{ $wager }}</option>
                     @endforeach
                 </select>
             </label>

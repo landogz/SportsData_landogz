@@ -1,0 +1,170 @@
+@php
+  use App\Services\Picks\PicksPageService;
+  $buyer = $buyer ?? ['name' => 'Guest', 'member_ref' => 'guest', 'email' => ''];
+  $reportRows = $reportRows ?? [];
+  $vipOffer = $vipOffer ?? [];
+  $marqueeUrl = $marqueeUrl ?? url('/romper-marquee');
+  $deliveryCatalogue = $deliveryCatalogue ?? [];
+@endphp
+<section class="purchase-section delivery-section" aria-label="Your Picks">
+    <header class="delivery-hero">
+        <div class="section-head">
+            <h2>Your Picks</h2>
+            <div class="section-line"></div>
+        </div>
+        <p class="panel-lead">Full analysis after buy. The <strong>line at purchase</strong> (top right) is what we grade — buy time · last hour · close.</p>
+    </header>
+
+    <script type="application/json" id="picks-delivery-catalogue">@json($deliveryCatalogue)</script>
+
+    <div class="delivery-layout">
+        <div class="delivery-main-top">
+            <div id="delivery-picks" class="delivery-picks" aria-live="polite"></div>
+
+            <div id="delivery-empty" class="empty-state empty-state-action">
+                <p class="empty-title">No Plays delivered yet</p>
+                <p class="empty-copy">Add from Today’s Picks, checkout from the cart, then your write-ups land here.</p>
+                <button type="button" class="btn-filter" data-picks-view="active">Browse Today’s Picks</button>
+            </div>
+        </div>
+
+        <aside class="delivery-rail" aria-label="VIP Marquee">
+            <div class="delivery-rail-sticky">
+                <div class="rail-section rail-section-vip">
+                    @include('partials.vip-5pack-box', [
+                        'offer' => $vipOffer,
+                        'joinUrl' => $marqueeUrl,
+                        'variant' => 'picks',
+                    ])
+                </div>
+            </div>
+        </aside>
+
+        <div class="delivery-main-bottom">
+            <div id="purchase-checkout-block" class="purchase-card purchase-card-spaced delivery-checkout-block">
+                <div class="checkout-head">
+                    <div class="checkout-head-copy">
+                        <h3>Checkout</h3>
+                        <p class="cart-note">Pay here or from the floating cart on Today’s Picks.</p>
+                    </div>
+                    <div class="checkout-due" aria-live="polite">
+                        <span class="checkout-due-label">Due · <span class="js-slip-count">0</span> plays</span>
+                        <span class="checkout-due-amount js-slip-total">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="checkout-buyer" aria-label="Buyer">
+                    <span class="checkout-buyer-avatar" aria-hidden="true">{{ strtoupper(substr((string) ($buyer['name'] ?? 'G'), 0, 1)) }}</span>
+                    <div class="checkout-buyer-meta">
+                        <span class="checkout-buyer-name">{{ $buyer['name'] ?? 'Guest' }}</span>
+                        <span class="checkout-buyer-ref">{{ $buyer['member_ref'] ?? 'guest' }}@if(!empty($buyer['email'])) · {{ $buyer['email'] }}@endif</span>
+                    </div>
+                </div>
+
+                <div class="checkout-pack-row" role="group" aria-label="Pack prices">
+                    <div class="checkout-pack-tile is-prepaid">
+                        <span class="checkout-pack-label">Pre-Paid</span>
+                        <span class="checkout-pack-amount">${{ number_format((float) ($packTotalPrepaid ?? 0), 2) }}</span>
+                    </div>
+                    <div class="checkout-pack-tile is-paw">
+                        <span class="checkout-pack-label">PAW</span>
+                        <span class="checkout-pack-amount">${{ number_format((float) ($packTotalPaw ?? 0), 2) }}</span>
+                    </div>
+                </div>
+
+                <div id="purchase-cart-lines" class="cart-items checkout-cart-lines"></div>
+                <div id="purchase-cart-empty" class="checkout-empty" hidden>
+                    <p class="checkout-empty-title">Cart empty</p>
+                    <p class="cart-note">Add Plays from Today’s Picks, then pay here.</p>
+                </div>
+
+                <div class="cart-actions checkout-actions">
+                    <button type="button" id="purchase-checkout-card" class="btn-buy btn-prepaid" aria-label="Checkout Card">
+                        <span class="buy-row">
+                            <i class="far fa-credit-card buy-icon" aria-hidden="true"></i>
+                            <span class="buy-copy">
+                                <span class="buy-label">Checkout Card</span>
+                                <span class="buy-price js-slip-total">$0.00</span>
+                            </span>
+                        </span>
+                    </button>
+                    <button type="button" id="purchase-checkout-tokens" class="btn-buy btn-paw" aria-label="Checkout Tokens">
+                        <span class="buy-row">
+                            <i class="fas fa-coins buy-icon" aria-hidden="true"></i>
+                            <span class="buy-copy">
+                                <span class="buy-label">Checkout Tokens</span>
+                                <span class="buy-price js-slip-total">$0.00</span>
+                            </span>
+                        </span>
+                    </button>
+                    <button type="button" class="btn-filter" data-picks-view="active">
+                        <i class="fas fa-store buy-icon" aria-hidden="true"></i>
+                        Continue shopping
+                    </button>
+                </div>
+            </div>
+
+            <div class="purchase-card purchase-card-spaced delivery-more-block upsell-section">
+                <h3 id="rail-more-title">More Plays · same sport</h3>
+                <p class="cart-note">Other cappers / games matching your delivered sports.</p>
+                <div id="delivery-same-sport" class="delivery-same-sport cards-grid" role="list" aria-labelledby="rail-more-title"></div>
+                <p id="delivery-same-sport-empty" class="report-empty" hidden>No same-sport Plays left on the board.</p>
+            </div>
+
+            <div class="purchase-card purchase-card-spaced delivery-also-block upsell-section">
+                <h3 id="rail-also-title">Also added</h3>
+                <p class="cart-note">Buyers of this capper also added these — ranked by L10 W-L.</p>
+                <div id="delivery-also-added" class="delivery-also-added cards-grid" role="list" aria-labelledby="rail-also-title"></div>
+                <p id="delivery-also-added-empty" class="report-empty" hidden>No companion Plays yet.</p>
+            </div>
+
+            <details class="purchase-card report-block purchase-card-spaced delivery-report-block">
+                <summary class="report-head report-summary">
+                    <h3 id="capper-report-title">Reports · Capper commission</h3>
+                    <p class="report-lead">Month-end inputs. House keeps the remainder. Tap to expand.</p>
+                </summary>
+                @if(count($reportRows) === 0)
+                <p class="report-empty">No capper rows yet.</p>
+                @else
+                <div class="report-cards is-visible" aria-label="Capper commission cards">
+                    @foreach($reportRows as $row)
+                    @php
+                        $capper = (string) ($row['capper'] ?? '');
+                        $initials = PicksPageService::expertInitials($capper, $row['ecapper_id'] ?? null);
+                        $photo = (string) ($row['expert_photo'] ?? '');
+                        $times = (int) ($row['times_chosen'] ?? 0);
+                        $wins = (int) ($row['wins'] ?? 0);
+                        $gbi = $row['gbi_floor'] ?? null;
+                    @endphp
+                    <article class="report-card">
+                        <div class="report-capper">
+                            @if($photo !== '')
+                            <img src="{{ $photo }}" alt="" class="report-avatar" width="36" height="36" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling&&(this.nextElementSibling.hidden=false);">
+                            <span class="report-avatar-fallback" hidden aria-hidden="true">{{ $initials }}</span>
+                            @else
+                            <span class="report-avatar-fallback" aria-hidden="true">{{ $initials }}</span>
+                            @endif
+                            <span class="report-capper-name">{{ $capper }}</span>
+                        </div>
+                        <dl class="report-card-stats">
+                            <div><dt>Times</dt><dd class="report-stat">{{ $times }}</dd></div>
+                            <div><dt>Wins</dt><dd class="report-stat {{ $wins > 0 ? 'is-win' : 'is-zero' }}">{{ $wins }}</dd></div>
+                            <div>
+                                <dt>GBI</dt>
+                                <dd>
+                                    @if($gbi !== null && $gbi !== '')
+                                    <span class="report-gbi">{{ $gbi }}</span>
+                                    @else
+                                    <span class="report-gbi-chip">Floor TBD</span>
+                                    @endif
+                                </dd>
+                            </div>
+                        </dl>
+                    </article>
+                    @endforeach
+                </div>
+                @endif
+            </details>
+        </div>
+    </div>
+</section>

@@ -107,7 +107,14 @@ class AuthLoginRegisterController extends Controller
                     $emailEntry->save();
                 }
             }
-            $fallback = $user->privilege === 'User' ? route('home') : route('dashboard');
+            // Members: homepage, unless returning to an allowlisted post-login path (e.g. checkout).
+            if ($user && $user->privilege === 'User') {
+                return redirect()->to($this->memberPostLoginRedirect(
+                    $request->query('redirect'),
+                    route('home')
+                ));
+            }
+            $fallback = route('dashboard');
             $redirectUrl = $request->query('redirect') ?: $fallback;
 
             return redirect()->to($this->safePostLoginRedirect($redirectUrl, $fallback));
@@ -174,12 +181,19 @@ class AuthLoginRegisterController extends Controller
             $user->last_login_at = now();
             $user->save();
 
-            // Determine redirect URL (use provided redirect or fallback)
-            $fallback = $user->privilege === 'User' ? route('home') : route('dashboard');
-            $redirectUrl = $this->safePostLoginRedirect(
-                $request->input('redirect') ?: $fallback,
-                $fallback
-            );
+            // Members: homepage, unless returning to allowlisted checkout; admins keep ?redirect=.
+            if ($user->privilege === 'User') {
+                $redirectUrl = $this->memberPostLoginRedirect(
+                    $request->input('redirect') ?: $request->query('redirect'),
+                    route('home')
+                );
+            } else {
+                $fallback = route('dashboard');
+                $redirectUrl = $this->safePostLoginRedirect(
+                    $request->input('redirect') ?: $fallback,
+                    $fallback
+                );
+            }
             $response = null;
             if ($remember) {
                 // Create a cookie that lasts 30 days
@@ -761,6 +775,29 @@ class AuthLoginRegisterController extends Controller
         $reqHost = request()->getHost();
         if ($host && $reqHost && strcasecmp((string) $host, (string) $reqHost) === 0) {
             return $url;
+        }
+
+        return $fallback;
+    }
+
+    /**
+     * Members stay on homepage unless redirect is an allowlisted same-app path.
+     * Cart lives in localStorage — returning to /picks/purchase keeps the slip.
+     */
+    private function memberPostLoginRedirect(mixed $requested, string $fallback): string
+    {
+        $candidate = $this->safePostLoginRedirect($requested, '');
+        if ($candidate === '') {
+            return $fallback;
+        }
+
+        $path = parse_url($candidate, PHP_URL_PATH);
+        if (! is_string($path) || $path === '') {
+            $path = str_starts_with($candidate, '/') ? strtok($candidate, '?') : '';
+        }
+
+        if ($path === '/picks/purchase') {
+            return $candidate;
         }
 
         return $fallback;
