@@ -28,7 +28,8 @@ class PicksGradingService
             'leagues' => $status['ok'] ? $this->grading->leagues() : [],
             'experts' => $status['ok'] ? $this->picks->expertsForDropdown() : [],
             'ratingTypes' => ['REG', 'STRONG', 'TOPPLAY', 'TOP PLAY'],
-            'results' => ['PENDING', 'WIN', 'LOSS', 'PUSH', 'NO PLAY'],
+            // PENDING stays off the list until graded — not a selectable result filter.
+            'results' => ['WIN', 'LOSS', 'PUSH', 'NO PLAY'],
             'wagers' => ['GAME', 'DRAW', 'TOTAL', 'TEAM TOTAL'],
         ];
     }

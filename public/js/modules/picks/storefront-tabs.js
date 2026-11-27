@@ -68,7 +68,7 @@
     }
     return loadScript('https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js')
       .then(function () {
-        return loadScript('/js/modules/picks-grading.js?v=6');
+        return loadScript('/js/modules/picks-grading.js?v=8');
       })
       .then(function () {
         gradingBooted = true;

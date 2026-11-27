@@ -184,8 +184,12 @@ class PicksGradingRepository
             }
         }
 
-        if (! empty($filters['result'])) {
-            $query->whereRaw('UPPER(p.outcome_wl) = ?', [strtoupper((string) $filters['result'])]);
+        $result = strtoupper(trim((string) ($filters['result'] ?? '')));
+        if ($result !== '' && $result !== 'PENDING') {
+            $query->whereRaw('UPPER(TRIM(COALESCE(p.outcome_wl, \'\'))) = ?', [$result]);
+        } else {
+            // Hide PENDING / blank until a real result is available.
+            $query->whereRaw("UPPER(TRIM(COALESCE(p.outcome_wl, ''))) NOT IN ('', 'PENDING')");
         }
 
         if (! empty($filters['rating_type'])) {
