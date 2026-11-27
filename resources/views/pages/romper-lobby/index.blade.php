@@ -309,7 +309,7 @@
   <div class="rr-footnote">{{ $chrome['footnote'] ?? 'SPORTSDATA ODDS · COMMAND CENTER' }}</div>
 </div>
 
-<script src="{{ asset('js/modules/romper-lobby/marquee-carousel.js') }}?v=7"></script>
+<script src="{{ asset('js/modules/romper-lobby/marquee-carousel.js') }}?v=8"></script>
 <script src="{{ asset('js/modules/romper-lobby/kpi-tabs.js') }}?v=1"></script>
 <script src="{{ asset('js/modules/romper-lobby/game-odds-carousel.js') }}?v=2"></script>
 @endsection

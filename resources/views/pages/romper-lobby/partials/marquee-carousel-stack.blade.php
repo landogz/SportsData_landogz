@@ -23,7 +23,10 @@
 >
   <div class="rr-marquee-left">
     @if(is_array($buzz))
-      @include('pages.romper-lobby.partials.romper-lobby-buzz-embed', ['buzz' => $buzz])
+      @include('pages.romper-lobby.partials.romper-lobby-buzz-embed', [
+        'buzz' => $buzz,
+        'heroSlides' => $heroSlides,
+      ])
     @endif
   </div>
 
@@ -40,6 +43,7 @@
         <div
           class="rr-marquee-photo-panel{{ $idx === 0 ? ' is-active' : '' }}"
           data-rr-marquee-panel
+          data-rr-slide-index="{{ $idx }}"
           data-rr-slide-headline="{{ e($slide['headline'] ?? '') }}"
           data-rr-slide-tease="{{ e($slide['tease'] ?? '') }}"
           data-rr-slide-caption="{{ e($slide['caption'] ?? '') }}"
