@@ -92,7 +92,12 @@ class ImportScoreBuzz extends Command
                 }
 
                 $su = strtoupper(trim($c[6] ?? ''));
-                $played = $su !== '' && $su !== 'Z';
+                $teamScore = (int) ($c[4] ?? 0);
+                $foeScore  = (int) ($c[5] ?? 0);
+                // A non-Z SU is not enough on its own: the feed also carries rows
+                // with a result but no score yet. Those are 0-0, and counting them
+                // as played drags every SU/ATS aggregate toward a phantom blowout.
+                $played = $su !== '' && $su !== 'Z' && !($teamScore === 0 && $foeScore === 0);
 
                 $rows[] = [
                     'team_id'    => $teamId,
@@ -100,8 +105,8 @@ class ImportScoreBuzz extends Command
                     'foe_name'   => $foe,
                     'game_date'  => $this->parseDate($date),
                     'line'       => $this->num($c[3] ?? null),
-                    'team_score' => (int) ($c[4] ?? 0),
-                    'foe_score'  => (int) ($c[5] ?? 0),
+                    'team_score' => $teamScore,
+                    'foe_score'  => $foeScore,
                     'su'         => $su ?: null,
                     'ats'        => strtoupper(trim($c[7] ?? '')) ?: null,
                     'ou_line'    => $this->num($c[8] ?? null),

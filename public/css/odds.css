@@ -21,21 +21,64 @@
 .pitcher_details{
   display: none;
 }
-.tab-group.foil.odds-tabbed-filters .button.disabled,
-.tab-group.foil.odds-tabbed-filters a.disabled,
-.tab-group.foil.odds-tabbed-filters button.disabled,
-.tab-group.foil.team-profile-tabs .button.disabled,
-.tab-group.foil.team-profile-tabs a.disabled,
-.tab-group.foil.team-profile-tabs button.disabled {
-    background: linear-gradient(125deg, rgba(0, 0, 255, 0.6), rgba(255, 86, 0, .6), rgba(95, 95, 95, .6), rgba(152, 169, 179, .6), rgba(245, 245, 245, .6), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196), rgba(245, 245, 245, .50196), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196), rgba(245, 245, 245, .50196), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196), rgba(245, 245, 245, .50196), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196));
-color: black;
+/* The chip you are looking at, and a chip you cannot use, are two different
+   things. They shared the class `disabled` until 26 Nov 2026: whichever filter
+   you had just picked was the one that rendered as unavailable, and the foil
+   gradient below put black text over six hues at once, so on a phone the
+   selected chip read as broken rather than chosen.
+
+   `is-active` now carries the selection and `disabled` means what it says.
+   Anything that toggles these chips must set `is-active`, never `disabled` -
+   see public/js/functions/odds.js.
+
+   The old foil gradient, if Marc wants it back on .is-active:
+
+   background: linear-gradient(125deg, rgba(0, 0, 255, 0.6), rgba(255, 86, 0, .6), rgba(95, 95, 95, .6), rgba(152, 169, 179, .6), rgba(245, 245, 245, .6), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196), rgba(245, 245, 245, .50196), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196), rgba(245, 245, 245, .50196), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196), rgba(245, 245, 245, .50196), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196));
+   color: black; */
+.tab-group.foil.odds-tabbed-filters .button.is-active,
+.tab-group.foil.odds-tabbed-filters a.is-active,
+.tab-group.foil.odds-tabbed-filters button.is-active,
+.tab-group.foil.team-profile-tabs .button.is-active,
+.tab-group.foil.team-profile-tabs a.is-active,
+.tab-group.foil.team-profile-tabs button.is-active {
+    /* The inverse of a resting chip (#E7E8ED on #2387DC), not the page orange:
+       Refresh sits in this same group wearing solid #FF4C00, and a selected
+       filter that matches the action button next to it reads as a second
+       button to press rather than as the state of the board. */
+    background: #2387DC;
+    background-image: none;
+    color: #fff;
     border-radius: 20px;
 }
-.tab-group.foil .button.disabled, .tab-group.foil a.disabled, .tab-group.foil button.disabled {
+.tab-group.foil .button.is-active, .tab-group.foil a.is-active, .tab-group.foil button.is-active {
     border: none;
     border-radius: 0.3125rem;
     box-shadow: 0 0.1875rem 0.375rem rgba(0,0,0,.16078);
     margin-top: 0.0625rem;
+}
+
+/* And a chip that genuinely cannot be used now looks like one. Nothing sets
+   this today; it is here so that the next thing which needs it does not reach
+   for the selected style again. */
+.tab-group.foil .button.disabled, .tab-group.foil a.disabled, .tab-group.foil button.disabled {
+    opacity: .45;
+    box-shadow: none;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Yesterday / Today / Tomorrow (and Last / This / Next Week for football) had
+   no selected state at all: all three links rendered identically, so a board
+   showing yesterday's games was indistinguishable from a stale Today. The
+   active one now takes the page's orange and an underline, the same signal the
+   winning final score uses. odds.js marks it on every render of #option_week. */
+#option_week a.sport-content-conter.is-active-week,
+.betting-table .bet-tab-content .tab-pane .sport-content-title h3 .sport-content-conter.is-active-week {
+    color: #FF4C00;
+    text-decoration: underline;
+    text-decoration-color: #FF4C00;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
 }
 .tab-group.odds-tabbed-filters .button, .tab-group.odds-tabbed-filters button {
     font-size: 15px;

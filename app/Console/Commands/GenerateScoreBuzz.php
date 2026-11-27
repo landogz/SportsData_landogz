@@ -92,8 +92,11 @@ class GenerateScoreBuzz extends Command
             if ($foe === '' || $date === null) { $skipped++; continue; }
 
             $su = strtoupper(trim((string) $r->su));
-            $played = $su !== '' && $su !== 'Z';
             [$ts, $fs] = $this->parseScore($r->pf_pa);
+            // A non-Z SU is not enough on its own: the feed also carries rows
+            // with a result but no score yet. Those are 0-0, and counting them
+            // as played drags every SU/ATS aggregate toward a phantom blowout.
+            $played = $su !== '' && $su !== 'Z' && !((int) $ts === 0 && (int) $fs === 0);
             [$oul, $ouRes] = $this->parseOu($r->ou);
 
             // The feed holds a handful of games twice for the same team, date

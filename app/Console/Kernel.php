@@ -91,7 +91,14 @@ class Kernel extends ConsoleKernel
             // "changed 0" and touches nothing. Ten runs in a row moved no
             // updated_at at all. Roughly 0.3s per league, which keeps the
             // "whole pipeline should take seconds" above honest.
-            foreach ([1, 2] as $league) {
+            // 3 (NBA) joined on 26 Nov 2026, for the homepage Score Buzz
+            // pulse. It is the smallest of the three - 30 teams and ~300 games
+            // a season against CFB's thousands - and it holds to the same two
+            // rules: the first full backfill of 312 rows ran in 0.35s, the
+            // repeat reported "new 0 / changed 0 / unchanged 312" in 0.17s,
+            // and the bounded call the schedule actually makes is 0.15s. So
+            // the 0.3s per league above still covers it.
+            foreach ([1, 2, 3] as $league) {
                 try {
                     Artisan::call('scorebuzz:generate', ['--league' => $league, '--days' => 10]);
                 } catch (\Throwable $e) {

@@ -936,6 +936,7 @@ Route::get('/cfbplayoffs2026/version', 'cfbtouchdownController@cfb2026Version')-
 // or by division (NFL). Same controller; sport comes from the route default.
 Route::get('/score-buzz', [\App\Http\Controllers\ScoreBuzzBoardController::class, 'index'])->name('scorebuzz.board');
 Route::get('/nfl-score-buzz', [\App\Http\Controllers\ScoreBuzzBoardController::class, 'index'])->defaults('sport', 'nfl')->name('scorebuzz.board.nfl');
+Route::get('/nba-score-buzz', [\App\Http\Controllers\ScoreBuzzBoardController::class, 'index'])->defaults('sport', 'nba')->name('scorebuzz.board.nba');
 
 // One-time: run the pending migration + schedule fill-in + revenge flag
 // computation for NFL/CFB 2026 on a server with no CLI access.

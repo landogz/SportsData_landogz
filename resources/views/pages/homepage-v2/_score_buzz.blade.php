@@ -260,7 +260,11 @@
         $mScore = $pulse['scoring']  ?? ['avgPoints' => 0, 'avgTotal' => 0, 'edge' => 0];
         $mSprd  = $pulse['spread']   ?? ['avgMargin' => 0, 'avgLine' => 0, 'edge' => 0];
         $mHome  = $pulse['home']     ?? ['record' => '0-0', 'pct' => 0, 'known' => 0];
-        $mOne   = $pulse['oneScore'] ?? ['n' => 0, 'of' => 0, 'pct' => 0];
+        // 'within' is the one-score ceiling for this sport - 8 for football,
+        // 3 for an NBA possession - so the tile's wording follows the sport
+        // rather than being written into the template as "8".
+        $mOne   = $pulse['oneScore'] ?? ['n' => 0, 'of' => 0, 'pct' => 0, 'within' => 8];
+        $oneMax = (int) ($mOne['within'] ?? 8);
         $mHigh  = $pulse['high']   ?? null;
         $mLow   = $pulse['low']    ?? null;
         $mStrk  = $pulse['streak'] ?? null;
@@ -375,8 +379,8 @@
           <div class="sbz-tile">
             <span class="sbz-tile-k">One-score games</span>
             <span class="sbz-tile-v">{{ $mOne['n'] }}</span>
-            <span class="sbz-tile-s">{{ $mOne['pct'] }}% decided by 8 or less</span>
-            @if($y){!! $ytd($y['oneScore']['n'], $y['oneScore']['pct'].'% by 8 or less') !!}@endif
+            <span class="sbz-tile-s">{{ $mOne['pct'] }}% decided by {{ $oneMax }} or less</span>
+            @if($y){!! $ytd($y['oneScore']['n'], $y['oneScore']['pct'].'% by '.$oneMax.' or less') !!}@endif
           </div>
           @if ($mStrk)
           <div class="sbz-tile">
@@ -455,6 +459,14 @@
       <a class="prd-btn-1" href="{{ url('nfl-score-buzz') }}">
         NFL Score Buzz <i class="fa-duotone fa-arrow-right"></i>
       </a>
+      {{-- Tied to the pulse rather than always on, so the button arrives and
+           leaves with the NBA season exactly as its tab above does. Football
+           is on the board all year and stays unconditional. --}}
+      @if(! empty($pulses['NBA']))
+        <a class="prd-btn-1" href="{{ url('nba-score-buzz') }}">
+          NBA Score Buzz <i class="fa-duotone fa-arrow-right"></i>
+        </a>
+      @endif
     </div>
   </div>
 </section>

@@ -345,10 +345,10 @@
                                                                   <option value="">Select Opponent</option>
                                                                   @foreach ($allTeamsWithNfl4 as $opponent)
                                                                       @php
-                                                                          // Get the team nickname from teams_name table
-                                                                          $opponentNickname = DB::table('teams_name')
-                                                                              ->where('team_id', $opponent->team_id)
-                                                                              ->value('team_nickname');
+                                                                          // Nickname comes from App\Support\TeamNicknames, which scopes the
+                                                                          // lookup to this sport and carries the teams whose teams.id and
+                                                                          // teams_name.team_id disagree. This used to be a DB query right
+                                                                          // here - once per option, per select, per row.
 
                                                                           // Display-name overrides for dropdown label only
                                                                           $opponentDisplayName = $opponent->team_name;
@@ -363,7 +363,7 @@
                                                                           }
                                                                       @endphp
                                                                       <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe_play) && $team->foe_play == $opponent->team_id) ? 'selected' : '' }}>
-                                                                          {{ $opponentDisplayName }} ({{ $opponentNickname }})
+                                                                          {{ \App\Support\TeamNicknames::labelByTeamsId('NFL', $opponent->team_id, $opponentDisplayName) }}
                                                                       </option>
                                                                   @endforeach
                                                               </select>
@@ -399,10 +399,10 @@
                                                                   <option value="">Select Opponent</option>
                                                                   @foreach ($allTeamsWithNfl4 as $opponent)
                                                                       @php
-                                                                          // Get the team nickname from teams_name table
-                                                                          $opponentNickname = DB::table('teams_name')
-                                                                              ->where('team_id', $opponent->team_id)
-                                                                              ->value('team_nickname');
+                                                                          // Nickname comes from App\Support\TeamNicknames, which scopes the
+                                                                          // lookup to this sport and carries the teams whose teams.id and
+                                                                          // teams_name.team_id disagree. This used to be a DB query right
+                                                                          // here - once per option, per select, per row.
 
                                                                           // Display-name overrides for dropdown label only
                                                                           $opponentDisplayName = $opponent->team_name;
@@ -417,7 +417,7 @@
                                                                           }
                                                                       @endphp
                                                                       <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ $team->foe == $opponent->team_id ? 'selected' : '' }}>
-                                                                          {{ $opponentDisplayName }} ({{ $opponentNickname }})
+                                                                          {{ \App\Support\TeamNicknames::labelByTeamsId('NFL', $opponent->team_id, $opponentDisplayName) }}
                                                                       </option>
                                                                   @endforeach
                                                               </select>
@@ -548,13 +548,13 @@
                                                                   <option value="">Select Opponent</option>
                                                                   @foreach ($allTeamsWithNfl4 as $opponent)
                                                                       @php
-                                                                          // Get the team nickname from teams_name table
-                                                                          $opponentNickname = DB::table('teams_name')
-                                                                              ->where('team_id', $opponent->team_id)
-                                                                              ->value('team_nickname');
+                                                                          // Nickname comes from App\Support\TeamNicknames, which scopes the
+                                                                          // lookup to this sport and carries the teams whose teams.id and
+                                                                          // teams_name.team_id disagree. This used to be a DB query right
+                                                                          // here - once per option, per select, per row.
                                                                       @endphp
                                                                       <option value="{{ $opponent->team_id }}" data-logo="{{ asset($opponent->logo) }}" {{ (isset($team->foe_play) && $team->foe_play == $opponent->team_id) ? 'selected' : '' }}>
-                                                                          {{ $opponent->team_name }} ({{ $opponentNickname }})
+                                                                          {{ \App\Support\TeamNicknames::labelByTeamsId('NFL', $opponent->team_id, $opponent->team_name) }}
                                                                       </option>
                                                                   @endforeach
                                                               </select>

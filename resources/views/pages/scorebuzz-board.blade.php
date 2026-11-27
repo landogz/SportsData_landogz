@@ -231,7 +231,13 @@
 @section('content')
 <div id="sbz-root" class="sbz-page">
 <div class="wrap">
-  @php $isNfl = ($sport ?? 'cfb') === 'nfl'; $confWord = $isNfl ? 'division' : 'conference'; @endphp
+  @php
+    // CFB groups by conference; NFL and NBA group by division. Both come from
+    // the controller now so a fourth sport does not need this line edited.
+    $confWord = $confWord ?? ((($sport ?? 'cfb') === 'cfb') ? 'conference' : 'division');
+    $byConfLabel = $confWord === 'division' ? 'By division' : 'By conf';
+    $defaultLogo = $defaultLogo ?? 'img/helmets/default.png';
+  @endphp
   <header class="sbz-title">
     <h1>{{ $leagueLabel ?? 'CFB' }} Score Buzz</h1>
     <p>{{ $leagueLabel ?? 'CFB' }} 2026 finals — ATS, O/U and totals, by week or {{ $confWord }}.</p>
@@ -245,7 +251,7 @@
           <button class="scope on" role="tab" data-scope="byconf" aria-selected="true">All games</button>
         @endforelse
         <button class="scope" role="tab" data-scope="ytd" aria-selected="false">YTD</button>
-        <button class="scope" role="tab" data-scope="byconf" aria-selected="false">{{ $isNfl ? 'By division' : 'By conf' }}</button>
+        <button class="scope" role="tab" data-scope="byconf" aria-selected="false">{{ $byConfLabel }}</button>
         <label class="search-wrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <input id="search" class="search" type="search" placeholder="Team or date…" autocomplete="off" aria-label="Search by team or date">
@@ -268,8 +274,8 @@
       @php $sbCur = $sbTeams->firstWhere('team_id', $sbTeamId); @endphp
       <div class="sbz-select" id="sbzTeamPicker" data-url="{{ $boardUrl ?? url('score-buzz') }}">
         <button type="button" class="sbz-select-btn" aria-haspopup="listbox" aria-expanded="false">
-          <img class="sbz-team-logo" src="{{ asset($sbCur->logo ?? 'img/helmets/default.png') }}" alt=""
-               onerror="this.onerror=null;this.src='{{ asset('img/helmets/default.png') }}'">
+          <img class="sbz-team-logo" src="{{ asset($sbCur->logo ?? $defaultLogo) }}" alt=""
+               onerror="this.onerror=null;this.src='{{ asset($defaultLogo) }}'">
           <span class="cur-name">{{ $sbTeamName }}</span>
           <svg class="caret" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
         </button>
@@ -278,7 +284,7 @@
             <button type="button" class="sbz-opt {{ (int) $t->team_id === (int) $sbTeamId ? 'is-sel' : '' }}"
                     role="option" aria-selected="{{ (int) $t->team_id === (int) $sbTeamId ? 'true' : 'false' }}"
                     data-team="{{ $t->team_id }}">
-              <img src="{{ asset($t->logo) }}" alt="" onerror="this.onerror=null;this.src='{{ asset('img/helmets/default.png') }}'">
+              <img src="{{ asset($t->logo) }}" alt="" onerror="this.onerror=null;this.src='{{ asset($defaultLogo) }}'">
               <span>{{ $t->team_name }}</span>
             </button>
           @endforeach
@@ -314,7 +320,7 @@
 <script>
 const GAMES = @json($games);
 const CONFS = @json($confs);
-const SBZ_DEFAULT = @json(asset('img/helmets/default.png'));
+const SBZ_DEFAULT = @json(asset($defaultLogo));
 const CONF_WORD = @json($confWord ?? 'conference');   // "conference" (CFB) / "division" (NFL)
 const CONF_COLOR = Object.fromEntries(CONFS.filter(c=>c.color).map(c=>[c.code,c.color]));
 const CONF_ORDER = CONFS.filter(c=>c.code!=="ALL").map(c=>c.code);
@@ -535,7 +541,18 @@ syncViewBtns();
         "USC":"USC","INDIANA":"Indiana","MARYLAND":"Maryland","IOWA":"Iowa","ILLINOIS":"Illinois",
         "KENT ST":"Kent St","S CAROLINA":"S Carolina","MIAMI OH":"Miami (OH)"
     };
-    function disp(f){ return FOE_DISP[f] || (f ? f.charAt(0) + f.slice(1).toLowerCase() : ''); }
+    // Sentence-cases a foe the feed stored in capitals ("MICHIGAN" ->
+    // "Michigan"). A name that already carries a lower-case letter has been
+    // cased deliberately by the server and is left alone - without that,
+    // "Golden State" came back as "Golden state" and "LA Clippers" as
+    // "La clippers". Every foe_name on file is upper-case in all three
+    // leagues, checked, so this cannot change what football renders.
+    function disp(f){
+        if (FOE_DISP[f]) { return FOE_DISP[f]; }
+        if (!f) { return ''; }
+        if (/[a-z]/.test(f)) { return f; }
+        return f.charAt(0) + f.slice(1).toLowerCase();
+    }
     function esc(s){ return String(s).replace(/[&<>"]/g, function (c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function fmtMdy(d){ if(!d) return ''; var p = d.split('-'); return (+p[1])+'/'+(+p[2])+'/'+p[0].slice(2); }
     function fmtLine(n){ if(n===null||n===undefined||n==='') return ''; n = +n; return (n>0?'+':'')+n; }

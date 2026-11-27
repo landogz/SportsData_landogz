@@ -240,7 +240,10 @@
 }
 </style>
 
-<link rel="stylesheet" href="{{ asset('css/odds.css') }}">
+{{-- Stamped with the file's own mtime, for the same reason odds.js is below:
+     Apache serves this without a Cache-Control header, so a returning reader
+     would otherwise keep an old copy and see the pre-26-Nov selected state. --}}
+<link rel="stylesheet" href="{{ asset('css/odds.css') }}?v={{ @filemtime(public_path('css/odds.css')) ?: 1 }}">
 
 <div class="betting" id="in_play">
    <div class="container">
@@ -294,7 +297,7 @@
     <h3 id="option_week" class="text-end">
         <a href="{{ url('/odds#yesterday') }}" class="sport-content-conter selected-sport-league" data-sportid="0" data-week="yesterday">Yesterday</a>
         <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
-        <a href="{{ url('/odds#today') }}" class="sport-content-conter selected-sport-league" data-sportid="0" data-week="today">Today</a>
+        <a href="{{ url('/odds#today') }}" class="sport-content-conter selected-sport-league is-active-week" aria-current="page" data-sportid="0" data-week="today">Today</a>
         <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
         <a href="{{ url('/odds#tomorrow') }}" class="sport-content-conter selected-sport-league" data-sportid="0" data-week="tomorrow">Tomorrow</a>
     </h3>
@@ -311,10 +314,10 @@
                                           <i class="fa fa-refresh" aria-hidden="true"></i>
                                           <span class="">Refresh</span>
                                        </button>
-                                       <button class="button button--tab-primary no-wrap disabled" data-key="game" id="game" > Game </button>
-                                       <button class="button button--tab-primary no-wrap" data-key="1stH" id="1stH"> 1stHalf </button>
-                                       <button class="button button--tab-primary no-wrap" data-key="mline" id="mline"> MLine </button>
-                                       <button class="button button--tab-primary no-wrap" data-key="scores" id="scores"> Scores </button>
+                                       <button class="button button--tab-primary no-wrap is-active" data-key="game" id="game" aria-pressed="true"> Game </button>
+                                       <button class="button button--tab-primary no-wrap" data-key="1stH" id="1stH" aria-pressed="false"> 1stHalf </button>
+                                       <button class="button button--tab-primary no-wrap" data-key="mline" id="mline" aria-pressed="false"> MLine </button>
+                                       <button class="button button--tab-primary no-wrap" data-key="scores" id="scores" aria-pressed="false"> Scores </button>
                                     </div>
                                  </div>
                               </div>

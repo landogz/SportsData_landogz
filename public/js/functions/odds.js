@@ -94,7 +94,12 @@ $(document).ready(function(){
         // dataType: 'JSON', 
         success:function(response){
             $('#odds-details').html(response);
-            styleScoreCards();
+            // Guarded: styleScoreCards is not defined on this page, and an
+            // uncaught throw here used to take the rest of this handler with
+            // it - including the #option_week render below. Same guard as the
+            // refresh path near the end of this file; see the note at ajaxSend
+            // for what a throw in a success handler cost us last time.
+            if (typeof styleScoreCards === 'function') { styleScoreCards(); }
             $('#option_week').html(`
                 <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="0" data-week="yesterday"  data-default="1" >Yesterday</a>
                 <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
@@ -102,6 +107,7 @@ $(document).ready(function(){
                 <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
                 <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="0" data-week="tomorrow"  data-default="1">Tomorrow</a>
             `);
+            markActiveWeek('today');
         },
         error: function(errResponse) {
             $('#odds-details').html(errResponse);
@@ -117,6 +123,41 @@ $(document).ready(function(){
             return 'current';
         }
         return 'today';
+    }
+
+    /* Mark which day the board is showing.
+       ----------------------------------------------------------------------
+       #option_week is re-rendered from a dozen template strings below, one per
+       sport, and none of them knew which link was current - all three came out
+       identical. So a board showing yesterday's games looked exactly like a
+       Today that had gone stale.
+
+       Marking it here instead of in those strings means the next sport added
+       gets it for free, and the football labels (Last / This / Next Week) work
+       through the same data-week match without a special case. */
+    function markActiveWeek(week) {
+        var $links = $('#option_week a[data-week]');
+        $links.removeClass('is-active-week').removeAttr('aria-current');
+        if (!week) {
+            return;
+        }
+        $links.filter('[data-week="' + week + '"]')
+              .addClass('is-active-week')
+              .attr('aria-current', 'page');
+    }
+
+    /* Reset the odds-type chips to Game.
+       ----------------------------------------------------------------------
+       The selected chip used to be marked `disabled`, which is also what
+       public/css/odds.css painted the foil gradient on - so the one filter you
+       had just chosen was the one that rendered as unavailable. `is-active`
+       carries the selection now; `disabled` is left to mean unavailable. */
+    function resetOddsTypeChips() {
+        // Scoped to [data-key]: Refresh shares this group but is an action, not
+        // a filter, so it takes neither the mark nor aria-pressed. It used to
+        // pick up the foil gradient on click for exactly this reason.
+        $('#buttonGroup button[data-key]').removeClass('is-active').attr('aria-pressed', 'false');
+        $('#game').addClass('is-active').attr('aria-pressed', 'true');
     }
 
     $(document).on('click', '.selected-sport', function(e){
@@ -238,10 +279,8 @@ else{
         $('#mline').text('MLine').attr('data-key', 'mline');
 }
         
-        // Remove 'disabled' class from all buttons
-        $('#buttonGroup button').removeClass('disabled');
-        // Add 'disabled' class only to the button with ID 'game'
-        $('#game').addClass('disabled');
+        resetOddsTypeChips();
+        markActiveWeek(week);
 
         $.ajax({
             url: 'odds/get-odds',
@@ -250,7 +289,7 @@ else{
             // dataType: 'JSON', 
             success:function(response){
                 $('#odds-details').html(response);
-                styleScoreCards();
+                if (typeof styleScoreCards === 'function') { styleScoreCards(); }
             },
             error: function(errResponse) {
                 $('#odds-details').html(errResponse);
@@ -368,10 +407,8 @@ else{
         $('#mline').text('MLine').attr('data-key', 'mline');
 }
 
-// Remove 'disabled' class from all buttons
-        $('#buttonGroup button').removeClass('disabled');
-        // Add 'disabled' class only to the button with ID 'game'
-        $('#game').addClass('disabled');
+        resetOddsTypeChips();
+        markActiveWeek(week);
 
         // Set active class visually
         $('.nav-link.selected-sport, .nav-link.active').removeClass('active');
@@ -384,7 +421,7 @@ else{
             // dataType: 'JSON', 
             success:function(response){
                 $('#odds-details').html(response);
-                styleScoreCards();
+                if (typeof styleScoreCards === 'function') { styleScoreCards(); }
             },
             error: function(errResponse) {
                 $('#odds-details').html(errResponse);
@@ -410,15 +447,20 @@ document.getElementById("buttonGroup").addEventListener("click", function (event
     var clickedButton = event.target;
 var dataRow1 = $('#data_row1');
 var dataRow2 = $('#data_row2');
-    if (clickedButton.tagName === "BUTTON") {
-        // Disable the clicked button
-        clickedButton.classList.add("disabled");
+    if (clickedButton.tagName === "BUTTON" && clickedButton.hasAttribute("data-key")) {
+        // Mark the clicked chip as the one being shown. This used to add
+        // "disabled", which odds.css styles - the chip you picked was the one
+        // that looked unavailable. Refresh has no data-key, so it no longer
+        // takes the mark (or runs updateContent with a null key).
+        clickedButton.classList.add("is-active");
+        clickedButton.setAttribute("aria-pressed", "true");
 
-        // Enable other buttons
-        var buttons = document.querySelectorAll(".tab-group button");
+        // Unmark the rest
+        var buttons = document.querySelectorAll(".tab-group button[data-key]");
         buttons.forEach(function (button) {
             if (button !== clickedButton) {
-                button.classList.remove("disabled");
+                button.classList.remove("is-active");
+                button.setAttribute("aria-pressed", "false");
             }
         });
 
