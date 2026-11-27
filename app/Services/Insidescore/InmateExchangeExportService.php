@@ -306,7 +306,8 @@ class InmateExchangeExportService
         }
 
         if ($this->isEveningTomorrowWindow($now) && $date === $today) {
-            return [$now->copy()->addDay()->toDateString()];
+            // Only tomorrow — no today rows during the evening handoff window.
+            return [$now->copy()->startOfDay()->addDay()->toDateString()];
         }
 
         return [$date];
