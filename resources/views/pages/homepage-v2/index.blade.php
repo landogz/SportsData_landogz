@@ -69,8 +69,6 @@
         </div>
         <!-- side-menu offcanvas end -->
 
-        @include('pages.homepage-v2._site_nav')
-
         <!-- banner begin -->
         <div class="banner-9 hv2-hero">
             <div class="container">
