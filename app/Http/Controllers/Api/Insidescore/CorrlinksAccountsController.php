@@ -16,6 +16,7 @@ class CorrlinksAccountsController extends Controller
 
     public function index(Request $request): JsonResponse
     {
+        // Default = today ET. Service remaps 5:30–6:30 PM ET → tomorrow only.
         $dateInput = trim((string) $request->query('date', ''));
         $date = $dateInput !== ''
             ? Carbon::parse($dateInput, 'America/New_York')->toDateString()

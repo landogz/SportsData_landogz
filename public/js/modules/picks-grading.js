@@ -120,7 +120,7 @@
       { data: 'wager' },
       { data: 'type' },
       { data: 'rot' },
-      { data: 'event' },
+      { data: 'event', className: 'grading-col-event' },
       { data: 'score' },
       {
         data: 'value',
@@ -162,8 +162,36 @@
     },
   });
 
+  const $apply = jQuery('#gradingFiltersApply');
+  const $reset = jQuery('#gradingFiltersReset');
+
+  function setApplyLoading(on) {
+    if (!$apply.length) return;
+    $apply.toggleClass('is-loading', !!on);
+    $apply.prop('disabled', !!on);
+    $apply.text(on ? 'Loading…' : 'Apply Filters');
+  }
+
+  $table.on('processing.dt', function (_e, settings, processing) {
+    setApplyLoading(!!processing);
+    const wrap = settings && settings.nTableWrapper;
+    if (wrap) {
+      wrap.classList.toggle('is-loading', !!processing);
+      wrap.setAttribute('aria-busy', processing ? 'true' : 'false');
+    }
+  });
+
   $form.on('submit', function (e) {
     e.preventDefault();
+    setApplyLoading(true);
+    dt.ajax.reload();
+  });
+
+  $reset.on('click', function () {
+    $form[0].reset();
+    jQuery('#gradingDateFrom, #gradingDateTo').val('');
+    jQuery('#gradingSport, #gradingExpert, #gradingResult, #gradingRatingType, #gradingWager').val('');
+    setApplyLoading(true);
     dt.ajax.reload();
   });
 })();

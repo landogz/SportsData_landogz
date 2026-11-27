@@ -29,17 +29,21 @@ class CorrlinksAccountGroupService
     public function groupedAccounts(?string $date = null): array
     {
         $now = Carbon::now('America/New_York');
-        $date = Carbon::parse(
+        $requested = Carbon::parse(
             $date ?: $now->toDateString(),
             'America/New_York'
         )->toDateString();
         $today = $now->copy()->startOfDay()->toDateString();
 
         $this->exchangeExport->resetCache();
-        $exportDates = $this->exchangeExport->resolveExportDates($date, $now);
-        $earlyMorning = $this->exchangeExport->isEarlyMorningWindow($now) && $date === $today;
-        $eveningTomorrow = $this->exchangeExport->isEveningTomorrowWindow($now) && $date === $today;
-        $exchangeDate = $eveningTomorrow ? ($exportDates[0] ?? $date) : $date;
+        $exportDates = $this->exchangeExport->resolveExportDates($requested, $now);
+        $earlyMorning = $this->exchangeExport->isEarlyMorningWindow($now) && $requested === $today;
+        $eveningTomorrow = $this->exchangeExport->isEveningTomorrowWindow($now) && $requested === $today;
+        // 5:30–6:30 PM ET: only tomorrow’s slate (folder + every inmate export).
+        $exchangeDate = $eveningTomorrow
+            ? ($exportDates[0] ?? $now->copy()->startOfDay()->addDay()->toDateString())
+            : $requested;
+        $inmateExportDate = $eveningTomorrow ? $exchangeDate : $requested;
         $morningWeeklyWindow = $this->exchangeExport->isMorningWeeklyWindow($now);
         // 7 AM–2 PM ET: generate shared CFB weekly file(s) for Corrlinks senders.
         $cfbWeekly = $this->exchangeExport->exportCfbWeeklyForCorrlinks();
@@ -56,7 +60,7 @@ class CorrlinksAccountGroupService
                     continue;
                 }
                 $seen[$id] = true;
-                $inmates[] = $this->mapInmate($inmate, $account, $date, $cfbWeekly);
+                $inmates[] = $this->mapInmate($inmate, $account, $inmateExportDate, $cfbWeekly);
             }
         }
 
