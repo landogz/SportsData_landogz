@@ -1249,6 +1249,19 @@ Not part of this change. Listed so they are not lost.
   (`2026_07_20_100000`, `2026_07_30_000000`), so neither may simply be re-run.
   Until a developer records the applied ones and runs the missing ones, the
   deploy script only reports pending migrations and does not run them.
+  *Update 2026-11-27:* Ian's check against the 12 Nov copy
+  (`docs/db-changes-2026-11-24.md`, section 2) agrees that the three Job Jar
+  and live chat migrations were never applied, which means **8 tables are
+  absent** (`live_chat_reactions`, five `job_jar_*` from `2026_09_14_225500`,
+  `job_jar_agent_runs` and `job_jar_money_ledger` from `2026_09_23_232600`).
+  He found the Q3 SU/OU columns present, but a live re-check the same day
+  settled it: `team_situational_records` has 12 older `q3_*` columns
+  (`q3_away_w`, `q3_home_l`, `q3_nickname`, …) and **none of the 16
+  `q3_su_*` / `q3_ou_*` columns** that `2026_08_07_083004` adds. So **four**
+  migrations were never applied (live chat, two Job Jar, Q3 SU/OU): 8 missing
+  tables plus 16 missing columns. The backlog cannot simply be marked as run.
+  Those four need a decision (run them, or drop the features) with Ian and
+  Marc.
 - **`env()` calls outside `config/` (developers).** These read `.env` directly
   and return nothing when config is cached, which is why the server does not
   cache it: `GET_SD_PICKS` (`PicksController`, broke `/picks` until
