@@ -5,20 +5,20 @@
   $bodyPlain = \App\Support\RomperLobby\LobbyText::plain($buzz['body'] ?? '');
   $bodyParas = preg_split("/\n\s*\n/", trim($bodyPlain)) ?: [];
   $bodyParas = array_values(array_filter(array_map('trim', $bodyParas), static fn ($p) => $p !== ''));
+  // Show every Lobby body paragraph (like before). Extra slide slots fall back to tease/caption.
   $stories = [];
-  if ($heroSlides !== []) {
-      foreach ($heroSlides as $idx => $slide) {
-          $text = trim((string) ($slide['tease'] ?? ''));
-          if ($text === '') {
-              $text = trim((string) ($slide['caption'] ?? ''));
-          }
-          if ($text === '' && isset($bodyParas[$idx])) {
-              $text = $bodyParas[$idx];
+  $slotCount = max(count($heroSlides), count($bodyParas));
+  if ($slotCount > 0) {
+      for ($idx = 0; $idx < $slotCount; $idx++) {
+          $text = $bodyParas[$idx] ?? '';
+          if ($text === '' && isset($heroSlides[$idx]) && is_array($heroSlides[$idx])) {
+              $text = trim((string) ($heroSlides[$idx]['tease'] ?? ''));
+              if ($text === '') {
+                  $text = trim((string) ($heroSlides[$idx]['caption'] ?? ''));
+              }
           }
           $stories[] = $text;
       }
-  } elseif ($bodyParas !== []) {
-      $stories = $bodyParas;
   } elseif ($bodyPlain !== '') {
       $stories = [$bodyPlain];
   }
