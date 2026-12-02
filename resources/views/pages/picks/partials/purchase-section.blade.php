@@ -78,6 +78,50 @@
                     <p class="cart-note">Add Plays from Today’s Picks, then pay here.</p>
                 </div>
 
+                @if(config('authorizenet.enabled') && config('authorizenet.public_client_key'))
+                {{--
+                    None of these inputs has a `name`. That is deliberate: a
+                    field with no name cannot be submitted to our server even if
+                    someone later wraps this in a <form>. Accept.js reads them
+                    by id and hands back a token; the digits never leave the
+                    browser except to Authorize.Net.
+                --}}
+                <div class="checkout-card-form" id="checkout-card-form" aria-label="Card details">
+                    <div class="checkout-card-form-head">
+                        <span class="checkout-card-form-title">Card details</span>
+                        @if(config('authorizenet.env') === 'sandbox')
+                        <span class="checkout-card-form-badge">Test mode &middot; no real charge</span>
+                        @endif
+                    </div>
+                    <div class="checkout-card-grid">
+                        <div class="checkout-field checkout-field-wide">
+                            <label for="sd-card-number">Card number</label>
+                            <input type="text" id="sd-card-number" inputmode="numeric" autocomplete="cc-number"
+                                   placeholder="1234 5678 9012 3456" maxlength="23" aria-describedby="sd-card-error">
+                        </div>
+                        <div class="checkout-field">
+                            <label for="sd-card-exp">Expiry</label>
+                            <input type="text" id="sd-card-exp" inputmode="numeric" autocomplete="cc-exp"
+                                   placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="checkout-field">
+                            <label for="sd-card-cvc">CVC</label>
+                            <input type="text" id="sd-card-cvc" inputmode="numeric" autocomplete="cc-csc"
+                                   placeholder="123" maxlength="4">
+                        </div>
+                        <div class="checkout-field">
+                            <label for="sd-card-zip">ZIP</label>
+                            <input type="text" id="sd-card-zip" inputmode="numeric" autocomplete="postal-code"
+                                   placeholder="90210" maxlength="10">
+                        </div>
+                    </div>
+                    <p class="checkout-card-error" id="sd-card-error" role="alert" hidden></p>
+                    <p class="checkout-card-note">
+                        Card details go straight to our payment provider. They never touch our servers.
+                    </p>
+                </div>
+                @endif
+
                 <div class="cart-actions checkout-actions">
                     <button type="button" id="purchase-checkout-card" class="btn-buy btn-prepaid" aria-label="Checkout Card">
                         <span class="buy-row">

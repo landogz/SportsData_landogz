@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Picks;
 
 use App\Http\Controllers\Controller;
+use App\Services\Picks\PriceAuthority;
 use App\Services\Picks\StorefrontCatalogueService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -10,8 +11,19 @@ use Illuminate\Support\Facades\Auth;
 
 class StorefrontPurchaseController extends Controller
 {
+    /** What a buyer is told when a line cannot be priced. */
+    private const REJECTION_MESSAGES = [
+        PriceAuthority::REASON_EXPIRED => 'This play has locked and is no longer for sale.',
+        PriceAuthority::REASON_NOT_FOUND => 'This play is no longer on the board.',
+        PriceAuthority::REASON_NO_PRICE => 'This play has no price set. Please contact support.',
+        // Our fault, not the buyer's: the picks feed is unreachable, so we
+        // cannot tell what anything costs. Deliberately vague to the customer.
+        PriceAuthority::REASON_NOT_LIVE => 'Checkout is briefly unavailable. Please try again in a moment.',
+    ];
+
     public function __construct(
-        private StorefrontCatalogueService $catalogue
+        private StorefrontCatalogueService $catalogue,
+        private PriceAuthority $prices
     ) {}
 
     public function record(Request $request): JsonResponse
@@ -20,7 +32,9 @@ class StorefrontPurchaseController extends Controller
             'pick_id' => 'nullable',
             'group_key' => 'nullable|string|max:64',
             'purchase_type' => 'required|string|in:PAW,PREPAID',
-            'amount_cents' => 'required|integer|min:0',
+            // Advisory only. PriceAuthority overwrites this with the server's
+            // own figure; it is accepted so a mismatch can be logged.
+            'amount_cents' => 'nullable|integer|min:0',
             'currency' => 'nullable|string|max:8',
             'payment_ref' => 'nullable|string|max:128',
             'channel' => 'nullable|string|in:card,token,paw',
@@ -63,7 +77,73 @@ class StorefrontPurchaseController extends Controller
             ? (string) ($user->id ?? $user->email ?? 'member')
             : 'guest';
 
-        $result = $this->catalogue->recordPurchases($rows, $memberRef);
+        // Same rule as member_ref above, applied to money: the price comes from
+        // the server's own catalogue, never from the request body. The browser's
+        // figure is kept only long enough to log a mismatch.
+        $priced = [];
+        $rejected = [];
+
+        foreach ($rows as $index => $row) {
+            $quote = $this->prices->resolve(
+                isset($row['pick_id']) && $row['pick_id'] !== null ? (string) $row['pick_id'] : null,
+                isset($row['group_key']) ? (string) $row['group_key'] : null,
+                (string) ($row['purchase_type'] ?? 'PREPAID')
+            );
+
+            if (! $quote['ok']) {
+                $rejected[] = [
+                    'index' => $index,
+                    'pick_id' => $row['pick_id'] ?? null,
+                    'group_key' => $row['group_key'] ?? null,
+                    'reason' => $quote['reason'],
+                    'message' => self::REJECTION_MESSAGES[$quote['reason']] ?? 'This play cannot be bought right now.',
+                ];
+
+                continue;
+            }
+
+            $this->prices->reconcile(
+                $quote['amount_cents'],
+                isset($row['amount_cents']) ? (int) $row['amount_cents'] : null,
+                [
+                    'member_ref' => $memberRef,
+                    'pick_id' => $row['pick_id'] ?? null,
+                    'group_key' => $row['group_key'] ?? null,
+                    'purchase_type' => $row['purchase_type'] ?? null,
+                ]
+            );
+
+            $row['amount_cents'] = $quote['amount_cents'];
+            $priced[] = $row;
+        }
+
+        // One bad line fails the cart. Recording part of an order the buyer
+        // thought was whole is worse than making them remove the dead play.
+        if ($rejected !== []) {
+            // A dead picks feed is an outage on our side, so it answers 503 and
+            // invites a retry. A locked or missing play is a cart problem, 422,
+            // and retrying will not help until the buyer changes the cart.
+            $outage = false;
+            foreach ($rejected as $row) {
+                if ($row['reason'] === PriceAuthority::REASON_NOT_LIVE) {
+                    $outage = true;
+
+                    break;
+                }
+            }
+
+            return response()->json([
+                'status' => false,
+                'message' => $outage
+                    ? self::REJECTION_MESSAGES[PriceAuthority::REASON_NOT_LIVE]
+                    : (count($rejected) === 1
+                        ? $rejected[0]['message']
+                        : count($rejected).' plays in your cart are no longer available.'),
+                'data' => ['rejected' => $rejected],
+            ], $outage ? 503 : 422);
+        }
+
+        $result = $this->catalogue->recordPurchases($priced, $memberRef);
 
         return response()->json([
             'status' => $result['status'],

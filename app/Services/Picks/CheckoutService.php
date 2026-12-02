@@ -1,0 +1,254 @@
+<?php
+
+namespace App\Services\Picks;
+
+use App\Models\Picks\PicksOrder;
+use App\Services\Payments\AuthorizeNetGateway;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
+
+/**
+ * Takes a cart and a card token, and turns them into paid picks.
+ *
+ * Order of operations matters, and this is the order:
+ *
+ *   1. Price every line on the SERVER. Reject the cart if any line cannot be
+ *      priced — a locked play, a missing one, or a catalogue that is not live.
+ *   2. Write pending rows, so a charge that succeeds while the response is
+ *      lost still has a record on our side.
+ *   3. Charge ONCE for the cart total. Gateway fees are per transaction, so
+ *      three picks in one cart is one charge, not three.
+ *   4. Record the outcome against every row.
+ *
+ * The browser's claimed amount is never used. It is passed to PriceAuthority
+ * only so a mismatch can be logged.
+ */
+class CheckoutService
+{
+    public function __construct(
+        protected PriceAuthority $prices,
+        protected AuthorizeNetGateway $gateway,
+        protected StorefrontCatalogueService $catalogue
+    ) {
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $items
+     * @return array{ok: bool, code: string, message: string, data: array<string, mixed>}
+     */
+    public function checkout(
+        array $items,
+        string $memberRef,
+        ?int $userId,
+        string $dataDescriptor,
+        string $dataValue,
+        string $channel = 'card'
+    ): array {
+        if ($items === []) {
+            return $this->fail('empty_cart', 'Your cart is empty.');
+        }
+
+        // One Accept.js token can authorise exactly one transaction, and a
+        // hold and a capture cannot be the same transaction. So a cart mixing
+        // PREPAID with PAW needs two tokens and two checkouts; the page sends
+        // them one group at a time rather than guessing here.
+        $types = array_unique(array_map(
+            static fn (array $i): string => strtoupper((string) ($i['purchase_type'] ?? 'PREPAID')),
+            $items
+        ));
+
+        if (count($types) > 1) {
+            return $this->fail(
+                'mixed_cart',
+                'Pre-Paid and Pay After Win are charged separately. Please check out one at a time.'
+            );
+        }
+
+        $purchaseType = (string) reset($types);
+
+        // 1. Price on the server.
+        $priced = [];
+        $rejected = [];
+
+        foreach ($items as $index => $item) {
+            $quote = $this->prices->resolve(
+                isset($item['pick_id']) && $item['pick_id'] !== null ? (string) $item['pick_id'] : null,
+                isset($item['group_key']) ? (string) $item['group_key'] : null,
+                $purchaseType
+            );
+
+            if (! $quote['ok']) {
+                $rejected[] = [
+                    'index' => $index,
+                    'pick_id' => $item['pick_id'] ?? null,
+                    'group_key' => $item['group_key'] ?? null,
+                    'reason' => $quote['reason'],
+                ];
+
+                continue;
+            }
+
+            $this->prices->reconcile(
+                $quote['amount_cents'],
+                isset($item['amount_cents']) ? (int) $item['amount_cents'] : null,
+                ['member_ref' => $memberRef, 'pick_id' => $item['pick_id'] ?? null]
+            );
+
+            $priced[] = [
+                'pick_id' => $item['pick_id'] ?? null,
+                'group_key' => $item['group_key'] ?? null,
+                'amount_cents' => $quote['amount_cents'],
+                'pick' => $quote['pick'],
+            ];
+        }
+
+        if ($rejected !== []) {
+            $outage = false;
+            foreach ($rejected as $row) {
+                if ($row['reason'] === PriceAuthority::REASON_NOT_LIVE) {
+                    $outage = true;
+                }
+            }
+
+            return $this->fail(
+                $outage ? 'unavailable' : 'cart_changed',
+                $outage
+                    ? 'Checkout is briefly unavailable. Please try again in a moment.'
+                    : 'Some plays in your cart are no longer available. Please review your cart.',
+                ['rejected' => $rejected]
+            );
+        }
+
+        $total = array_sum(array_column($priced, 'amount_cents'));
+
+        if ($total <= 0) {
+            return $this->fail('no_total', 'That cart has nothing to charge.');
+        }
+
+        // 2. Pending rows first, so a lost response still leaves a trail.
+        $cartRef = $this->reference('C');
+        $rows = DB::transaction(function () use ($priced, $cartRef, $memberRef, $userId, $purchaseType, $channel) {
+            $created = [];
+            foreach ($priced as $line) {
+                $created[] = PicksOrder::create([
+                    'order_ref' => $this->reference('O'),
+                    'cart_ref' => $cartRef,
+                    'user_id' => $userId,
+                    'member_ref' => $memberRef,
+                    'pick_id' => $line['pick_id'],
+                    'group_key' => $line['group_key'],
+                    'purchase_type' => $purchaseType,
+                    'channel' => $channel,
+                    'amount_cents' => $line['amount_cents'],
+                    'currency' => (string) config('authorizenet.currency', 'USD'),
+                    'status' => PicksOrder::STATUS_PENDING,
+                    'gateway' => 'authorizenet',
+                    'play' => (string) ($line['pick']['line'] ?? $line['pick']['selection'] ?? ''),
+                    'rating_number' => (int) ($line['pick']['rating_number'] ?? 0),
+                    'rating_type' => (string) ($line['pick']['rating_type'] ?? ''),
+                    'bought_at' => now('America/New_York')->toDateTimeString(),
+                    'meta' => ['expert' => $line['pick']['expert_name'] ?? null, 'sport' => $line['pick']['sport'] ?? null],
+                ]);
+            }
+
+            return $created;
+        });
+
+        // 3. One charge for the cart.
+        $result = $this->gateway->charge(
+            $dataDescriptor,
+            $dataValue,
+            $total,
+            $cartRef,
+            $purchaseType,
+            $memberRef,
+            $this->describe($priced)
+        );
+
+        // 4. Record what happened against every row.
+        $hold = $purchaseType === 'PAW';
+        $status = $result['ok']
+            ? ($hold ? PicksOrder::STATUS_AUTHORIZED : PicksOrder::STATUS_CAPTURED)
+            : PicksOrder::STATUS_FAILED;
+
+        foreach ($rows as $row) {
+            $row->update([
+                'status' => $status,
+                'gateway_transaction_id' => $result['transaction_id'],
+                'gateway_auth_code' => $result['auth_code'],
+                'gateway_response_code' => $result['response_code'],
+                'gateway_message' => $result['message'],
+                'card_last4' => $result['card_last4'],
+                'card_brand' => $result['card_brand'],
+                'captured_at' => ($result['ok'] && ! $hold) ? now() : null,
+            ]);
+        }
+
+        if (! $result['ok']) {
+            Log::warning('picks.checkout_failed', [
+                'cart_ref' => $cartRef,
+                'member_ref' => $memberRef,
+                'status' => $result['status'],
+                'total_cents' => $total,
+            ]);
+
+            return $this->fail('payment_failed', $result['message'], [
+                'cart_ref' => $cartRef,
+                'gateway_status' => $result['status'],
+            ]);
+        }
+
+        return [
+            'ok' => true,
+            'code' => $hold ? 'authorized' : 'captured',
+            'message' => $hold
+                ? 'Card authorised. You are charged only if the play wins.'
+                : 'Payment approved. Your plays are unlocked.',
+            'data' => [
+                'cart_ref' => $cartRef,
+                'transaction_id' => $result['transaction_id'],
+                'total_cents' => $total,
+                'purchase_type' => $purchaseType,
+                'card_last4' => $result['card_last4'],
+                'card_brand' => $result['card_brand'],
+                'orders' => array_map(static fn (PicksOrder $o): array => [
+                    'order_ref' => $o->order_ref,
+                    'pick_id' => $o->pick_id,
+                    'group_key' => $o->group_key,
+                    'amount_cents' => $o->amount_cents,
+                    'status' => $o->status,
+                ], $rows),
+            ],
+        ];
+    }
+
+    /**
+     * Server-owned, unguessable, and short enough for Authorize.Net's 20
+     * character invoiceNumber limit.
+     */
+    protected function reference(string $prefix): string
+    {
+        return $prefix.now('America/New_York')->format('ymdHis').strtoupper(Str::random(4));
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $priced
+     */
+    protected function describe(array $priced): string
+    {
+        $count = count($priced);
+        $first = (string) ($priced[0]['pick']['line'] ?? $priced[0]['pick']['selection'] ?? 'Play');
+
+        return $count === 1 ? $first : $first.' +'.($count - 1).' more';
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array{ok: bool, code: string, message: string, data: array<string, mixed>}
+     */
+    protected function fail(string $code, string $message, array $data = []): array
+    {
+        return ['ok' => false, 'code' => $code, 'message' => $message, 'data' => $data];
+    }
+}

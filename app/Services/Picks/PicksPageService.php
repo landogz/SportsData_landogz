@@ -105,7 +105,9 @@ class PicksPageService
                     'yday' => (string) ($pick['yday'] ?? ''),
                 ];
             }, $catalogue['picks']),
-            'apiActive' => (bool) config('picks.storefront_api_active'),
+            // Sits beside catalogueSource: this reports whether the BOARD is
+            // live, so it follows the catalogue switch, not the purchase one.
+            'apiActive' => (bool) config('picks.catalogue_api_active'),
         ];
         $base['soloCount'] = count($base['solos']);
         $base['multiCount'] = count($base['multis']);

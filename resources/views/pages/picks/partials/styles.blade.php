@@ -1765,6 +1765,90 @@ select.filter-select:hover, select.filter-select:focus { border-color: var(--war
     line-height: 1;
     opacity: .85;
 }
+/* Card details — sits above the checkout buttons, inside the checkout card */
+.checkout-card-form {
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 12px;
+    margin: 0 0 12px;
+    background: #fff;
+}
+.checkout-card-form-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.checkout-card-form-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text2);
+}
+.checkout-card-form-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: #14633f;
+    background: rgba(31, 157, 99, .14);
+    border: 1px solid rgba(31, 157, 99, .35);
+}
+.checkout-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+.checkout-field-wide { grid-column: 1 / -1; }
+.checkout-field { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.checkout-field label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text3);
+}
+.checkout-field input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    letter-spacing: .02em;
+}
+.checkout-field input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(232, 58, 44, .12);
+}
+.checkout-field input.is-invalid { border-color: var(--loss); }
+.checkout-card-error {
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #b02a37;
+}
+.checkout-card-note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text3);
+}
+@media (max-width: 520px) {
+    .checkout-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .delivery-checkout-block .btn-buy:focus-visible,
 .delivery-analysis-toggle:focus-visible,
 .delivery-report-block summary:focus-visible,

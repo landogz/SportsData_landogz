@@ -274,6 +274,18 @@ Route::post('/api/v1/picks/grading', [App\Http\Controllers\Api\Picks\PicksGradin
 Route::post('/api/v1/picks/record-purchase', [App\Http\Controllers\Api\Picks\StorefrontPurchaseController::class, 'record'])
     ->middleware(['auth', 'throttle:10,1'])
     ->name('api.v1.picks.record-purchase');
+// Takes the card. Throttled harder than the rest: a card endpoint is a tempting
+// place to test stolen numbers, and a real buyer checks out once.
+Route::post('/api/v1/picks/checkout', [App\Http\Controllers\Api\Picks\CheckoutController::class, 'store'])
+    ->middleware(['auth', 'throttle:5,1'])
+    ->name('api.v1.picks.checkout');
+// Authorize.Net posts here. No 'auth' — there is no session on a server-to-server
+// call — and no CSRF (see VerifyCsrfToken::$except). Authenticated instead by the
+// Signature Key, checked before the body is parsed. Throttled generously: the
+// gateway retries, and a 429 would look like an outage and be retried harder.
+Route::post('/api/v1/picks/webhooks/authorizenet', [App\Http\Controllers\Api\Picks\AuthorizeNetWebhookController::class, 'handle'])
+    ->middleware('throttle:120,1')
+    ->name('api.v1.picks.webhooks.authorizenet');
 Route::post('/api/v1/picks/ask-help', [App\Http\Controllers\Api\Picks\StorefrontPurchaseController::class, 'help'])
     ->middleware(['auth', 'throttle:10,1'])
     ->name('api.v1.picks.ask-help');

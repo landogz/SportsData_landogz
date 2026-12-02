@@ -30,11 +30,29 @@ class StorefrontCatalogueService
             $mapped[] = $this->mapPick($row);
         }
 
+        // A group_key on its own does not make a package. api/get_picks stamps
+        // one on every pick and they are unique per row, so treating any
+        // group_key as MULTI filed each solo into a "1-Game Package" of its
+        // own. A pick is a package when it says so — the sample fixture's
+        // 3-leg row carries type MULTI with its legs inside — or when two or
+        // more picks genuinely share a group_key.
+        $groupCounts = [];
+        foreach ($mapped as $pick) {
+            $groupKey = (string) ($pick['group_key'] ?? '');
+            if ($groupKey !== '') {
+                $groupCounts[$groupKey] = ($groupCounts[$groupKey] ?? 0) + 1;
+            }
+        }
+
         $solos = [];
         $multis = [];
         foreach ($mapped as $pick) {
-            if (($pick['type'] ?? 'SOLO') === 'MULTI' || ! empty($pick['group_key'])) {
-                $key = (string) ($pick['group_key'] ?: ('MULTI-'.$pick['pick_id']));
+            $groupKey = (string) ($pick['group_key'] ?? '');
+            $isPackage = ($pick['type'] ?? 'SOLO') === 'MULTI'
+                || ($groupKey !== '' && ($groupCounts[$groupKey] ?? 0) > 1);
+
+            if ($isPackage) {
+                $key = $groupKey !== '' ? $groupKey : ('MULTI-'.$pick['pick_id']);
                 $multis[$key][] = $pick;
             } else {
                 $solos[] = $pick;
@@ -70,11 +88,22 @@ class StorefrontCatalogueService
      */
     public function mapPick(array $row): array
     {
-        $type = strtoupper((string) ($row['type'] ?? 'SOLO'));
+        // The sample fixture says type=SOLO/MULTI; api/get_picks sends the
+        // numeric ticket_type (2 = MULTI) plus a label. Accept either.
+        if (isset($row['type'])) {
+            $type = strtoupper((string) $row['type']);
+        } elseif (isset($row['ticket_type_label'])) {
+            $type = strtoupper((string) $row['ticket_type_label']);
+        } else {
+            $type = ((int) ($row['ticket_type'] ?? 1)) === 2 ? 'MULTI' : 'SOLO';
+        }
+
         $price = (float) ($row['price'] ?? 0);
         $prepaid = array_key_exists('price_prepaid', $row)
             ? (float) $row['price_prepaid']
             : round($price * 0.70, 2);
+
+        $selection = $this->selectionText($row['selection'] ?? null, $row);
 
         return [
             'pick_id' => $row['pick_id'] ?? null,
@@ -82,8 +111,8 @@ class StorefrontCatalogueService
             'type' => $type,
             'ticket_type' => $type === 'MULTI' ? 2 : 1,
             'sport' => strtoupper((string) ($row['sport'] ?? '')),
-            'ecapper_id' => $row['expert'] ?? null,
-            'expert_name' => (string) ($row['expert_name'] ?? ''),
+            'ecapper_id' => $row['expert'] ?? $row['ecapper_id'] ?? null,
+            'expert_name' => (string) ($row['expert_name'] ?? $row['ecapper_name'] ?? ''),
             'expert_photo' => $this->resolveExpertPhoto($row),
             // Optional clip for Animal House media slot (empty = headshot).
             'video_url' => (string) ($row['video_url'] ?? ''),
@@ -91,8 +120,8 @@ class StorefrontCatalogueService
             'teaser' => (string) ($row['teaser'] ?? ''),
             // Delivery page shows analysis only (Marc: no teaser on 2nd page).
             'analysis' => (string) ($row['analysis'] ?? $row['writeup'] ?? ''),
-            'selection' => (string) ($row['selection'] ?? ''),
-            'line' => (string) ($row['line'] ?? ($row['selection'] ?? '')),
+            'selection' => $selection,
+            'line' => (string) ($row['line'] ?? $selection),
             'price' => $price,
             'price_prepaid' => $prepaid,
             'rating_number' => (int) ($row['stars'] ?? $row['rating_number'] ?? 0),
@@ -101,10 +130,54 @@ class StorefrontCatalogueService
             'tplay_designation' => ! empty($row['same_spot']) ? 'SAME SPOT' : ($row['tplay_designation'] ?? null),
             'event_datetime' => (string) ($row['kickoff'] ?? $row['event_datetime'] ?? ''),
             'expiration_date' => (string) ($row['lock_time'] ?? $row['expiration_date'] ?? ''),
-            'status' => (string) ($row['status'] ?? 'PENDING'),
+            'status' => (string) ($row['status'] ?? $row['outcome_wl'] ?? 'PENDING'),
             'yday' => (string) ($row['yday'] ?? ''),
             'l10' => (string) ($row['l10'] ?? ''),
         ];
+    }
+
+    /**
+     * What the buyer is backing, as one line of text.
+     *
+     * The sample fixture carries this as a plain string. api/get_picks sends an
+     * object instead ({type, element, value, team_name, side, description, …}),
+     * so casting it blew up with "Array to string conversion". Take the shape
+     * that arrived; fall back to the row's own selected_element/element_value,
+     * which the live feed also sends at the top level.
+     *
+     * @param  mixed  $selection
+     * @param  array<string, mixed>  $row
+     */
+    private function selectionText($selection, array $row): string
+    {
+        if (is_string($selection) && $selection !== '') {
+            return $selection;
+        }
+
+        if (is_array($selection)) {
+            $description = trim((string) ($selection['description'] ?? ''));
+            if ($description !== '') {
+                return $description;
+            }
+
+            $parts = array_filter([
+                trim((string) ($selection['team_name'] ?? '')),
+                trim((string) ($selection['element'] ?? '')),
+                trim((string) ($selection['value'] ?? '')),
+            ], static fn (string $part): bool => $part !== '');
+
+            if ($parts !== []) {
+                return implode(' ', $parts);
+            }
+        }
+
+        $parts = array_filter([
+            trim((string) ($row['team_name'] ?? '')),
+            trim((string) ($row['selected_element'] ?? '')),
+            trim((string) ($row['element_value'] ?? '')),
+        ], static fn (string $part): bool => $part !== '');
+
+        return $parts === [] ? '' : implode(' ', $parts);
     }
 
     /**
@@ -201,12 +274,14 @@ class StorefrontCatalogueService
             'closing_line' => $payload['closing_line'] ?? null,
         ];
 
-        if (! config('picks.storefront_api_active')) {
+        // Writing only. The catalogue is read under its own switch, so prices
+        // can be live while sales are still recorded locally.
+        if (! config('picks.purchase_api_active')) {
             $stored = $this->repository->storeLocalPurchase($order);
 
             return [
                 'status' => true,
-                'message' => 'Purchase recorded locally (API off).',
+                'message' => 'Purchase recorded locally (upstream reporting off).',
                 'data' => array_merge($order, $stored, ['mode' => 'local']),
             ];
         }
