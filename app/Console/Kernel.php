@@ -203,6 +203,44 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping(8)
             ->runInBackground();
 
+        // Pay After Win: settle yesterday's holds once the plays have graded.
+        //
+        // This one MOVES MONEY. It captures the card of anyone whose PAW pick
+        // won, and releases the hold on everyone else. Read CollectPawHolds
+        // before changing the timing or the window.
+        //
+        // 07:00 ET, after the overnight grading the 06:00 jobs above rely on,
+        // so the results it reads are settled rather than half-written.
+        //
+        // Runs once a day on purpose. A capture is not idempotent in any way
+        // we control, and the command leaves a failed one as 'authorized' for
+        // a person to look at, so a frequent retry loop would be the wrong
+        // shape. --days=21 bounds it to holds that can still be collected;
+        // card authorisations do not survive much longer than that, and an
+        // older one needs a human, not another attempt.
+        //
+        // Measured 2026-12-04 on 8 seeded holds: 0.01s, ONE query on the
+        // default connection to select them plus one prefetch of every
+        // outcome. Not one query per hold. The real cost at scale is the
+        // gateway call per settling hold, not the database.
+        //
+        // Grading is done in the Experts app, so the outcome is read from the
+        // picks connection — which must point at the database that app grades
+        // into (see the command's own note; locally it does not).
+        //
+        // It writes only rows whose play has actually graded, and a settled
+        // hold is no longer 'authorized', so it cannot be picked up twice —
+        // a second run the same day reports "captured 0 / voided 0" and
+        // touches nothing.
+        //
+        // Nothing is charged while ANET_ENABLED is false — the command stops
+        // with "Gateway not configured" before it reaches the gateway.
+        $schedule->command('picks:collect-paw')
+            ->dailyAt('07:00')
+            ->timezone('America/New_York')
+            ->withoutOverlapping(30)
+            ->runInBackground();
+
         // MLB 2026 pipeline
         $schedule->command('mlb:update-results')->dailyAt('06:00')->runInBackground();
         // Persist qualifiers to mlb_qualifiers for today’s board (non-final games only, automatic refresh)

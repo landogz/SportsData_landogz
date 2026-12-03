@@ -1,0 +1,351 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Models\Picks\PicksOrder;
+use App\Services\Payments\AuthorizeNetGateway;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+
+/**
+ * Settle Pay After Win holds once the play grades.
+ *
+ * Marc's rule: the card is charged when the pick wins, and not otherwise.
+ * Checkout places an authorisation hold; this is what finally collects it.
+ * Without this the holds simply expire and PAW by card is free.
+ *
+ *   WIN                     capture  — the buyer pays
+ *   LOSS, PUSH, NO PLAY     void     — the hold is released, nothing charged
+ *   PENDING, ungraded       leave    — look again next run
+ *
+ * That split is not a local invention. The Experts API already encodes it: its
+ * get_purchase_results endpoint computes `billable` as purchase_type === 'PAW'
+ * && outcome_wl === 'WIN', so on their side WIN is the only chargeable result
+ * and a push or no-play is not. 42 such rows exist in the data.
+ *
+ * A void is not a refund. Releasing an uncaptured hold moves no money and
+ * never reaches the refund ratio an acquirer watches, which is why this has
+ * to run rather than be left to expiry.
+ *
+ * Grading lives in the Experts app, not here, so there is no event to hook —
+ * this polls. Bounded by --days so it only ever looks at holds that can still
+ * change, prefetches every outcome in one query rather than asking per row,
+ * and prints counts so a repeat run visibly does nothing.
+ *
+ * It reads the picks table on the picks connection, NOT the experts
+ * get_purchase_results endpoint, even though that endpoint exists and returns
+ * a ready-made `billable`. That endpoint joins sd_purchases, the upstream copy
+ * of the sale — so an order whose record_purchase call never landed (the call
+ * is caught and logged, not retried, and PICKS_PURCHASE_API_ACTIVE is off
+ * today) would be invisible to it: never captured, and never voided either.
+ * Our own picks_orders rows are the authority on what to settle; upstream is
+ * only asked for the outcome.
+ *
+ * The connection must therefore point at the database the Experts app grades
+ * into. Locally it does not: SPORTS_DB_DATABASE is sportsdatadb, a fixture,
+ * while grading happens in sports_db. Check that before trusting a run.
+ */
+class CollectPawHolds extends Command
+{
+    protected $signature = 'picks:collect-paw
+        {--days=21 : How far back to look for unsettled holds}
+        {--limit=500 : Most holds to settle in one run}
+        {--dry-run : Decide and print, charge nothing}';
+
+    protected $description = 'Capture Pay After Win holds that won, and void the rest.';
+
+    /** Grading results that mean the buyer pays. */
+    private const CAPTURE_ON = ['WIN'];
+
+    /** Results that release the hold with no charge. */
+    private const VOID_ON = ['LOSS', 'PUSH', 'NO PLAY'];
+
+    public function handle(AuthorizeNetGateway $gateway): int
+    {
+        $dry = (bool) $this->option('dry-run');
+        $days = max(1, (int) $this->option('days'));
+        $limit = max(1, (int) $this->option('limit'));
+
+        if (! $dry && ! $gateway->isReady()) {
+            $this->error('Gateway not configured — nothing attempted.');
+
+            return self::FAILURE;
+        }
+
+        // Only holds that can still change. An older one has been released by
+        // the issuer anyway and needs a person, not a retry.
+        $orders = PicksOrder::query()
+            ->where('purchase_type', 'PAW')
+            ->where('status', PicksOrder::STATUS_AUTHORIZED)
+            ->whereNotNull('gateway_transaction_id')
+            ->where('created_at', '>=', now()->subDays($days))
+            ->orderBy('id')
+            ->limit($limit)
+            ->get();
+
+        if ($orders->isEmpty()) {
+            $this->info('captured 0 / voided 0 / waiting 0 / failed 0 — no holds to settle.');
+
+            return self::SUCCESS;
+        }
+
+        $outcomes = $this->outcomes($orders);
+
+        $captured = $voided = $waiting = $failed = 0;
+
+        foreach ($orders as $order) {
+            $verdict = $this->verdict($order, $outcomes);
+
+            if ($verdict === null) {
+                $waiting++;
+
+                continue;
+            }
+
+            if ($dry) {
+                $this->line(sprintf(
+                    '  would %-7s %s  pick %-8s $%s',
+                    $verdict,
+                    $order->order_ref,
+                    (string) ($order->pick_id ?: $order->group_key),
+                    $order->amountDollars()
+                ));
+                $verdict === 'capture' ? $captured++ : $voided++;
+
+                continue;
+            }
+
+            $result = $verdict === 'capture'
+                ? $gateway->capture((string) $order->gateway_transaction_id, $order->amount_cents)
+                : $gateway->void((string) $order->gateway_transaction_id);
+
+            if (! $result['ok']) {
+                // Left as authorized on purpose. A failed capture is money we
+                // are owed and a failed void is a hold still on someone's
+                // card; both want a person, not a silent status change.
+                $failed++;
+                Log::error('picks.paw_settle_failed', [
+                    'order_ref' => $order->order_ref,
+                    'verdict' => $verdict,
+                    'transaction_id' => $order->gateway_transaction_id,
+                    'gateway_status' => $result['status'],
+                ]);
+                $this->warn(sprintf('  %s %s failed: %s', $verdict, $order->order_ref, $result['status']));
+
+                continue;
+            }
+
+            $order->update([
+                'status' => $verdict === 'capture'
+                    ? PicksOrder::STATUS_CAPTURED
+                    : PicksOrder::STATUS_VOIDED,
+                'captured_at' => $verdict === 'capture' ? now() : null,
+                'gateway_message' => $result['message'],
+                'meta' => array_merge((array) $order->meta, [
+                    'settled' => [
+                        'verdict' => $verdict,
+                        'outcome' => $this->outcomeFor($order, $outcomes),
+                        'at' => now('America/New_York')->toDateTimeString(),
+                    ],
+                ]),
+            ]);
+
+            $verdict === 'capture' ? $captured++ : $voided++;
+        }
+
+        // A result we do not act on must be visible. Otherwise an unfamiliar
+        // grading vocabulary looks exactly like "nothing to do".
+        foreach ($this->unrecognised($outcomes) as $value => $count) {
+            $this->warn(sprintf(
+                '  unrecognised grading result "%s" on %d leg(s) — holds left alone.',
+                $value,
+                $count
+            ));
+            Log::warning('picks.paw_unknown_outcome', ['outcome' => $value, 'legs' => $count]);
+        }
+
+        $this->info(sprintf(
+            '%scaptured %d / voided %d / waiting %d / failed %d',
+            $dry ? '[dry run] ' : '',
+            $captured,
+            $voided,
+            $waiting,
+            $failed
+        ));
+
+        return $failed > 0 ? self::FAILURE : self::SUCCESS;
+    }
+
+    /**
+     * Every outcome these orders need, in one query each for picks and for
+     * package legs. Never one query per order.
+     *
+     * @param  \Illuminate\Support\Collection<int, PicksOrder>  $orders
+     * @return array{picks: array<string, string>, groups: array<string, list<string>>}
+     */
+    private function outcomes($orders): array
+    {
+        $connection = (string) config('picks.connection', 'sports_db');
+
+        $pickIds = $orders->pluck('pick_id')->filter()->unique()->values()->all();
+        $groupKeys = $orders->pluck('group_key')->filter()->unique()->values()->all();
+
+        $picks = [];
+        if ($pickIds !== []) {
+            foreach (DB::connection($connection)->table('picks')
+                ->whereIn('pick_id', $pickIds)
+                ->get(['pick_id', 'outcome_wl', 'is_done']) as $row) {
+                $picks[(string) $row->pick_id] = $this->normalise($row->outcome_wl, $row->is_done);
+            }
+        }
+
+        $groups = [];
+        if ($groupKeys !== []) {
+            foreach (DB::connection($connection)->table('picks')
+                ->whereIn('group_key', $groupKeys)
+                ->get(['group_key', 'outcome_wl', 'is_done']) as $row) {
+                $groups[(string) $row->group_key][] = $this->normalise($row->outcome_wl, $row->is_done);
+            }
+        }
+
+        return ['picks' => $picks, 'groups' => $groups];
+    }
+
+    /**
+     * 'capture', 'void', or null to leave the hold alone.
+     *
+     * @param  array{picks: array<string, string>, groups: array<string, list<string>>}  $outcomes
+     */
+    private function verdict(PicksOrder $order, array $outcomes): ?string
+    {
+        // A package is one ticket: every leg must win for the buyer to pay,
+        // and a single losing leg settles the whole thing as a loss.
+        if ($order->group_key !== null && $order->group_key !== '') {
+            $legs = $outcomes['groups'][(string) $order->group_key] ?? [];
+
+            if ($legs === []) {
+                return null;
+            }
+            foreach ($legs as $leg) {
+                if (in_array($leg, self::VOID_ON, true)) {
+                    return 'void';
+                }
+            }
+            foreach ($legs as $leg) {
+                if (! in_array($leg, self::CAPTURE_ON, true)) {
+                    return null; // still a pending leg
+                }
+            }
+
+            return 'capture';
+        }
+
+        $outcome = $outcomes['picks'][(string) $order->pick_id] ?? '';
+
+        if (in_array($outcome, self::CAPTURE_ON, true)) {
+            return 'capture';
+        }
+
+        return in_array($outcome, self::VOID_ON, true) ? 'void' : null;
+    }
+
+    /**
+     * @param  array{picks: array<string, string>, groups: array<string, list<string>>}  $outcomes
+     */
+    private function outcomeFor(PicksOrder $order, array $outcomes): string
+    {
+        if ($order->group_key !== null && $order->group_key !== '') {
+            return implode(',', $outcomes['groups'][(string) $order->group_key] ?? []);
+        }
+
+        return $outcomes['picks'][(string) $order->pick_id] ?? '';
+    }
+
+    /**
+     * Grading results arrive in more than one vocabulary.
+     *
+     * The experts database writes WIN / LOSS / PUSH / NO PLAY / PENDING. The
+     * local fixture (database/manual/picks_fixture.sql) writes W / L / P. A
+     * collector that only knew the long forms would quietly settle nothing
+     * against the short ones, and PAW would stay free — which is exactly how
+     * this was caught.
+     *
+     * "P" maps to PUSH, but only on a graded row. Ungraded it would mean
+     * PENDING, and those differ by whether a card gets charged — see the
+     * is_done gate below, which is what makes the distinction safe to draw.
+     */
+    private const SYNONYMS = [
+        'W' => 'WIN',
+        'L' => 'LOSS',
+        'P' => 'PUSH',
+        'N' => 'NO PLAY',
+        'NOPLAY' => 'NO PLAY',
+        'NO_PLAY' => 'NO PLAY',
+    ];
+
+    /**
+     * The outcome of a row, or PENDING if grading has not finished with it.
+     *
+     * is_done is the authority, not outcome_wl. Grading in the Experts app
+     * writes the two together (Admin.php, the grading_automation update), so a
+     * row carrying an outcome while is_done is still N has NOT been graded —
+     * it is mid-regrade or was edited by hand. The experts API agrees: its own
+     * get_purchase_results endpoint filters on `p.is_done = 'Y'` before it
+     * will call anything billable.
+     *
+     * This is not theoretical. The dev experts database today holds 4 such
+     * rows — 2 WIN, 1 LOSS, 1 PUSH, all is_done = N. Reading outcome_wl alone
+     * would have captured a real card against an ungraded WIN.
+     *
+     * The flag has two vocabularies as well: 'Y'/'N' upstream, 1/0 in the
+     * local fixture.
+     */
+    private function normalise($value, $isDone = null): string
+    {
+        if (func_num_args() > 1 && ! $this->graded($isDone)) {
+            return 'PENDING';
+        }
+
+        $raw = strtoupper(trim((string) $value));
+
+        return self::SYNONYMS[$raw] ?? $raw;
+    }
+
+    private function graded($value): bool
+    {
+        if (is_bool($value)) {
+            return $value;
+        }
+
+        return in_array(strtoupper(trim((string) $value)), ['Y', '1', 'YES', 'TRUE'], true);
+    }
+
+    /**
+     * Results seen that this command does not act on, so an unfamiliar
+     * vocabulary shows up in the output instead of looking like quiet success.
+     *
+     * @param  array{picks: array<string, string>, groups: array<string, list<string>>}  $outcomes
+     * @return array<string, int>
+     */
+    private function unrecognised(array $outcomes): array
+    {
+        $known = array_merge(self::CAPTURE_ON, self::VOID_ON, ['PENDING', '']);
+        $seen = [];
+
+        foreach ($outcomes['picks'] as $value) {
+            if (! in_array($value, $known, true)) {
+                $seen[$value] = ($seen[$value] ?? 0) + 1;
+            }
+        }
+        foreach ($outcomes['groups'] as $legs) {
+            foreach ($legs as $value) {
+                if (! in_array($value, $known, true)) {
+                    $seen[$value] = ($seen[$value] ?? 0) + 1;
+                }
+            }
+        }
+
+        return $seen;
+    }
+}
