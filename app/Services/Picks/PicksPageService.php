@@ -10,7 +10,8 @@ class PicksPageService
     public const SPORTS = ['NBA', 'NFL', 'MLB', 'NHL', 'NCAAFB', 'NCAABB', 'SOC', 'UFC'];
 
     public function __construct(
-        protected StorefrontCatalogueService $storefront
+        protected StorefrontCatalogueService $storefront,
+        protected PicksEntitlementService $entitlements
     ) {}
 
     /**
@@ -84,7 +85,17 @@ class PicksPageService
                 'token_bonus' => (string) config('romper_marquee.purchase_special.token_bonus', 'Token Bonus TBD'),
                 'pack' => array_values((array) config('romper_marquee.purchase_special.pack', [])),
             ],
-            'deliveryCatalogue' => array_map(static function (array $pick): array {
+            // The analysis is the product. It used to be printed here for every
+            // pick on the board, so anyone logged in could read the write-ups
+            // out of the page source without buying. It is now included only
+            // for picks this member actually owns, decided server-side from
+            // picks_orders — never from anything the page sends.
+            'deliveryCatalogue' => array_map(function (array $pick): array {
+                $owned = $this->entitlements->owns(
+                    isset($pick['pick_id']) ? (string) $pick['pick_id'] : null,
+                    isset($pick['group_key']) ? (string) $pick['group_key'] : null
+                );
+
                 return [
                     'id' => (string) ($pick['pick_id'] ?? $pick['group_key'] ?? ''),
                     'pick_id' => $pick['pick_id'] ?? null,
@@ -97,7 +108,8 @@ class PicksPageService
                     'video_url' => (string) ($pick['video_url'] ?? ''),
                     'stars' => (int) ($pick['rating_number'] ?? $pick['stars'] ?? 0),
                     'rating_type' => (string) ($pick['rating_type'] ?? ''),
-                    'analysis' => (string) ($pick['analysis'] ?? ''),
+                    'analysis' => $owned ? (string) ($pick['analysis'] ?? '') : '',
+                    'owned' => $owned,
                     'event_datetime' => (string) ($pick['event_datetime'] ?? $pick['kickoff'] ?? ''),
                     'price' => (float) ($pick['price'] ?? 0),
                     'price_prepaid' => (float) ($pick['price_prepaid'] ?? 0),

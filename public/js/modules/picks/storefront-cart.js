@@ -1345,6 +1345,30 @@
 
   render();
 
+  // "Your Picks" is whatever the server says this member has paid for.
+  //
+  // localStorage is now only a cache so the list paints instantly; the
+  // server's answer replaces it. That is what makes a purchase on a phone
+  // show up on a laptop, survives clearing site data, and stops anyone
+  // hand-writing the key to own picks they never bought.
+  //
+  // A failure here leaves the cached list alone. Being signed out, or a
+  // dropped request, must not look like losing what you bought.
+  (function syncDelivered() {
+    if (typeof axios === 'undefined') return;
+    axios
+      .get('/api/v1/picks/delivered', { headers: { Accept: 'application/json' } })
+      .then(function (res) {
+        var body = (res && res.data) || {};
+        if (!body.status || !Array.isArray(body.items)) return;
+        writeDelivered(body.items.slice(0, 40));
+        render();
+      })
+      .catch(function () {
+        /* signed out, or the request failed: keep the cache */
+      });
+  })();
+
   try {
     var bootParams = new URLSearchParams(window.location.search);
     if (bootParams.get('slip') === '1') {

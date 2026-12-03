@@ -67,6 +67,15 @@ class CheckoutService
 
         $purchaseType = (string) reset($types);
 
+        // A PAW hold nobody captures is a free pick. Refuse the card path for
+        // it until the collector exists — see config/picks.php.
+        if ($purchaseType === 'PAW' && ! $this->pawOnCardAllowed()) {
+            return $this->fail(
+                'paw_card_unavailable',
+                'Pay After Win cannot be paid by card yet. Please use Pre-Paid for now.'
+            );
+        }
+
         // 1. Price on the server.
         $priced = [];
         $rejected = [];
@@ -148,7 +157,19 @@ class CheckoutService
                     'rating_number' => (int) ($line['pick']['rating_number'] ?? 0),
                     'rating_type' => (string) ($line['pick']['rating_type'] ?? ''),
                     'bought_at' => now('America/New_York')->toDateTimeString(),
-                    'meta' => ['expert' => $line['pick']['expert_name'] ?? null, 'sport' => $line['pick']['sport'] ?? null],
+                    // A snapshot of what was bought, taken at purchase.
+                    //
+                    // The catalogue is a live feed: a pick drops out of it once
+                    // the game is over. Serving delivery from the feed alone
+                    // would quietly take the write-up away from someone who
+                    // paid for it, so the order keeps its own copy. It is also
+                    // the honest record for a grading dispute — the analysis as
+                    // it read at the moment of sale, not as it reads now.
+                    'meta' => [
+                        'expert' => $line['pick']['expert_name'] ?? null,
+                        'sport' => $line['pick']['sport'] ?? null,
+                        'delivery' => $this->snapshot($line['pick']),
+                    ],
                 ]);
             }
 
@@ -199,6 +220,38 @@ class CheckoutService
             ]);
         }
 
+        // Tell the experts side a sale happened, so capper commission counts
+        // card orders. Card checkout bypassed this entirely at first, which
+        // meant every card sale was invisible to the capper report — an
+        // omission, not a decision.
+        //
+        // It runs after the charge, never before: a sale is only reported once
+        // the money is actually authorised or taken. A failure here must not
+        // undo a good payment, so it is caught and logged rather than thrown —
+        // the buyer has paid and must get their picks either way.
+        try {
+            $this->catalogue->recordPurchases(array_map(static fn (PicksOrder $o): array => [
+                'order_ref' => $o->order_ref,
+                'pick_id' => $o->pick_id,
+                'group_key' => $o->group_key,
+                'purchase_type' => $o->purchase_type,
+                'amount_cents' => $o->amount_cents,
+                'currency' => $o->currency,
+                'payment_ref' => (string) $o->gateway_transaction_id,
+                'channel' => $o->channel,
+                'play' => (string) $o->play,
+                'rating_number' => (int) $o->rating_number,
+                'rating_type' => (string) $o->rating_type,
+                'bought_at' => (string) $o->bought_at,
+            ], $rows), $memberRef);
+        } catch (\Throwable $e) {
+            Log::error('picks.sale_reporting_failed', [
+                'cart_ref' => $cartRef,
+                'transaction_id' => $result['transaction_id'],
+                'error' => $e->getMessage(),
+            ]);
+        }
+
         return [
             'ok' => true,
             'code' => $hold ? 'authorized' : 'captured',
@@ -220,6 +273,46 @@ class CheckoutService
                     'status' => $o->status,
                 ], $rows),
             ],
+        ];
+    }
+
+    /**
+     * May Pay After Win be charged to a card?
+     *
+     * Null means decide from the gateway: while cards are live and nothing
+     * captures or voids the holds, the answer is no. Null, not '', because
+     * env() turns "false" into boolean false, which casts to an empty string.
+     */
+    protected function pawOnCardAllowed(): bool
+    {
+        $setting = config('picks.allow_paw_on_card');
+
+        if ($setting !== null && $setting !== '') {
+            return filter_var($setting, FILTER_VALIDATE_BOOLEAN);
+        }
+
+        return ! (bool) config('authorizenet.enabled');
+    }
+
+    /**
+     * The delivery card as it stood when the buyer paid.
+     *
+     * @param  array<string, mixed>  $pick
+     * @return array<string, mixed>
+     */
+    protected function snapshot(array $pick): array
+    {
+        return [
+            'title' => (string) ($pick['title'] ?? ''),
+            'line' => (string) ($pick['line'] ?? $pick['selection'] ?? ''),
+            'sport' => (string) ($pick['sport'] ?? ''),
+            'expert' => (string) ($pick['expert_name'] ?? ''),
+            'expert_photo' => (string) ($pick['expert_photo'] ?? ''),
+            'video_url' => (string) ($pick['video_url'] ?? ''),
+            'stars' => (int) ($pick['rating_number'] ?? 0),
+            'rating_type' => (string) ($pick['rating_type'] ?? ''),
+            'analysis' => (string) ($pick['analysis'] ?? ''),
+            'event_datetime' => (string) ($pick['event_datetime'] ?? ''),
         ];
     }
 

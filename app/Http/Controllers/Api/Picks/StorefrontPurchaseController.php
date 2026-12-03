@@ -8,6 +8,7 @@ use App\Services\Picks\StorefrontCatalogueService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class StorefrontPurchaseController extends Controller
 {
@@ -26,8 +27,40 @@ class StorefrontPurchaseController extends Controller
         private PriceAuthority $prices
     ) {}
 
+    /**
+     * May a purchase still be recorded without any payment?
+     *
+     * Blank setting means decide from the gateway: once cards are live, this
+     * route is a way to be handed picks for free, so it closes itself rather
+     * than waiting for someone to remember.
+     */
+    private function unpaidRecordingAllowed(): bool
+    {
+        $setting = config('picks.allow_unpaid_record');
+
+        // Null means unset. Do not test with (string) — env() gives boolean
+        // false for "false", which casts to '' and would read as unset.
+        if ($setting !== null && $setting !== '') {
+            return filter_var($setting, FILTER_VALIDATE_BOOLEAN);
+        }
+
+        return ! (bool) config('authorizenet.enabled');
+    }
+
     public function record(Request $request): JsonResponse
     {
+        if (! $this->unpaidRecordingAllowed()) {
+            Log::warning('picks.unpaid_record_blocked', [
+                'member' => Auth::id(),
+                'ip' => $request->ip(),
+            ]);
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Please complete checkout to unlock these plays.',
+            ], 410);
+        }
+
         $itemRules = [
             'pick_id' => 'nullable',
             'group_key' => 'nullable|string|max:64',

@@ -274,6 +274,12 @@ Route::post('/api/v1/picks/grading', [App\Http\Controllers\Api\Picks\PicksGradin
 Route::post('/api/v1/picks/record-purchase', [App\Http\Controllers\Api\Picks\StorefrontPurchaseController::class, 'record'])
     ->middleware(['auth', 'throttle:10,1'])
     ->name('api.v1.picks.record-purchase');
+// "Your Picks", from picks_orders rather than the buyer's browser, so it is the
+// same on every device they sign in from. Reads nothing from the request: a
+// caller only ever sees what they themselves paid for.
+Route::get('/api/v1/picks/delivered', [App\Http\Controllers\Api\Picks\DeliveredController::class, 'index'])
+    ->middleware(['auth', 'throttle:60,1'])
+    ->name('api.v1.picks.delivered');
 // Takes the card. Throttled harder than the rest: a card endpoint is a tempting
 // place to test stolen numbers, and a real buyer checks out once.
 Route::post('/api/v1/picks/checkout', [App\Http\Controllers\Api\Picks\CheckoutController::class, 'store'])

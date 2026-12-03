@@ -155,6 +155,41 @@ return [
     'allow_sample_pricing' => filter_var(env('PICKS_ALLOW_SAMPLE_PRICING', false), FILTER_VALIDATE_BOOLEAN),
 
     /*
+    | Allow POST /api/v1/picks/record-purchase to record a sale with no payment.
+    |
+    | That route predates card payments. It records a purchase and asks for no
+    | money, and it is not only reachable by hand — the page falls back to it
+    | when the card form has not loaded, and for the "token" option. Once cards
+    | are live it is a way to be given picks for nothing.
+    |
+    | Unset it is decided automatically: OFF whenever the card gateway is
+    | enabled, ON otherwise so a site with no payments keeps working. Set it to
+    | true or false to override.
+    |
+    | Null, not '', means "unset". Laravel's env() turns the string "false"
+    | into boolean false, and casting that to string gives '' — so an empty
+    | string cannot tell "not set" apart from "explicitly off".
+    */
+    'allow_unpaid_record' => env('PICKS_ALLOW_UNPAID_RECORD'),
+
+    /*
+    | Allow Pay After Win to be paid by card.
+    |
+    | PAW places an authorisation hold that must later be captured on a win or
+    | voided on a loss. Nothing does that yet: grading happens in the Experts
+    | app, not here, so collecting needs a scheduled command that polls
+    | authorised holds against the feed. Until that exists the holds simply
+    | expire and PAW by card is free.
+    |
+    | Unset it is decided automatically: OFF while the gateway is enabled and
+    | no collector exists. Set it true once the collector ships.
+    |
+    | This does not remove Pay After Win — it stops the CARD path for it. PAW
+    | stays available wherever it does not place a hold.
+    */
+    'allow_paw_on_card' => env('PICKS_ALLOW_PAW_ON_CARD'),
+
+    /*
     | Local headshot filenames under public/img/headshots/ when the API
     | omits expert_photo. Keys: ecapper_id and lowercase expert_name.
     */
