@@ -209,8 +209,12 @@ class Kernel extends ConsoleKernel
         // won, and releases the hold on everyone else. Read CollectPawHolds
         // before changing the timing or the window.
         //
-        // 07:00 ET, after the overnight grading the 06:00 jobs above rely on,
-        // so the results it reads are settled rather than half-written.
+        // 07:00 ET. Grading itself is not on this schedule and not in this
+        // app: devexperts runs sdx-grading.sh every 10 minutes
+        // (*/10 * * * *), so outcomes land continuously through the night.
+        // 07:00 is simply late enough that every game of the previous day has
+        // been graded for hours, and it is the command's is_done gate, not the
+        // clock, that keeps it off a half-written row.
         //
         // Runs once a day on purpose. A capture is not idempotent in any way
         // we control, and the command leaves a failed one as 'authorized' for
