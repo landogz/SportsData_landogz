@@ -203,45 +203,69 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping(8)
             ->runInBackground();
 
-        // Pay After Win: settle yesterday's holds once the plays have graded.
+        // Pay After Win: settle holds as soon as the plays have graded.
         //
         // This one MOVES MONEY. It captures the card of anyone whose PAW pick
         // won, and releases the hold on everyone else. Read CollectPawHolds
         // before changing the timing or the window.
         //
-        // 07:00 ET. Grading itself is not on this schedule and not in this
-        // app: devexperts runs sdx-grading.sh every 10 minutes
-        // (*/10 * * * *), so outcomes land continuously through the night.
-        // 07:00 is simply late enough that every game of the previous day has
-        // been graded for hours, and it is the command's is_done gate, not the
-        // clock, that keeps it off a half-written row.
+        // Every fifteen minutes. Grading is not on this schedule and not in
+        // this app: devexperts runs sdx-grading.sh every 10 minutes, so
+        // outcomes land continuously. Polling at a similar cadence means a
+        // card is captured, or a hold released, within about a quarter of an
+        // hour of the play grading instead of at the next morning's sweep.
         //
-        // Runs once a day on purpose. A capture is not idempotent in any way
-        // we control, and the command leaves a failed one as 'authorized' for
-        // a person to look at, so a frequent retry loop would be the wrong
-        // shape. --days=21 bounds it to holds that can still be collected;
-        // card authorisations do not survive much longer than that, and an
-        // older one needs a human, not another attempt.
+        // That gap is worth closing because card authorisations EXPIRE. The
+        // longer the wait between "the play graded" and "the card is
+        // captured", the more holds are lost to expiry — and the longer a
+        // buyer sits on a pending charge for a play that already lost.
         //
-        // Measured 2026-12-04 on 8 seeded holds: 0.01s, ONE query on the
-        // default connection to select them plus one prefetch of every
-        // outcome. Not one query per hold. The real cost at scale is the
-        // gateway call per settling hold, not the database.
+        // ONE schedule entry, deliberately. The obvious alternative was a
+        // frequent run narrowed to holds a pick.graded webhook had flagged,
+        // plus this one as a daily backstop. That is unsafe: the overlap
+        // mutex is sha1($expression.$command) (Scheduling\Event::mutexName),
+        // so two entries for the same command hold DIFFERENT locks and can
+        // run at once — both selecting the same 'authorized' hold and both
+        // capturing it. Polling everything every fifteen minutes needs no
+        // second entry and cannot race itself.
+        //
+        // The webhook therefore does not decide anything here. Whether a card
+        // is charged still comes from picks.outcome_wl gated on is_done, read
+        // fresh each run. Two sources of truth for that is how money goes
+        // wrong; the webhook's recorded outcome is for visibility.
+        //
+        // Cost of running 96 times a day instead of once. Measured
+        // 2026-12-04, warm: an idle run is ONE query on the default
+        // connection and 0.001s; seven holds is still ONE query there plus a
+        // single prefetch of every outcome on the picks connection, 0.002s.
+        // Never one query per hold. At this cadence the real per-run cost is
+        // the framework boot the cron pays anyway, not this command, and the
+        // real cost at scale is the gateway call per settling hold.
+        //
+        // --days=21 bounds it to holds that can still be collected; card
+        // authorisations do not survive much longer, and an older one needs a
+        // human, not another attempt.
+        //
+        // Safe to repeat: a settled hold is no longer 'authorized', so the
+        // next run cannot pick it up again and reports "captured 0 / voided
+        // 0".
+        //
+        // A capture that FAILS is left 'authorized' on purpose, so the next
+        // tick retries it — which absorbs a transient outage. But a hold that
+        // can NEVER settle would be retried 96 times a day forever, so the
+        // command parks one after MAX_FAILURES consecutive failures and
+        // reports it every run instead. Parked is not resolved; it is the
+        // point where a person, not a retry, is what is missing.
+        // --include-parked picks them up again once the cause is fixed.
         //
         // Grading is done in the Experts app, so the outcome is read from the
         // picks connection — which must point at the database that app grades
         // into (see the command's own note; locally it does not).
         //
-        // It writes only rows whose play has actually graded, and a settled
-        // hold is no longer 'authorized', so it cannot be picked up twice —
-        // a second run the same day reports "captured 0 / voided 0" and
-        // touches nothing.
-        //
         // Nothing is charged while ANET_ENABLED is false — the command stops
         // with "Gateway not configured" before it reaches the gateway.
         $schedule->command('picks:collect-paw')
-            ->dailyAt('07:00')
-            ->timezone('America/New_York')
+            ->everyFifteenMinutes()
             ->withoutOverlapping(30)
             ->runInBackground();
 

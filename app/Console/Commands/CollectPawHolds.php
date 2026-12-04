@@ -39,9 +39,16 @@ use Illuminate\Support\Facades\Log;
  * VOID equal money actually collected.
  *
  * Grading lives in the Experts app, not here, so there is no event to hook —
- * this polls. Bounded by --days so it only ever looks at holds that can still
- * change, prefetches every outcome in one query rather than asking per row,
- * and prints counts so a repeat run visibly does nothing.
+ * this polls, every fifteen minutes (see Kernel). Bounded by --days so it only
+ * ever looks at holds that can still change, prefetches every outcome in one
+ * query rather than asking per row, and prints counts so a repeat run visibly
+ * does nothing.
+ *
+ * A hold whose gateway call keeps failing is PARKED after MAX_FAILURES rather
+ * than retried every quarter of an hour forever. Parked does not mean
+ * resolved — the hold is still 'authorized' and still needs a person; it means
+ * the retry has stopped being the useful part. --include-parked picks them
+ * back up once the cause is fixed.
  *
  * It reads the picks table on the picks connection, NOT the experts
  * get_purchase_results endpoint, even though that endpoint exists and returns
@@ -61,7 +68,8 @@ class CollectPawHolds extends Command
     protected $signature = 'picks:collect-paw
         {--days=21 : How far back to look for unsettled holds}
         {--limit=500 : Most holds to settle in one run}
-        {--dry-run : Decide and print, charge nothing}';
+        {--dry-run : Decide and print, charge nothing}
+        {--include-parked : Retry holds already parked after repeated failures}';
 
     protected $description = 'Capture Pay After Win holds that won, and void the rest.';
 
@@ -70,6 +78,20 @@ class CollectPawHolds extends Command
 
     /** Results that release the hold with no charge. */
     private const VOID_ON = ['LOSS', 'PUSH', 'NO PLAY'];
+
+    /**
+     * Consecutive gateway failures after which a hold is left alone.
+     *
+     * This command runs every fifteen minutes, so without a cap a hold that
+     * can never settle — an expired authorisation, a transaction the gateway
+     * has rejected for good — would be retried 96 times a day forever,
+     * burying the one entry a person needs to see. A few retries absorb a
+     * transient outage; past that it is not a retry problem.
+     *
+     * Parked is not resolved: the hold is still 'authorized' and still owed
+     * attention. --include-parked picks it back up once the cause is fixed.
+     */
+    private const MAX_FAILURES = 5;
 
     public function __construct(protected StorefrontCatalogueService $catalogue)
     {
@@ -81,6 +103,7 @@ class CollectPawHolds extends Command
         $dry = (bool) $this->option('dry-run');
         $days = max(1, (int) $this->option('days'));
         $limit = max(1, (int) $this->option('limit'));
+        $retryParked = (bool) $this->option('include-parked');
 
         if (! $dry && ! $gateway->isReady()) {
             $this->error('Gateway not configured — nothing attempted.');
@@ -107,13 +130,28 @@ class CollectPawHolds extends Command
 
         $outcomes = $this->outcomes($orders);
 
-        $captured = $voided = $waiting = $failed = $unreported = 0;
+        $captured = $voided = $waiting = $failed = $unreported = $parked = 0;
 
         foreach ($orders as $order) {
             $verdict = $this->verdict($order, $outcomes);
 
             if ($verdict === null) {
                 $waiting++;
+
+                continue;
+            }
+
+            $failures = (int) (((array) $order->meta)['settle_failures'] ?? 0);
+
+            if (! $dry && ! $retryParked && $failures >= self::MAX_FAILURES) {
+                // Reported every run, because a parked hold is money in limbo:
+                // either we are owed it or someone's card is still held.
+                $parked++;
+                $this->warn(sprintf(
+                    '  parked %s after %d failed attempts — needs a person (--include-parked to retry)',
+                    $order->order_ref,
+                    $failures
+                ));
 
                 continue;
             }
@@ -140,11 +178,24 @@ class CollectPawHolds extends Command
                 // are owed and a failed void is a hold still on someone's
                 // card; both want a person, not a silent status change.
                 $failed++;
+                // Counted on the row, not just in the log, so the cap above
+                // can see it on the next tick.
+                $order->update([
+                    'meta' => array_merge((array) $order->meta, [
+                        'settle_failures' => $failures + 1,
+                        'last_settle_error' => [
+                            'verdict' => $verdict,
+                            'status' => $result['status'],
+                            'at' => now('America/New_York')->toDateTimeString(),
+                        ],
+                    ]),
+                ]);
                 Log::error('picks.paw_settle_failed', [
                     'order_ref' => $order->order_ref,
                     'verdict' => $verdict,
                     'transaction_id' => $order->gateway_transaction_id,
                     'gateway_status' => $result['status'],
+                    'failures' => $failures + 1,
                 ]);
                 $this->warn(sprintf('  %s %s failed: %s', $verdict, $order->order_ref, $result['status']));
 
@@ -224,12 +275,13 @@ class CollectPawHolds extends Command
         }
 
         $this->info(sprintf(
-            '%scaptured %d / voided %d / waiting %d / failed %d / unreported %d',
+            '%scaptured %d / voided %d / waiting %d / failed %d / parked %d / unreported %d',
             $dry ? '[dry run] ' : '',
             $captured,
             $voided,
             $waiting,
             $failed,
+            $parked,
             $unreported
         ));
 
