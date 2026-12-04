@@ -62,17 +62,33 @@ class AuthorizeNetWebhook
         // Header looks like "sha512=ABC123...".
         $provided = trim(substr($headerValue, strpos($headerValue, '=') === false ? 0 : strpos($headerValue, '=') + 1));
 
-        $candidates = [hash_hmac('sha512', $rawBody, $key)];
+        // Keyed by which reading of the Signature Key produced them.
+        // Authorize.Net's documentation does not say whether the key is used as
+        // its ASCII characters or hex-decoded to bytes first, and community
+        // reports disagree, so both are accepted until a real delivery settles
+        // it. Accepting two forms doubles the signature space we honour, so it
+        // is a stopgap: the winning form is logged precisely so that it can be
+        // ended. Once one real notification has verified, keep that form, drop
+        // the other, and record which in config/authorizenet.php.
+        $candidates = ['ascii' => hash_hmac('sha512', $rawBody, $key)];
 
         if (preg_match('/^[0-9a-fA-F]+$/', $key) && strlen($key) % 2 === 0) {
             $binary = hex2bin($key);
             if ($binary !== false) {
-                $candidates[] = hash_hmac('sha512', $rawBody, $binary);
+                $candidates['hex_decoded'] = hash_hmac('sha512', $rawBody, $binary);
             }
         }
 
-        foreach ($candidates as $expected) {
+        foreach ($candidates as $form => $expected) {
             if (hash_equals(strtolower($expected), strtolower($provided))) {
+                // The form only. Never the key, never the signature, never the
+                // body - this line exists to settle one open question, not to
+                // become a place where secrets are written to disk.
+                Log::info('anet.webhook_signature_verified', [
+                    'key_form' => $form,
+                    'forms_tried' => array_keys($candidates),
+                ]);
+
                 return true;
             }
         }
