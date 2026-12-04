@@ -1,0 +1,196 @@
+# Picks payments — blocker status
+
+As of **2026-12-04**. Branch `development`, 12 commits ahead of `main`,
+open as MR !1623 (Draft). **Nothing is live.** The go-live hold from the
+2026-12-02 group review stands, and production keys are still to be
+regenerated at go-live.
+
+Every state below was checked against the running code, not recalled.
+
+---
+
+## The five review items
+
+| # | Item | Status | Blocked on |
+|---|---|---|---|
+| 1 | Unpaid record-purchase route | **Closed** | — |
+| 2 | Analysis in page source | **Closed** | — |
+| 3 | PAW capture / void | **Built, gate still shut** | one env flag (below) |
+| 4 | Sales reporting to experts | **Built, cannot send** | signing secret (Eric) |
+| 5 | Webhook registration | **Receivers built, neither registered** | public host · portal · secret |
+
+### 1 — Unpaid record-purchase route · closed
+
+`POST /api/v1/picks/record-purchase` recorded a sale and asked for no money,
+and the page fell back to it whenever the card form had not loaded. It is now
+gated and returns **410** while the gateway is enabled.
+
+Verified: `unpaid recording allowed: no (route returns 410)`.
+
+### 2 — Analysis in page source · closed
+
+The paid write-up was in the HTML for anyone who viewed source. Delivery is now
+server-side on entitlement (`PicksEntitlementService`), with
+`GET /api/v1/picks/delivered` for the owned list. Each order also keeps a
+snapshot of what was bought, so a buyer keeps their write-up after the pick
+rotates out of the live catalogue — and so a grading dispute can be settled
+against the text as it read at the moment of sale.
+
+### 3 — PAW capture / void · built, one gate still shut
+
+`picks:collect-paw` captures a winning hold and voids the rest, scheduled
+**every 15 minutes**:
+
+```
+picks:collect-paw   */15 * * * *
+```
+
+- `WIN` → capture · `LOSS`, `PUSH`, `NO PLAY` → void · ungraded → wait
+- gated on `is_done`, not `outcome_wl` alone — four rows in the experts dev
+  database carry an outcome while still ungraded, two of them `WIN`
+- handles both grading vocabularies (`WIN`/`LOSS` and `W`/`L`/`P`)
+- a hold that keeps failing is **parked** after 5 attempts and reported every
+  run, rather than retried 96 times a day
+- a failed settle stays `authorized` and the command exits non-zero
+
+**The remaining gate:** PAW by card is still refused at checkout.
+`PICKS_ALLOW_PAW_ON_CARD` is unset, which defaults to off while the gateway is
+enabled — correct until a collector existed. It now exists, so this is the one
+flag the collector shipping was meant to open:
+
+```
+PICKS_ALLOW_PAW_ON_CARD=true
+```
+
+Verified today: `PAW by card allowed: NO (checkout refuses PAW)`.
+
+### 4 — Sales reporting to experts · built, cannot send
+
+Capper attribution already existed upstream and needed nothing built:
+`sd_purchases.ecapper_id` is resolved there from the pick's own row, and
+**Admin → Capper Sales** already groups on it.
+
+What was missing was the status lifecycle. A PAW sale is filed `PENDING` and
+nothing ever moved it, so that report counted every PAW order's full amount as
+gross whether the play won or lost — inflating the share of any capper whose
+plays lose. The collector now reports `SETTLED` or `VOID` after the gateway
+confirms.
+
+Two things stop anything arriving:
+
+- `PICKS_PURCHASE_API_ACTIVE` is **off**, so sales are written to local JSON
+  files (`storage/app/fixtures/picks/purchases/`, nine test rows from
+  2026-12-02 that never left the machine)
+- `PICKS_STOREFRONT_SIGNING_SECRET` is **not set**, and the experts key has no
+  `signing_secret` either
+
+The endpoint it calls, `POST api/settle_purchase`, does not exist upstream yet.
+
+### 5 — Webhook registration · receivers built, neither registered
+
+These are **two different webhooks**, routinely confused:
+
+| | Receiver | State |
+|---|---|---|
+| Authorize.Net payment events | `/api/v1/picks/webhooks/authorizenet` | built, not registered |
+| Experts `pick.graded` | `/api/v1/picks/webhooks/pick-graded` | built, not registered |
+
+Both verify a signature over the raw body before parsing, and both are
+idempotent. Each needs a **publicly reachable host** — neither can be
+registered against localhost.
+
+A bug found while writing this up and fixed: the Authorize.Net receiver
+returned 4xx on two paths. Authorize.Net retries anything that is not a literal
+200 ten times and then marks the webhook **inactive**, with no documented way
+to reactivate it. One customer-profile notification would have taken the
+endpoint down for every event afterwards, captures included.
+
+---
+
+## The dependency that gates the most
+
+**One empty column upstream** — `api_keys.signing_secret` on devexperts —
+blocks four things at once:
+
+```
+signing_secret  ──┬── record_purchase        (sales + capper share)
+                  ├── get_pick_content       (upstream delivery)
+                  ├── get_purchase_results   (reconciliation)
+                  └── pick.graded webhook    (events are signed with it)
+```
+
+It is a **one-column update**, not a build. The experts repo already has a
+runbook for it (`deploy/RUNBOOK-storefront-signing-secret.md`), which records
+that the signed-write path was exercised against that code on 2026-12-03 and
+that the only thing missing is the secret.
+
+Owner: **Eric** (SSH + database on devexperts). Hand-over by password manager
+or in person — not chat.
+
+---
+
+## Prompts ready to run
+
+In `docs/`, in dependency order:
+
+| Order | Prompt | Target |
+|---|---|---|
+| 1 | `prompt-devexperts-signing-secret.md` | devexperts — the column above |
+| 2 | `prompt-devexperts-settle-purchase.md` | devexperts — new endpoint + net capper share |
+| 3 | `prompt-devexperts-webhook-registration.md` | devexperts — `pick.graded` + drain cron |
+| — | `prompt-authorizenet-webhook-registration.md` | Authorize.Net portal (sandbox first) |
+
+Each records the traps found while writing it, including two that would have
+bitten: a cron job on devexperts cannot see the php-fpm database credentials,
+and their webhook sender delivers **unsigned** when its URL-to-secret lookup
+misses.
+
+---
+
+## Open decisions — Marc
+
+1. **Does "100% replenished" on a prepaid loss mean a card refund or store
+   credit?** A refund rate near 45% would threaten the merchant account. This
+   is the biggest unanswered commercial question.
+2. **PUSH and NO PLAY on a PAW hold.** Currently voided, which the experts API
+   already agrees with — its `billable` is `PAW && WIN`. Worth confirming
+   rather than assuming.
+3. **Mixed-capper packages.** Every multi-leg package in the data has one
+   capper, so attribution is right today, but nothing enforces it. If mixed
+   packages are allowed, the share split needs a rule.
+4. **A hold that expires before its play grades** — re-authorise, or write off?
+
+## Open decisions — Eric
+
+1. **Confirm production's picks connection is the graded database.** The deploy
+   docs say it is (`sd_experts_stgdb` on `sportsdatadb-2`, read as `odds_stg`,
+   the same database devexperts grades into as `experts_stg`). Not verifiable
+   from a workstation — the RDS endpoint is a private VPC address. One command
+   on the box settles it:
+
+   ```bash
+   sudo -u www-data php artisan picks:db-check
+   ```
+
+   Expect `database = sd_experts_stgdb`, `username = odds_stg`. Anything else
+   and the collector finds no graded rows, reports `waiting`, and PAW is
+   quietly free.
+2. **A public host for the two webhooks**, staging or production.
+3. **Who sets the production Authorize.Net keys**, and the regeneration at
+   go-live — note that generating a new Signature Key invalidates the old one
+   immediately, so the `.env` must change in the same breath.
+
+---
+
+## What is safe about the current state
+
+- `ANET_ENABLED` points at **sandbox**. The collector stops with "Gateway not
+  configured" before reaching a gateway when it is off.
+- Pricing is **server-side** and refuses to price from the sample fixture, so a
+  broken catalogue connection cannot charge an invented amount. It currently
+  does refuse — the local experts app is not running, so the catalogue is on
+  sample and checkout answers "briefly unavailable".
+- The unpaid route is shut, PAW by card is shut, and upstream reporting is off.
+  Each of those is a deliberate gate, not an oversight.
+- No card number, expiry or CVV is stored or ever reaches our server —
+  Accept.js tokenises in the browser.
