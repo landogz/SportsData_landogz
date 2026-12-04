@@ -288,10 +288,90 @@ class StorefrontCatalogueService
 
         // shortcut: signs browser amount_cents/payment_ref until server-side payment confirm exists;
         // do not flip PICKS_API_ACTIVE until Ian records purchases only after confirmed pay.
+        $sent = $this->signedPost('record_purchase', $order);
+
+        return [
+            'status' => $sent['status'],
+            'message' => (string) ($sent['data']['message'] ?? ($sent['status'] ? 'Purchase recorded.' : 'Purchase failed.')),
+            'data' => $sent['data'],
+        ];
+    }
+
+    /**
+     * Tell the Experts app how a Pay After Win order finally settled.
+     *
+     * Capper share is computed upstream, by grouping sd_purchases on
+     * ecapper_id (Admin::capper_sales). record_purchase writes a PAW order as
+     * PENDING, because at sale time nobody owes anything yet — the card is
+     * only authorised. Nothing has ever moved it off PENDING, so every PAW
+     * order's full amount_cents has been counted in that report's gross
+     * whether or not the play won. For a capper whose plays lose, that
+     * overstates their share.
+     *
+     * This closes the loop: a captured hold becomes SETTLED, a released one
+     * VOID, so gross less VOID is money actually collected. It is reported
+     * only after the gateway has confirmed the capture or void — never
+     * before, or the ledger would promise money we had not taken.
+     *
+     * Idempotent upstream by order_ref, so a retry after a half-failed run
+     * cannot double-count a sale.
+     *
+     * @param  array<string, mixed>  $context
+     * @return array{status: bool, message: string, data: array<string, mixed>}
+     */
+    public function settlePurchase(string $orderRef, string $memberRef, string $status, array $context = []): array
+    {
+        $status = strtoupper($status);
+
+        if (! in_array($status, ['SETTLED', 'VOID'], true)) {
+            return ['status' => false, 'message' => 'Unknown settlement status.', 'data' => []];
+        }
+
+        // Nothing upstream to update: if the sale was never reported there is
+        // no sd_purchases row to settle. Not a failure.
+        if (! config('picks.purchase_api_active')) {
+            return [
+                'status' => true,
+                'message' => 'Settlement not reported (upstream reporting off).',
+                'data' => ['mode' => 'local', 'order_ref' => $orderRef, 'status' => $status],
+            ];
+        }
+
+        $sent = $this->signedPost('settle_purchase', array_merge([
+            'order_ref' => $orderRef,
+            'member_ref' => $memberRef,
+            'status' => $status,
+            'settled_at' => now('America/New_York')->toDateTimeString(),
+        ], $context));
+
+        return [
+            'status' => $sent['status'],
+            'message' => (string) ($sent['data']['message'] ?? ($sent['status'] ? 'Settlement reported.' : 'Settlement failed.')),
+            'data' => $sent['data'],
+        ];
+    }
+
+    /**
+     * A signed POST to the Experts API.
+     *
+     * The scheme is fixed on their side (Api::_require_signed_request): HMAC
+     * SHA-256 over timestamp \n METHOD \n raw body, under the signing secret,
+     * inside a 300 second window. The signature covers the EXACT bytes sent,
+     * so the encoded body is signed and then posted as-is — re-encoding it
+     * would change the hash.
+     *
+     * A key whose api_keys row has no signing_secret is read-only there and
+     * every write is refused with 403, which is the state today.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array{status: bool, data: array<string, mixed>}
+     */
+    private function signedPost(string $endpoint, array $payload): array
+    {
         $base = rtrim((string) config('picks.sdxperts_api_base'), '/');
         $key = (string) config('picks.storefront_api_key', '');
         $secret = (string) config('picks.storefront_signing_secret', '');
-        $body = json_encode($order, JSON_UNESCAPED_SLASHES);
+        $body = json_encode($payload, JSON_UNESCAPED_SLASHES);
         $ts = (string) time();
         $sig = hash_hmac('sha256', $ts."\nPOST\n".$body, $secret);
 
@@ -305,19 +385,17 @@ class StorefrontCatalogueService
                     'X-SD-SIGNATURE' => $sig,
                 ])
                 ->withBody($body, 'application/json')
-                ->post($base.'/api/record_purchase');
+                ->post($base.'/api/'.$endpoint);
 
-            $json = $response->json() ?? [];
+            $json = $response->json();
 
             return [
                 'status' => $response->successful(),
-                'message' => (string) ($json['message'] ?? ($response->successful() ? 'Purchase recorded.' : 'Purchase failed.')),
                 'data' => is_array($json) ? $json : ['http' => $response->status()],
             ];
         } catch (\Throwable $e) {
             return [
                 'status' => false,
-                'message' => 'Purchase request failed.',
                 'data' => ['error' => $e->getMessage()],
             ];
         }

@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\Picks\PicksOrder;
 use App\Services\Payments\AuthorizeNetGateway;
+use App\Services\Picks\StorefrontCatalogueService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -27,6 +28,15 @@ use Illuminate\Support\Facades\Log;
  * A void is not a refund. Releasing an uncaptured hold moves no money and
  * never reaches the refund ratio an acquirer watches, which is why this has
  * to run rather than be left to expiry.
+ *
+ * Each settlement is also reported to the Experts app, which is where capper
+ * share is computed (Admin::capper_sales groups sd_purchases on ecapper_id).
+ * record_purchase files a PAW sale as PENDING — correctly, since at sale time
+ * the card is only authorised and nobody owes anything. Nothing had ever moved
+ * it off PENDING, so that report counted every PAW order's full amount as
+ * gross whether the play won or lost, overstating the share of any capper
+ * whose plays lose. Reporting SETTLED or VOID here is what makes gross less
+ * VOID equal money actually collected.
  *
  * Grading lives in the Experts app, not here, so there is no event to hook —
  * this polls. Bounded by --days so it only ever looks at holds that can still
@@ -61,6 +71,11 @@ class CollectPawHolds extends Command
     /** Results that release the hold with no charge. */
     private const VOID_ON = ['LOSS', 'PUSH', 'NO PLAY'];
 
+    public function __construct(protected StorefrontCatalogueService $catalogue)
+    {
+        parent::__construct();
+    }
+
     public function handle(AuthorizeNetGateway $gateway): int
     {
         $dry = (bool) $this->option('dry-run');
@@ -92,7 +107,7 @@ class CollectPawHolds extends Command
 
         $outcomes = $this->outcomes($orders);
 
-        $captured = $voided = $waiting = $failed = 0;
+        $captured = $voided = $waiting = $failed = $unreported = 0;
 
         foreach ($orders as $order) {
             $verdict = $this->verdict($order, $outcomes);
@@ -136,6 +151,36 @@ class CollectPawHolds extends Command
                 continue;
             }
 
+            // Report it upstream so capper share counts money actually
+            // collected, not every hold ever placed. After the gateway
+            // confirmed, never before. Caught, not thrown: the money has
+            // already moved correctly and a reporting outage must not undo
+            // that or stop the remaining holds being settled.
+            $reported = ['status' => false, 'message' => 'not attempted'];
+            try {
+                $reported = $this->catalogue->settlePurchase(
+                    (string) $order->order_ref,
+                    (string) $order->member_ref,
+                    $verdict === 'capture' ? 'SETTLED' : 'VOID',
+                    [
+                        'outcome' => $this->outcomeFor($order, $outcomes),
+                        'payment_ref' => (string) $order->gateway_transaction_id,
+                        'amount_cents' => (int) $order->amount_cents,
+                    ]
+                );
+            } catch (\Throwable $e) {
+                $reported = ['status' => false, 'message' => $e->getMessage()];
+            }
+
+            if (! $reported['status']) {
+                $unreported++;
+                Log::error('picks.paw_settlement_unreported', [
+                    'order_ref' => $order->order_ref,
+                    'verdict' => $verdict,
+                    'message' => $reported['message'],
+                ]);
+            }
+
             $order->update([
                 'status' => $verdict === 'capture'
                     ? PicksOrder::STATUS_CAPTURED
@@ -147,6 +192,10 @@ class CollectPawHolds extends Command
                         'verdict' => $verdict,
                         'outcome' => $this->outcomeFor($order, $outcomes),
                         'at' => now('America/New_York')->toDateTimeString(),
+                        // So an unreported settlement is findable later rather
+                        // than only being a log line.
+                        'reported' => (bool) $reported['status'],
+                        'report_message' => (string) $reported['message'],
                     ],
                 ]),
             ]);
@@ -165,13 +214,23 @@ class CollectPawHolds extends Command
             Log::warning('picks.paw_unknown_outcome', ['outcome' => $value, 'legs' => $count]);
         }
 
+        if ($unreported > 0) {
+            // The money is right; the upstream ledger is behind. Says so
+            // plainly, because capper share is computed from that ledger.
+            $this->warn(sprintf(
+                '  %d settlement(s) could not be reported upstream — capper share will be short until replayed.',
+                $unreported
+            ));
+        }
+
         $this->info(sprintf(
-            '%scaptured %d / voided %d / waiting %d / failed %d',
+            '%scaptured %d / voided %d / waiting %d / failed %d / unreported %d',
             $dry ? '[dry run] ' : '',
             $captured,
             $voided,
             $waiting,
-            $failed
+            $failed,
+            $unreported
         ));
 
         return $failed > 0 ? self::FAILURE : self::SUCCESS;
