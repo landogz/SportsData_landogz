@@ -42,9 +42,17 @@ leaves a queue of dead rows. Order matters:
 2. the drain cron is installed and proven to run
 3. `webhook_url` is set
 
-Steps 1 is on the sportsdata.com side and **is not yet built** — there is no
-`pick.graded` receiver there today, only the Authorize.Net one. Confirm it is
-deployed and reachable before step 3.
+Step 1 is **done** as of 2026-12-04. The receiver is
+`POST /api/v1/picks/webhooks/pick-graded` on sportsdata.com. It verifies the
+signature over the raw body before parsing, refuses an empty signature
+(see trap 2), and is idempotent — a retry of the same event is acknowledged as
+a duplicate and changes nothing. It still needs to be **deployed and publicly
+reachable** before step 3; confirm that with whoever administers that server.
+
+Its response codes are chosen around your sender's behaviour: `2xx` for
+anything a retry could not improve (duplicates, unknown orders, other event
+types), `503` when something failed on our side and a retry is genuinely
+wanted, and `401` for anything unverified.
 
 ---
 
@@ -184,9 +192,18 @@ does not stop the same event being delivered twice.
 ## Steps
 
 1. **Confirm the prerequisites.** `signing_secret` set (signing-secret prompt),
-   and a `pick.graded` receiver live on sportsdata.com returning 2xx to a
-   signed POST. If either is missing, stop here and report — do not set
-   `webhook_url`.
+   and the receiver deployed and reachable. A quick proof it is listening and
+   verifying, from anywhere outside that server:
+
+   ```bash
+   curl -s -o /dev/null -w '%{http_code}\n' -X POST \
+     https://<storefront-host>/api/v1/picks/webhooks/pick-graded \
+     -H 'Content-Type: application/json' -d '{}'
+   ```
+
+   **401 is the expected answer** — unsigned, correctly refused. A 404 means it
+   is not deployed; a 200 would mean it is not verifying and must not be
+   registered. If either, stop and report — do not set `webhook_url`.
 
 2. **Install the wrapper, the cron and the log** as above. Prove it runs with
    an empty queue first:

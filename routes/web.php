@@ -292,6 +292,16 @@ Route::post('/api/v1/picks/checkout', [App\Http\Controllers\Api\Picks\CheckoutCo
 Route::post('/api/v1/picks/webhooks/authorizenet', [App\Http\Controllers\Api\Picks\AuthorizeNetWebhookController::class, 'handle'])
     ->middleware('throttle:120,1')
     ->name('api.v1.picks.webhooks.authorizenet');
+
+// The Experts app posts pick.graded here when a play finishes. Same reasoning
+// as above: no session, no CSRF (see VerifyCsrfToken::$except), authenticated
+// by the shared storefront signing secret over the raw body. This URL is the
+// value that goes in api_keys.webhook_url there, and it must match byte for
+// byte — their sender keys the secret lookup on this exact string, and sends
+// the event UNSIGNED if the lookup misses.
+Route::post('/api/v1/picks/webhooks/pick-graded', [App\Http\Controllers\Api\Picks\PickGradedWebhookController::class, 'handle'])
+    ->middleware('throttle:120,1')
+    ->name('api.v1.picks.webhooks.pick-graded');
 Route::post('/api/v1/picks/ask-help', [App\Http\Controllers\Api\Picks\StorefrontPurchaseController::class, 'help'])
     ->middleware(['auth', 'throttle:10,1'])
     ->name('api.v1.picks.ask-help');
