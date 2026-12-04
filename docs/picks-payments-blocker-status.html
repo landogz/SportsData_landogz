@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picks Payments Blockers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: single reading column, status table before detail cards, each card
+   carrying a severity stripe so state is visible without reading. */
+:root {
+  --ink:        #15202b;
+  --ink-soft:   #4d5c6b;
+  --paper:      #f7f8f6;
+  --card:       #ffffff;
+  --rule:       #dfe3e4;
+  --accent:     #2f5d6e;
+  --accent-dim: #e4eef1;
+  --good:       #3d7a46;
+  --good-bg:    #e7f1e8;
+  --warn:       #9a6612;
+  --warn-bg:    #f8efdc;
+  --stop:       #9c3b32;
+  --stop-bg:    #f8e7e4;
+  --display: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink:        #e4e9ec;
+    --ink-soft:   #97a5b0;
+    --paper:      #11171c;
+    --card:       #18212a;
+    --rule:       #2b3740;
+    --accent:     #7fb3c4;
+    --accent-dim: #1d2f37;
+    --good:       #7fba88;
+    --good-bg:    #1a2a1e;
+    --warn:       #d6a85a;
+    --warn-bg:    #2d2415;
+    --stop:       #dd8c82;
+    --stop-bg:    #2e1c1a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink:        #e4e9ec;
+  --ink-soft:   #97a5b0;
+  --paper:      #11171c;
+  --card:       #18212a;
+  --rule:       #2b3740;
+  --accent:     #7fb3c4;
+  --accent-dim: #1d2f37;
+  --good:       #7fba88;
+  --good-bg:    #1a2a1e;
+  --warn:       #d6a85a;
+  --warn-bg:    #2d2415;
+  --stop:       #dd8c82;
+  --stop-bg:    #2e1c1a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+/* ---- masthead ---- */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: .75rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 .5rem;
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 0 0 .75rem;
+}
+.standfirst {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  margin: 0 0 1.5rem;
+  max-width: 42rem;
+}
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem 1rem;
+  background: var(--stop-bg);
+  border-left: 4px solid var(--stop);
+  border-radius: 0 6px 6px 0;
+  padding: .85rem 1rem;
+  margin: 0 0 2.5rem;
+}
+.banner strong { color: var(--stop); font-weight: 600; }
+.banner span { color: var(--ink); font-size: .95rem; }
+
+h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  text-wrap: balance;
+  margin: 3rem 0 1rem;
+  padding-bottom: .4rem;
+  border-bottom: 1px solid var(--rule);
+}
+h3 {
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 1.02rem;
+  margin: 0 0 .5rem;
+}
+p { margin: 0 0 .85rem; }
+a { color: var(--accent); }
+
+/* ---- summary table ---- */
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+thead th {
+  font-family: var(--mono);
+  font-size: .7rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 500;
+  white-space: nowrap;
+}
+tbody tr:last-child td { border-bottom: none; }
+td.num { font-family: var(--mono); color: var(--ink-soft); width: 1.5rem; font-variant-numeric: tabular-nums; }
+td.item { font-weight: 500; }
+
+.pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .7rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: .2rem .5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pill.ok   { background: var(--good-bg); color: var(--good); }
+.pill.gate { background: var(--warn-bg); color: var(--warn); }
+.pill.stop { background: var(--stop-bg); color: var(--stop); }
+
+/* ---- detail cards ---- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--rule);
+  border-radius: 0 8px 8px 0;
+  padding: 1.1rem 1.2rem;
+  margin: 0 0 1rem;
+}
+.card.ok   { border-left-color: var(--good); }
+.card.gate { border-left-color: var(--warn); }
+.card.stop { border-left-color: var(--stop); }
+.cardhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  margin-bottom: .6rem;
+}
+.cardhead h3 { margin: 0; }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+ul { margin: 0 0 .85rem; padding-left: 1.2rem; }
+li { margin-bottom: .3rem; }
+
+code, .mono {
+  font-family: var(--mono);
+  font-size: .86em;
+  background: var(--accent-dim);
+  color: var(--ink);
+  padding: .1rem .32rem;
+  border-radius: 3px;
+}
+pre {
+  font-family: var(--mono);
+  font-size: .83rem;
+  line-height: 1.5;
+  background: var(--accent-dim);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: .75rem .9rem;
+  margin: 0 0 .85rem;
+  overflow-x: auto;
+}
+pre code { background: none; padding: 0; font-size: 1em; }
+
+.action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  background: var(--warn-bg);
+  border-radius: 6px;
+  padding: .6rem .75rem;
+  margin: .85rem 0 0;
+}
+.action .mono { background: transparent; font-weight: 500; }
+button.copy {
+  font-family: var(--body);
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: .28rem .6rem;
+  cursor: pointer;
+  margin-left: auto;
+}
+button.copy:hover { border-color: var(--accent); color: var(--accent); }
+button.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- dependency diagram ---- */
+.dep { border: 1px solid var(--rule); border-radius: 8px; background: var(--card); padding: 1rem; margin: 0 0 1rem; overflow-x: auto; }
+.dep svg { display: block; width: 100%; min-width: 30rem; height: auto; }
+.dep text { font-family: var(--mono); font-size: 11px; fill: var(--ink); }
+.dep text.lbl { fill: var(--ink-soft); font-size: 10px; }
+.dep rect.box { fill: var(--accent-dim); stroke: var(--rule); }
+.dep rect.src { fill: var(--stop-bg); stroke: var(--stop); }
+.dep path.wire { stroke: var(--ink-soft); fill: none; stroke-width: 1.2; }
+
+.owner { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.who {
+  font-family: var(--mono);
+  font-size: .7rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+ol { margin: 0; padding-left: 1.3rem; }
+ol li { margin-bottom: .5rem; }
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: .85rem;
+  color: var(--ink-soft);
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">SportsData · Picks storefront · 4 December 2026</p>
+  <h1>Payments go-live blockers</h1>
+  <p class="standfirst">
+    Status of the five items from the 2 December review, plus what each one is
+    waiting on and who owns it. Every state below was checked against the
+    running code rather than recalled.
+  </p>
+
+  <div class="banner">
+    <strong>Nothing is live.</strong>
+    <span>
+      The go-live hold stands. The gateway points at sandbox, and production
+      keys are still to be regenerated at go-live. Branch <code>development</code>,
+      12 commits ahead of <code>main</code>, open as MR !1623 (Draft).
+    </span>
+  </div>
+
+  <h2>The five items</h2>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th class="num">#</th><th>Item</th><th>Status</th><th>Waiting on</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="item">Unpaid record-purchase route</td>
+          <td><span class="pill ok">Closed</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="item">Analysis in page source</td>
+          <td><span class="pill ok">Closed</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="item">PAW capture / void</td>
+          <td><span class="pill gate">Gate shut</span></td>
+          <td>One env flag — Ian</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="item">Sales reporting to experts</td>
+          <td><span class="pill stop">Cannot send</span></td>
+          <td>Signing secret — Eric</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="item">Webhook registration</td>
+          <td><span class="pill stop">Not registered</span></td>
+          <td>Public host · portal · secret</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What unblocks the most</h2>
+  <p>
+    One empty column on devexperts — <code>api_keys.signing_secret</code> —
+    gates four separate things. It is a one-column update, not a build. The
+    experts repo already carries a runbook for it, which records that the
+    signed-write path was exercised against that code on 3 December and that
+    the only thing missing is the secret.
+  </p>
+
+  <div class="dep">
+    <svg viewBox="0 0 640 220" role="img" aria-label="api_keys.signing_secret blocks record_purchase, get_pick_content, get_purchase_results and the pick.graded webhook signature.">
+      <rect class="src" x="8" y="80" width="196" height="56" rx="6"></rect>
+      <text x="22" y="104">api_keys</text>
+      <text x="22" y="122">.signing_secret</text>
+      <text class="lbl" x="22" y="155">empty — owner: Eric</text>
+
+      <path class="wire" d="M204 108 C 250 108, 250 28, 300 28"></path>
+      <path class="wire" d="M204 108 C 250 108, 250 81, 300 81"></path>
+      <path class="wire" d="M204 108 C 250 108, 250 135, 300 135"></path>
+      <path class="wire" d="M204 108 C 250 108, 250 188, 300 188"></path>
+
+      <rect class="box" x="300" y="8" width="332" height="40" rx="5"></rect>
+      <text x="314" y="26">record_purchase</text>
+      <text class="lbl" x="314" y="40">sales reporting and capper share</text>
+
+      <rect class="box" x="300" y="61" width="332" height="40" rx="5"></rect>
+      <text x="314" y="79">get_pick_content</text>
+      <text class="lbl" x="314" y="93">upstream delivery of a bought write-up</text>
+
+      <rect class="box" x="300" y="115" width="332" height="40" rx="5"></rect>
+      <text x="314" y="133">get_purchase_results</text>
+      <text class="lbl" x="314" y="147">reconciliation after an outage</text>
+
+      <rect class="box" x="300" y="168" width="332" height="40" rx="5"></rect>
+      <text x="314" y="186">pick.graded webhook</text>
+      <text class="lbl" x="314" y="200">events are signed with this same secret</text>
+    </svg>
+  </div>
+
+  <h2>Item by item</h2>
+
+  <div class="card ok">
+    <div class="cardhead"><h3>1 · Unpaid record-purchase route</h3><span class="pill ok">Closed</span></div>
+    <p>
+      <code>POST /api/v1/picks/record-purchase</code> recorded a sale and asked
+      for no money, and the page fell back to it whenever the card form had not
+      loaded. It is now gated and answers <code>410</code> while the gateway is
+      enabled. Verified today: <span class="mono">unpaid recording allowed: no</span>.
+    </p>
+  </div>
+
+  <div class="card ok">
+    <div class="cardhead"><h3>2 · Analysis in page source</h3><span class="pill ok">Closed</span></div>
+    <p>
+      The paid write-up sat in the HTML for anyone who viewed source. Delivery
+      is now server-side on entitlement, with <code>GET /api/v1/picks/delivered</code>
+      for the owned list.
+    </p>
+    <p>
+      Each order also keeps a snapshot of what was bought, so a buyer keeps
+      their write-up after the pick rotates out of the live catalogue — and a
+      grading dispute can be settled against the text as it read at the moment
+      of sale.
+    </p>
+  </div>
+
+  <div class="card gate">
+    <div class="cardhead"><h3>3 · PAW capture / void</h3><span class="pill gate">Built, gate shut</span></div>
+    <p>
+      <code>picks:collect-paw</code> captures a winning hold and voids the
+      rest, on the scheduler every fifteen minutes:
+    </p>
+    <pre><code>picks:collect-paw   */15 * * * *</code></pre>
+    <ul>
+      <li><strong>WIN</strong> → capture · <strong>LOSS, PUSH, NO PLAY</strong> → void · ungraded → wait</li>
+      <li>Gated on <code>is_done</code>, not <code>outcome_wl</code> alone. Four rows
+          in the experts dev database carry an outcome while still ungraded,
+          two of them <strong>WIN</strong> — reading the outcome alone would have
+          captured real cards against ungraded plays.</li>
+      <li>Handles both grading vocabularies (<code>WIN</code>/<code>LOSS</code> upstream,
+          <code>W</code>/<code>L</code>/<code>P</code> in the local fixture).</li>
+      <li>A hold whose gateway call keeps failing is <strong>parked</strong> after five
+          attempts and reported every run, rather than retried 96 times a day.</li>
+      <li>A failed settle stays <code>authorized</code> and the command exits non-zero.
+          Parked is not resolved — it is where a person, not a retry, is what is missing.</li>
+    </ul>
+    <p>
+      <strong>The remaining gate.</strong> PAW by card is still refused at
+      checkout. The flag defaults to off while the gateway is enabled, which was
+      right until a collector existed. It now exists, so this is the one switch
+      that shipping the collector was meant to open.
+    </p>
+    <div class="action">
+      <span class="mono">PICKS_ALLOW_PAW_ON_CARD=true</span>
+      <button class="copy" type="button" data-copy="PICKS_ALLOW_PAW_ON_CARD=true">Copy</button>
+    </div>
+  </div>
+
+  <div class="card stop">
+    <div class="cardhead"><h3>4 · Sales reporting to experts</h3><span class="pill stop">Cannot send</span></div>
+    <p>
+      Capper attribution already existed upstream and needed nothing built:
+      <code>sd_purchases.ecapper_id</code> is resolved there from the pick's own
+      row, and <strong>Admin → Capper Sales</strong> already groups on it.
+    </p>
+    <p>
+      What was missing was the status lifecycle. A pay-after-win sale is filed
+      <code>PENDING</code> and nothing ever moved it, so that report counted
+      every PAW order's full amount as gross whether the play won or lost —
+      inflating the share of any capper whose plays lose. The collector now
+      reports <code>SETTLED</code> or <code>VOID</code> once the gateway confirms.
+    </p>
+    <p>Two things stop anything arriving:</p>
+    <ul>
+      <li><code>PICKS_PURCHASE_API_ACTIVE</code> is off, so sales are written to
+          local JSON files — nine test rows from 2 December that never left the machine.</li>
+      <li><code>PICKS_STOREFRONT_SIGNING_SECRET</code> is not set, and the experts
+          key has no <code>signing_secret</code> either.</li>
+    </ul>
+    <p>
+      The endpoint it calls, <code>POST api/settle_purchase</code>, does not
+      exist upstream yet. A prompt specifying it is ready to run.
+    </p>
+  </div>
+
+  <div class="card stop">
+    <div class="cardhead"><h3>5 · Webhook registration</h3><span class="pill stop">Neither registered</span></div>
+    <p>These are <strong>two different webhooks</strong>, routinely confused:</p>
+    <div class="tablewrap" style="margin-bottom:.85rem">
+      <table>
+        <thead><tr><th>Sender</th><th>Receiver</th><th>State</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Authorize.Net payment events</td>
+            <td><code>/api/v1/picks/webhooks/authorizenet</code></td>
+            <td><span class="pill gate">Built, not registered</span></td>
+          </tr>
+          <tr>
+            <td>Experts <code>pick.graded</code></td>
+            <td><code>/api/v1/picks/webhooks/pick-graded</code></td>
+            <td><span class="pill gate">Built, not registered</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Both verify a signature over the raw body before parsing, and both are
+      idempotent. Each needs a <strong>publicly reachable host</strong> — neither
+      can be registered against localhost.
+    </p>
+    <p>
+      One bug found while writing the registration notes, since fixed: the
+      Authorize.Net receiver answered <code>4xx</code> on two paths.
+      Authorize.Net retries anything that is not a literal <code>200</code> ten
+      times, then marks the webhook <strong>inactive</strong>, with no documented
+      way to reactivate it. A single customer-profile notification would have
+      taken the endpoint down for every event afterwards, captures included.
+    </p>
+  </div>
+
+  <h2>Prompts ready to run</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th class="num">Run</th><th>Prompt</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="item"><code>prompt-devexperts-signing-secret</code></td><td>devexperts — the column above</td></tr>
+        <tr><td class="num">2</td><td class="item"><code>prompt-devexperts-settle-purchase</code></td><td>devexperts — endpoint + net capper share</td></tr>
+        <tr><td class="num">3</td><td class="item"><code>prompt-devexperts-webhook-registration</code></td><td>devexperts — pick.graded + drain cron</td></tr>
+        <tr><td class="num">—</td><td class="item"><code>prompt-authorizenet-webhook-registration</code></td><td>Authorize.Net portal, sandbox first</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:1rem">
+    Each records the traps found while writing it, including two that would
+    have bitten: a cron job on devexperts cannot see the php-fpm database
+    credentials, and the experts webhook sender delivers <strong>unsigned</strong>
+    when its URL-to-secret lookup misses.
+  </p>
+
+  <h2>Open decisions</h2>
+  <div class="owner">
+    <div class="card">
+      <p class="who">Marc</p>
+      <ol>
+        <li><strong>Does "100% replenished" on a prepaid loss mean a card refund
+            or store credit?</strong> A refund rate near 45% would threaten the
+            merchant account. The biggest unanswered commercial question.</li>
+        <li><strong>PUSH and NO PLAY on a PAW hold.</strong> Currently voided,
+            which the experts API already agrees with — its <code>billable</code>
+            is <code>PAW &amp;&amp; WIN</code>. Worth confirming rather than assuming.</li>
+        <li><strong>Mixed-capper packages.</strong> Every multi-leg package in
+            the data has one capper, so attribution is right today, but nothing
+            enforces it. If mixed packages are allowed, the share split needs a rule.</li>
+        <li><strong>A hold that expires before its play grades</strong> —
+            re-authorise, or write off?</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="who">Eric</p>
+      <ol>
+        <li><strong>Set the signing secret.</strong> The one-column update above.
+            Hand-over by password manager or in person, not chat.</li>
+        <li><strong>Confirm production's picks connection is the graded
+            database.</strong> The deploy docs say it is, and the RDS endpoint is a
+            private address so it cannot be checked from a workstation. One
+            command on the box settles it:
+            <div class="action">
+              <span class="mono">sudo -u www-data php artisan picks:db-check</span>
+              <button class="copy" type="button" data-copy="sudo -u www-data php artisan picks:db-check">Copy</button>
+            </div>
+            Expect <code>database = sd_experts_stgdb</code>, <code>username = odds_stg</code>.
+            Anything else and the collector finds no graded rows, reports
+            <span class="mono">waiting</span>, and PAW is quietly free.</li>
+        <li><strong>A public host for the two webhooks</strong>, staging or production.</li>
+        <li><strong>Production Authorize.Net keys</strong> and the regeneration at
+            go-live. Generating a new Signature Key invalidates the old one
+            immediately, so the environment must change in the same breath.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2>What is safe about the current state</h2>
+  <div class="card ok">
+    <ul>
+      <li>The gateway points at <strong>sandbox</strong>. With payments off the
+          collector stops at "Gateway not configured" before reaching a gateway.</li>
+      <li>Pricing is <strong>server-side</strong> and refuses to price from the
+          sample fixture, so a broken catalogue connection cannot charge an
+          invented amount. It is in fact refusing right now — the local experts
+          app is not running, so the catalogue is on sample and checkout answers
+          "briefly unavailable".</li>
+      <li>The unpaid route is shut, PAW by card is shut, and upstream reporting
+          is off. Each is a deliberate gate, not an oversight.</li>
+      <li>No card number, expiry or CVV is stored or ever reaches our server.
+          Accept.js tokenises in the browser.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>
+      Checked against the running code on 4 December 2026. Statuses change
+      with the branch, not with this page — the canonical copy lives in the
+      repository at <code>docs/picks-payments-blocker-status.md</code>.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+document.querySelectorAll("button.copy").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var text = btn.getAttribute("data-copy") || "";
+    var done = function (msg) {
+      var was = btn.textContent;
+      btn.textContent = msg;
+      setTimeout(function () { btn.textContent = was; }, 1600);
+    };
+    try {
+      navigator.clipboard.writeText(text).then(
+        function () { done("Copied"); },
+        function () { done("Select it"); }
+      );
+    } catch (e) {
+      done("Select it");
+    }
+  });
+});
+</script>
+</body>
+</html>
