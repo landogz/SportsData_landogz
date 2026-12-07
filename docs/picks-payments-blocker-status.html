@@ -178,6 +178,12 @@ td.item { font-weight: 500; }
 .card.ok   { border-left-color: var(--good); }
 .card.gate { border-left-color: var(--warn); }
 .card.stop { border-left-color: var(--stop); }
+.note {
+  border-left: 3px solid var(--warn); background: var(--warn-bg);
+  padding: .8rem 1rem; border-radius: 0 6px 6px 0;
+  margin: 1rem 0 0; font-size: .9rem;
+}
+.note strong { color: var(--warn); }
 .cardhead {
   display: flex;
   flex-wrap: wrap;
@@ -517,14 +523,88 @@ footer {
     when its URL-to-secret lookup misses.
   </p>
 
+  <h2>Refund policy</h2>
+  <div class="card ok">
+    <div class="cardhead"><h3>Prepaid is final sale. PAW is the only loss mechanic.</h3><span class="pill ok">Decided</span></div>
+    <p>
+      A prepaid pick that loses is non-refundable. A PAW pick that loses has its
+      authorisation hold released. <strong>There is no card refund on a losing
+      play.</strong> Decided by Ian, 7 December 2026 &mdash; this was previously
+      the largest open commercial question on this page.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Event</th><th>Mechanic</th><th>Cost to us</th></tr></thead>
+        <tbody>
+          <tr><td class="item">PREPAID loses</td><td>nothing happens &mdash; final sale</td><td>none</td></tr>
+          <tr><td class="item">PAW loses</td><td><code>voidTransaction</code> on an uncaptured hold</td><td>gateway per-transaction fee only, <strong>no refund ratio</strong></td></tr>
+          <tr><td class="item">Exceptional refund</td><td>by hand in the Authorize.Net portal</td><td>the amount plus fees, at negligible volume</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      This removes a merchant-account risk rather than managing one. Had
+      &ldquo;replenished&rdquo; meant a card refund on prepaid, the refund rate
+      would track the loss rate, against informal acquirer guidance of 5&ndash;7%
+      of gross volume before reserves, caps or termination. Any plausible loss
+      rate for a picks product is multiples of that. It does not mean a refund,
+      so refund volume is ordinary customer service and carries no ratio risk.
+    </p>
+    <p>
+      A void never reaches that ratio at all, which is why the gateway has
+      <code>void</code> and deliberately has <strong>no refund method</strong>.
+      A refund is detectable
+      (<code>net.authorize.payment.refund.created</code> &rarr;
+      <code>refunded</code>) but cannot be issued from our code. Keep it that way.
+    </p>
+    <p>
+      <strong>A void is not free.</strong> It moves no money, but Authorize.Net
+      bills its per-transaction fee on charges, refunds, voids and declines
+      alike. <code>picks:collect-paw</code> voids every losing hold, so budget a
+      dime per released hold rather than zero.
+    </p>
+    <div class="note">
+      <strong>Correction.</strong> An earlier version of this page put the
+      hypothetical refund rate at &ldquo;near 45%&rdquo;. That figure was never
+      measured &mdash; it was derived from an assumed win rate that came from
+      nowhere in this project, and it should not be quoted. The only graded picks
+      reachable from a workstation are seven fixture rows (4&nbsp;W / 2&nbsp;L /
+      1&nbsp;P). A real loss rate needs the experts history on the server. The
+      conclusion above does not depend on the number.
+    </div>
+  </div>
+
+  <h2>What final sale still needs</h2>
+  <div class="card gate">
+    <div class="cardhead"><h3>No final-sale wording at checkout</h3><span class="pill gate">Open, not a blocker</span></div>
+    <p>
+      Non-refundable shifts the exposure from the <strong>refund ratio</strong>
+      to the <strong>dispute ratio</strong>, which is policed far harder &mdash;
+      Visa&rsquo;s merchant threshold sits near 0.9&ndash;1.5%, against the
+      5&ndash;7% informal guidance for refunds. A chargeback costs the amount, a
+      per-dispute fee, and ratio.
+    </p>
+    <p>
+      Instantly-delivered digital goods that are final sale, with nothing at
+      checkout saying so, is the standard route from &ldquo;I didn&rsquo;t like
+      the pick&rdquo; to a dispute. There is currently <strong>no refund wording
+      in any of the picks views</strong>. The fix is one sentence at checkout and
+      on the receipt: picks are final sale once the analysis is delivered.
+    </p>
+    <p>
+      The evidence half is already built &mdash; each order stores a snapshot of
+      exactly what was bought at the moment of sale. That snapshot plus a stated
+      terms line is what represents a dispute successfully. We have the hard
+      half and are missing the easy half. It costs nothing and blocks nothing,
+      but it is the cheapest risk reduction left on this list.
+    </p>
+  </div>
+
   <h2>Open decisions and go-live steps</h2>
   <div class="owner">
     <div class="card">
       <p class="who">Marc · open decisions</p>
       <ol>
-        <li><strong>Does "100% replenished" on a prepaid loss mean a card refund
-            or store credit?</strong> A refund rate near 45% would threaten the
-            merchant account. The biggest unanswered commercial question.</li>
         <li><strong>PUSH and NO PLAY on a PAW hold.</strong> Currently voided,
             which the experts API already agrees with — its <code>billable</code>
             is <code>PAW &amp;&amp; WIN</code>. Worth confirming rather than assuming.</li>
@@ -533,6 +613,9 @@ footer {
             enforces it. If mixed packages are allowed, the share split needs a rule.</li>
         <li><strong>A hold that expires before its play grades</strong> —
             re-authorise, or write off?</li>
+        <li><strong>Final-sale wording</strong> — who writes the sentence,
+            and does it need sign-off before it goes on the checkout. See
+            “What final sale still needs” above.</li>
       </ol>
     </div>
     <div class="card">

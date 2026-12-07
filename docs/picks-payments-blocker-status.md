@@ -153,18 +153,79 @@ misses.
 
 ---
 
+## Refund policy — decided 2026-12-07 (Ian)
+
+**PREPAID is non-refundable. PAW is the only loss mechanic.** A prepaid pick
+that loses is final sale; a PAW pick that loses has its hold released. There is
+no card refund on a losing play, which answers what was previously the biggest
+open commercial question here.
+
+This matters more than it sounds, because it removes a merchant-account risk
+rather than managing one:
+
+| | Mechanic | Cost to us |
+|---|---|---|
+| PREPAID loses | nothing happens — final sale | $0 |
+| PAW loses | `voidTransaction` on an uncaptured hold | gateway per-transaction fee only, **no refund ratio** |
+| Exceptional refund | by hand in the Authorize.Net portal | the amount plus fees, at negligible volume |
+
+Had "replenished" meant a card refund on prepaid, the refund rate would track
+the loss rate, against informal acquirer guidance of 5–7% of gross volume
+before reserves, caps or termination. Any plausible loss rate for a picks
+product is multiples of that, so the policy is what mattered, not the exact
+figure. It does not mean a refund, so refund volume is ordinary customer
+service and poses no ratio risk.
+
+> **No measured loss rate exists in this repo.** An earlier version of this
+> page put it "near 45%", derived from an assumed ~55% win rate that came from
+> nowhere in this project. It was never measured and should not be quoted. The
+> only graded picks reachable from a workstation are 7 fixture rows
+> (4 W / 2 L / 1 P). A real figure needs the experts history on the server. A void
+never reaches that ratio at all, which is why the gateway has `void` and
+deliberately has **no refund method** ([`AuthorizeNetGateway`](../app/Services/Payments/AuthorizeNetGateway.php)).
+A refund is detectable (`net.authorize.payment.refund.created` → `refunded`)
+but not issuable from our code. Keep it that way.
+
+**A void is not free.** It moves no money, but Authorize.Net's fee definitions
+charge the per-transaction fee on charges, refunds, voids and declines alike —
+10¢ on Gateway Only. `picks:collect-paw` voids every losing hold, so budget a
+dime per released hold rather than zero.
+
+### The one gap this opens
+
+Non-refundable shifts the exposure from the **refund ratio** to the **dispute
+ratio**, which is policed far harder — Visa's VAMP merchant threshold is around
+0.9–1.5%, against 5–7% informal guidance for refunds. A chargeback costs the
+amount, a per-dispute fee, and ratio.
+
+Instantly-delivered digital goods that are final sale, with nothing at checkout
+saying so, is the standard route from "I didn't like the pick" to a dispute.
+There is currently **no refund wording in any of the picks views**. The fix is
+a sentence at checkout and on the receipt stating picks are final sale once the
+analysis is delivered.
+
+The evidence half is already built: each order stores a snapshot of exactly
+what was bought at the moment of sale
+([`CheckoutService::snapshot`](../app/Services/Picks/CheckoutService.php)). That
+snapshot plus a stated terms line is what represents a dispute successfully.
+We have the hard half and are missing the easy half.
+
+**Not a go-live blocker** — it costs nothing and blocks nothing — but it is the
+cheapest risk reduction left on this list.
+
+---
+
 ## Open decisions — Marc
 
-1. **Does "100% replenished" on a prepaid loss mean a card refund or store
-   credit?** A refund rate near 45% would threaten the merchant account. This
-   is the biggest unanswered commercial question.
-2. **PUSH and NO PLAY on a PAW hold.** Currently voided, which the experts API
+1. **PUSH and NO PLAY on a PAW hold.** Currently voided, which the experts API
    already agrees with — its `billable` is `PAW && WIN`. Worth confirming
    rather than assuming.
-3. **Mixed-capper packages.** Every multi-leg package in the data has one
+2. **Mixed-capper packages.** Every multi-leg package in the data has one
    capper, so attribution is right today, but nothing enforces it. If mixed
    packages are allowed, the share split needs a rule.
-4. **A hold that expires before its play grades** — re-authorise, or write off?
+3. **A hold that expires before its play grades** — re-authorise, or write off?
+4. **Terms wording for final sale** — who writes the sentence, and does it need
+   Marc's or legal's sign-off before it goes on the checkout.
 
 ## Go-live steps — Eric
 

@@ -23,7 +23,9 @@ use Illuminate\Support\Facades\Log;
  *
  * A void is not a refund. Voiding an uncaptured hold moves no money and does
  * not count toward the refund ratio an acquirer watches, which is why PAW is
- * the safer product of the two.
+ * the safer product of the two. It is not free, though — Authorize.Net bills
+ * its per-transaction fee on charges, refunds, voids and declines alike, so a
+ * released hold still costs a dime.
  */
 class AuthorizeNetGateway
 {

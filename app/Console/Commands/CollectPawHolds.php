@@ -27,7 +27,9 @@ use Illuminate\Support\Facades\Log;
  *
  * A void is not a refund. Releasing an uncaptured hold moves no money and
  * never reaches the refund ratio an acquirer watches, which is why this has
- * to run rather than be left to expiry.
+ * to run rather than be left to expiry. It is not free: Authorize.Net bills
+ * its per-transaction fee on a void as on a charge, so every losing hold this
+ * releases costs a dime. Cheap, but not zero — do not budget it as zero.
  *
  * Each settlement is also reported to the Experts app, which is where capper
  * share is computed (Admin::capper_sales groups sd_purchases on ecapper_id).
