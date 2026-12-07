@@ -232,15 +232,29 @@ class PicksGradingService
         return $raw;
     }
 
+    /**
+     * The colour the Grading Results board paints a result in.
+     *
+     * Two grading vocabularies reach this. The Experts app writes the long
+     * form — WIN / LOSS / PUSH / NO PLAY — and the picks database carries the
+     * short one, W / L / P. This only knew the long form, so every settled
+     * row fell through to 'pending' and the public board painted every win,
+     * loss and push in the orange it uses for "not graded yet". The text
+     * column still read W or L, so it looked like a styling quirk rather than
+     * a board that had stopped telling the truth about the record.
+     *
+     * `CollectPawHolds` normalises the same pair before deciding whether to
+     * take someone's money. Keep both lists in step: a vocabulary either side
+     * does not recognise is how that bug and this one both happened.
+     */
     private function resultTone(string $outcome): string
     {
-        return match (strtoupper($outcome)) {
-            'WIN'     => 'win',
-            'LOSS'    => 'loss',
-            'PUSH'    => 'push',
-            'NO PLAY' => 'noplay',
-            'PENDING' => 'pending',
-            default   => 'pending',
+        return match (strtoupper(trim($outcome))) {
+            'WIN', 'W'                        => 'win',
+            'LOSS', 'L'                       => 'loss',
+            'PUSH', 'P'                       => 'push',
+            'NO PLAY', 'NOPLAY', 'NO_PLAY', 'N' => 'noplay',
+            default                           => 'pending',
         };
     }
 }
