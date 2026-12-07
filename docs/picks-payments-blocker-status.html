@@ -574,29 +574,51 @@ footer {
     </div>
   </div>
 
-  <h2>What final sale still needs</h2>
-  <div class="card gate">
-    <div class="cardhead"><h3>No final-sale wording at checkout</h3><span class="pill gate">Open, not a blocker</span></div>
+  <h2>What final sale needed</h2>
+  <div class="card ok">
+    <div class="cardhead"><h3>Sale terms now stated at the pay button</h3><span class="pill ok">Built</span></div>
     <p>
       Non-refundable shifts the exposure from the <strong>refund ratio</strong>
       to the <strong>dispute ratio</strong>, which is policed far harder &mdash;
       Visa&rsquo;s merchant threshold sits near 0.9&ndash;1.5%, against the
       5&ndash;7% informal guidance for refunds. A chargeback costs the amount, a
-      per-dispute fee, and ratio.
+      per-dispute fee, and ratio. Instantly-delivered digital goods that are
+      final sale, with nothing at checkout saying so, is the standard route
+      from &ldquo;I didn&rsquo;t like the pick&rdquo; to a dispute.
     </p>
     <p>
-      Instantly-delivered digital goods that are final sale, with nothing at
-      checkout saying so, is the standard route from &ldquo;I didn&rsquo;t like
-      the pick&rdquo; to a dispute. There is currently <strong>no refund wording
-      in any of the picks views</strong>. The fix is one sentence at checkout and
-      on the receipt: picks are final sale once the analysis is delivered.
+      There was <strong>no refund wording anywhere in the picks views</strong>.
+      There is now &mdash; two rules, because there are two products, and a
+      blanket &ldquo;all sales final&rdquo; would have been false for Pay After
+      Win:
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Product</th><th>What the buyer is told</th></tr></thead>
+        <tbody>
+          <tr><td class="item">Pre-Paid</td><td>final sale &mdash; not refundable once the write-up is delivered</td></tr>
+          <tr><td class="item">Pay After Win</td><td>a hold, not a charge &mdash; released in full if the play does not win</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Shown in both places a cart can be paid from &mdash; the purchase-page
+      checkout and the floating cart &mdash; and repeated on the receipt, which
+      is what a buyer still has weeks later when deciding whether to dispute.
+      Both rules render by default and the cart script narrows to whichever
+      applies; if the script never runs the buyer sees both rather than none.
     </p>
     <p>
-      The evidence half is already built &mdash; each order stores a snapshot of
-      exactly what was bought at the moment of sale. That snapshot plus a stated
-      terms line is what represents a dispute successfully. We have the hard
-      half and are missing the easy half. It costs nothing and blocks nothing,
-      but it is the cheapest risk reduction left on this list.
+      The wording says <strong>&ldquo;does not win&rdquo;</strong> rather than
+      &ldquo;loses&rdquo; on purpose: the collector captures on <code>WIN</code>
+      only, so a push or a no-play releases the hold too, and the sentence has
+      to match what the money actually does.
+    </p>
+    <p>
+      This completes the pair. The evidence half was already built &mdash; each
+      order stores a snapshot of exactly what was bought at the moment of sale.
+      That snapshot plus the stated terms is what represents a dispute
+      successfully.
     </p>
   </div>
 
@@ -613,9 +635,10 @@ footer {
             enforces it. If mixed packages are allowed, the share split needs a rule.</li>
         <li><strong>A hold that expires before its play grades</strong> —
             re-authorise, or write off?</li>
-        <li><strong>Final-sale wording</strong> — who writes the sentence,
-            and does it need sign-off before it goes on the checkout. See
-            “What final sale still needs” above.</li>
+        <li><strong>Sign-off on the sale terms wording</strong> — the
+            sentences are written and live on the branch (see “What final
+            sale needed” above). Marc’s call whether the wording
+            stands as drafted.</li>
       </ol>
     </div>
     <div class="card">

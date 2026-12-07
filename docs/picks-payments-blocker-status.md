@@ -191,27 +191,39 @@ charge the per-transaction fee on charges, refunds, voids and declines alike —
 10¢ on Gateway Only. `picks:collect-paw` voids every losing hold, so budget a
 dime per released hold rather than zero.
 
-### The one gap this opens
+### The gap this opened, now closed
 
 Non-refundable shifts the exposure from the **refund ratio** to the **dispute
 ratio**, which is policed far harder — Visa's VAMP merchant threshold is around
 0.9–1.5%, against 5–7% informal guidance for refunds. A chargeback costs the
-amount, a per-dispute fee, and ratio.
+amount, a per-dispute fee, and ratio. Instantly-delivered digital goods that are
+final sale, with nothing at checkout saying so, is the standard route from "I
+didn't like the pick" to a dispute.
 
-Instantly-delivered digital goods that are final sale, with nothing at checkout
-saying so, is the standard route from "I didn't like the pick" to a dispute.
-There is currently **no refund wording in any of the picks views**. The fix is
-a sentence at checkout and on the receipt stating picks are final sale once the
-analysis is delivered.
+There was **no refund wording anywhere in the picks views**. There is now — two
+rules, because there are two products, and a blanket "all sales final" would
+have been false for PAW:
 
-The evidence half is already built: each order stores a snapshot of exactly
-what was bought at the moment of sale
+| Product | What the buyer is told |
+|---|---|
+| Pre-Paid | final sale — not refundable once the write-up is delivered |
+| Pay After Win | a hold, not a charge — released in full if the play does not win |
+
+Shown in both places a cart can be paid from — the purchase-page checkout block
+and the floating cart — and repeated on the receipt, which is what a buyer
+still has weeks later when deciding whether to dispute. Both rules render by
+default and the cart script narrows to whichever applies
+(`addToCart` already refuses a cart that mixes the two); if the script never
+runs the buyer sees both rather than none.
+
+The wording says **"does not win"** rather than "loses" deliberately: the
+collector captures on `WIN` only, so a push or a no-play releases the hold too,
+and the sentence has to match what the money actually does.
+
+This completes the pair. The evidence half was already built: each order stores
+a snapshot of exactly what was bought at the moment of sale
 ([`CheckoutService::snapshot`](../app/Services/Picks/CheckoutService.php)). That
-snapshot plus a stated terms line is what represents a dispute successfully.
-We have the hard half and are missing the easy half.
-
-**Not a go-live blocker** — it costs nothing and blocks nothing — but it is the
-cheapest risk reduction left on this list.
+snapshot plus the stated terms is what represents a dispute successfully.
 
 ---
 
@@ -224,8 +236,9 @@ cheapest risk reduction left on this list.
    capper, so attribution is right today, but nothing enforces it. If mixed
    packages are allowed, the share split needs a rule.
 3. **A hold that expires before its play grades** — re-authorise, or write off?
-4. **Terms wording for final sale** — who writes the sentence, and does it need
-   Marc's or legal's sign-off before it goes on the checkout.
+4. **Sign-off on the sale terms wording** — the sentences are written and live
+   on the branch (see above). Marc's call whether the wording stands as
+   drafted.
 
 ## Go-live steps — Eric
 
