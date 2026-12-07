@@ -104,7 +104,7 @@
               @endforeach
 
               <p style="margin:8px 0 0;font-size:14px;line-height:1.5;color:#475569;">
-                Prefer Cash App or Zelle? Sign in and open the pricing page, or reply to this email and we’ll help.
+                Prefer PayPal? Tap Renew now above, or sign in and open the pricing page — or reply to this email and we’ll help.
               </p>
             </td>
           </tr>
