@@ -3,6 +3,7 @@
 namespace App\Services\MemberCenter;
 
 use App\Models\User;
+use App\Repositories\Insidescore\Checkout\CheckoutOrderRepository;
 use App\Repositories\MemberCenter\MemberCenterRepository;
 use App\Services\MemberAccess\MemberAccessService;
 use App\Services\MemberPromo\PromoCodeService;
@@ -13,7 +14,8 @@ class MemberCenterService
 {
     public function __construct(
         protected MemberCenterRepository $repository,
-        protected MemberAccessService $access
+        protected MemberAccessService $access,
+        protected CheckoutOrderRepository $insidescoreOrders
     ) {
     }
 
@@ -57,7 +59,95 @@ class MemberCenterService
                 ['label' => 'Profile', 'url' => route('memberprofile'), 'icon' => 'bi-person'],
             ],
             'recent_orders' => $this->ordersPayload($user->id, 5),
+            'insidescore' => $this->insidescorePayload($user->id),
         ];
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function insidescorePayload(int $userId): array
+    {
+        return $this->insidescoreOrders->activeForUser($userId)->map(function ($order) {
+            $meta = [];
+            $memberOrder = $this->insidescoreOrders->memberOrderForCheckoutUuid((string) $order->uuid);
+            if ($memberOrder && is_array($memberOrder->meta)) {
+                $meta = $memberOrder->meta;
+            }
+
+            $packageEnds = null;
+            if ($order->package_code) {
+                if ($order->inmateAccount && $order->inmateAccount->sub_exp_date) {
+                    $packageEnds = $order->inmateAccount->sub_exp_date->toDateString();
+                } elseif (! empty($meta['package_ends_at'])) {
+                    $packageEnds = Carbon::parse($meta['package_ends_at'])->toDateString();
+                }
+            }
+
+            $membershipEnds = null;
+            if ($order->membership_code) {
+                if ($order->membership_expires_at) {
+                    $membershipEnds = $order->membership_expires_at->toDateString();
+                } elseif (! empty($meta['membership_expires_at'])) {
+                    $membershipEnds = Carbon::parse($meta['membership_expires_at'])->toDateString();
+                }
+            }
+
+            $packageExpired = $packageEnds
+                ? Carbon::parse($packageEnds)->endOfDay()->isPast()
+                : false;
+            // Renew only after package expiry (Marc: no auto-charge — renew when clock is done).
+            $canRenew = $order->package_code
+                ? ($packageEnds ? $packageExpired : true)
+                : false;
+
+            $renewQuery = array_filter([
+                'inmate' => $order->inmate_number,
+                'package' => $order->package_code,
+                'membership' => $order->membership_code,
+            ]);
+
+            return [
+                'uuid' => $order->uuid,
+                'status' => $order->status,
+                'status_label' => $order->status === 'needs_review'
+                    ? 'Pending activation'
+                    : ($order->status === 'donation' ? 'Donation pool' : ucfirst((string) $order->status)),
+                'inmate_masked' => $this->maskInmate((string) $order->inmate_number),
+                'inmate_name' => $order->inmate_name,
+                'plan_label' => trim(implode(' + ', array_filter([
+                    $order->membership_code ? config('insidescore_checkout.memberships.'.$order->membership_code.'.label') : null,
+                    $order->package_code ? config('insidescore_checkout.packages.'.$order->package_code.'.label') : null,
+                ]))),
+                'has_package' => (bool) $order->package_code,
+                'package_ends_at' => $packageEnds,
+                'package_ends_label' => $packageEnds ? Carbon::parse($packageEnds)->format('M j, Y') : null,
+                'package_expired' => $packageExpired,
+                'membership_ends_at' => $membershipEnds,
+                'membership_ends_label' => $membershipEnds ? Carbon::parse($membershipEnds)->format('M j, Y') : null,
+                'ends_at' => $packageEnds ?: $membershipEnds,
+                'ends_label' => $packageEnds
+                    ? Carbon::parse($packageEnds)->format('M j, Y')
+                    : ($membershipEnds ? Carbon::parse($membershipEnds)->format('M j, Y') : null),
+                'can_renew' => $canRenew,
+                'renew_after_label' => ($packageEnds && ! $packageExpired)
+                    ? Carbon::parse($packageEnds)->format('M j, Y')
+                    : null,
+                'no_auto_charge' => true,
+                'amount' => (float) $order->amount,
+                'renew_url' => route('insidescore.checkout', $renewQuery),
+            ];
+        })->values()->all();
+    }
+
+    private function maskInmate(string $number): string
+    {
+        $number = trim($number);
+        if (strlen($number) <= 3) {
+            return str_repeat('*', max(0, strlen($number) - 1)).substr($number, -1);
+        }
+
+        return str_repeat('*', strlen($number) - 3).substr($number, -3);
     }
 
     /**
@@ -70,6 +160,7 @@ class MemberCenterService
             'subscription' => $this->dashboard($user)['subscription'],
             'plans' => array_values(config('member_center.plans', [])),
             'sports' => $this->earlySportOptions(),
+            'insidescore' => $this->insidescorePayload($user->id),
         ];
     }
 
@@ -338,14 +429,19 @@ class MemberCenterService
      */
     private function orderPayload($order): array
     {
+        $meta = is_array($order->meta) ? $order->meta : [];
+        $ends = $meta['package_ends_at'] ?? $meta['membership_expires_at'] ?? null;
+
         return [
             'uuid' => $order->uuid,
             'kind' => $order->kind,
+            'kind_label' => $order->kind === 'insidescore' ? 'InsideScore' : ucfirst((string) $order->kind),
             'plan_code' => $order->plan_code,
             'label' => $order->label,
             'amount' => (float) $order->amount,
             'amount_label' => '$' . number_format((float) $order->amount, 2),
             'status' => $order->status,
+            'ends_at_label' => $ends ? Carbon::parse($ends)->format('M j, Y') : null,
             'created_at' => optional($order->created_at)->timezone(config('app.timezone'))->format('M j, Y g:i A'),
             'created_at_raw' => optional($order->created_at)->toIso8601String(),
         ];

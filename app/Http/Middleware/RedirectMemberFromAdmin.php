@@ -119,6 +119,18 @@ class RedirectMemberFromAdmin
         'email/unsubscribe',
     ];
 
+    /**
+     * Member-safe paths under otherwise-admin prefixes (e.g. insidescore/*).
+     * Exact match or prefix + '/' — not a bare prefix start (avoids checkout-orders).
+     *
+     * @var array<int, string>
+     */
+    protected array $memberAllowedUnderAdmin = [
+        'insidescore/checkout',
+        'insidescore/renewal-unsubscribe',
+        'api/v1/insidescore/checkout',
+    ];
+
     public function handle(Request $request, Closure $next): Response
     {
         $user = Auth::user();
@@ -133,6 +145,12 @@ class RedirectMemberFromAdmin
 
         foreach ($this->memberExact as $exact) {
             if (strcasecmp($path, $exact) === 0 || str_starts_with($path, $exact . '/')) {
+                return $next($request);
+            }
+        }
+
+        foreach ($this->memberAllowedUnderAdmin as $allowed) {
+            if (strcasecmp($path, $allowed) === 0 || str_starts_with($path, $allowed . '/')) {
                 return $next($request);
             }
         }

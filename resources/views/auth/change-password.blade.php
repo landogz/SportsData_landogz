@@ -1,283 +1,184 @@
 @extends('auth.layouts')
 
 @section('content')
+@include('auth.members.partials.styles')
+@include('auth.members.partials.header', [
+  'mcTitle' => 'Change Password',
+  'mcSubtitle' => 'Update your account password. Use at least 8 characters — you can show each field while typing.',
+  'mcCrumbs' => [
+      ['label' => 'Member Center', 'url' => route('member')],
+      ['label' => 'Change Password'],
+  ],
+])
 
-<!-- Professional Styles -->
-<style>
-    .page-header {
-        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-        color: white;
-        padding: 2rem 0;
-        margin-bottom: 2rem;
-        border-radius: 0 0 20px 20px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    }
-    
-    .page-header h1 {
-        font-weight: 700;
-        font-size: 2.2rem;
-        margin: 0;
-        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    }
-    
-    .page-header .breadcrumb {
-        background: transparent !important;
-        padding: 0 !important;
-        margin: 0 0 1rem 0 !important;
-        font-size: 0.9rem !important;
-        opacity: 1 !important;
-        display: flex !important;
-        flex-wrap: wrap !important;
-        list-style: none !important;
-    }
-    
-    .page-header .breadcrumb-item {
-        color: rgba(255,255,255,0.9) !important;
-    }
-    
-    .page-header .breadcrumb-item + .breadcrumb-item::before {
-        content: ">" !important;
-        color: rgba(255,255,255,0.7) !important;
-        padding: 0 0.5rem !important;
-        float: none !important;
-    }
-    
-    .page-header .breadcrumb-item a {
-        color: rgba(255,255,255,0.9) !important;
-        text-decoration: none !important;
-        transition: all 0.3s ease !important;
-    }
-    
-    .page-header .breadcrumb-item a:hover {
-        color: white !important;
-        text-decoration: underline !important;
-        opacity: 1 !important;
-    }
-    
-    .page-header .breadcrumb-item.active {
-        color: white !important;
-    }
-    
-    .change-password-card {
-        background: #ffffff;
-        border-radius: 15px;
-        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-        padding: 2.5rem;
-        margin-bottom: 2rem;
-    }
-    
-    .form-label {
-        font-weight: 600;
-        color: #333;
-        margin-bottom: 0.5rem;
-    }
-    
-    .form-control {
-        border-radius: 8px;
-        border: 1px solid #ddd;
-        padding: 0.75rem 1rem;
-        transition: all 0.3s ease;
-    }
-    
-    .form-control:focus {
-        border-color: #007bff;
-        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
-    }
-    
-    .btn-primary {
-        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-        border: none;
-        border-radius: 8px;
-        padding: 0.75rem 2rem;
-        font-weight: 600;
-        transition: all 0.3s ease;
-    }
-    
-    .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
-    }
-    
-    .alert {
-        border-radius: 8px;
-        border: none;
-    }
-    
-    .text-danger {
-        font-size: 0.875rem;
-        margin-top: 0.25rem;
-    }
-</style>
+<div class="container-fluid px-3 px-md-4 mc-page mc-wrap">
+  <div class="mc-card is-narrow">
+    <p class="mc-card-title">Security</p>
 
-<div class="page-header">
-    <div class="container">
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Change Password</li>
-            </ol>
-        </nav>
-        <h1>Change Password</h1>
-    </div>
-</div>
+    @if(session('success'))
+      <div class="mc-badge is-active mb-3" role="status">{{ session('success') }}</div>
+    @endif
 
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-lg-8">
-            <div class="change-password-card">
-                @if(session('success'))
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        <i class="bi bi-check-circle me-2"></i>
-                        {{ session('success') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                @endif
+    @if($errors->any())
+      <div class="mc-alert-error mb-3" role="alert" id="changePasswordErrorSummary" tabindex="-1">
+        <p class="mc-alert-error-title">Could not update</p>
+        <ul>
+          @foreach($errors->all() as $error)
+            <li>{{ $error }}</li>
+          @endforeach
+        </ul>
+      </div>
+    @endif
 
-                @if($errors->any())
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <i class="bi bi-exclamation-triangle me-2"></i>
-                        <ul class="mb-0">
-                            @foreach($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                @endif
+    <form id="changePasswordForm" method="POST" action="{{ route('change-password.update') }}" novalidate>
+      @csrf
 
-                <form id="changePasswordForm" method="POST" action="{{ route('change-password.update') }}">
-                    @csrf
-                    
-                    <div class="mb-4">
-                        <label for="current_password" class="form-label">
-                            <i class="bi bi-lock me-2"></i>Current Password
-                        </label>
-                        <input type="password" 
-                               class="form-control @error('current_password') is-invalid @enderror" 
-                               id="current_password" 
-                               name="current_password" 
-                               required 
-                               autocomplete="current-password">
-                        @error('current_password')
-                            <div class="text-danger">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="password" class="form-label">
-                            <i class="bi bi-key me-2"></i>New Password
-                        </label>
-                        <input type="password" 
-                               class="form-control @error('password') is-invalid @enderror" 
-                               id="password" 
-                               name="password" 
-                               required 
-                               autocomplete="new-password"
-                               minlength="8">
-                        <small class="text-muted">Password must be at least 8 characters long.</small>
-                        @error('password')
-                            <div class="text-danger">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="password_confirmation" class="form-label">
-                            <i class="bi bi-key-fill me-2"></i>Confirm New Password
-                        </label>
-                        <input type="password" 
-                               class="form-control" 
-                               id="password_confirmation" 
-                               name="password_confirmation" 
-                               required 
-                               autocomplete="new-password"
-                               minlength="8">
-                    </div>
-
-                    <div class="d-flex justify-content-between align-items-center">
-                        <a href="{{ route('dashboard') }}" class="btn btn-secondary">
-                            <i class="bi bi-arrow-left me-2"></i>Cancel
-                        </a>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-check-circle me-2"></i>Update Password
-                        </button>
-                    </div>
-                </form>
-            </div>
+      <div class="mc-field mb-3">
+        <label for="current_password">Current password</label>
+        <div class="mc-pw">
+          <input type="password"
+                 class="@error('current_password') is-invalid @enderror"
+                 id="current_password"
+                 name="current_password"
+                 required
+                 autocomplete="current-password">
+          <button type="button" class="mc-pw-toggle" data-mc-pw-toggle="current_password" aria-label="Show current password" aria-pressed="false">
+            <i class="bi bi-eye" aria-hidden="true"></i>
+          </button>
         </div>
-    </div>
+        @error('current_password')
+          <p class="mc-field-error">{{ $message }}</p>
+        @enderror
+      </div>
+
+      <div class="mc-field mb-3">
+        <label for="password">New password</label>
+        <div class="mc-pw">
+          <input type="password"
+                 class="@error('password') is-invalid @enderror"
+                 id="password"
+                 name="password"
+                 required
+                 autocomplete="new-password"
+                 minlength="8">
+          <button type="button" class="mc-pw-toggle" data-mc-pw-toggle="password" aria-label="Show new password" aria-pressed="false">
+            <i class="bi bi-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="mc-field-hint">At least 8 characters.</p>
+        @error('password')
+          <p class="mc-field-error">{{ $message }}</p>
+        @enderror
+      </div>
+
+      <div class="mc-field mb-4">
+        <label for="password_confirmation">Confirm new password</label>
+        <div class="mc-pw">
+          <input type="password"
+                 id="password_confirmation"
+                 name="password_confirmation"
+                 required
+                 autocomplete="new-password"
+                 minlength="8">
+          <button type="button" class="mc-pw-toggle" data-mc-pw-toggle="password_confirmation" aria-label="Show confirm password" aria-pressed="false">
+            <i class="bi bi-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column flex-sm-row flex-wrap gap-2 justify-content-sm-between">
+        <a href="{{ route('member') }}" class="mc-btn mc-btn-ghost">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i> Cancel
+        </a>
+        <button type="submit" class="mc-btn mc-btn-primary" id="changePasswordSubmit">
+          <i class="bi bi-shield-lock" aria-hidden="true"></i> Update password
+        </button>
+      </div>
+    </form>
+  </div>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-<script>
-$(document).ready(function() {
-    $('#changePasswordForm').on('submit', function(e) {
-        e.preventDefault();
-        
-        var form = $(this);
-        var formData = form.serialize();
-        var submitBtn = form.find('button[type="submit"]');
-        var originalText = submitBtn.html();
-        
-        // Disable submit button
-        submitBtn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-2"></i>Updating...');
-        
-        $.ajax({
-            url: form.attr('action'),
-            type: 'POST',
-            data: formData,
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            success: function(response) {
-                if (response.success) {
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Success!',
-                        text: response.message || 'Password changed successfully!',
-                        confirmButtonColor: '#007bff',
-                        confirmButtonText: 'OK'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            form[0].reset();
-                            // Optionally reload the page
-                            // location.reload();
-                        }
-                    });
-                }
-            },
-            error: function(xhr) {
-                var errors = xhr.responseJSON?.errors || {};
-                var errorMessages = [];
-                
-                if (xhr.responseJSON?.message) {
-                    errorMessages.push(xhr.responseJSON.message);
-                }
-                
-                $.each(errors, function(key, value) {
-                    if (Array.isArray(value)) {
-                        errorMessages.push(value[0]);
-                    } else {
-                        errorMessages.push(value);
-                    }
-                });
-                
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Error!',
-                    html: errorMessages.length > 0 ? errorMessages.join('<br>') : 'An error occurred while changing your password.',
-                    confirmButtonColor: '#dc3545',
-                    confirmButtonText: 'OK'
-                });
-            },
-            complete: function() {
-                // Re-enable submit button
-                submitBtn.prop('disabled', false).html(originalText);
-            }
-        });
-    });
-});
-</script>
-
 @endsection
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+(function () {
+  function toast(icon, title) {
+    if (typeof Swal === 'undefined') return;
+    Swal.fire({
+      toast: true,
+      position: 'top-end',
+      icon: icon,
+      title: title,
+      showConfirmButton: false,
+      timer: icon === 'error' ? 3200 : 2200,
+    });
+  }
+
+  function firstError(err) {
+    var data = err && err.response && err.response.data;
+    if (!data) return err.message || 'Unable to update password.';
+    if (data.message) return data.message;
+    var errors = data.errors || {};
+    var keys = Object.keys(errors);
+    if (!keys.length) return 'Unable to update password.';
+    var first = errors[keys[0]];
+    return Array.isArray(first) ? first[0] : String(first);
+  }
+
+  document.querySelectorAll('[data-mc-pw-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-mc-pw-toggle');
+      var input = document.getElementById(id);
+      if (!input) return;
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      btn.setAttribute('aria-label', (show ? 'Hide' : 'Show') + ' password');
+      var icon = btn.querySelector('i');
+      if (icon) {
+        icon.classList.toggle('bi-eye', !show);
+        icon.classList.toggle('bi-eye-slash', show);
+      }
+    });
+  });
+
+  var form = document.getElementById('changePasswordForm');
+  if (!form || typeof axios === 'undefined') return;
+
+  var csrf = document.querySelector('meta[name="csrf-token"]');
+  if (csrf) {
+    axios.defaults.headers.common['X-CSRF-TOKEN'] = csrf.getAttribute('content');
+  }
+  axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+  axios.defaults.headers.common['Accept'] = 'application/json';
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var submitBtn = document.getElementById('changePasswordSubmit');
+    var original = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="bi bi-hourglass-split" aria-hidden="true"></i> Updating…';
+    }
+
+    axios.post(form.getAttribute('action'), new FormData(form))
+      .then(function (res) {
+        var ok = res.data && (res.data.success || res.data.status);
+        if (!ok) throw new Error((res.data && res.data.message) || 'Update failed');
+        toast('success', (res.data && res.data.message) || 'Password changed successfully!');
+        form.reset();
+      })
+      .catch(function (err) {
+        toast('error', firstError(err));
+      })
+      .finally(function () {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = original;
+        }
+      });
+  });
+})();
+</script>
+@endpush

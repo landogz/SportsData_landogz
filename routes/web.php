@@ -155,6 +155,17 @@ Route::get('/insidescorepricing', function () {
     return view('pages.insidescorepricing');
 })->name('insidescore.pricing');
 
+Route::get('/insidescore/checkout', [\App\Http\Controllers\Insidescore\Checkout\CheckoutPageController::class, 'show'])
+    ->name('insidescore.checkout')
+    ->middleware('auth');
+Route::get('/insidescore/renewal-unsubscribe', [\App\Http\Controllers\Insidescore\Checkout\RenewalUnsubscribePageController::class, 'show'])
+    ->name('insidescore.renewal-unsubscribe');
+Route::post('/insidescore/renewal-unsubscribe', [\App\Http\Controllers\Insidescore\Checkout\RenewalUnsubscribePageController::class, 'store'])
+    ->name('insidescore.renewal-unsubscribe.store');
+Route::get('/insidescore/checkout-orders', [\App\Http\Controllers\Insidescore\Checkout\CheckoutOrdersPageController::class, 'index'])
+    ->name('insidescore.checkout-orders')
+    ->middleware('auth');
+
 
 
 Route::post('/getLogo', [MatchupController::class, 'getLogo']);
@@ -1239,7 +1250,28 @@ Route::prefix('api/v1/insidescore')->middleware('auth')->name('api.v1.insidescor
     // NFL + CFB Weekly Updates (no Bowl) — same as Inmate Exchange Weekly buttons; for inmate automation.
     Route::match(['get', 'post'], 'inmate-exchange/weekly', [\App\Http\Controllers\Api\Insidescore\InmateExchangeWeeklyController::class, 'index'])
         ->name('inmate-exchange.weekly');
+
+    Route::get('checkout/options', [\App\Http\Controllers\Api\Insidescore\Checkout\CheckoutController::class, 'options'])
+        ->name('checkout.options');
+    Route::get('checkout/quote', [\App\Http\Controllers\Api\Insidescore\Checkout\CheckoutController::class, 'quote'])
+        ->name('checkout.quote');
+    Route::post('checkout/orders', [\App\Http\Controllers\Api\Insidescore\Checkout\CheckoutController::class, 'store'])
+        ->middleware('throttle:10,1')
+        ->name('checkout.orders.store');
+    Route::post('checkout/orders/{uuid}/capture', [\App\Http\Controllers\Api\Insidescore\Checkout\CheckoutController::class, 'capture'])
+        ->middleware('throttle:10,1')
+        ->name('checkout.orders.capture');
+
+    Route::get('checkout-orders', [\App\Http\Controllers\Api\Insidescore\Checkout\CheckoutOrdersAdminController::class, 'index'])
+        ->name('checkout-orders.index');
+    Route::post('checkout-orders/{uuid}/link', [\App\Http\Controllers\Api\Insidescore\Checkout\CheckoutOrdersAdminController::class, 'link'])
+        ->middleware('throttle:10,1')
+        ->name('checkout-orders.link');
 });
+
+Route::post('/api/v1/insidescore/paypal/webhook', [\App\Http\Controllers\Api\Insidescore\Checkout\PayPalWebhookController::class, 'handle'])
+    ->middleware('throttle:60,1')
+    ->name('api.v1.insidescore.paypal.webhook');
 
 // Insidescore (admin)
 Route::get('/insidescore/corrlinks-accounts', [CorrlinksAccountsController::class, 'index'])->name('corrlinks-accounts.index')->middleware('auth');
@@ -1280,6 +1312,7 @@ Route::middleware('embed')->group(function () {
 
 // Live Chat admin
 Route::get('/live-chat/admin', [LiveChatAdminController::class, 'index'])->name('live-chat.admin.index')->middleware('auth');
+Route::get('/live-chat/admin/moderation-queue', [LiveChatAdminController::class, 'moderationQueue'])->name('live-chat.admin.moderation-queue')->middleware('auth');
 Route::post('/live-chat/admin/config', [LiveChatAdminController::class, 'updateConfig'])->name('live-chat.admin.config')->middleware('auth');
 Route::delete('/live-chat/admin/messages/{message}', [LiveChatAdminController::class, 'deleteMessage'])->name('live-chat.admin.delete')->middleware('auth');
 Route::post('/live-chat/admin/messages/{message}/pin', [LiveChatAdminController::class, 'togglePin'])->name('live-chat.admin.pin')->middleware('auth');

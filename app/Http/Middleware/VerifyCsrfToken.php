@@ -13,5 +13,6 @@ class VerifyCsrfToken extends Middleware
      */
     protected $except = [
         'email/unsubscribe',
+        'api/v1/insidescore/paypal/webhook',
     ];
 }

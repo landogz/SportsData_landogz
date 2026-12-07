@@ -885,6 +885,12 @@
             </a>
           </li>
           <li>
+            <a class="nav-link collapsed" href="{{ route('insidescore.checkout-orders') }}">
+              <i class="bi bi-credit-card-2-front"></i>
+              <span>Checkout Orders</span>
+            </a>
+          </li>
+          <li>
             <a class="nav-link collapsed" href="{{ route('inmate-exchange.index') }}">
               <i class="bi bi-play-btn"></i>
               <span>Inmate Exchange</span>
@@ -1180,18 +1186,31 @@
         // Find all nav links (both main and submenu items)
         const navLinks = document.querySelectorAll('.sidebar-nav .nav-link');
 
+        function pathOnly(url) {
+            try {
+                if (url.startsWith('http://') || url.startsWith('https://')) {
+                    return new URL(url).pathname.replace(/\/+$/, '') || '/';
+                }
+            } catch (e) { /* ignore */ }
+            return String(url).split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+        }
+
+        const normalizedCurrent = pathOnly(currentPath);
+
         navLinks.forEach(function(link) {
             const href = link.getAttribute('href');
 
             if (href && href !== '#' && !href.startsWith('#')) {
-                // Normalize paths for comparison
-                const linkPath = href.split('?')[0]; // Remove query strings
+                const linkPath = pathOnly(href);
 
-                // Check if the link matches the current URL or path
-                if (currentUrl.includes(linkPath) || currentPath === linkPath ||
-                    (currentPath.startsWith(linkPath) && linkPath !== '/')) {
+                // Exact match, or child path only when followed by "/"
+                // (so /member does NOT activate on /memberprofile).
+                const isActive = linkPath !== '/' && (
+                    normalizedCurrent === linkPath ||
+                    normalizedCurrent.startsWith(linkPath + '/')
+                );
 
-                    // Add active class
+                if (isActive) {
                     link.classList.add('active');
 
                     // Expand parent collapse if it's a submenu item

@@ -6,6 +6,15 @@
       ['label' => $mcTitle],
   ];
   $last = count($mcCrumbs) - 1;
+  $mcNav = [
+      ['label' => 'Dashboard', 'route' => 'member', 'icon' => 'bi-speedometer2'],
+      ['label' => 'Profile', 'route' => 'memberprofile', 'icon' => 'bi-person'],
+      ['label' => 'Subscriptions', 'route' => 'subscriptions', 'icon' => 'bi-journal-check'],
+      ['label' => 'Orders', 'route' => 'orders', 'icon' => 'bi-cart'],
+      ['label' => 'Cards', 'route' => 'memberships', 'icon' => 'bi-credit-card'],
+      ['label' => 'Promo', 'route' => 'promo', 'icon' => 'bi-megaphone'],
+      ['label' => 'Tokens', 'route' => 'token', 'icon' => 'bi-gift'],
+  ];
 @endphp
 <div class="mc-hero">
   <div class="container-fluid px-3 px-md-4">
@@ -24,5 +33,15 @@
     @if(!empty($mcSubtitle))
       <p>{{ $mcSubtitle }}</p>
     @endif
+    <nav class="mc-subnav" aria-label="Member Center sections">
+      @foreach($mcNav as $item)
+        <a href="{{ route($item['route']) }}"
+           class="{{ request()->routeIs($item['route']) ? 'is-active' : '' }}"
+           @if(request()->routeIs($item['route'])) aria-current="page" @endif>
+          <i class="bi {{ $item['icon'] }}" aria-hidden="true"></i>
+          {{ $item['label'] }}
+        </a>
+      @endforeach
+    </nav>
   </div>
 </div>

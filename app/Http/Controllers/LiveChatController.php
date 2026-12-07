@@ -66,31 +66,52 @@ class LiveChatController extends Controller
     public function messages(Request $request)
     {
         $afterId = (int) $request->query('after_id', 0);
+        $full = $request->boolean('full') || $afterId === 0;
         $config = LiveChatConfig::getConfig();
 
-        if ($afterId > 0) {
-            $messages = LiveChatMessage::approved()->where('id', '>', $afterId)->orderBy('id')->get();
+        if ($full) {
+            // Always include pinned rows + latest 100 so pin/unpin syncs without missing older pins.
+            $recentIds = LiveChatMessage::approved()
+                ->where('is_pinned', false)
+                ->orderByDesc('id')
+                ->limit(100)
+                ->pluck('id');
+
+            $messages = LiveChatMessage::approved()
+                ->where(function ($q) use ($recentIds) {
+                    $q->where('is_pinned', true);
+                    if ($recentIds->isNotEmpty()) {
+                        $q->orWhereIn('id', $recentIds);
+                    }
+                })
+                ->orderByDesc('is_pinned')
+                ->orderBy('created_at')
+                ->get();
         } else {
-            $messages = LiveChatMessage::approved()->orderByDesc('id')->take(100)->get()->sortBy('id')->values();
+            $messages = LiveChatMessage::approved()->where('id', '>', $afterId)->orderBy('id')->get();
         }
 
         $messagesArray = $messages->map(fn ($m) => [
             'id'         => $m->id,
             'user_name'  => $m->user_name ?? $m->user_identifier,
             'message'    => $m->message,
-            'is_pinned'  => $m->is_pinned,
+            'is_pinned'  => (bool) $m->is_pinned,
             'created_at' => $m->created_at->toIso8601String(),
         ])->values()->all();
 
-        if ($afterId === 0 && count($messagesArray) === 0 && $config->host_name) {
+        if ($full && count($messagesArray) === 0 && $config->host_name) {
             $messagesArray[] = [
                 'id'         => 0,
                 'user_name'  => $config->host_name,
-                'message'    => 'Welcome to ' . ($config->title ?: 'SportsData Interactive') . '! Ask your questions below. 🏀',
+                'message'    => 'Welcome to ' . ($config->title ?: 'SportsData Interactive') . '! Ask your questions below.',
                 'is_pinned'  => false,
                 'created_at' => now()->toIso8601String(),
             ];
         }
+
+        $fingerprint = md5(collect($messagesArray)->map(function ($row) {
+            return $row['id'].':'.((! empty($row['is_pinned'])) ? '1' : '0');
+        })->implode('|'));
 
         return response()->json([
             'config'   => [
@@ -98,6 +119,7 @@ class LiveChatController extends Controller
                 'host_name'=> $config->host_name,
                 'is_live'  => $config->is_live,
             ],
+            'fingerprint' => $fingerprint,
             'messages' => $messagesArray,
         ]);
     }

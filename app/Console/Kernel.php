@@ -238,6 +238,14 @@ class Kernel extends ConsoleKernel
             ->dailyAt('00:05')
             ->timezone('America/New_York')
             ->runInBackground();
+
+        // InsideScore renewal notices — 24th 09:00 ET.
+        // Bound window: sub_exp_date in [run−14d, run+37d]; payee_email required.
+        // Writes: mail queue only (opt-out table on unsubscribe). No inmate row writes.
+        $schedule->command('insidescore:send-renewal-notices')
+            ->monthlyOn(24, '09:00')
+            ->timezone('America/New_York')
+            ->withoutOverlapping(30);
     }
 
     /**
