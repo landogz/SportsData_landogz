@@ -339,7 +339,7 @@ a{text-decoration:none;}
     <a href="#membership">Membership</a>
     <a href="#sports-data">Data Plans</a>
     <a href="#includes">Includes</a>
-    <a href="#" class="btn-header">Join Now</a>
+    <a href="{{ route('insidescore.checkout', ['membership' => 'vip']) }}" class="btn-header">Join Now</a>
   </nav>
   <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -352,7 +352,7 @@ a{text-decoration:none;}
   <a href="#membership" onclick="closeMobileNav()">Membership Plans</a>
   <a href="#sports-data" onclick="closeMobileNav()">Data Add-Ons</a>
   <a href="#includes" onclick="closeMobileNav()">What's Included</a>
-  <a href="#" onclick="closeMobileNav()">Join Now</a>
+  <a href="{{ route('insidescore.checkout', ['membership' => 'vip']) }}" onclick="closeMobileNav()">Join Now</a>
 </nav>
 
 <!-- HERO -->
@@ -452,8 +452,8 @@ a{text-decoration:none;}
         <div class="price-note">Billed once per year</div>
       </div>
       <div class="plan-cta">
-        <a href="#" class="btn-signup">Sign Up</a>
-        <div class="cta-note">Cancel anytime</div>
+        <a href="{{ route('insidescore.checkout', ['membership' => 'member']) }}" class="btn-signup">Sign Up</a>
+        <div class="cta-note">No auto-charge</div>
       </div>
     </div>
 
@@ -483,7 +483,7 @@ a{text-decoration:none;}
         <div class="price-note">Billed once per year</div>
       </div>
       <div class="plan-cta">
-        <a href="#" class="btn-signup">Sign Up</a>
+        <a href="{{ route('insidescore.checkout', ['membership' => 'vip']) }}" class="btn-signup">Sign Up</a>
         <div class="cta-note">Best value</div>
       </div>
     </div>
@@ -532,7 +532,7 @@ a{text-decoration:none;}
           <li>Scores</li>
           <li>Finals</li>
         </ul>
-        <a href="https://sportsdata.com/insidescorepricing" class="btn-sports">Choose Basic</a>
+        <a href="{{ route('insidescore.checkout', ['package' => 'basic']) }}" class="btn-sports">Choose Basic</a>
       </div>
 
       <div class="sports-card reveal">
@@ -546,7 +546,7 @@ a{text-decoration:none;}
           <li>Rankings</li>
           <li>Pitchers</li>
         </ul>
-        <a href="https://sportsdata.com/insidescorepricing" class="btn-sports">Choose Stats</a>
+        <a href="{{ route('insidescore.checkout', ['package' => 'stats']) }}" class="btn-sports">Choose Stats</a>
       </div>
 
       <div class="sports-card reveal">
@@ -558,7 +558,7 @@ a{text-decoration:none;}
           <li>Picks</li>
           <li>Bobos</li>
         </ul>
-        <a href="https://sportsdata.com/insidescorepricing" class="btn-sports">Choose Exotics</a>
+        <a href="{{ route('insidescore.checkout', ['package' => 'exotics']) }}" class="btn-sports">Choose Exotics</a>
       </div>
 
     </div>

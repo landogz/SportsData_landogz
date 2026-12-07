@@ -6,6 +6,7 @@
   $sub = $page['subscription'] ?? [];
   $plans = $page['plans'] ?? [];
   $sports = $page['sports'] ?? [];
+  $insidescore = $page['insidescore'] ?? [];
   $active = !empty($sub['active']);
   $earlyCode = config('member_access.early_plan_code', 'early');
 @endphp
@@ -29,8 +30,11 @@
     </div>
     <p style="margin:.75rem 0 0;color:#64748b;font-size:.9rem;">
       Activating a plan extends from your current expiry if you are already active.
+      InsideScore Member / VIP rates are separate (inmate packages on checkout).
     </p>
   </div>
+
+  @include('auth.members.partials.insidescore-cards', ['insidescore' => $insidescore])
 
   <div class="mc-grid mc-grid-3">
     @foreach($plans as $plan)

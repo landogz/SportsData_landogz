@@ -10,6 +10,7 @@
   $links = $page['quick_links'] ?? [];
   $orders = $page['recent_orders'] ?? [];
   $products = $page['products'] ?? [];
+  $insidescore = $page['insidescore'] ?? [];
   $active = !empty($sub['active']);
 @endphp
 @include('auth.members.partials.styles')
@@ -149,6 +150,8 @@
       @endforeach
     </div>
   </div>
+
+  @include('auth.members.partials.insidescore-cards', ['insidescore' => $insidescore])
 
   <div class="mc-card">
     <p class="mc-card-title">Recent orders</p>

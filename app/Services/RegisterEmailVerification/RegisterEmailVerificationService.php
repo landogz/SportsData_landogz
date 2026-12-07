@@ -194,7 +194,7 @@ class RegisterEmailVerificationService
     }
 
     /**
-     * Members land on homepage unless redirect is allowlisted checkout (/picks/purchase).
+     * Members land on homepage unless redirect is allowlisted checkout / pricing.
      * Cart is localStorage — same browser keeps the slip.
      */
     public function memberPostRegisterRedirect(?string $requested): string
@@ -205,10 +205,15 @@ class RegisterEmailVerificationService
             return $fallback;
         }
 
+        $path = null;
         if (str_starts_with($url, '/') && ! str_starts_with($url, '//')) {
             $path = parse_url($url, PHP_URL_PATH) ?: (string) strtok($url, '?');
+            $path = rtrim((string) $path, '/') ?: '/';
+            if ($this->isMemberAllowedPostRegisterPath($path)) {
+                return $url;
+            }
 
-            return $path === '/picks/purchase' ? $url : $fallback;
+            return $fallback;
         }
 
         $host = parse_url($url, PHP_URL_HOST);
@@ -220,14 +225,23 @@ class RegisterEmailVerificationService
             return $fallback;
         }
 
-        $path = (string) parse_url($url, PHP_URL_PATH);
-        if ($path !== '/picks/purchase') {
+        $path = rtrim((string) parse_url($url, PHP_URL_PATH), '/') ?: '/';
+        if (! $this->isMemberAllowedPostRegisterPath($path)) {
             return $fallback;
         }
 
         $query = parse_url($url, PHP_URL_QUERY);
 
         return $query ? $path.'?'.$query : $path;
+    }
+
+    private function isMemberAllowedPostRegisterPath(string $path): bool
+    {
+        return in_array($path, [
+            '/picks/purchase',
+            '/insidescore/checkout',
+            '/insidescorepricing',
+        ], true);
     }
 
     private function assertEmailAvailable(string $email): void

@@ -13,6 +13,7 @@ class VerifyCsrfToken extends Middleware
      */
     protected $except = [
         'email/unsubscribe',
+        'api/v1/insidescore/paypal/webhook',
         // Authorize.Net posts here server-to-server with no session and no
         // CSRF token. It is not unauthenticated: every request is verified
         // against the Signature Key before anything is read from it.

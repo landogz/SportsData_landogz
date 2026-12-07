@@ -5,7 +5,8 @@
         }
     }
 
-select {
+/* Scope to header sport pickers only — bare `select` leaked onto checkout/forms */
+.select select {
    -webkit-appearance:none;
    -moz-appearance:none;
    -ms-appearance:none;
@@ -23,7 +24,7 @@ select {
    font-weight: bold;
     font-family: "Poppins", sans-serif;
 }
-select::-ms-expand {
+.select select::-ms-expand {
    display: none;
 }
 .select {
@@ -53,10 +54,10 @@ select::-ms-expand {
 .select:hover::after {
    color: #23b499;
 }
-select option:disabled {
+.select select option:disabled {
    color: gray;
    pointer-events: none;
-   opacity: 0.5; /* Adjust opacity to visually indicate disabled options */
+   opacity: 0.5;
 }
 @media (max-width: 479px) {
 .select {
