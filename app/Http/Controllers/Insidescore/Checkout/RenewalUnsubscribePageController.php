@@ -17,7 +17,33 @@ class RenewalUnsubscribePageController extends Controller
 
     public function show(Request $request): View
     {
-        return view('pages.insidescore-checkout.renewal-unsubscribe', $this->pageData($request, false));
+        $email = (string) $request->query('email', '');
+        $expires = (string) $request->query('expires', '');
+        $token = (string) $request->query('token', '');
+
+        try {
+            $this->optOuts->assertToken($email, $expires, $token);
+        } catch (InvalidArgumentException $e) {
+            return view('pages.insidescore-checkout.renewal-unsubscribe', [
+                'ok' => false,
+                'already' => false,
+                'email' => '',
+                'error' => $e->getMessage(),
+                'email_param' => $email,
+                'expires' => $expires,
+                'token' => $token,
+            ]);
+        }
+
+        return view('pages.insidescore-checkout.renewal-unsubscribe', [
+            'ok' => false,
+            'already' => false,
+            'email' => '',
+            'error' => null,
+            'email_param' => $email,
+            'expires' => $expires,
+            'token' => $token,
+        ]);
     }
 
     public function store(Request $request)
@@ -34,6 +60,9 @@ class RenewalUnsubscribePageController extends Controller
                 'already' => $result['already'],
                 'email' => $result['email'],
                 'error' => null,
+                'email_param' => $result['email'],
+                'expires' => '',
+                'token' => '',
             ]);
         } catch (InvalidArgumentException $e) {
             return view('pages.insidescore-checkout.renewal-unsubscribe', [
@@ -41,23 +70,10 @@ class RenewalUnsubscribePageController extends Controller
                 'already' => false,
                 'email' => '',
                 'error' => $e->getMessage(),
+                'email_param' => (string) $request->input('email', ''),
+                'expires' => (string) $request->input('expires', ''),
+                'token' => (string) $request->input('token', ''),
             ]);
         }
-    }
-
-    /**
-     * @return array{ok: bool, already: bool, email: string, error: ?string, email_param: string, expires: string, token: string}
-     */
-    private function pageData(Request $request, bool $ok): array
-    {
-        return [
-            'ok' => $ok,
-            'already' => false,
-            'email' => (string) $request->query('email', ''),
-            'error' => null,
-            'email_param' => (string) $request->query('email', ''),
-            'expires' => (string) $request->query('expires', ''),
-            'token' => (string) $request->query('token', ''),
-        ];
     }
 }

@@ -21,7 +21,7 @@ class RenewalNoticeMail extends Mailable
 
     public function build()
     {
-        $subject = 'InsideScore renewal reminder';
+        $subject = 'InsideScore renewal — no auto-charge';
 
         return $this->subject($subject)
             ->view('emails.insidescore.renewal-notice')
