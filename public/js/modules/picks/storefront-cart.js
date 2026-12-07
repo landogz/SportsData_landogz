@@ -855,6 +855,19 @@
     }
   }
 
+  /**
+   * Whether this visitor is signed in, from the shell's data-auth attribute
+   * (auth()->check() at render time). Worth asking before any request that
+   * can only answer 401 for a guest: a refused request is correct, but it
+   * still lands in the console as an error, and an error a visitor can do
+   * nothing about teaches everyone to ignore the console.
+   */
+  function signedIn() {
+    var shell = document.querySelector('.picks-shell');
+
+    return !!shell && shell.getAttribute('data-auth') === '1';
+  }
+
   function redirectToLogin(nextUrl) {
     var shell = document.querySelector('.picks-shell');
     var login = (shell && shell.getAttribute('data-login-url')) || '/login';
@@ -878,8 +891,7 @@
     }
     var pay = channel === 'token' ? 'token' : 'card';
     var url = '/picks/purchase?pay=' + encodeURIComponent(pay);
-    var shell = document.querySelector('.picks-shell');
-    if (shell && shell.getAttribute('data-auth') !== '1') {
+    if (!signedIn()) {
       // Cart is in localStorage — survives login round-trip.
       redirectToLogin(url);
       return;
@@ -1394,6 +1406,10 @@
   // dropped request, must not look like losing what you bought.
   (function syncDelivered() {
     if (typeof axios === 'undefined') return;
+    // A signed-out visitor owns nothing, so this can only come back 401.
+    // Asking anyway put a red error in the console of every guest who
+    // opened the board. The cached list is already correct for them: empty.
+    if (!signedIn()) return;
     axios
       .get('/api/v1/picks/delivered', { headers: { Accept: 'application/json' } })
       .then(function (res) {

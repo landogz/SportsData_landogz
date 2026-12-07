@@ -122,7 +122,7 @@
     };
 </script>
 @endif
-<script src="{{ asset('js/modules/picks/storefront-cart.js') }}?v=41"></script>
+<script src="{{ asset('js/modules/picks/storefront-cart.js') }}?v=42"></script>
 <script src="{{ asset('js/modules/picks/storefront-tabs.js') }}?v=8"></script>
 
 <script>
