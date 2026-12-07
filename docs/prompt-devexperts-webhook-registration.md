@@ -58,14 +58,33 @@ wanted, and `401` for anything unverified.
 
 ## What this buys, so it can be prioritised honestly
 
-sportsdata.com already settles Pay After Win holds without this, by polling
-grading daily at 07:00 ET (`picks:collect-paw`). The webhook is **not required
-for correctness**. What it changes is latency: a hold is captured or released
-within ~10 minutes of grading instead of up to ~24 hours later.
+**Read this before scheduling the work. The case for it has shrunk, and it no
+longer earns a place ahead of the signing secret or `settle_purchase`.**
 
-That matters because card authorisations expire. A shorter gap between "the
-play graded" and "the card is captured" is fewer holds lost to expiry, and
-fewer buyers holding a pending charge overnight on a play that already lost.
+sportsdata.com already settles Pay After Win holds without this, by polling
+grading (`picks:collect-paw`). The webhook is **not required for correctness**,
+and never was. What it changes is only latency:
+
+| | Worst case after a pick grades | Typical |
+|---|---|---|
+| Polling, `*/15` (current) | ~15 min | ~7 min |
+| This webhook (`*/10` grading + `*/5` drain) | ~5 min | ~3 min |
+
+An earlier version of this prompt put the saving at **24 hours**, because the
+collector then ran once daily at 07:00 ET. It was moved to every 15 minutes in
+`27961e60`, which removed almost all of the benefit this prompt was written to
+justify. The honest figure is roughly **ten minutes**.
+
+The original argument was that card authorisations expire, so a shorter gap
+between "the play graded" and "the card is captured" means fewer holds lost.
+That argument held at 24 hours. It does not hold at ten minutes: an
+authorisation lives for days, so ten minutes changes nothing about expiry and
+nothing a buyer would notice.
+
+What is left is a real but modest gain — the system stops doing useless work
+every 15 minutes when nothing has graded. Worth doing eventually, not worth
+doing before go-live, and **not worth doing before the two prompts above it**.
+If time is short, skip this one and say so.
 
 ---
 

@@ -119,6 +119,42 @@ Either way, `shred -u ~/sd-update.sql` immediately after the update.
 
 ---
 
+## There is now a script that does all of this
+
+`deploy/scripts/set_storefront_signing_secret.php` in the **SportsDataExperts**
+repo. It does what the steps below describe, with the hard rules enforced
+rather than remembered: the secret is never printed, never passed in argv,
+never put in SQL text that could reach `~/.mysql_history`, and exactly one row
+is ever touched.
+
+```bash
+php deploy/scripts/set_storefront_signing_secret.php
+```
+
+Dry run by default — it reports the state of every `api_keys` row (as
+booleans, never secret values) and changes nothing. Then:
+
+```bash
+php deploy/scripts/set_storefront_signing_secret.php --apply
+```
+
+It refuses rather than guesses: no `api_keys` table, no rows, more than one row
+that could be the storefront key, or a key that already has a secret all stop
+with an explanation. Rotation needs an explicit `--force`, because replacing a
+live secret breaks every signed call the instant it lands.
+
+It prints a **fingerprint** — the first 12 hex of `sha256(secret)`. That is
+safe to say out loud, and running the same hash over
+`PICKS_STOREFRONT_SIGNING_SECRET` on this side confirms both ends hold the same
+value without either ever stating it.
+
+Run it the way `sdx-grading.sh` gets its credentials. A plain shell or cron does
+not inherit `env[]` from the php-fpm pool, and the script will say so if the
+host it connects to comes back `localhost`.
+
+The manual steps below remain correct and are worth reading first — the script
+automates them, it does not replace understanding what it is doing.
+
 ## Steps
 
 **1. Identify the key.** Run the runbook's step-1 query, which reports whether
