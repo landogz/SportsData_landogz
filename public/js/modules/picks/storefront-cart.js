@@ -722,6 +722,42 @@
     return escapeHtml(s).replace(/'/g, '&#39;');
   }
 
+  // Which sale rule applies to what is in the cart. addToCart refuses a cart
+  // that mixes Pre-Paid and Pay After Win, so the first row decides. An empty
+  // cart returns '' and the markup falls back to showing both rules.
+  function saleTermsMode(list) {
+    if (!list.length) return '';
+    return (list[0].pricing || 'prepaid') === 'paw' ? 'paw' : 'prepaid';
+  }
+
+  function syncSaleTerms(list) {
+    var mode = saleTermsMode(list);
+    document.querySelectorAll('.js-sale-terms').forEach(function (el) {
+      if (mode) el.setAttribute('data-sale-terms', mode);
+      else el.removeAttribute('data-sale-terms');
+    });
+  }
+
+  // The rule the checkout stated, repeated on the receipt. A disputed charge
+  // is answered with what the buyer was told at the time; this is the half of
+  // that answer we can still show after the sale.
+  var RECEIPT_TERMS_STYLE =
+    'margin:14px 0 0;padding-top:10px;border-top:1px solid #e3e6ef;' +
+    'font-size:12.5px;line-height:1.5;color:#55607a;text-align:left;';
+
+  function saleTermsReceipt(list) {
+    var mode = saleTermsMode(list);
+    if (mode === 'paw') {
+      return '<p style="' + RECEIPT_TERMS_STYLE + '">Pay After Win: the hold is ' +
+        'released in full if the play does not win. You are charged only on a win.</p>';
+    }
+    if (mode === 'prepaid') {
+      return '<p style="' + RECEIPT_TERMS_STYLE + '">Pre-Paid is final sale ' +
+        '&mdash; this purchase is not refundable.</p>';
+    }
+    return '';
+  }
+
   function updateTotals() {
     var list = readCart();
     var sub = list.reduce(function (sum, row) {
@@ -739,6 +775,7 @@
       el.textContent = String(n);
       el.setAttribute('aria-label', n === 1 ? '1 play in cart' : n + ' plays in cart');
     });
+    syncSaleTerms(list);
     syncCheckoutEmptyCopy();
     ['purchase-checkout-card', 'purchase-checkout-tokens'].forEach(function (id) {
       var btn = document.getElementById(id);
@@ -1023,7 +1060,7 @@
         notifyCard({
           icon: 'success',
           title: body.code === 'authorized' ? 'Card authorised' : 'Payment approved',
-          html: body.message || 'Your Picks delivery is ready.',
+          html: (body.message || 'Your Picks delivery is ready.') + saleTermsReceipt(list),
           confirmText: 'Your Picks',
           denyText: 'Keep browsing',
         }).then(function (result) {
@@ -1117,7 +1154,8 @@
         notifyCard({
           icon: 'success',
           title: channel === 'token' ? 'Token checkout recorded' : 'Card checkout recorded',
-          html: 'Order saved. Your Picks delivery is ready — analysis + line at purchase.',
+          html: 'Order saved. Your Picks delivery is ready — analysis + line at purchase.' +
+            saleTermsReceipt(list),
           confirmText: 'Your Picks',
           denyText: 'Keep browsing',
         }).then(function (result) {

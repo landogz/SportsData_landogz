@@ -66,6 +66,11 @@
                     </svg>
                 </button>
             </div>
+            {{-- Same terms as the purchase page; see purchase-section for why both render. --}}
+            <div class="sale-terms sale-terms-compact js-sale-terms" role="note" aria-label="Sale terms">
+                <p class="sale-terms-line is-prepaid"><strong>Pre-Paid is final sale</strong> &mdash; not refundable once the write-up is delivered.</p>
+                <p class="sale-terms-line is-paw"><strong>Pay After Win is a hold</strong> &mdash; released in full if the play does not win.</p>
+            </div>
             <a href="{{ route('picks.purchase') }}" class="slip-review-link" data-picks-view="purchase">Review purchase</a>
             <p class="cart-note">Card uses hosted checkout — no card number is stored here. Tokens debit member balance.</p>
         </div>

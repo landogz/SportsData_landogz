@@ -1846,6 +1846,32 @@ select.filter-select:hover, select.filter-select:focus { border-color: var(--war
     line-height: 1.5;
     color: var(--text3);
 }
+/* Final-sale terms. Shown at the pay button, not behind a link. */
+.sale-terms {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border2);
+    border-left: 3px solid var(--text3);
+    border-radius: 8px;
+    background: var(--fill);
+}
+.sale-terms p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text2);
+}
+.sale-terms p + p { margin-top: 6px; }
+.sale-terms strong { color: var(--text); font-weight: 600; }
+/* A cart is all Pre-Paid or all Pay After Win, so show the rule that applies.
+   With an empty cart — or with no JS at all — both lines stay visible, which
+   is the safe default: over-disclosure, never silence. */
+.js-sale-terms[data-sale-terms="prepaid"] .sale-terms-line.is-paw,
+.js-sale-terms[data-sale-terms="paw"] .sale-terms-line.is-prepaid { display: none; }
+.js-sale-terms[data-sale-terms="prepaid"] { border-left-color: var(--accent); }
+.js-sale-terms[data-sale-terms="paw"] { border-left-color: var(--win); }
+.sale-terms-compact { margin-top: 10px; padding: 8px 10px; }
+.sale-terms-compact p { font-size: 11.5px; }
 @media (max-width: 520px) {
     .checkout-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

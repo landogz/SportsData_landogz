@@ -122,6 +122,28 @@
                 </div>
                 @endif
 
+                {{--
+                    Final-sale terms, stated at the pay button rather than
+                    buried in a linked policy page. Both lines render by
+                    default and the cart script narrows to whichever applies —
+                    a cart is all Pre-Paid or all Pay After Win, never a mix.
+                    If the script does not run, the buyer still sees both
+                    rules, which is the point: this is the disclosure an
+                    acquirer asks for first when a charge is disputed.
+                --}}
+                <div class="sale-terms js-sale-terms" role="note" aria-label="Sale terms">
+                    <p class="sale-terms-line is-prepaid">
+                        <strong>Pre-Paid plays are final sale.</strong> The write-up is
+                        delivered as soon as you pay, so a Pre-Paid purchase is not
+                        refundable &mdash; win or lose.
+                    </p>
+                    <p class="sale-terms-line is-paw">
+                        <strong>Pay After Win places a hold, not a charge.</strong> If the
+                        play does not win, the hold is released in full and you are never
+                        charged. If it wins, the hold is captured and that charge is final.
+                    </p>
+                </div>
+
                 <div class="cart-actions checkout-actions">
                     <button type="button" id="purchase-checkout-card" class="btn-buy btn-prepaid" aria-label="Checkout Card">
                         <span class="buy-row">
