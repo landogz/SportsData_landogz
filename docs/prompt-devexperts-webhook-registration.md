@@ -11,6 +11,14 @@ go-live review calls both "webhook registration."
 
 ---
 
+## There is now a runbook in the experts repo
+
+`deploy/RUNBOOK-graded-webhook.md`, added alongside the trap-2 fix. It lives
+with the code it describes and was exercised against it. **Prefer it** for the
+actual procedure; this prompt is the sportsdata.com-side view — why to do it,
+what our receiver expects, and what it is worth. Where the two disagree, the
+runbook is right, and tell us so we can correct this.
+
 ## Verified current state
 
 Checked against the experts database on 2026-12-04:
@@ -21,8 +29,10 @@ Checked against the experts database on 2026-12-04:
 | `sd_webhook_queue` | exists, **0 rows** |
 | drain cron `send_graded_webhooks` | **not installed** anywhere |
 | `api_keys.signing_secret` | **empty** — see the signing-secret prompt |
+| unsigned-delivery hole (trap 2) | **fixed** in `3e964a8` |
 
-Clean slate, and three separate things are missing, not one.
+Clean slate, and three separate things are missing, not one — but one thing
+this prompt originally asked for has since been done.
 
 ---
 
@@ -130,42 +140,45 @@ in that directory needs nothing).
 
 ---
 
-## Trap 2 — the signature is looked up by URL, and silently omitted
+## Trap 2 — the URL-keyed secret lookup · **fixed, nothing to do**
 
-Worth fixing while you are in here. `send_graded_webhooks()` finds the secret
-like this:
+This section previously asked for a code change. **It has been made** — in the
+experts repo as `3e964a8`, "Never deliver an unsigned pick.graded event". Do
+not re-apply it; read this to understand the behaviour you will see.
+
+`send_graded_webhooks()` finds the secret by **`target_url`**, not by the
+account that queued the event, so the lookup misses for ordinary reasons: a
+trailing slash or scheme difference between `api_keys.webhook_url` and the
+queued `target_url`, a key deactivated after the event was queued, or the
+secret not yet set. It used to deliver anyway, with an **empty signature**.
+Since outbound events carry **no `X-API-KEY`**, the signature is the only
+authentication there is — an unsigned `pick.graded` was an unauthenticated
+instruction to settle money.
+
+It now refuses:
 
 ```php
-$secret = $this->mdl_admin->get_data(
-    'signing_secret', 'api_keys',
-    array('webhook_url' => $row->target_url, 'is_active' => 1)
-)->row();
-
-$signature = ($secret && !empty($secret->signing_secret))
-    ? hash_hmac(...)
-    : '';
+if (!$secret || empty($secret->signing_secret)) {
+    // next_attempt_at = now + 300
+    // last_error = 'no signing secret for target_url - not sent'
+    $unsigned++;
+    continue;
+}
 ```
 
-The secret is keyed on the **target URL**, not on the account that queued the
-event. So if the lookup misses for any reason — `webhook_url` differing from
-`target_url` by a trailing slash or scheme, the key being deactivated after the
-event was queued, or the secret not yet set — the event is still delivered,
-with an **empty signature**.
+Two details worth knowing before you register the URL:
 
-An unsigned `pick.graded` arriving at a receiver that accepts it is an
-unauthenticated instruction to settle money. Two things follow:
+- **It does not burn an attempt.** A missing secret is a misconfiguration, not
+  a delivery failure, so the event stays deliverable once you fix the URL
+  rather than being consumed by the 8-attempt budget. Get the URL wrong and
+  nothing is lost — fix it and the backlog drains.
+- **The drain reports it separately**, as `unsigned-skipped` alongside `sent`
+  and `failed`. A non-zero count there is a URL mismatch, not a network
+  problem. It is the first thing to check if nothing arrives.
 
-- **On the receiving side:** an empty or absent `X-SD-SIGNATURE` must be
-  rejected outright, never treated as "unsigned but trusted because it reached
-  our URL." That is a requirement on sportsdata.com's receiver.
-- **Here:** prefer skipping delivery and recording an error over sending
-  unsigned. Changing `: ''` to leave the row undelivered with
-  `last_error = 'no signing secret for target_url'` is a small, safe fix and
-  turns a silent security hole into a visible queue entry. Flag it rather than
-  going further than that.
-
-Also note there is **no `X-API-KEY`** on outbound events — the receiver
-identifies the sender by signature alone, which is why the above matters.
+The receiving-side requirement still stands and is already met: sportsdata.com
+rejects an empty or absent `X-SD-SIGNATURE` outright, rather than trusting an
+event because it reached the right URL.
 
 ---
 
@@ -234,10 +247,7 @@ does not stop the same event being delivered twice.
    Expect the heartbeat line and a zero exit with nothing to send. A database
    error here means trap 1 — check `set -a` and the path to `db.env`.
 
-3. **Consider the trap-2 fix** (skip-and-record rather than send unsigned).
-   Small and self-contained; report it rather than expanding scope.
-
-4. **Register the URL** on exactly the storefront's row:
+3. **Register the URL** on exactly the storefront's row:
 
    ```sql
    UPDATE api_keys SET webhook_url = 'https://<storefront-host>/api/v1/picks/webhooks/pick-graded'
@@ -246,9 +256,11 @@ does not stop the same event being delivered twice.
 
    Confirm the final URL with whoever administers sportsdata.com. It must match
    byte for byte what the receiver is served at — scheme, host, no trailing
-   slash — because trap 2 keys the secret lookup on this exact string.
+   slash — because the secret lookup is keyed on this exact string (trap 2).
+   Get it wrong and the drain reports `unsigned-skipped` rather than sending;
+   no attempts are burned, so correcting the URL is enough to recover.
 
-5. **Watch the first drain.** `sd_webhook_queue` should show rows appearing
+4. **Watch the first drain.** `sd_webhook_queue` should show rows appearing
    after the next grading run and `delivered_at` filling in. Check
    `last_status` and `last_error` on anything that did not deliver.
 
@@ -275,7 +287,8 @@ Then run the wrapper and confirm: the request arrived, `X-SD-SIGNATURE` is
 - [ ] a receiver returning 500 leaves the row undelivered with `attempts` 1 and
       `next_attempt_at` in the future, and does **not** mark it delivered
 - [ ] `webhook_url` is set on exactly one row
-- [ ] no unsigned event is ever sent
+- [ ] `unsigned-skipped` is 0 in the drain output (non-zero means the URL does
+      not match `api_keys.webhook_url` byte for byte)
 
 ---
 
@@ -283,7 +296,6 @@ Then run the wrapper and confirm: the request arrived, `X-SD-SIGNATURE` is
 
 - the wrapper path, cron line and log path as installed
 - the output of the first manual run
-- whether you applied the trap-2 fix, and the diff if so
 - the row id you set `webhook_url` on, and the exact URL string
 - the first real `sd_webhook_queue` rows: `event`, `attempts`, `last_status`,
   `delivered_at`
