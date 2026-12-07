@@ -26,6 +26,7 @@ class InmateAccountsController extends Controller
             'zelle' => 'Zelle',
             'venmo' => 'Venmo',
             'applepay' => 'Apple Pay',
+            'paypal' => 'PayPal',
         ];
     }
 

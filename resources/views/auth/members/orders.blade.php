@@ -25,6 +25,7 @@
               <th>Type</th>
               <th>Description</th>
               <th>Amount</th>
+              <th>Ends</th>
               <th>Status</th>
             </tr>
           </thead>
@@ -32,9 +33,10 @@
             @foreach($orders as $order)
               <tr>
                 <td>{{ $order['created_at'] }}</td>
-                <td style="text-transform:capitalize;">{{ $order['kind'] }}</td>
+                <td>{{ $order['kind_label'] ?? ucfirst($order['kind']) }}</td>
                 <td>{{ $order['label'] }}</td>
                 <td>{{ $order['amount_label'] }}</td>
+                <td>{{ $order['ends_at_label'] ?? '—' }}</td>
                 <td>
                   <span class="mc-badge {{ in_array($order['status'], ['paid','redeemed'], true) ? 'is-active' : 'is-none' }}">
                     {{ $order['status'] }}

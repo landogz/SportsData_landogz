@@ -733,6 +733,15 @@ class AuthLoginRegisterController extends Controller
 
         // Check if current password is correct
         if (!Hash::check($request->current_password, $user->password)) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'status' => false,
+                    'message' => 'The current password is incorrect.',
+                    'errors' => ['current_password' => ['The current password is incorrect.']],
+                ], 422);
+            }
+
             return back()->withErrors(['current_password' => 'The current password is incorrect.']);
         }
 
@@ -740,10 +749,11 @@ class AuthLoginRegisterController extends Controller
         $user->password = Hash::make($request->password);
         $user->save();
 
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson()) {
             return response()->json([
                 'success' => true,
-                'message' => 'Password changed successfully!'
+                'status' => true,
+                'message' => 'Password changed successfully!',
             ]);
         }
 
@@ -793,13 +803,25 @@ class AuthLoginRegisterController extends Controller
 
         $path = parse_url($candidate, PHP_URL_PATH);
         if (! is_string($path) || $path === '') {
-            $path = str_starts_with($candidate, '/') ? strtok($candidate, '?') : '';
+            $path = str_starts_with($candidate, '/') ? (string) strtok($candidate, '?') : '';
         }
+        $path = rtrim($path, '/') ?: '/';
 
-        if ($path === '/picks/purchase') {
+        if ($this->isMemberAllowedPostLoginPath($path)) {
             return $candidate;
         }
 
         return $fallback;
+    }
+
+    private function isMemberAllowedPostLoginPath(string $path): bool
+    {
+        $exact = [
+            '/picks/purchase',
+            '/insidescore/checkout',
+            '/insidescorepricing',
+        ];
+
+        return in_array($path, $exact, true);
     }
 }

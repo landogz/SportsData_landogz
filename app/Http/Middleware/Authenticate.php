@@ -15,7 +15,10 @@ class Authenticate extends Middleware
     protected function redirectTo($request)
     {
         if (! $request->expectsJson()) {
-            return route('login', ['redirect' => $request->url()]);
+            // Path + query (relative) so post-login can restore checkout prefills.
+            $returnTo = $request->getRequestUri() ?: '/';
+
+            return route('login', ['redirect' => $returnTo]);
         }
     }
 }
