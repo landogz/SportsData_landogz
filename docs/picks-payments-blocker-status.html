@@ -271,7 +271,7 @@ footer {
 <body>
 <div class="wrap">
 
-  <p class="eyebrow">SportsData · Picks storefront · 4 December 2026</p>
+  <p class="eyebrow">SportsData · Picks storefront · updated 7 December 2026</p>
   <h1>Payments go-live blockers</h1>
   <p class="standfirst">
     Status of the five items from the 2 December review, plus what each one is
@@ -283,8 +283,9 @@ footer {
     <strong>Nothing is live.</strong>
     <span>
       The go-live hold stands. The gateway points at sandbox, and production
-      keys are still to be regenerated at go-live. Branch <code>development</code>,
-      12 commits ahead of <code>main</code>, open as MR !1623 (Draft).
+      keys are still to be regenerated at go-live. The work sits on branch
+      <code>development</code>, open as MR !1623 (Draft) and not merged to
+      <code>main</code>.
     </span>
   </div>
 
@@ -310,8 +311,8 @@ footer {
         <tr>
           <td class="num">3</td>
           <td class="item">PAW capture / void</td>
-          <td><span class="pill gate">Gate shut</span></td>
-          <td>One env flag — Ian</td>
+          <td><span class="pill gate">Open on dev</span></td>
+          <td>Same flag on the live server — Eric</td>
         </tr>
         <tr>
           <td class="num">4</td>
@@ -416,10 +417,18 @@ footer {
           Parked is not resolved — it is where a person, not a retry, is what is missing.</li>
     </ul>
     <p>
-      <strong>The remaining gate.</strong> PAW by card is still refused at
-      checkout. The flag defaults to off while the gateway is enabled, which was
-      right until a collector existed. It now exists, so this is the one switch
-      that shipping the collector was meant to open.
+      <strong>The gate, now open on dev.</strong> PAW by card was refused at
+      checkout: the flag unset defaults to off while the gateway is enabled,
+      which was right while nothing captured the holds. The collector exists
+      now, so that flag was the one switch its shipping was meant to open. Set
+      on the dev box 7 December; verified <span class="mono">PAW by card allowed: YES</span>.
+    </p>
+    <p>
+      <strong>It does not carry to production.</strong> <code>.env</code> is
+      per-server, so the same line has to be set wherever the live site runs —
+      step 2 of the go-live steps below. The flag and the scheduled collector
+      are a pair: if <code>picks:collect-paw</code> ever leaves the scheduler,
+      this goes back off in the same change, or PAW by card is free again.
     </p>
     <div class="action">
       <span class="mono">PICKS_ALLOW_PAW_ON_CARD=true</span>
@@ -508,10 +517,10 @@ footer {
     when its URL-to-secret lookup misses.
   </p>
 
-  <h2>Open decisions</h2>
+  <h2>Open decisions and go-live steps</h2>
   <div class="owner">
     <div class="card">
-      <p class="who">Marc</p>
+      <p class="who">Marc · open decisions</p>
       <ol>
         <li><strong>Does "100% replenished" on a prepaid loss mean a card refund
             or store credit?</strong> A refund rate near 45% would threaten the
@@ -527,10 +536,29 @@ footer {
       </ol>
     </div>
     <div class="card">
-      <p class="who">Eric</p>
+      <p class="who">Eric · go-live steps</p>
       <ol>
         <li><strong>Set the signing secret.</strong> The one-column update above.
             Hand-over by password manager or in person, not chat.</li>
+        <li><strong>Set <span class="mono">PICKS_ALLOW_PAW_ON_CARD=true</span> in the
+            live server's environment.</strong> Without it the checkout refuses
+            Pay After Win by card outright. Unset, it defaults to <em>off</em>
+            whenever the gateway is enabled — a deliberate guard from when
+            nothing captured the holds, so on a fresh server the safe default is
+            also the wrong one once we are live. Already set on dev;
+            <code>.env</code> is per-server, so that does not carry.
+            <div class="action">
+              <span class="mono">PICKS_ALLOW_PAW_ON_CARD=true</span>
+              <button class="copy" type="button" data-copy="PICKS_ALLOW_PAW_ON_CARD=true">Copy</button>
+            </div>
+            <strong>Precondition:</strong> <code>picks:collect-paw</code> must be
+            running on that server's scheduler. The flag lets a hold be placed;
+            the collector is the only thing that ever captures or releases one.
+            Check before setting it:
+            <div class="action">
+              <span class="mono">sudo -u www-data php artisan schedule:list | grep collect-paw</span>
+              <button class="copy" type="button" data-copy="sudo -u www-data php artisan schedule:list | grep collect-paw">Copy</button>
+            </div></li>
         <li><strong>Confirm production's picks connection is the graded
             database.</strong> The deploy docs say it is, and the RDS endpoint is a
             private address so it cannot be checked from a workstation. One
@@ -569,7 +597,7 @@ footer {
 
   <footer>
     <p>
-      Checked against the running code on 4 December 2026. Statuses change
+      Checked against the running code on 7 December 2026. Statuses change
       with the branch, not with this page — the canonical copy lives in the
       repository at <code>docs/picks-payments-blocker-status.md</code>.
     </p>

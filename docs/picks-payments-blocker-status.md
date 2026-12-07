@@ -1,7 +1,7 @@
 # Picks payments — blocker status
 
-As of **2026-12-04**. Branch `development`, 12 commits ahead of `main`,
-open as MR !1623 (Draft). **Nothing is live.** The go-live hold from the
+Updated **2026-12-07**. The work sits on branch `development`, open as
+MR !1623 (Draft) and not merged to `main`. **Nothing is live.** The go-live hold from the
 2026-12-02 group review stands, and production keys are still to be
 regenerated at go-live.
 
@@ -15,7 +15,7 @@ Every state below was checked against the running code, not recalled.
 |---|---|---|---|
 | 1 | Unpaid record-purchase route | **Closed** | — |
 | 2 | Analysis in page source | **Closed** | — |
-| 3 | PAW capture / void | **Built, gate still shut** | one env flag (below) |
+| 3 | PAW capture / void | **Built, open on dev** | same flag on the live server |
 | 4 | Sales reporting to experts | **Built, cannot send** | signing secret (Eric) |
 | 5 | Webhook registration | **Receivers built, neither registered** | public host · portal · secret |
 
@@ -53,16 +53,22 @@ picks:collect-paw   */15 * * * *
   run, rather than retried 96 times a day
 - a failed settle stays `authorized` and the command exits non-zero
 
-**The remaining gate:** PAW by card is still refused at checkout.
-`PICKS_ALLOW_PAW_ON_CARD` is unset, which defaults to off while the gateway is
-enabled — correct until a collector existed. It now exists, so this is the one
-flag the collector shipping was meant to open:
+**The gate, now open on dev:** PAW by card was refused at checkout, because
+`PICKS_ALLOW_PAW_ON_CARD` unset defaults to off while the gateway is enabled —
+correct while nothing captured the holds. The collector exists now, so that
+flag was the one thing its shipping was meant to open. Set on the dev box
+2026-12-07; verified `PAW by card allowed: YES`.
+
+**It does not carry to production.** `.env` is per-server, so the same line has
+to be set wherever the live site runs — see the go-live steps below.
 
 ```
 PICKS_ALLOW_PAW_ON_CARD=true
 ```
 
-Verified today: `PAW by card allowed: NO (checkout refuses PAW)`.
+The flag and the scheduled collector are a pair. If `picks:collect-paw` is
+ever removed from the scheduler, turn this back off in the same change, or PAW
+by card becomes free again.
 
 ### 4 — Sales reporting to experts · built, cannot send
 
@@ -160,9 +166,37 @@ misses.
    packages are allowed, the share split needs a rule.
 4. **A hold that expires before its play grades** — re-authorise, or write off?
 
-## Open decisions — Eric
+## Go-live steps — Eric
 
-1. **Confirm production's picks connection is the graded database.** The deploy
+1. **Set the signing secret** on the experts `api_keys` row — the one-column
+   update above, which unblocks four things at once. Runbook:
+   `deploy/RUNBOOK-storefront-signing-secret.md`. Hand the value over by
+   password manager or in person, not chat.
+
+2. **Set `PICKS_ALLOW_PAW_ON_CARD=true` in the live server's `.env`.**
+
+   ```
+   PICKS_ALLOW_PAW_ON_CARD=true
+   ```
+
+   Without it the checkout refuses Pay After Win by card outright, with
+   "Pay After Win cannot be paid by card yet." Unset, it defaults to **off**
+   whenever the gateway is enabled — a deliberate guard from when nothing
+   captured the holds, so on a fresh server the safe default is also the wrong
+   one once we are live. It is already set on the dev box; `.env` is
+   per-server, so that does not carry.
+
+   **Precondition:** `picks:collect-paw` must be running on that server's
+   scheduler (`*/15 * * * *`). The flag and the collector are a pair — the
+   flag lets a hold be placed, the collector is the only thing that ever
+   captures or releases it. Confirm the scheduler is alive there before
+   setting it:
+
+   ```bash
+   sudo -u www-data php artisan schedule:list | grep collect-paw
+   ```
+
+3. **Confirm production's picks connection is the graded database.** The deploy
    docs say it is (`sd_experts_stgdb` on `sportsdatadb-2`, read as `odds_stg`,
    the same database devexperts grades into as `experts_stg`). Not verifiable
    from a workstation — the RDS endpoint is a private VPC address. One command
@@ -175,8 +209,9 @@ misses.
    Expect `database = sd_experts_stgdb`, `username = odds_stg`. Anything else
    and the collector finds no graded rows, reports `waiting`, and PAW is
    quietly free.
-2. **A public host for the two webhooks**, staging or production.
-3. **Who sets the production Authorize.Net keys**, and the regeneration at
+4. **A public host for the two webhooks**, staging or production.
+
+5. **Who sets the production Authorize.Net keys**, and the regeneration at
    go-live — note that generating a new Signature Key invalidates the old one
    immediately, so the `.env` must change in the same breath.
 
