@@ -274,6 +274,7 @@ class CollectPawHolds extends Command
                 '  %d settlement(s) could not be reported upstream — capper share will be short until replayed.',
                 $unreported
             ));
+            $this->warn('  Replay them once the cause is fixed: php artisan picks:replay-settlements');
         }
 
         $this->info(sprintf(
