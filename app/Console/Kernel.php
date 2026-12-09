@@ -269,6 +269,35 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping(30)
             ->runInBackground();
 
+        // Find checkouts that never finished.
+        //
+        // Checkout writes its rows 'pending', charges, then records the
+        // answer. If the request dies between the charge and that write, the
+        // rows stay 'pending' — and 'pending' entitles the buyer to nothing,
+        // so a cart that WAS charged leaves someone who paid and got no
+        // picks. The webhook cannot rescue it either: it matches on
+        // gateway_transaction_id, the field the dead request never wrote.
+        //
+        // Hourly, not every fifteen minutes. A row is not even considered
+        // until it is 15 minutes old — an Accept.js token expires in about
+        // that long, so anything younger may still legitimately be
+        // mid-charge — and these are rare. Checking four times as often would
+        // find nothing four times as often.
+        //
+        // READ-ONLY as scheduled. The write path is --abandon, which is
+        // deliberately not passed here: it closes out rows that provably
+        // never reached the gateway, and that judgement belongs to a person
+        // looking at the list, not to a timer. So a repeat run writes
+        // nothing, every run prints "at risk N / abandoned N / marked 0", and
+        // the whole table is one bounded query — no query per row.
+        //
+        // Exits non-zero while anything is at risk, which is the point: money
+        // may be unaccounted for and a clean-looking run would hide it.
+        $schedule->command('picks:reconcile-orders')
+            ->hourly()
+            ->withoutOverlapping(30)
+            ->runInBackground();
+
         // MLB 2026 pipeline
         $schedule->command('mlb:update-results')->dailyAt('06:00')->runInBackground();
         // Persist qualifiers to mlb_qualifiers for today’s board (non-final games only, automatic refresh)

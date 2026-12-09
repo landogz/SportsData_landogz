@@ -5,6 +5,7 @@ namespace Tests\Feature\Picks;
 use App\Models\Picks\PicksOrder;
 use App\Services\Payments\AuthorizeNetGateway;
 use App\Services\Picks\CheckoutService;
+use App\Services\Picks\PicksEntitlementService;
 use App\Services\Picks\PriceAuthority;
 use App\Services\Picks\SalesLedgerService;
 use App\Services\Picks\StorefrontCatalogueService;
@@ -395,5 +396,45 @@ class CheckoutChargeRecordTest extends PicksDatabaseTestCase
         $this->checkout([$this->item(1)]);
 
         $this->assertSame('upstream', data_get(PicksOrder::first()->meta, 'sale.mode'));
+    }
+
+    // -----------------------------------------------------------------
+    // The reference an order is stamped with, and the one delivery uses
+    // -----------------------------------------------------------------
+
+    /**
+     * These have to be the same string or a buyer loses access to picks they
+     * paid for, silently. The derivation was written out twice — once in the
+     * controller, once in PicksEntitlementService — and agreed only by
+     * coincidence of nobody having edited either.
+     */
+    public function test_the_order_is_stamped_with_the_reference_delivery_looks_up(): void
+    {
+        $user = new \App\Models\User();
+        $user->id = 4242;
+
+        $this->actingAs($user);
+
+        $service = new CheckoutService($this->prices(), $this->gateway(true), $this->catalogue());
+        $service->checkout(
+            [$this->item(1)],
+            app(PicksEntitlementService::class)->memberRef(),
+            $user->id,
+            'desc',
+            'tok',
+            'card'
+        );
+
+        $order = PicksOrder::first();
+
+        $this->assertSame('4242', $order->member_ref);
+        $this->assertSame(
+            app(PicksEntitlementService::class)->memberRef(),
+            $order->member_ref,
+            'An order stamped with one reference and read back by another is a paid pick nobody can see.'
+        );
+
+        // And the end that matters: entitlement actually finds it.
+        $this->assertTrue(app(PicksEntitlementService::class)->owns('1', null));
     }
 }

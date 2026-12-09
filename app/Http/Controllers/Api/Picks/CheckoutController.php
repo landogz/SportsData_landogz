@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Picks;
 
 use App\Http\Controllers\Controller;
 use App\Services\Picks\CheckoutService;
+use App\Services\Picks\PicksEntitlementService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,7 +19,13 @@ use Illuminate\Support\Facades\Auth;
 class CheckoutController extends Controller
 {
     public function __construct(
-        private CheckoutService $checkout
+        private CheckoutService $checkout,
+        // Not for entitlement here — only for memberRef(). What an order is
+        // stamped with and what delivery looks orders up by have to be the
+        // same string, so there is exactly one place that decides it. Derived
+        // twice, a change to either would silently cut buyers off from picks
+        // they had paid for.
+        private PicksEntitlementService $entitlements
     ) {}
 
     public function store(Request $request): JsonResponse
@@ -42,7 +49,7 @@ class CheckoutController extends Controller
         $result = $this->checkout->checkout(
             $validated['items'],
             // Bound from the session. A client-supplied member is never trusted.
-            $user ? (string) ($user->id ?? $user->email ?? 'member') : 'guest',
+            $this->entitlements->memberRef(),
             $user?->id,
             $validated['data_descriptor'],
             $validated['data_value'],

@@ -286,8 +286,22 @@ class StorefrontCatalogueService
             ];
         }
 
-        // shortcut: signs browser amount_cents/payment_ref until server-side payment confirm exists;
-        // do not flip PICKS_API_ACTIVE until Ian records purchases only after confirmed pay.
+        // The warning that used to sit here said not to flip PICKS_API_ACTIVE
+        // until purchases were recorded only after confirmed payment, because
+        // this method signed whatever amount_cents and payment_ref the browser
+        // sent. That was true of the only caller it had at the time — the
+        // legacy record-purchase route.
+        //
+        // It is no longer true of the path that matters. CheckoutService
+        // prices every line on the server, charges, and calls this only once
+        // the gateway has confirmed, passing its own figures; the browser's
+        // amount is advisory and only logged on a mismatch. The legacy route
+        // still exists but closes itself whenever the gateway is enabled
+        // (see picks.allow_unpaid_record), which is the same condition.
+        //
+        // So turning reporting on is now a go-live step rather than a hazard.
+        // Left as a note instead of deleted because the old comment said the
+        // opposite, in the exact place somebody checks before flipping it.
         $sent = $this->signedPost('record_purchase', $order);
 
         return [
