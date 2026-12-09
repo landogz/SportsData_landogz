@@ -76,20 +76,28 @@ class CheckoutChargeRecordTest extends PicksDatabaseTestCase
         return $gateway;
     }
 
-    private function catalogue(): StorefrontCatalogueService
+    private function catalogue(bool $reports = true): StorefrontCatalogueService
     {
         $catalogue = Mockery::mock(StorefrontCatalogueService::class);
-        $catalogue->shouldReceive('recordPurchases')->andReturn([
-            'status' => true, 'message' => 'Purchase recorded.', 'data' => [],
-        ]);
+
+        // Note what this returns rather than throws. The upstream call answers
+        // status false on an outage; it does not raise. A try/catch alone never
+        // sees it.
+        $catalogue->shouldReceive('recordPurchases')->andReturn($reports
+            ? ['status' => true, 'message' => 'Purchase recorded.', 'data' => []]
+            : ['status' => false, 'message' => 'Purchase failed.', 'data' => []]);
 
         return $catalogue;
     }
 
     /** @param list<array<string, mixed>> $items */
-    private function checkout(array $items, bool $approved = true): array
+    private function checkout(array $items, bool $approved = true, bool $reports = true): array
     {
-        $service = new CheckoutService($this->prices(), $this->gateway($approved), $this->catalogue());
+        $service = new CheckoutService(
+            $this->prices(),
+            $this->gateway($approved),
+            $this->catalogue($reports)
+        );
 
         return $service->checkout($items, 'm-1', 1, 'COMMON.ACCEPT.INAPP.PAYMENT', 'tok_'.uniqid(), 'card');
     }
@@ -265,6 +273,72 @@ class CheckoutChargeRecordTest extends PicksDatabaseTestCase
         $this->checkout([['pick_id' => 1, 'purchase_type' => 'PREPAID', 'amount_cents' => 1]]);
 
         $this->assertSame(2500, (int) PicksOrder::first()->amount_cents);
+    }
+
+    // -----------------------------------------------------------------
+    // Whether the sale reached the capper report
+    // -----------------------------------------------------------------
+
+    public function test_a_reported_sale_is_recorded_as_reported(): void
+    {
+        $this->checkout([$this->item(1)]);
+
+        $this->assertTrue(data_get(PicksOrder::first()->meta, 'sale.reported'));
+    }
+
+    /**
+     * The gap this closes. The upstream call RETURNS status false on an
+     * outage — it does not throw — so the old try/catch never saw it and the
+     * return value was discarded. The sale was then missing from the capper
+     * report with nothing recording which ones.
+     */
+    public function test_an_unreported_sale_is_findable_afterwards(): void
+    {
+        $result = $this->checkout([$this->item(1)], reports: false);
+
+        // The buyer paid and must still get their picks.
+        $this->assertTrue($result['ok']);
+        $this->assertSame(PicksOrder::STATUS_CAPTURED, PicksOrder::first()->status);
+
+        $note = data_get(PicksOrder::first()->meta, 'sale');
+        $this->assertFalse($note['reported'], 'An unreported sale must be findable, not silent.');
+        $this->assertSame('Purchase failed.', $note['report_message']);
+    }
+
+    public function test_every_row_of_the_cart_carries_the_reporting_result(): void
+    {
+        // Capper share is per pick, so one unflagged row is one sale nobody
+        // can account for.
+        $this->checkout([$this->item(1), $this->item(2), $this->item(3)], reports: false);
+
+        $this->assertSame(3, PicksOrder::count());
+        foreach (PicksOrder::all() as $order) {
+            $this->assertFalse(data_get($order->meta, 'sale.reported'));
+        }
+    }
+
+    /**
+     * meta also holds the delivery snapshot — the write-up the buyer is served
+     * and the record for a grading dispute. Writing the sale note must merge,
+     * never replace.
+     */
+    public function test_the_reporting_note_does_not_destroy_the_delivery_snapshot(): void
+    {
+        $this->checkout([$this->item(1)], reports: false);
+
+        $meta = PicksOrder::first()->meta;
+
+        $this->assertArrayHasKey('sale', $meta);
+        $this->assertArrayHasKey('delivery', $meta, 'The snapshot is what the buyer gets. It must survive.');
+        $this->assertSame('Marc', $meta['expert']);
+    }
+
+    public function test_a_failed_payment_reports_no_sale_at_all(): void
+    {
+        // Nothing was taken, so there is nothing to report and no gap to flag.
+        $this->checkout([$this->item(1)], approved: false);
+
+        $this->assertNull(data_get(PicksOrder::first()->meta, 'sale'));
     }
 
     // -----------------------------------------------------------------

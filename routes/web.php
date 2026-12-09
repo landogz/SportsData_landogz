@@ -1151,6 +1151,16 @@ Route::prefix('api/v1/member-promo-codes')->middleware(['auth', 'admin'])->name(
 Route::get('/member-promo-codes', [\App\Http\Controllers\MemberPromo\MemberPromoPageController::class, 'index'])
     ->name('member-promo-codes.index')
     ->middleware(['auth', 'admin']);
+
+// Picks sales ledger. Admin only — it lists every member's purchases and what
+// they paid, and its one action re-sends a sale to the Experts app.
+Route::get('/picks-sales', [\App\Http\Controllers\Picks\PicksSalesPageController::class, 'index'])
+    ->name('picks-sales.index')
+    ->middleware(['auth', 'admin']);
+Route::post('/api/v1/picks-sales/{orderRef}/report', [\App\Http\Controllers\Api\Picks\PicksSalesController::class, 'report'])
+    ->name('api.v1.picks-sales.report')
+    ->middleware(['auth', 'admin', 'throttle:30,1']);
+
 Route::get('/twominutes-4d', [\App\Http\Controllers\Twominutes4d\Twominutes4dPageController::class, 'index'])
     ->name('twominutes-4d.index')
     ->middleware('auth');

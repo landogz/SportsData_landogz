@@ -257,8 +257,18 @@ class CheckoutService
         // the money is actually authorised or taken. A failure here must not
         // undo a good payment, so it is caught and logged rather than thrown —
         // the buyer has paid and must get their picks either way.
+        //
+        // The ANSWER has to be kept, though, and for a while it was not. This
+        // call does not throw on an upstream failure: it returns status false,
+        // and the return value used to be discarded entirely. So an outage
+        // left no log, no flag and nothing to retry — the sale was simply
+        // missing from the capper report, with no way to find which ones. The
+        // same hole was fixed one step later for settlements; this is the
+        // sale's half of it.
+        $reported = ['status' => false, 'message' => 'not attempted'];
+
         try {
-            $this->catalogue->recordPurchases(array_map(static fn (PicksOrder $o): array => [
+            $reported = $this->catalogue->recordPurchases(array_map(static fn (PicksOrder $o): array => [
                 'order_ref' => $o->order_ref,
                 'pick_id' => $o->pick_id,
                 'group_key' => $o->group_key,
@@ -273,10 +283,38 @@ class CheckoutService
                 'bought_at' => (string) $o->bought_at,
             ], $rows), $memberRef);
         } catch (\Throwable $e) {
+            $reported = ['status' => false, 'message' => $e->getMessage()];
+        }
+
+        if (! $reported['status']) {
             Log::error('picks.sale_reporting_failed', [
                 'cart_ref' => $cartRef,
                 'transaction_id' => $result['transaction_id'],
-                'error' => $e->getMessage(),
+                'orders' => array_map(static fn (PicksOrder $o): string => (string) $o->order_ref, $rows),
+                'message' => (string) $reported['message'],
+            ]);
+        }
+
+        // Recorded on every row either way, so an unreported sale is findable
+        // afterwards instead of being missing from a report nobody reconciles.
+        //
+        // meta is merged, never replaced: it already holds the delivery
+        // snapshot, which is what the buyer is served and the record for a
+        // grading dispute.
+        //
+        // Retrying is safe — record_purchase upstream is idempotent by
+        // order_ref and answers duplicate:true — but it is not safe forever:
+        // it returns 409 once the pick's lock time passes, so an unreported
+        // sale has only until kickoff to be re-sent.
+        $saleNote = [
+            'reported' => (bool) $reported['status'],
+            'report_message' => (string) $reported['message'],
+            'reported_at' => now('America/New_York')->toDateTimeString(),
+        ];
+
+        foreach ($rows as $row) {
+            $row->update([
+                'meta' => array_merge((array) $row->meta, ['sale' => $saleNote]),
             ]);
         }
 
