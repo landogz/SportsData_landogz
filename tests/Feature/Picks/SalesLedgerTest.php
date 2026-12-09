@@ -235,4 +235,74 @@ class SalesLedgerTest extends PicksDatabaseTestCase
         $this->assertSame(1, $this->ledger()->summary(['days' => 90])['orders']);
         $this->assertSame(1, $this->ledger()->summary(['days' => 0])['orders'], 'All time means all time.');
     }
+
+    // -----------------------------------------------------------------
+    // Stored here versus actually sent
+    // -----------------------------------------------------------------
+
+    /**
+     * The bug this state exists to kill.
+     *
+     * With PICKS_PURCHASE_API_ACTIVE off — which is how production runs today
+     * — recordPurchase stores the sale locally and answers SUCCESS. A bare
+     * reported:true then claims the Experts app was told, for every sale, and
+     * the page fills with green ticks for sales nobody upstream has seen.
+     */
+    public function test_a_sale_stored_locally_does_not_read_as_reported(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_CAPTURED, ['sale' => [
+            'reported' => true,
+            'mode' => 'local',
+            'report_message' => 'Purchase recorded locally (upstream reporting off).',
+        ]]);
+
+        $this->assertSame(
+            'local',
+            $this->ledger()->gatesFor($order)['sale'],
+            'Success with reporting off means stored, not reported.'
+        );
+    }
+
+    public function test_a_sale_actually_sent_reads_yes(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_CAPTURED, ['sale' => [
+            'reported' => true,
+            'mode' => 'upstream',
+        ]]);
+
+        $this->assertSame('yes', $this->ledger()->gatesFor($order)['sale']);
+    }
+
+    public function test_local_only_is_counted_apart_from_the_failures(): void
+    {
+        // Mixing them would hide the real failures behind a number that is
+        // just "every sale so far".
+        $this->order(PicksOrder::STATUS_CAPTURED, ['sale' => ['reported' => true, 'mode' => 'local']]);
+        $this->order(PicksOrder::STATUS_CAPTURED, ['sale' => ['reported' => true, 'mode' => 'local']]);
+        $this->order(PicksOrder::STATUS_CAPTURED, ['sale' => ['reported' => false, 'mode' => 'upstream']]);
+        $this->order(PicksOrder::STATUS_CAPTURED, ['sale' => ['reported' => true, 'mode' => 'upstream']]);
+
+        $summary = $this->ledger()->summary();
+
+        $this->assertSame(2, $summary['local_only']);
+        $this->assertSame(1, $summary['unreported']);
+    }
+
+    public function test_the_local_filter_finds_them(): void
+    {
+        $local = $this->order(PicksOrder::STATUS_CAPTURED, ['sale' => ['reported' => true, 'mode' => 'local']]);
+        $this->order(PicksOrder::STATUS_CAPTURED, ['sale' => ['reported' => true, 'mode' => 'upstream']]);
+
+        $items = $this->ledger()->page(['reported' => 'local'])->items();
+
+        $this->assertCount(1, $items);
+        $this->assertSame($local->order_ref, $items[0]->order_ref);
+    }
+
+    public function test_a_local_sale_that_took_no_money_still_owes_nothing(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_FAILED, ['sale' => ['reported' => true, 'mode' => 'local']]);
+
+        $this->assertSame('n/a', $this->ledger()->gatesFor($order)['sale']);
+    }
 }

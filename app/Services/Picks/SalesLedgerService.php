@@ -42,6 +42,17 @@ class SalesLedgerService
 
     public const REPORTED_UNKNOWN = 'unknown';
 
+    /**
+     * Stored here and never sent.
+     *
+     * With PICKS_PURCHASE_API_ACTIVE off — which is how production runs today
+     * — recordPurchase writes the sale locally and answers success. Nothing is
+     * broken, but the Experts app has not been told, so this must not read as
+     * reported. Every one of these still needs sending once reporting is
+     * switched on.
+     */
+    public const REPORTED_LOCAL = 'local';
+
     /** Nothing is owed — the payment never succeeded. */
     public const REPORTED_NA = 'n/a';
 
@@ -74,6 +85,8 @@ class SalesLedgerService
             // Only money that actually moved or is held.
             'gross_cents' => (int) (clone $base)->whereIn('status', self::BILLABLE)->sum('amount_cents'),
             'unreported' => (clone $base)->where($this->unreportedSale())->count(),
+            // Stored here, never sent. Not a failure, but still owed upstream.
+            'local_only' => (clone $base)->where($this->localOnlySale())->count(),
             'unsettled' => (clone $base)->where($this->unreportedSettlement())->count(),
             'at_risk' => (clone $base)
                 ->where('status', PicksOrder::STATUS_PENDING)
@@ -95,6 +108,8 @@ class SalesLedgerService
         return [
             'sale' => match (true) {
                 ! $billable => self::REPORTED_NA,
+                // Recorded locally only. Success, but upstream has not heard.
+                $sale === true && data_get($order->meta, 'sale.mode') === 'local' => self::REPORTED_LOCAL,
                 $sale === true => self::REPORTED_YES,
                 $sale === false => self::REPORTED_NO,
                 // No note at all: predates the flag. Not the same as reported.
@@ -147,6 +162,7 @@ class SalesLedgerService
 
         match ($filters['reported'] ?? '') {
             'no' => $query->where($this->unreportedSale()),
+            'local' => $query->where($this->localOnlySale()),
             'unsettled' => $query->where($this->unreportedSettlement()),
             'at_risk' => $query
                 ->where('status', PicksOrder::STATUS_PENDING)
@@ -180,6 +196,21 @@ class SalesLedgerService
         return fn (Builder $q) => $q
             ->whereIn('status', self::BILLABLE)
             ->where('meta->sale->reported', false);
+    }
+
+    /**
+     * A sale that succeeded locally and was never sent.
+     *
+     * Kept separate from the failures on purpose. These are not broken — with
+     * reporting off there was nothing to send — but they are owed upstream,
+     * and mixing them into the failure count would hide the real ones behind
+     * a number that is simply "every sale so far".
+     */
+    private function localOnlySale(): callable
+    {
+        return fn (Builder $q) => $q
+            ->whereIn('status', self::BILLABLE)
+            ->where('meta->sale->mode', 'local');
     }
 
     private function unreportedSettlement(): callable

@@ -81,6 +81,9 @@ class PicksSalesController extends Controller
                     'report_message' => (string) $result['message'],
                     'reported_at' => now('America/New_York')->toDateTimeString(),
                     'retried' => true,
+                    // Only reachable with reporting on, so a success here
+                    // really did leave the building.
+                    'mode' => 'upstream',
                 ]),
             ]),
         ]);

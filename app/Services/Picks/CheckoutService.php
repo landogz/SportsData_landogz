@@ -306,10 +306,23 @@ class CheckoutService
         // order_ref and answers duplicate:true — but it is not safe forever:
         // it returns 409 once the pick's lock time passes, so an unreported
         // sale has only until kickoff to be re-sent.
+        // "Reported" is not the same as "the capper report knows".
+        //
+        // With PICKS_PURCHASE_API_ACTIVE off, recordPurchase stores the sale
+        // locally and answers SUCCESS, because with upstream reporting off
+        // nothing is owed. True as far as it goes — but a bare reported:true
+        // would then claim the Experts app had been told, for every sale, in
+        // exactly the configuration production runs in today. The ledger page
+        // would show a screen full of green ticks for sales nobody upstream
+        // has ever seen.
+        //
+        // So the mode is recorded alongside it. Keyed off the same config the
+        // service itself branches on, so the two cannot drift.
         $saleNote = [
             'reported' => (bool) $reported['status'],
             'report_message' => (string) $reported['message'],
             'reported_at' => now('America/New_York')->toDateTimeString(),
+            'mode' => config('picks.purchase_api_active') ? 'upstream' : 'local',
         ];
 
         foreach ($rows as $row) {

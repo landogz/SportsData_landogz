@@ -26,6 +26,7 @@
   .psl-pill.is-yes{background:#dcfce7;color:#166534}
   .psl-pill.is-no{background:#fee2e2;color:#991b1b}
   .psl-pill.is-unknown{background:#f1f5f9;color:#475569}
+  .psl-pill.is-local{background:#e0e7ff;color:#3730a3}
   .psl-pill.is-na{background:transparent;color:#94a3b8}
   .psl-pill.is-captured{background:#dcfce7;color:#166534}
   .psl-pill.is-authorized{background:#dbeafe;color:#1e40af}
@@ -59,6 +60,10 @@
       <div class="psl-tile-label">Sale not reported</div>
       <div class="psl-tile-value">{{ number_format($summary['unreported']) }}</div>
     </div>
+    <div class="psl-tile {{ $summary['local_only'] > 0 ? 'is-warn' : '' }}">
+      <div class="psl-tile-label">Stored, never sent</div>
+      <div class="psl-tile-value">{{ number_format($summary['local_only']) }}</div>
+    </div>
     <div class="psl-tile {{ $summary['unsettled'] > 0 ? 'is-warn' : '' }}">
       <div class="psl-tile-label">Settlement not sent</div>
       <div class="psl-tile-value">{{ number_format($summary['unsettled']) }}</div>
@@ -77,6 +82,16 @@
       prints the same list from the server.
     </div>
   @endif
+
+  @unless (config('picks.purchase_api_active'))
+    <div class="psl-note">
+      <strong>Upstream reporting is off (PICKS_PURCHASE_API_ACTIVE).</strong>
+      Sales are being stored here and not sent to the Experts app, so they read
+      <span class="psl-pill is-local">local</span> rather than reported. Retry
+      refuses while the switch is off &mdash; it would mark them sent without
+      sending anything. Turn reporting on first, then clear the list.
+    </div>
+  @endunless
 
   @if ($summary['unreported'] > 0)
     <div class="psl-note">
@@ -115,6 +130,7 @@
         <select id="psl-reported" name="reported">
           <option value="">Everything</option>
           <option value="no" @selected(($filters['reported'] ?? '') === 'no')>Sale not reported</option>
+          <option value="local" @selected(($filters['reported'] ?? '') === 'local')>Stored, never sent</option>
           <option value="unsettled" @selected(($filters['reported'] ?? '') === 'unsettled')>Settlement not sent</option>
           <option value="at_risk" @selected(($filters['reported'] ?? '') === 'at_risk')>Possibly charged</option>
         </select>
@@ -183,12 +199,15 @@
                 @if ($gates['sale'] === 'unknown')
                   <div class="psl-muted" title="Written before the sale flag existed.">no record either way</div>
                 @endif
+                @if ($gates['sale'] === 'local')
+                  <div class="psl-muted" title="PICKS_PURCHASE_API_ACTIVE was off, so nothing was sent.">stored here only</div>
+                @endif
               </td>
               <td>
                 <span class="psl-pill is-{{ str_replace('/', '', $gates['settlement']) }}">{{ $gates['settlement'] }}</span>
               </td>
               <td class="text-end">
-                @if (in_array($gates['sale'], ['no', 'unknown'], true))
+                @if (in_array($gates['sale'], ['no', 'unknown', 'local'], true))
                   <button type="button" class="psl-btn psl-btn-retry" data-psl-retry>Retry</button>
                 @endif
               </td>

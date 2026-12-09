@@ -6,6 +6,7 @@ use App\Models\Picks\PicksOrder;
 use App\Services\Payments\AuthorizeNetGateway;
 use App\Services\Picks\CheckoutService;
 use App\Services\Picks\PriceAuthority;
+use App\Services\Picks\SalesLedgerService;
 use App\Services\Picks\StorefrontCatalogueService;
 use Mockery;
 
@@ -352,5 +353,47 @@ class CheckoutChargeRecordTest extends PicksDatabaseTestCase
         // The end-to-end point of the fix: a checkout that completes leaves no
         // pending rows at all, so the reconcile report stays empty.
         $this->assertSame(0, PicksOrder::where('status', PicksOrder::STATUS_PENDING)->count());
+    }
+
+    // -----------------------------------------------------------------
+    // Against the real reporting service, not a mock of it
+    // -----------------------------------------------------------------
+
+    /**
+     * The mock cannot catch this one, because the behaviour lives in the real
+     * service: with PICKS_PURCHASE_API_ACTIVE off it stores the sale locally
+     * and answers SUCCESS. The note must say so, or the ledger shows a green
+     * tick for every sale in the configuration production runs in today.
+     */
+    public function test_a_sale_stored_locally_is_marked_local_not_reported(): void
+    {
+        config(['picks.purchase_api_active' => false]);
+
+        $service = new CheckoutService(
+            $this->prices(),
+            $this->gateway(true),
+            app(StorefrontCatalogueService::class)   // the real one
+        );
+
+        $service->checkout([$this->item(1)], 'm-1', 1, 'desc', 'tok', 'card');
+
+        $note = data_get(PicksOrder::first()->meta, 'sale');
+
+        $this->assertTrue($note['reported'], 'Storing locally is not a failure.');
+        $this->assertSame('local', $note['mode'], 'But upstream has not been told.');
+        $this->assertSame(
+            'local',
+            app(SalesLedgerService::class)->gatesFor(PicksOrder::first())['sale'],
+            'And the ledger must not call that reported.'
+        );
+    }
+
+    public function test_the_mode_follows_the_switch(): void
+    {
+        config(['picks.purchase_api_active' => true]);
+
+        $this->checkout([$this->item(1)]);
+
+        $this->assertSame('upstream', data_get(PicksOrder::first()->meta, 'sale.mode'));
     }
 }

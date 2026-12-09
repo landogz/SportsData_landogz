@@ -242,4 +242,28 @@ class PicksSalesRetryTest extends PicksDatabaseTestCase
         $response->assertSee('unknown');
         $response->assertSee('no record either way');
     }
+
+    public function test_the_page_warns_while_reporting_is_off(): void
+    {
+        // Without this banner the local pills look like an unexplained
+        // problem, and Retry looks broken when it refuses.
+        config(['picks.purchase_api_active' => false]);
+        $this->order(PicksOrder::STATUS_CAPTURED, ['sale' => ['reported' => true, 'mode' => 'local']]);
+
+        $response = $this->actingAs($this->admin())->get('/picks-sales');
+
+        $response->assertStatus(200);
+        $response->assertSee('Upstream reporting is off');
+        $response->assertSee('Stored, never sent');
+    }
+
+    public function test_a_retried_sale_is_marked_as_actually_sent(): void
+    {
+        $this->upstream(200);
+        $order = $this->order(PicksOrder::STATUS_CAPTURED, ['sale' => ['reported' => true, 'mode' => 'local']]);
+
+        $this->actingAs($this->admin())->retry()->assertStatus(200);
+
+        $this->assertSame('upstream', data_get($order->fresh()->meta, 'sale.mode'));
+    }
 }
