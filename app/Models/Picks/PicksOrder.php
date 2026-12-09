@@ -16,7 +16,14 @@ use Illuminate\Database\Eloquent\Model;
  */
 class PicksOrder extends Model
 {
-    /** Taken, not authorised yet — nothing has reached the gateway. */
+    /**
+     * Written at checkout, before the gateway is called.
+     *
+     * Entitles the buyer to nothing. A row still pending minutes later did not
+     * finish: check charge_attempted_at to see whether the gateway was reached
+     * before the request died, and run picks:reconcile-orders rather than
+     * reading the status alone.
+     */
     public const STATUS_PENDING = 'pending';
 
     /** PAW hold placed. Money is reserved, not taken. */
@@ -44,6 +51,7 @@ class PicksOrder extends Model
         'user_id' => 'integer',
         'meta' => 'array',
         'captured_at' => 'datetime',
+        'charge_attempted_at' => 'datetime',
     ];
 
     /** Paid for, so the write-up can be handed over. */

@@ -16,10 +16,13 @@ use Illuminate\Support\Str;
  *   1. Price every line on the SERVER. Reject the cart if any line cannot be
  *      priced — a locked play, a missing one, or a catalogue that is not live.
  *   2. Write pending rows, so a charge that succeeds while the response is
- *      lost still has a record on our side.
+ *      lost still has a record on our side. Stamp charge_attempted_at just
+ *      before the gateway call, so that record says whether money was ever
+ *      asked for — picks:reconcile-orders is what reads it.
  *   3. Charge ONCE for the cart total. Gateway fees are per transaction, so
  *      three picks in one cart is one charge, not three.
- *   4. Record the outcome against every row.
+ *   4. Record the outcome against every row, in one transaction. Half a cart
+ *      recorded is a buyer who paid for picks they cannot see.
  *
  * The browser's claimed amount is never used. It is passed to PriceAuthority
  * only so a mismatch can be logged.
@@ -176,6 +179,25 @@ class CheckoutService
             return $created;
         });
 
+        // Record that the gateway is about to be called, BEFORE calling it.
+        //
+        // A pending row is ambiguous on its own: it can mean the request died
+        // before any money was asked for, or that the charge went through and
+        // the answer was lost. The first is litter; the second means a card was
+        // charged for picks that were never handed over. Telling them apart
+        // afterwards would need a query this gateway wrapper cannot make.
+        //
+        // One timestamp settles it. Written before the call, so if it is
+        // present on a stranded row the gateway was definitely reached, and if
+        // it is absent the charge definitely never happened.
+        //
+        // cart_ref is also the invoiceNumber sent to Authorize.Net, and it is
+        // 17 characters, so it survives their 20-character truncation intact
+        // and is the key to find the transaction in the portal.
+        PicksOrder::where('cart_ref', $cartRef)->update([
+            'charge_attempted_at' => now(),
+        ]);
+
         // 3. One charge for the cart.
         $result = $this->gateway->charge(
             $dataDescriptor,
@@ -193,18 +215,24 @@ class CheckoutService
             ? ($hold ? PicksOrder::STATUS_AUTHORIZED : PicksOrder::STATUS_CAPTURED)
             : PicksOrder::STATUS_FAILED;
 
-        foreach ($rows as $row) {
-            $row->update([
-                'status' => $status,
-                'gateway_transaction_id' => $result['transaction_id'],
-                'gateway_auth_code' => $result['auth_code'],
-                'gateway_response_code' => $result['response_code'],
-                'gateway_message' => $result['message'],
-                'card_last4' => $result['card_last4'],
-                'card_brand' => $result['card_brand'],
-                'captured_at' => ($result['ok'] && ! $hold) ? now() : null,
-            ]);
-        }
+        // All rows or none. A cart charged once must not end up half recorded:
+        // the paid-for rows that did not get written would stay pending, which
+        // does not entitle anyone to anything, and the buyer would have paid
+        // for picks they cannot see.
+        DB::transaction(function () use ($rows, $status, $result, $hold) {
+            foreach ($rows as $row) {
+                $row->update([
+                    'status' => $status,
+                    'gateway_transaction_id' => $result['transaction_id'],
+                    'gateway_auth_code' => $result['auth_code'],
+                    'gateway_response_code' => $result['response_code'],
+                    'gateway_message' => $result['message'],
+                    'card_last4' => $result['card_last4'],
+                    'card_brand' => $result['card_brand'],
+                    'captured_at' => ($result['ok'] && ! $hold) ? now() : null,
+                ]);
+            }
+        });
 
         if (! $result['ok']) {
             Log::warning('picks.checkout_failed', [

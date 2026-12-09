@@ -55,11 +55,19 @@ abstract class PicksDatabaseTestCase extends TestCase
         config(['picks.connection' => self::CONNECTION]);
         DB::setDefaultConnection(self::CONNECTION);
 
-        Artisan::call('migrate', [
-            '--database' => self::CONNECTION,
-            '--path' => 'database/migrations/2026_12_01_090000_create_picks_orders_table.php',
-            '--force' => true,
-        ]);
+        // Named individually, not by directory: a bare migrate would pull in
+        // the whole backlog, which is exactly what the orders migration's own
+        // docblock warns against. Order matters — the second alters the first.
+        foreach ([
+            '2026_12_01_090000_create_picks_orders_table.php',
+            '2026_12_09_090000_add_charge_attempted_at_to_picks_orders.php',
+        ] as $migration) {
+            Artisan::call('migrate', [
+                '--database' => self::CONNECTION,
+                '--path' => 'database/migrations/'.$migration,
+                '--force' => true,
+            ]);
+        }
 
         // The graded-results table, in the shape the collector reads it:
         // only the columns it selects, so a test cannot accidentally depend

@@ -1,0 +1,282 @@
+<?php
+
+namespace Tests\Feature\Picks;
+
+use App\Models\Picks\PicksOrder;
+use App\Services\Payments\AuthorizeNetGateway;
+use App\Services\Picks\CheckoutService;
+use App\Services\Picks\PriceAuthority;
+use App\Services\Picks\StorefrontCatalogueService;
+use Mockery;
+
+/**
+ * Checkout's record of what it did, around the one call that moves money.
+ *
+ * Two orderings are load-bearing here, and neither is visible by reading the
+ * happy path — they only matter when the request dies mid-way.
+ *
+ * First, charge_attempted_at has to be written BEFORE the gateway is called.
+ * Written after, it would be absent on exactly the rows that need it: a cart
+ * charged and never recorded would look identical to one abandoned before
+ * payment, and picks:reconcile-orders would call a real debt litter.
+ *
+ * Second, the outcome has to be written to every row or none. A cart is one
+ * charge covering several picks; half-recording it leaves the rest pending,
+ * pending entitles nobody, and the buyer has paid for picks they cannot see.
+ */
+class CheckoutChargeRecordTest extends PicksDatabaseTestCase
+{
+    /** What charge_attempted_at looked like at the moment the gateway was called. */
+    private mixed $stampAtChargeTime = 'not-called';
+
+    protected function tearDown(): void
+    {
+        Mockery::close();
+        parent::tearDown();
+    }
+
+    private function prices(int $cents = 2500): PriceAuthority
+    {
+        $prices = Mockery::mock(PriceAuthority::class);
+        $prices->shouldReceive('resolve')->andReturn([
+            'ok' => true,
+            'amount_cents' => $cents,
+            'reason' => null,
+            'pick' => ['line' => 'Lakers -3.5', 'expert_name' => 'Marc', 'sport' => 'NBA'],
+        ]);
+        $prices->shouldReceive('reconcile')->andReturnNull();
+
+        return $prices;
+    }
+
+    /**
+     * A gateway that answers $ok, and — the point of this class — looks at the
+     * database the moment it is called, so the ordering can be asserted
+     * rather than assumed.
+     */
+    private function gateway(bool $ok = true): AuthorizeNetGateway
+    {
+        $gateway = Mockery::mock(AuthorizeNetGateway::class);
+        $gateway->shouldReceive('isReady')->andReturn(true);
+        $gateway->shouldReceive('charge')->andReturnUsing(function () use ($ok) {
+            $this->stampAtChargeTime = PicksOrder::query()->value('charge_attempted_at');
+
+            return [
+                'ok' => $ok,
+                'status' => $ok ? 'approved' : 'declined',
+                'transaction_id' => $ok ? 'txn-1' : null,
+                'auth_code' => $ok ? 'ABC123' : null,
+                'response_code' => $ok ? '1' : '2',
+                'message' => $ok ? 'Approved' : 'This transaction has been declined.',
+                'card_last4' => '1111',
+                'card_brand' => 'Visa',
+            ];
+        });
+
+        return $gateway;
+    }
+
+    private function catalogue(): StorefrontCatalogueService
+    {
+        $catalogue = Mockery::mock(StorefrontCatalogueService::class);
+        $catalogue->shouldReceive('recordPurchases')->andReturn([
+            'status' => true, 'message' => 'Purchase recorded.', 'data' => [],
+        ]);
+
+        return $catalogue;
+    }
+
+    /** @param list<array<string, mixed>> $items */
+    private function checkout(array $items, bool $approved = true): array
+    {
+        $service = new CheckoutService($this->prices(), $this->gateway($approved), $this->catalogue());
+
+        return $service->checkout($items, 'm-1', 1, 'COMMON.ACCEPT.INAPP.PAYMENT', 'tok_'.uniqid(), 'card');
+    }
+
+    private function item(int $pickId): array
+    {
+        return ['pick_id' => $pickId, 'purchase_type' => 'PREPAID', 'amount_cents' => 2500];
+    }
+
+    // -----------------------------------------------------------------
+    // The stamp goes down before the money is asked for
+    // -----------------------------------------------------------------
+
+    public function test_the_attempt_is_recorded_before_the_gateway_is_called(): void
+    {
+        $result = $this->checkout([$this->item(1)]);
+
+        $this->assertTrue($result['ok']);
+        $this->assertNotNull(
+            $this->stampAtChargeTime,
+            'charge_attempted_at must already be set when charge() runs. Written afterwards, '
+            .'a charged-but-unrecorded cart is indistinguishable from an abandoned one.'
+        );
+    }
+
+    public function test_every_row_in_the_cart_is_stamped(): void
+    {
+        // The reconcile report groups by cart, and it reads the stamp off the
+        // first row it finds. One unstamped row in a charged cart is enough to
+        // misreport it.
+        $this->checkout([$this->item(1), $this->item(2), $this->item(3)]);
+
+        $this->assertSame(3, PicksOrder::count());
+        $this->assertSame(
+            0,
+            PicksOrder::whereNull('charge_attempted_at')->count(),
+            'No row of a charged cart may be left without the stamp.'
+        );
+    }
+
+    public function test_the_stamp_survives_a_decline(): void
+    {
+        // A decline still reached the gateway. The row ends up failed, so
+        // reconcile will not look at it, but the stamp is the honest record.
+        $result = $this->checkout([$this->item(1)], approved: false);
+
+        $this->assertFalse($result['ok']);
+        $this->assertSame('payment_failed', $result['code']);
+
+        $order = PicksOrder::first();
+        $this->assertSame(PicksOrder::STATUS_FAILED, $order->status);
+        $this->assertNotNull($order->charge_attempted_at);
+    }
+
+    public function test_a_cart_rejected_before_the_gateway_is_never_stamped(): void
+    {
+        // Nothing reached the gateway, so nothing may suggest it did. This is
+        // the case --abandon is allowed to close out.
+        $prices = Mockery::mock(PriceAuthority::class);
+        $prices->shouldReceive('resolve')->andReturn([
+            'ok' => false,
+            'amount_cents' => 0,
+            'reason' => PriceAuthority::REASON_NOT_LIVE,
+            'pick' => null,
+        ]);
+        $prices->shouldReceive('reconcile')->andReturnNull();
+
+        $gateway = Mockery::mock(AuthorizeNetGateway::class);
+        $gateway->shouldReceive('isReady')->andReturn(true);
+        $gateway->shouldReceive('charge')->never();
+
+        $service = new CheckoutService($prices, $gateway, $this->catalogue());
+        $result = $service->checkout([$this->item(1)], 'm-1', 1, 'desc', 'tok', 'card');
+
+        $this->assertFalse($result['ok']);
+        $this->assertSame('unavailable', $result['code']);
+        // Priced before any row is written, so there is nothing to stamp.
+        $this->assertSame(0, PicksOrder::count());
+    }
+
+    // -----------------------------------------------------------------
+    // All rows or none
+    // -----------------------------------------------------------------
+
+    public function test_a_successful_charge_is_recorded_against_every_row(): void
+    {
+        $this->checkout([$this->item(1), $this->item(2), $this->item(3)]);
+
+        $this->assertSame(3, PicksOrder::where('status', PicksOrder::STATUS_CAPTURED)->count());
+        $this->assertSame(
+            0,
+            PicksOrder::where('status', PicksOrder::STATUS_PENDING)->count(),
+            'A pending row left behind a successful charge is a pick someone paid for and cannot see.'
+        );
+        $this->assertSame(3, PicksOrder::where('gateway_transaction_id', 'txn-1')->count());
+    }
+
+    public function test_the_whole_cart_shares_one_charge(): void
+    {
+        // Gateway fees are per transaction, and the webhook matches on the
+        // transaction id, so every row of a cart must carry the same one.
+        $this->checkout([$this->item(1), $this->item(2)]);
+
+        $this->assertSame(1, PicksOrder::distinct()->count('cart_ref'));
+        $this->assertSame(1, PicksOrder::distinct()->count('gateway_transaction_id'));
+    }
+
+    public function test_a_paw_cart_is_held_not_captured(): void
+    {
+        config(['picks.allow_paw_on_card' => true]);
+
+        $result = $this->checkout([
+            ['pick_id' => 1, 'purchase_type' => 'PAW', 'amount_cents' => 2500],
+        ]);
+
+        $this->assertTrue($result['ok'], 'PAW on card should be allowed once the flag is on.');
+        $this->assertSame('authorized', $result['code']);
+
+        $order = PicksOrder::first();
+        $this->assertSame(PicksOrder::STATUS_AUTHORIZED, $order->status);
+        $this->assertNull($order->captured_at, 'A hold has taken no money, so there is no capture time.');
+        $this->assertNotNull($order->charge_attempted_at);
+    }
+
+    public function test_paw_on_card_is_refused_while_the_flag_is_off(): void
+    {
+        // The other half of the same gate, and the one that matters: a hold
+        // nobody captures is a free pick. Nothing may reach the gateway.
+        config(['picks.allow_paw_on_card' => false]);
+
+        $gateway = Mockery::mock(AuthorizeNetGateway::class);
+        $gateway->shouldReceive('isReady')->andReturn(true);
+        $gateway->shouldReceive('charge')->never();
+
+        $service = new CheckoutService($this->prices(), $gateway, $this->catalogue());
+        $result = $service->checkout(
+            [['pick_id' => 1, 'purchase_type' => 'PAW', 'amount_cents' => 2500]],
+            'm-1',
+            1,
+            'desc',
+            'tok',
+            'card'
+        );
+
+        $this->assertFalse($result['ok']);
+        $this->assertSame('paw_card_unavailable', $result['code']);
+        $this->assertSame(0, PicksOrder::count(), 'Refused before any row is written.');
+    }
+
+    public function test_a_mixed_cart_is_refused_before_anything_is_written(): void
+    {
+        // One Accept.js token authorises one transaction, and a hold and a
+        // capture cannot be the same transaction.
+        $gateway = Mockery::mock(AuthorizeNetGateway::class);
+        $gateway->shouldReceive('isReady')->andReturn(true);
+        $gateway->shouldReceive('charge')->never();
+
+        $service = new CheckoutService($this->prices(), $gateway, $this->catalogue());
+        $result = $service->checkout([
+            ['pick_id' => 1, 'purchase_type' => 'PREPAID', 'amount_cents' => 2500],
+            ['pick_id' => 2, 'purchase_type' => 'PAW', 'amount_cents' => 2500],
+        ], 'm-1', 1, 'desc', 'tok', 'card');
+
+        $this->assertFalse($result['ok']);
+        $this->assertSame('mixed_cart', $result['code']);
+        $this->assertSame(0, PicksOrder::count());
+    }
+
+    public function test_the_server_price_is_used_not_the_browsers(): void
+    {
+        // The browser's amount_cents is advisory. If it were ever trusted, the
+        // page could name its own price.
+        $this->checkout([['pick_id' => 1, 'purchase_type' => 'PREPAID', 'amount_cents' => 1]]);
+
+        $this->assertSame(2500, (int) PicksOrder::first()->amount_cents);
+    }
+
+    // -----------------------------------------------------------------
+    // What reconcile would make of the result
+    // -----------------------------------------------------------------
+
+    public function test_a_finished_checkout_leaves_nothing_for_reconcile(): void
+    {
+        $this->checkout([$this->item(1), $this->item(2)]);
+
+        // The end-to-end point of the fix: a checkout that completes leaves no
+        // pending rows at all, so the reconcile report stays empty.
+        $this->assertSame(0, PicksOrder::where('status', PicksOrder::STATUS_PENDING)->count());
+    }
+}
