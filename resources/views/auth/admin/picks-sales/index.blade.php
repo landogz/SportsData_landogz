@@ -190,6 +190,13 @@
                 @if ($order->status === 'pending' && $order->charge_attempted_at)
                   <div class="psl-muted" title="The gateway was reached and the answer was never recorded.">may be charged</div>
                 @endif
+                @if ($order->gateway_transaction_id)
+                  {{-- The value you search for in the Authorize.Net portal. --}}
+                  <div class="psl-ref psl-muted">txn {{ $order->gateway_transaction_id }}</div>
+                @endif
+                @if ($order->card_brand || $order->card_last4)
+                  <div class="psl-muted">{{ $order->card_brand }} {{ $order->card_last4 ? '••'.$order->card_last4 : '' }}</div>
+                @endif
               </td>
               <td>
                 <span class="psl-pill is-{{ str_replace('/', '', $gates['sale']) }}" data-psl-sale>{{ $gates['sale'] }}</span>
