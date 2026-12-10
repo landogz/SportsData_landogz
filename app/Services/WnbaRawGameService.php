@@ -63,6 +63,15 @@ class WnbaRawGameService
             ? Carbon::parse($input['game_date'])
             : ($existing?->game_date ?? now());
 
+        // A WNBA season runs May-October inside one calendar year, so `season`
+        // IS the year. Carbon::parse() defaults a year-less date ("May 19") to
+        // the *current* year, which silently stamped every imported season with
+        // the import year - 2023 games landed on 2026 dates. Trust `season`.
+        $season = (string) ($input['season'] ?? $existing?->season ?? '');
+        if (preg_match('/^\d{4}$/', $season) && $date->year !== (int) $season) {
+            $date = $date->copy()->year((int) $season);
+        }
+
         $month = $input['month'] ?? $date->format('M');
 
         return [

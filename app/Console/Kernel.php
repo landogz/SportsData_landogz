@@ -203,6 +203,101 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping(8)
             ->runInBackground();
 
+        // Pay After Win: settle holds as soon as the plays have graded.
+        //
+        // This one MOVES MONEY. It captures the card of anyone whose PAW pick
+        // won, and releases the hold on everyone else. Read CollectPawHolds
+        // before changing the timing or the window.
+        //
+        // Every fifteen minutes. Grading is not on this schedule and not in
+        // this app: devexperts runs sdx-grading.sh every 10 minutes, so
+        // outcomes land continuously. Polling at a similar cadence means a
+        // card is captured, or a hold released, within about a quarter of an
+        // hour of the play grading instead of at the next morning's sweep.
+        //
+        // That gap is worth closing because card authorisations EXPIRE. The
+        // longer the wait between "the play graded" and "the card is
+        // captured", the more holds are lost to expiry — and the longer a
+        // buyer sits on a pending charge for a play that already lost.
+        //
+        // ONE schedule entry, deliberately. The obvious alternative was a
+        // frequent run narrowed to holds a pick.graded webhook had flagged,
+        // plus this one as a daily backstop. That is unsafe: the overlap
+        // mutex is sha1($expression.$command) (Scheduling\Event::mutexName),
+        // so two entries for the same command hold DIFFERENT locks and can
+        // run at once — both selecting the same 'authorized' hold and both
+        // capturing it. Polling everything every fifteen minutes needs no
+        // second entry and cannot race itself.
+        //
+        // The webhook therefore does not decide anything here. Whether a card
+        // is charged still comes from picks.outcome_wl gated on is_done, read
+        // fresh each run. Two sources of truth for that is how money goes
+        // wrong; the webhook's recorded outcome is for visibility.
+        //
+        // Cost of running 96 times a day instead of once. Measured
+        // 2026-12-04, warm: an idle run is ONE query on the default
+        // connection and 0.001s; seven holds is still ONE query there plus a
+        // single prefetch of every outcome on the picks connection, 0.002s.
+        // Never one query per hold. At this cadence the real per-run cost is
+        // the framework boot the cron pays anyway, not this command, and the
+        // real cost at scale is the gateway call per settling hold.
+        //
+        // --days=21 bounds it to holds that can still be collected; card
+        // authorisations do not survive much longer, and an older one needs a
+        // human, not another attempt.
+        //
+        // Safe to repeat: a settled hold is no longer 'authorized', so the
+        // next run cannot pick it up again and reports "captured 0 / voided
+        // 0".
+        //
+        // A capture that FAILS is left 'authorized' on purpose, so the next
+        // tick retries it — which absorbs a transient outage. But a hold that
+        // can NEVER settle would be retried 96 times a day forever, so the
+        // command parks one after MAX_FAILURES consecutive failures and
+        // reports it every run instead. Parked is not resolved; it is the
+        // point where a person, not a retry, is what is missing.
+        // --include-parked picks them up again once the cause is fixed.
+        //
+        // Grading is done in the Experts app, so the outcome is read from the
+        // picks connection — which must point at the database that app grades
+        // into (see the command's own note; locally it does not).
+        //
+        // Nothing is charged while ANET_ENABLED is false — the command stops
+        // with "Gateway not configured" before it reaches the gateway.
+        $schedule->command('picks:collect-paw')
+            ->everyFifteenMinutes()
+            ->withoutOverlapping(30)
+            ->runInBackground();
+
+        // Find checkouts that never finished.
+        //
+        // Checkout writes its rows 'pending', charges, then records the
+        // answer. If the request dies between the charge and that write, the
+        // rows stay 'pending' — and 'pending' entitles the buyer to nothing,
+        // so a cart that WAS charged leaves someone who paid and got no
+        // picks. The webhook cannot rescue it either: it matches on
+        // gateway_transaction_id, the field the dead request never wrote.
+        //
+        // Hourly, not every fifteen minutes. A row is not even considered
+        // until it is 15 minutes old — an Accept.js token expires in about
+        // that long, so anything younger may still legitimately be
+        // mid-charge — and these are rare. Checking four times as often would
+        // find nothing four times as often.
+        //
+        // READ-ONLY as scheduled. The write path is --abandon, which is
+        // deliberately not passed here: it closes out rows that provably
+        // never reached the gateway, and that judgement belongs to a person
+        // looking at the list, not to a timer. So a repeat run writes
+        // nothing, every run prints "at risk N / abandoned N / marked 0", and
+        // the whole table is one bounded query — no query per row.
+        //
+        // Exits non-zero while anything is at risk, which is the point: money
+        // may be unaccounted for and a clean-looking run would hide it.
+        $schedule->command('picks:reconcile-orders')
+            ->hourly()
+            ->withoutOverlapping(30)
+            ->runInBackground();
+
         // MLB 2026 pipeline
         $schedule->command('mlb:update-results')->dailyAt('06:00')->runInBackground();
         // Persist qualifiers to mlb_qualifiers for today’s board (non-final games only, automatic refresh)

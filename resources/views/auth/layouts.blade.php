@@ -811,6 +811,12 @@
             </a>
           </li>
           <li>
+            <a class="nav-link collapsed" href="{{ route('picks-sales.index') }}">
+              <i class="bi bi-receipt"></i>
+              <span>Picks Sales</span>
+            </a>
+          </li>
+          <li>
             <a class="nav-link collapsed" href="{{ route('home.settings') }}">
               <i class="bi bi-house-door"></i>
               <span>Home Settings</span>
@@ -1244,6 +1250,7 @@
             '/dashboard', '/nba2mins-admin', '/sousettings', '/cbbsettings', '/cbbsousettings',
             '/nba4', '/mlbsettings', '/blogs',
             '/email-list', '/home-settings', '/email-sender', '/users', '/member-promo-codes',
+            '/picks-sales',
             '/bobos', '/twominutes-4d', '/romper-lobby-marquee-photos', '/insidescore', '/mailbox'
         ];
 

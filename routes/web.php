@@ -285,6 +285,34 @@ Route::post('/api/v1/picks/grading', [App\Http\Controllers\Api\Picks\PicksGradin
 Route::post('/api/v1/picks/record-purchase', [App\Http\Controllers\Api\Picks\StorefrontPurchaseController::class, 'record'])
     ->middleware(['auth', 'throttle:10,1'])
     ->name('api.v1.picks.record-purchase');
+// "Your Picks", from picks_orders rather than the buyer's browser, so it is the
+// same on every device they sign in from. Reads nothing from the request: a
+// caller only ever sees what they themselves paid for.
+Route::get('/api/v1/picks/delivered', [App\Http\Controllers\Api\Picks\DeliveredController::class, 'index'])
+    ->middleware(['auth', 'throttle:60,1'])
+    ->name('api.v1.picks.delivered');
+// Takes the card. Throttled harder than the rest: a card endpoint is a tempting
+// place to test stolen numbers, and a real buyer checks out once.
+Route::post('/api/v1/picks/checkout', [App\Http\Controllers\Api\Picks\CheckoutController::class, 'store'])
+    ->middleware(['auth', 'throttle:5,1'])
+    ->name('api.v1.picks.checkout');
+// Authorize.Net posts here. No 'auth' — there is no session on a server-to-server
+// call — and no CSRF (see VerifyCsrfToken::$except). Authenticated instead by the
+// Signature Key, checked before the body is parsed. Throttled generously: the
+// gateway retries, and a 429 would look like an outage and be retried harder.
+Route::post('/api/v1/picks/webhooks/authorizenet', [App\Http\Controllers\Api\Picks\AuthorizeNetWebhookController::class, 'handle'])
+    ->middleware('throttle:120,1')
+    ->name('api.v1.picks.webhooks.authorizenet');
+
+// The Experts app posts pick.graded here when a play finishes. Same reasoning
+// as above: no session, no CSRF (see VerifyCsrfToken::$except), authenticated
+// by the shared storefront signing secret over the raw body. This URL is the
+// value that goes in api_keys.webhook_url there, and it must match byte for
+// byte — their sender keys the secret lookup on this exact string, and sends
+// the event UNSIGNED if the lookup misses.
+Route::post('/api/v1/picks/webhooks/pick-graded', [App\Http\Controllers\Api\Picks\PickGradedWebhookController::class, 'handle'])
+    ->middleware('throttle:120,1')
+    ->name('api.v1.picks.webhooks.pick-graded');
 Route::post('/api/v1/picks/ask-help', [App\Http\Controllers\Api\Picks\StorefrontPurchaseController::class, 'help'])
     ->middleware(['auth', 'throttle:10,1'])
     ->name('api.v1.picks.ask-help');
@@ -1123,6 +1151,16 @@ Route::prefix('api/v1/member-promo-codes')->middleware(['auth', 'admin'])->name(
 Route::get('/member-promo-codes', [\App\Http\Controllers\MemberPromo\MemberPromoPageController::class, 'index'])
     ->name('member-promo-codes.index')
     ->middleware(['auth', 'admin']);
+
+// Picks sales ledger. Admin only — it lists every member's purchases and what
+// they paid, and its one action re-sends a sale to the Experts app.
+Route::get('/picks-sales', [\App\Http\Controllers\Picks\PicksSalesPageController::class, 'index'])
+    ->name('picks-sales.index')
+    ->middleware(['auth', 'admin']);
+Route::post('/api/v1/picks-sales/{orderRef}/report', [\App\Http\Controllers\Api\Picks\PicksSalesController::class, 'report'])
+    ->name('api.v1.picks-sales.report')
+    ->middleware(['auth', 'admin', 'throttle:30,1']);
+
 Route::get('/twominutes-4d', [\App\Http\Controllers\Twominutes4d\Twominutes4dPageController::class, 'index'])
     ->name('twominutes-4d.index')
     ->middleware('auth');

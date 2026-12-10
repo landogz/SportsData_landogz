@@ -524,6 +524,23 @@
       toast('Already added', false);
       return;
     }
+    // One card charge covers the whole cart, and a Pay After Win hold and a
+    // Pre-Paid charge cannot be the same transaction. So a cart is all one or
+    // all the other. Refuse the mix here, while it is one click to undo —
+    // not at checkout, where the buyer has already typed a card in.
+    var wanted = item.pricing || 'prepaid';
+    var clashes = list.some(function (row) {
+      return (row.pricing || 'prepaid') !== wanted;
+    });
+    if (clashes) {
+      toast(
+        wanted === 'paw'
+          ? 'Your cart holds Pre-Paid plays. Check those out first, then add Pay After Win.'
+          : 'Your cart holds Pay After Win plays. Check those out first, then add Pre-Paid.',
+        false
+      );
+      return;
+    }
     // Same-spot stays at the front.
     if (item.same_spot) list.unshift(item);
     else list.push(item);
@@ -705,6 +722,42 @@
     return escapeHtml(s).replace(/'/g, '&#39;');
   }
 
+  // Which sale rule applies to what is in the cart. addToCart refuses a cart
+  // that mixes Pre-Paid and Pay After Win, so the first row decides. An empty
+  // cart returns '' and the markup falls back to showing both rules.
+  function saleTermsMode(list) {
+    if (!list.length) return '';
+    return (list[0].pricing || 'prepaid') === 'paw' ? 'paw' : 'prepaid';
+  }
+
+  function syncSaleTerms(list) {
+    var mode = saleTermsMode(list);
+    document.querySelectorAll('.js-sale-terms').forEach(function (el) {
+      if (mode) el.setAttribute('data-sale-terms', mode);
+      else el.removeAttribute('data-sale-terms');
+    });
+  }
+
+  // The rule the checkout stated, repeated on the receipt. A disputed charge
+  // is answered with what the buyer was told at the time; this is the half of
+  // that answer we can still show after the sale.
+  var RECEIPT_TERMS_STYLE =
+    'margin:14px 0 0;padding-top:10px;border-top:1px solid #e3e6ef;' +
+    'font-size:12.5px;line-height:1.5;color:#55607a;text-align:left;';
+
+  function saleTermsReceipt(list) {
+    var mode = saleTermsMode(list);
+    if (mode === 'paw') {
+      return '<p style="' + RECEIPT_TERMS_STYLE + '">Pay After Win: the hold is ' +
+        'released in full if the play does not win. You are charged only on a win.</p>';
+    }
+    if (mode === 'prepaid') {
+      return '<p style="' + RECEIPT_TERMS_STYLE + '">Pre-Paid is final sale ' +
+        '&mdash; this purchase is not refundable.</p>';
+    }
+    return '';
+  }
+
   function updateTotals() {
     var list = readCart();
     var sub = list.reduce(function (sum, row) {
@@ -722,6 +775,7 @@
       el.textContent = String(n);
       el.setAttribute('aria-label', n === 1 ? '1 play in cart' : n + ' plays in cart');
     });
+    syncSaleTerms(list);
     syncCheckoutEmptyCopy();
     ['purchase-checkout-card', 'purchase-checkout-tokens'].forEach(function (id) {
       var btn = document.getElementById(id);
@@ -801,6 +855,19 @@
     }
   }
 
+  /**
+   * Whether this visitor is signed in, from the shell's data-auth attribute
+   * (auth()->check() at render time). Worth asking before any request that
+   * can only answer 401 for a guest: a refused request is correct, but it
+   * still lands in the console as an error, and an error a visitor can do
+   * nothing about teaches everyone to ignore the console.
+   */
+  function signedIn() {
+    var shell = document.querySelector('.picks-shell');
+
+    return !!shell && shell.getAttribute('data-auth') === '1';
+  }
+
   function redirectToLogin(nextUrl) {
     var shell = document.querySelector('.picks-shell');
     var login = (shell && shell.getAttribute('data-login-url')) || '/login';
@@ -824,8 +891,7 @@
     }
     var pay = channel === 'token' ? 'token' : 'card';
     var url = '/picks/purchase?pay=' + encodeURIComponent(pay);
-    var shell = document.querySelector('.picks-shell');
-    if (shell && shell.getAttribute('data-auth') !== '1') {
+    if (!signedIn()) {
       // Cart is in localStorage — survives login round-trip.
       redirectToLogin(url);
       return;
@@ -850,7 +916,195 @@
     window.location.href = url;
   }
 
+  // ---- card payment -------------------------------------------------------
+  // Present only when the gateway is configured; otherwise the old record-only
+  // path still runs, so the page keeps working with no payment set up.
+  function payConfigured() {
+    return !!(window.SD_PAY && window.SD_PAY.clientKey && typeof Accept !== 'undefined');
+  }
+
+  function cardError(message) {
+    var box = document.getElementById('sd-card-error');
+    if (!box) {
+      toast(message, false);
+      return;
+    }
+    box.textContent = message;
+    box.hidden = false;
+  }
+
+  function clearCardError() {
+    var box = document.getElementById('sd-card-error');
+    if (box) {
+      box.hidden = true;
+      box.textContent = '';
+    }
+  }
+
+  function cardFields() {
+    var number = document.getElementById('sd-card-number');
+    var exp = document.getElementById('sd-card-exp');
+    var cvc = document.getElementById('sd-card-cvc');
+    var zip = document.getElementById('sd-card-zip');
+    if (!number || !exp || !cvc) return null;
+
+    // MM/YY or MMYY. Accept.js wants a 4-digit year.
+    var digits = (exp.value || '').replace(/\D/g, '');
+    var month = digits.slice(0, 2);
+    var year = digits.slice(2);
+    if (year.length === 2) year = String(new Date().getFullYear()).slice(0, 2) + year;
+
+    return {
+      cardNumber: (number.value || '').replace(/\D/g, ''),
+      month: month,
+      year: year,
+      cardCode: (cvc.value || '').replace(/\D/g, ''),
+      zip: zip ? (zip.value || '').trim() : '',
+    };
+  }
+
+  // Wipe the inputs the moment we have a token. The token is useless to an
+  // attacker; the digits sitting in the DOM are not.
+  function wipeCardFields() {
+    ['sd-card-number', 'sd-card-exp', 'sd-card-cvc', 'sd-card-zip'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+  }
+
+  function tokeniseCard() {
+    return new Promise(function (resolve, reject) {
+      var card = cardFields();
+      if (!card) {
+        reject(new Error('The card form is missing from this page.'));
+        return;
+      }
+      if (card.cardNumber.length < 13) { reject(new Error('Please enter a full card number.')); return; }
+      if (card.month.length !== 2 || card.year.length !== 4) { reject(new Error('Please enter the expiry as MM/YY.')); return; }
+      if (card.cardCode.length < 3) { reject(new Error('Please enter the CVC from the back of the card.')); return; }
+
+      var settled = false;
+      // Accept.js gives no timeout of its own; without this a dropped request
+      // leaves the button spinning forever.
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        reject(new Error('The card check timed out. Please try again.'));
+      }, 20000);
+
+      Accept.dispatchData(
+        {
+          authData: { clientKey: window.SD_PAY.clientKey, apiLoginID: window.SD_PAY.apiLoginID },
+          cardData: card,
+        },
+        function (response) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+
+          if (response && response.messages && response.messages.resultCode === 'Ok') {
+            resolve(response.opaqueData);
+            return;
+          }
+          // Accept.js reports its own validation problems here (bad number,
+          // past expiry). Its wording is customer-safe enough to show.
+          var text = 'We could not read that card. Please check the details.';
+          try {
+            text = response.messages.message.map(function (m) { return m.text; }).join(' ');
+          } catch (e) {}
+          reject(new Error(text));
+        }
+      );
+    });
+  }
+
+  function chargeCard() {
+    var list = readCart();
+    if (!list.length) { toast('Cart is empty', false); return; }
+    if (typeof axios === 'undefined') { toast('Axios missing', false); return; }
+
+    clearCardError();
+    var button = document.getElementById('purchase-checkout-card') || document.getElementById('checkout-card');
+    var restore = button ? button.innerHTML : null;
+    if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+
+    var items = list.map(function (item) {
+      return {
+        pick_id: item.pick_id || null,
+        group_key: item.group_key || null,
+        purchase_type: item.pricing === 'paw' ? 'PAW' : 'PREPAID',
+        // Advisory only — the server prices every line itself.
+        amount_cents: Math.round(Number(item.price || 0) * 100),
+      };
+    });
+
+    tokeniseCard()
+      .then(function (opaque) {
+        wipeCardFields();
+        return axios.post(
+          window.SD_PAY.checkoutUrl,
+          {
+            data_descriptor: opaque.dataDescriptor,
+            data_value: opaque.dataValue,
+            channel: 'card',
+            items: items,
+          },
+          { headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' } }
+        );
+      })
+      .then(function (res) {
+        var body = (res && res.data) || {};
+        // Same delivery hand-off the record-only path uses, so a paid cart
+        // lands in Your Picks exactly as before.
+        var cat = catalogueIndex();
+        var stamped = list.map(function (row) {
+          return enrichDeliveryItem(row, cat);
+        });
+        var prior = readDelivered().filter(function (row) {
+          return !stamped.some(function (s) {
+            return cartRowMatches(row, s);
+          });
+        });
+        writeDelivered(stamped.concat(prior).slice(0, 40));
+        writeCart([]);
+        render();
+        showSlipSuccess();
+        notifyCard({
+          icon: 'success',
+          title: body.code === 'authorized' ? 'Card authorised' : 'Payment approved',
+          html: (body.message || 'Your Picks delivery is ready.') + saleTermsReceipt(list),
+          confirmText: 'Your Picks',
+          denyText: 'Keep browsing',
+        }).then(function (result) {
+          if (result.isConfirmed) {
+            if (window.PicksTabs && typeof window.PicksTabs.show === 'function') {
+              window.PicksTabs.show('purchase');
+            } else {
+              window.location.href = '/picks/purchase';
+            }
+          }
+        });
+      })
+      .catch(function (err) {
+        var body = err && err.response && err.response.data;
+        cardError((body && body.message) || (err && err.message) || 'Payment failed. Please try again.');
+      })
+      .then(function () {
+        if (button) {
+          button.disabled = false;
+          button.removeAttribute('aria-busy');
+          if (restore !== null) button.innerHTML = restore;
+        }
+      });
+  }
+
   function checkout(channel) {
+    // A real card charge replaces the record-only path when the gateway is on.
+    if (channel === 'card' && payConfigured()) {
+      chargeCard();
+      return;
+    }
+
     var list = readCart();
     if (!list.length) {
       toast('Cart is empty', false);
@@ -912,7 +1166,8 @@
         notifyCard({
           icon: 'success',
           title: channel === 'token' ? 'Token checkout recorded' : 'Card checkout recorded',
-          html: 'Order saved. Your Picks delivery is ready — analysis + line at purchase.',
+          html: 'Order saved. Your Picks delivery is ready — analysis + line at purchase.' +
+            saleTermsReceipt(list),
           confirmText: 'Your Picks',
           denyText: 'Keep browsing',
         }).then(function (result) {
@@ -1139,6 +1394,34 @@
   } catch (eClear) {}
 
   render();
+
+  // "Your Picks" is whatever the server says this member has paid for.
+  //
+  // localStorage is now only a cache so the list paints instantly; the
+  // server's answer replaces it. That is what makes a purchase on a phone
+  // show up on a laptop, survives clearing site data, and stops anyone
+  // hand-writing the key to own picks they never bought.
+  //
+  // A failure here leaves the cached list alone. Being signed out, or a
+  // dropped request, must not look like losing what you bought.
+  (function syncDelivered() {
+    if (typeof axios === 'undefined') return;
+    // A signed-out visitor owns nothing, so this can only come back 401.
+    // Asking anyway put a red error in the console of every guest who
+    // opened the board. The cached list is already correct for them: empty.
+    if (!signedIn()) return;
+    axios
+      .get('/api/v1/picks/delivered', { headers: { Accept: 'application/json' } })
+      .then(function (res) {
+        var body = (res && res.data) || {};
+        if (!body.status || !Array.isArray(body.items)) return;
+        writeDelivered(body.items.slice(0, 40));
+        render();
+      })
+      .catch(function () {
+        /* signed out, or the request failed: keep the cache */
+      });
+  })();
 
   try {
     var bootParams = new URLSearchParams(window.location.search);

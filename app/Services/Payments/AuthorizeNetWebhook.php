@@ -1,0 +1,201 @@
+<?php
+
+namespace App\Services\Payments;
+
+use App\Models\Picks\PicksOrder;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
+
+/**
+ * Authorize.Net's own account of what happened, which is the account we trust.
+ *
+ * The charge response the browser waits on can be lost — a dropped connection,
+ * a timeout, a closed laptop — while the money moved anyway. The webhook is how
+ * we find out regardless, so an order reaches its real state even when nobody
+ * was watching.
+ *
+ * Every request is verified against the Signature Key before a single field is
+ * read. An unverified body is discarded, not parsed: the endpoint is public, so
+ * anyone can post to it, and the signature is the only thing separating
+ * Authorize.Net from someone marking their own order paid.
+ */
+class AuthorizeNetWebhook
+{
+    /** How long a notification id is remembered, to swallow repeat deliveries. */
+    private const SEEN_TTL_HOURS = 72;
+
+    /**
+     * Event types we act on. Anything else is acknowledged and ignored —
+     * refusing unknown events would make Authorize.Net retry them forever.
+     */
+    private const HANDLED = [
+        'net.authorize.payment.authorization.created' => PicksOrder::STATUS_AUTHORIZED,
+        'net.authorize.payment.authcapture.created' => PicksOrder::STATUS_CAPTURED,
+        'net.authorize.payment.priorAuthCapture.created' => PicksOrder::STATUS_CAPTURED,
+        'net.authorize.payment.void.created' => PicksOrder::STATUS_VOIDED,
+        'net.authorize.payment.refund.created' => PicksOrder::STATUS_REFUNDED,
+    ];
+
+    /**
+     * Is this really from Authorize.Net?
+     *
+     * HMAC-SHA512 of the RAW body under the Signature Key, compared in constant
+     * time. The raw body matters: re-encoding a decoded payload changes key
+     * order and whitespace, and the signature no longer matches.
+     *
+     * Authorize.Net's own SDK uses the Signature Key as an ASCII string, while
+     * much of their documentation describes it as hex to be decoded first.
+     * Deliveries in the wild have been seen both ways, so both are computed and
+     * either is accepted. The secret is identical in both cases, so this widens
+     * the valid signature space from one value to two out of 2^512 — no
+     * meaningful loss. Once a real delivery confirms which form this account
+     * sends, drop the other.
+     */
+    public function verify(string $rawBody, ?string $headerValue): bool
+    {
+        $key = (string) config('authorizenet.signature_key');
+
+        if ($key === '' || $headerValue === null || $headerValue === '') {
+            return false;
+        }
+
+        // Header looks like "sha512=ABC123...".
+        $provided = trim(substr($headerValue, strpos($headerValue, '=') === false ? 0 : strpos($headerValue, '=') + 1));
+
+        // Keyed by which reading of the Signature Key produced them.
+        // Authorize.Net's documentation does not say whether the key is used as
+        // its ASCII characters or hex-decoded to bytes first, and community
+        // reports disagree, so both are accepted until a real delivery settles
+        // it. Accepting two forms doubles the signature space we honour, so it
+        // is a stopgap: the winning form is logged precisely so that it can be
+        // ended. Once one real notification has verified, keep that form, drop
+        // the other, and record which in config/authorizenet.php.
+        $candidates = ['ascii' => hash_hmac('sha512', $rawBody, $key)];
+
+        if (preg_match('/^[0-9a-fA-F]+$/', $key) && strlen($key) % 2 === 0) {
+            $binary = hex2bin($key);
+            if ($binary !== false) {
+                $candidates['hex_decoded'] = hash_hmac('sha512', $rawBody, $binary);
+            }
+        }
+
+        foreach ($candidates as $form => $expected) {
+            if (hash_equals(strtolower($expected), strtolower($provided))) {
+                // The form only. Never the key, never the signature, never the
+                // body - this line exists to settle one open question, not to
+                // become a place where secrets are written to disk.
+                Log::info('anet.webhook_signature_verified', [
+                    'key_form' => $form,
+                    'forms_tried' => array_keys($candidates),
+                ]);
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Apply a verified notification.
+     *
+     * @param  array<string, mixed>  $event
+     * @return array{handled: bool, reason: string, orders: int}
+     */
+    public function handle(array $event): array
+    {
+        $notificationId = (string) ($event['notificationId'] ?? '');
+        $type = (string) ($event['eventType'] ?? '');
+        $transactionId = (string) ($event['payload']['id'] ?? '');
+
+        if ($transactionId === '') {
+            return ['handled' => false, 'reason' => 'no_transaction_id', 'orders' => 0];
+        }
+
+        // Authorize.Net retries until it gets a 2xx, so the same notification
+        // can land several times. Replaying a refund or a void would be worse
+        // than missing one.
+        if ($notificationId !== '') {
+            $cacheKey = 'anet:webhook:'.$notificationId;
+            if (Cache::has($cacheKey)) {
+                return ['handled' => true, 'reason' => 'duplicate', 'orders' => 0];
+            }
+            Cache::put($cacheKey, true, now()->addHours(self::SEEN_TTL_HOURS));
+        }
+
+        if (! array_key_exists($type, self::HANDLED)) {
+            // Acknowledged so it stops being retried, but recorded: an event we
+            // do not handle today may be one we should.
+            Log::info('anet.webhook_ignored', ['type' => $type, 'transaction_id' => $transactionId]);
+
+            return ['handled' => true, 'reason' => 'unhandled_type', 'orders' => 0];
+        }
+
+        $status = self::HANDLED[$type];
+
+        $orders = PicksOrder::where('gateway_transaction_id', $transactionId)->get();
+
+        if ($orders->isEmpty()) {
+            // A transaction we have no record of. Could be a refund issued by
+            // hand in the portal, or another system sharing this account.
+            // Worth seeing, not worth failing.
+            Log::warning('anet.webhook_unknown_transaction', [
+                'type' => $type,
+                'transaction_id' => $transactionId,
+            ]);
+
+            return ['handled' => true, 'reason' => 'unknown_transaction', 'orders' => 0];
+        }
+
+        $changed = 0;
+        foreach ($orders as $order) {
+            if (! $this->mayMoveTo($order->status, $status)) {
+                continue;
+            }
+
+            $order->update([
+                'status' => $status,
+                'captured_at' => $status === PicksOrder::STATUS_CAPTURED
+                    ? ($order->captured_at ?? now())
+                    : $order->captured_at,
+                'meta' => array_merge((array) $order->meta, [
+                    'last_webhook' => ['type' => $type, 'at' => now()->toIso8601String()],
+                ]),
+            ]);
+            $changed++;
+        }
+
+        Log::info('anet.webhook_applied', [
+            'type' => $type,
+            'transaction_id' => $transactionId,
+            'status' => $status,
+            'orders_changed' => $changed,
+        ]);
+
+        return ['handled' => true, 'reason' => 'applied', 'orders' => $changed];
+    }
+
+    /**
+     * Webhooks can arrive out of order, so a later-arriving earlier event must
+     * not drag an order backwards — a refunded order does not become captured
+     * again because the capture notification showed up second.
+     */
+    private function mayMoveTo(string $from, string $to): bool
+    {
+        if ($from === $to) {
+            return false;
+        }
+
+        // Terminal states. Nothing reopens them.
+        if (in_array($from, [PicksOrder::STATUS_REFUNDED, PicksOrder::STATUS_VOIDED], true)) {
+            return false;
+        }
+
+        // A capture cannot be undone by a later "authorized" notification.
+        if ($from === PicksOrder::STATUS_CAPTURED && $to === PicksOrder::STATUS_AUTHORIZED) {
+            return false;
+        }
+
+        return true;
+    }
+}

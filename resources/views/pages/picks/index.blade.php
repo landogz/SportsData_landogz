@@ -104,7 +104,25 @@
 
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="{{ asset('js/modules/picks/storefront-cart.js') }}?v=38"></script>
+@if(config('authorizenet.enabled') && config('authorizenet.public_client_key'))
+{{--
+    Accept.js tokenises the card in the browser. The card number goes straight
+    to Authorize.Net and never reaches our server — only a single-use token
+    comes back. The Public Client Key below is meant to be public; the API
+    Login ID is an identifier, not a secret. The Transaction Key and Signature
+    Key are NEVER rendered here.
+--}}
+<script src="{{ config('authorizenet.endpoints.'.config('authorizenet.env').'.accept_js') }}" charset="utf-8"></script>
+<script>
+    window.SD_PAY = {
+        clientKey: @json(config('authorizenet.public_client_key')),
+        apiLoginID: @json(config('authorizenet.login_id')),
+        checkoutUrl: @json(url('/api/v1/picks/checkout')),
+        env: @json(config('authorizenet.env')),
+    };
+</script>
+@endif
+<script src="{{ asset('js/modules/picks/storefront-cart.js') }}?v=42"></script>
 <script src="{{ asset('js/modules/picks/storefront-tabs.js') }}?v=8"></script>
 
 <script>

@@ -12,7 +12,9 @@ class StorefrontCatalogueRepository
      */
     public function fetchCatalogue(): array
     {
-        if (! config('picks.storefront_api_active')) {
+        // Reading only. Reporting a purchase has its own switch — see
+        // config/picks.php, "Storefront API switches".
+        if (! config('picks.catalogue_api_active')) {
             return $this->sampleCatalogue();
         }
 
