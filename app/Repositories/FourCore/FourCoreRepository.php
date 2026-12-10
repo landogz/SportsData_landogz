@@ -27,8 +27,7 @@ class FourCoreRepository
      *
      * Reads are scoped by season_year rather than by bucket, so a season stays
      * readable after a rollover has moved it into the prior-season bucket.
-     * Rows accumulate weekly, so the last row for a league is its
-     * season-to-date record.
+     * Each row is one week's W–L–profit; callers sum weeks for season totals.
      */
     public function rowsForSeason(int $season): Collection
     {
