@@ -106,6 +106,9 @@
         gap: 0.5rem;
         align-items: center;
     }
+    .at-admin .at-toolbar .btn {
+        min-height: 44px;
+    }
     .at-admin .at-btn-primary,
     .at-admin .at-btn-navy,
     .at-admin .at-btn-ghost {
@@ -229,6 +232,76 @@
     .at-admin .tab-content > .tab-pane > .section > .row > [class*="col-"] {
         padding: 0;
     }
+    .at-admin .at-filter-bar{
+        display:flex;flex-wrap:wrap;align-items:flex-end;gap:.65rem 1rem;
+        margin:0 0 1rem;padding:.85rem 1rem;border:1px solid var(--at-line);
+        border-radius:12px;background:#fff;
+    }
+    .at-admin .at-filter-field{display:flex;flex-direction:column;gap:.3rem;min-width:min(100%,12rem);flex:1 1 12rem;}
+    .at-admin .at-filter-label{
+        margin:0;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--at-muted);
+    }
+    .at-admin .at-filter-field .form-select{
+        min-height:44px;border-radius:10px;border-color:var(--at-line);font-weight:600;color:var(--at-ink);
+    }
+    .at-admin .at-filter-field .form-select:focus{
+        border-color:var(--at-accent);box-shadow:0 0 0 .2rem rgba(255,107,44,.2);
+    }
+    .at-admin .at-filter-meta{
+        margin-left:auto;font-size:.82rem;font-weight:700;color:var(--at-muted);min-height:44px;
+        display:inline-flex;align-items:center;
+    }
+    .at-admin .at-tally-strip{
+        margin:0 0 1rem;padding:.85rem 1rem;border:1px solid var(--at-line);
+        border-radius:12px;background:#fff;
+    }
+    .at-admin .at-tally-note{
+        margin:0 0 .65rem;font-size:.82rem;font-weight:600;color:var(--at-muted);line-height:1.4;
+    }
+    .at-admin .at-tally-note strong{color:var(--at-ink);font-weight:800;}
+    .at-admin .at-tally-kpis{
+        display:flex;flex-wrap:wrap;gap:.65rem;
+    }
+    .at-admin .at-tally-kpi{
+        flex:1 1 8rem;min-width:min(100%,8rem);min-height:44px;padding:.55rem .75rem;
+        border-radius:10px;border:1px solid var(--at-line);background:#f8fafc;
+        display:flex;flex-direction:column;justify-content:center;gap:.15rem;
+    }
+    .at-admin .at-tally-kpi-label{
+        font-size:.65rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--at-muted);
+    }
+    .at-admin .at-tally-kpi-value{
+        font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--at-ink);line-height:1.2;
+    }
+    .at-admin .at-table-wrap{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+    .at-admin .at-for-badge{
+        display:inline-flex;align-items:center;min-height:28px;padding:.15rem .55rem;border-radius:999px;
+        font-size:.72rem;font-weight:800;white-space:nowrap;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;
+    }
+    .at-admin .at-for-default{
+        display:inline-flex;align-items:center;min-height:28px;padding:.15rem .5rem;border-radius:999px;
+        font-size:.68rem;font-weight:800;white-space:nowrap;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;
+    }
+    .at-admin .at-profit{font-weight:800;font-variant-numeric:tabular-nums;color:var(--at-ink);}
+    .at-admin .at-row-actions{display:flex;flex-wrap:wrap;gap:.35rem;}
+    .at-admin .at-icon-btn{
+        width:44px;height:44px;border-radius:10px;display:inline-grid;place-items:center;
+        border:1px solid var(--at-line);background:#fff;color:var(--at-ink);text-decoration:none;
+        transition:background .15s ease,border-color .15s ease,color .15s ease;
+    }
+    .at-admin .at-icon-btn:hover,.at-admin .at-icon-btn:focus-visible{
+        outline:2px solid var(--at-accent);outline-offset:1px;
+    }
+    .at-admin .at-icon-btn.is-edit:hover{background:#ecfdf5;border-color:#86efac;color:#047857;}
+    .at-admin .at-icon-btn.is-delete:hover{background:#fef2f2;border-color:#fecaca;color:#b91c1c;}
+    .at-admin .at-empty{
+        margin:0;padding:1.5rem 1rem;text-align:center;border:1px dashed var(--at-line);
+        border-radius:12px;background:#fff;color:var(--at-muted);font-weight:600;
+    }
+    .at-admin .at-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;}
+    @media (prefers-reduced-motion: reduce) {
+        .at-admin .at-icon-btn{transition:none;}
+    }
     @media (max-width: 767px) {
         .at-admin .at-panel-head {
             flex-direction: column;
@@ -246,6 +319,10 @@
             flex: 1 1 calc(50% - 0.5rem);
             min-width: 140px;
         }
+        .at-admin .at-filter-bar{padding:.75rem;}
+        .at-admin .at-filter-meta{margin-left:0;width:100%;}
+        .at-admin .at-tally-strip{padding:.75rem;}
+        .at-admin .at-tally-kpi{flex:1 1 calc(50% - .65rem);}
         .at-admin #pills-tab { width: 100%; }
         .at-admin #pills-tab .nav-link { flex: 1; }
     }
