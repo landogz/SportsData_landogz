@@ -440,45 +440,15 @@ public function marquee_list() {
 
 public function fourcore() {
     $employee = DB::table('alltimes')
-    // ->where('alltimes.sport', '4core')
-    ->where('alltimes.category', '4core')
-    ->orderBy('id', 'desc')
-    ->get();
+        ->where('alltimes.category', '4core')
+        ->where(function ($q) {
+            $q->where('alltimes.sport', 'like', '%CFB%')
+              ->orWhere('alltimes.sport', 'like', '%NFL%');
+        })
+        ->orderBy('id', 'desc')
+        ->get();
 
-    $output = '';
-    if ($employee->count() > 0) {
-        $output .= '<table class="table table-hover" id="settings">
-        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
-        <tr>
-            <th>Date</th>
-            <th>Win</th>
-            <th>Loss</th>
-            <th>Profit</th>
-            <th>For</th>
-            <th>Action</th>
-        </tr>
-        </thead>
-        <tbody>';
-        foreach ($employee as $rs) {
-            $output .= '<tr>
-            <td>' . $rs->date_week .'</td>
-            <td>' . $rs->win .'</td>
-            <td>' . $rs->loss .'</td>
-            <td>' . $rs->profit .'</td>
-            <td>' . $rs->sport . ($rs->default == 1 ? ' (Default Sport)' : '') . '</td>
-            <td>
-            <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
-            <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
-            </td>
-        </tr>';
-        }
-        $output .= '</tbody></table>';
-        echo $output;
-    } else {
-    echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
-            No record in the database!
-        </div>';
-    }
+    $this->renderFourcoreTable($employee);
 }
 
 public function deletefourcore(Request $request)
@@ -494,8 +464,8 @@ public function deletefourcore(Request $request)
 private function renderFourcoreTable($employee)
 {
     if ($employee->count() > 0) {
-        $output = '<table class="table table-hover" id="settings">
-        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+        $output = '<div class="at-table-wrap"><table class="table table-hover align-middle mb-0" id="settings">
+        <thead>
         <tr>
             <th>Date</th>
             <th>Win</th>
@@ -507,24 +477,30 @@ private function renderFourcoreTable($employee)
         </thead>
         <tbody>';
         foreach ($employee as $rs) {
-            $output .= '<tr>
-            <td>' . $rs->date_week .'</td>
-            <td>' . $rs->win .'</td>
-            <td>' . $rs->loss .'</td>
-            <td>' . $rs->profit .'</td>
-            <td>' . $rs->sport . ($rs->default == 1 ? ' (Default Sport)' : '') . '</td>
+            $sport = e((string) $rs->sport);
+            $forCell = '<span class="at-for-badge">'.$sport.'</span>';
+            if ((int) $rs->default === 1) {
+                $forCell .= ' <span class="at-for-default">Default</span>';
+            }
+            $id = (int) $rs->id;
+            $output .= '<tr data-for="'.$sport.'">
+            <td>'.e((string) $rs->date_week).'</td>
+            <td>'.e((string) $rs->win).'</td>
+            <td>'.e((string) $rs->loss).'</td>
+            <td class="at-profit">'.e((string) $rs->profit).'</td>
+            <td data-order="'.$sport.'" data-search="'.$sport.'">'.$forCell.'</td>
             <td>
-            <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
-            <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+            <div class="at-row-actions">
+            <a href="#" id="'.$id.'" class="at-icon-btn is-edit editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal" title="Edit" aria-label="Edit record '.$id.'"><i class="bi-pencil-square" aria-hidden="true"></i></a>
+            <a href="#" id="'.$id.'" class="at-icon-btn is-delete deleteIcon" title="Delete" aria-label="Delete record '.$id.'"><i class="bi-trash" aria-hidden="true"></i></a>
+            </div>
             </td>
         </tr>';
         }
-        $output .= '</tbody></table>';
+        $output .= '</tbody></table></div>';
         echo $output;
     } else {
-        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
-            No record in the database!
-        </div>';
+        echo '<div class="at-empty" role="status">No 4 Core records for this filter yet. Add a new record to get started.</div>';
     }
 }
 

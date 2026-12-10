@@ -1240,17 +1240,7 @@ Route::prefix('api/v1/romper-lobby')->middleware('auth')->name('api.v1.romper-lo
 });
 
 Route::prefix('api/v1/insidescore')->middleware('auth')->name('api.v1.insidescore.')->group(function () {
-    Route::get('corrlinks-accounts', [\App\Http\Controllers\Api\Insidescore\CorrlinksAccountsController::class, 'index'])
-        ->name('corrlinks-accounts.index');
-    // Inmate Exchange All — same slate as /insidescore/inmate-exchange All; for generation history (date + file).
-    Route::match(['get', 'post'], 'inmate-exchange/all', [\App\Http\Controllers\Api\Insidescore\InmateExchangeAllController::class, 'store'])
-        ->name('inmate-exchange.all');
-    Route::get('inmate-exchange/all/history', [\App\Http\Controllers\Api\Insidescore\InmateExchangeAllController::class, 'history'])
-        ->name('inmate-exchange.all.history');
-    // NFL + CFB Weekly Updates (no Bowl) — same as Inmate Exchange Weekly buttons; for inmate automation.
-    Route::match(['get', 'post'], 'inmate-exchange/weekly', [\App\Http\Controllers\Api\Insidescore\InmateExchangeWeeklyController::class, 'index'])
-        ->name('inmate-exchange.weekly');
-
+    // Member checkout (also allowlisted in RedirectMemberFromAdmin).
     Route::get('checkout/options', [\App\Http\Controllers\Api\Insidescore\Checkout\CheckoutController::class, 'options'])
         ->name('checkout.options');
     Route::get('checkout/quote', [\App\Http\Controllers\Api\Insidescore\Checkout\CheckoutController::class, 'quote'])
@@ -1262,11 +1252,25 @@ Route::prefix('api/v1/insidescore')->middleware('auth')->name('api.v1.insidescor
         ->middleware('throttle:10,1')
         ->name('checkout.orders.capture');
 
-    Route::get('checkout-orders', [\App\Http\Controllers\Api\Insidescore\Checkout\CheckoutOrdersAdminController::class, 'index'])
-        ->name('checkout-orders.index');
-    Route::post('checkout-orders/{uuid}/link', [\App\Http\Controllers\Api\Insidescore\Checkout\CheckoutOrdersAdminController::class, 'link'])
-        ->middleware('throttle:10,1')
-        ->name('checkout-orders.link');
+    // Staff/admin only — list/link orders, Corrlinks, inmate exchange.
+    Route::middleware('admin')->group(function () {
+        Route::get('corrlinks-accounts', [\App\Http\Controllers\Api\Insidescore\CorrlinksAccountsController::class, 'index'])
+            ->name('corrlinks-accounts.index');
+        // Inmate Exchange All — same slate as /insidescore/inmate-exchange All; for generation history (date + file).
+        Route::match(['get', 'post'], 'inmate-exchange/all', [\App\Http\Controllers\Api\Insidescore\InmateExchangeAllController::class, 'store'])
+            ->name('inmate-exchange.all');
+        Route::get('inmate-exchange/all/history', [\App\Http\Controllers\Api\Insidescore\InmateExchangeAllController::class, 'history'])
+            ->name('inmate-exchange.all.history');
+        // NFL + CFB Weekly Updates (no Bowl) — same as Inmate Exchange Weekly buttons; for inmate automation.
+        Route::match(['get', 'post'], 'inmate-exchange/weekly', [\App\Http\Controllers\Api\Insidescore\InmateExchangeWeeklyController::class, 'index'])
+            ->name('inmate-exchange.weekly');
+
+        Route::get('checkout-orders', [\App\Http\Controllers\Api\Insidescore\Checkout\CheckoutOrdersAdminController::class, 'index'])
+            ->name('checkout-orders.index');
+        Route::post('checkout-orders/{uuid}/link', [\App\Http\Controllers\Api\Insidescore\Checkout\CheckoutOrdersAdminController::class, 'link'])
+            ->middleware('throttle:10,1')
+            ->name('checkout-orders.link');
+    });
 });
 
 Route::post('/api/v1/insidescore/paypal/webhook', [\App\Http\Controllers\Api\Insidescore\Checkout\PayPalWebhookController::class, 'handle'])

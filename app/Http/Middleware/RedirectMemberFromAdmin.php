@@ -69,6 +69,8 @@ class RedirectMemberFromAdmin
         'injuries',
         'teams',
         'insidescore',
+        // Admin APIs under insidescore (checkout stays member-safe via $memberAllowedUnderAdmin).
+        'api/v1/insidescore',
         'mailbox',
         'blogs/list',
         'blogs/create',

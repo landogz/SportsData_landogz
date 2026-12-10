@@ -11,8 +11,8 @@ use Illuminate\Support\Facades\DB;
  *
  * Public boards (Results Center) use the America/New_York calendar year
  * (1/1–12/31). At year-end, live rows archive to LYear and the new year
- * opens at 0-0. Rows accumulate weekly, so a league's year-to-date record
- * is its newest row rather than a sum of all of them.
+ * opens at 0-0. Each admin row is that week's W–L–profit; a league's
+ * year-to-date record is the sum of those weeks for the season.
  */
 class FourCoreService
 {
@@ -111,7 +111,9 @@ class FourCoreService
     /**
      * Season-to-date record per league, in display order.
      *
-     * Defaults to the current calendar year (after ensure), not max live.
+     * Each week row stores that week's W–L–profit; totals are the sum of
+     * all weeks for the season. week_label / is_default come from the newest
+     * row. Defaults to the current calendar year (after ensure), not max live.
      *
      * @return array<int, array<string, mixed>>
      */
@@ -120,27 +122,47 @@ class FourCoreService
         $season ??= $this->ensureCurrentCalendarSeason();
         $defaultSport = $this->repository->defaultSport();
 
-        $latest = [];
+        $totals = [];
         foreach ($this->repository->rowsForSeason($season) as $row) {
             $league = $this->leagueFromSport($row->sport);
             if ($league === null) {
                 continue;
             }
 
-            // Rows are ordered oldest first, so the last one wins.
-            $latest[$league] = [
-                'league' => $league,
-                'label' => self::LEAGUE_LABELS[$league] ?? $league,
-                'season' => $season,
-                'win' => (int) ($row->win ?? 0),
-                'loss' => (int) ($row->loss ?? 0),
-                'profit' => (int) ($row->profit ?? 0),
-                'week_label' => $this->weekLabel($row->date_week ?? null),
-                'is_default' => $defaultSport !== null && $defaultSport === $row->sport,
-            ];
+            if (! isset($totals[$league])) {
+                $totals[$league] = [
+                    'league' => $league,
+                    'label' => self::LEAGUE_LABELS[$league] ?? $league,
+                    'season' => $season,
+                    'win' => 0,
+                    'loss' => 0,
+                    'profit' => 0,
+                    'week_label' => null,
+                    'is_default' => false,
+                    '_week_key' => '',
+                ];
+            }
+
+            $totals[$league]['win'] += (int) ($row->win ?? 0);
+            $totals[$league]['loss'] += (int) ($row->loss ?? 0);
+            $totals[$league]['profit'] += (int) ($row->profit ?? 0);
+            $weekKey = (string) ($row->date_week ?? '');
+            // Prefer calendar week order over insert id (W47 > W30).
+            if ($weekKey !== '' && $weekKey >= $totals[$league]['_week_key']) {
+                $totals[$league]['_week_key'] = $weekKey;
+                $totals[$league]['week_label'] = $this->weekLabel($row->date_week ?? null);
+            }
+            if ($defaultSport !== null && $defaultSport === $row->sport) {
+                $totals[$league]['is_default'] = true;
+            }
         }
 
-        return $this->inDisplayOrder($latest);
+        foreach ($totals as &$leagueTotal) {
+            unset($leagueTotal['_week_key']);
+        }
+        unset($leagueTotal);
+
+        return $this->inDisplayOrder($totals);
     }
 
     /**
