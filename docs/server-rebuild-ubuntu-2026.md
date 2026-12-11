@@ -478,35 +478,76 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
   ```bash
   #!/bin/bash
   # Deploys sportsdata-odds from GitLab main. Run with: sudo deploy-sportsdata-odds
+  # Since 2026-12-11 it shows what would go live and asks for the reviewed
+  # commit before changing anything. It deploys exactly the commit it showed.
   set -euo pipefail
   APP=/var/www/sportsdata-odds
   LOG=/var/log/sportsdata-odds/deploy.log
   WHO=${SUDO_USER:-root}
+  g() { sudo -H -u deploy git -C "$APP" "$@"; }
 
   # Only one deploy at a time.
   exec 9>/run/lock/deploy-sportsdata-odds.lock
   flock -n 9 || { echo "Another deploy is running."; exit 1; }
 
   cd "$APP"
-  before=$(sudo -H -u deploy git rev-parse HEAD)
-  sudo -H -u deploy git pull --ff-only --quiet
-  after=$(sudo -H -u deploy git rev-parse HEAD)
-  if [ "$before" = "$after" ]; then echo "Already up to date."; exit 0; fi
+  g fetch --quiet origin
+  before=$(g rev-parse HEAD)
+  target=$(g rev-parse origin/main)
+  if [ "$before" = "$target" ]; then echo "Already up to date."; exit 0; fi
+
+  if ! g merge-base --is-ancestor "$before" "$target"; then
+      echo "ABORT: origin/main is not a fast-forward of the deployed commit ${before:0:8}. Nothing changed."
+      exit 1
+  fi
+
+  # Show what would go live.
+  echo "Deployed now:  ${before:0:8}  $(g log -1 --format=%s "$before")"
+  echo "Would deploy:  ${target:0:8}  $(g log -1 --format=%s "$target")"
+  echo
+  echo "Commits that would go live ($(g rev-list --count "$before..$target"), newest first, up to 40):"
+  g log --oneline --no-decorate -n 40 "$before..$target"
+  newmig=$(g diff --name-only --diff-filter=A "$before" "$target" -- database/migrations)
+  if [ -n "$newmig" ]; then
+      echo
+      echo "New migrations (run by hand, by name, after the deploy):"
+      printf '%s\n' "$newmig" | sed 's/^/  /'
+  fi
+  if ! g diff --quiet "$before" "$target" -- composer.lock; then
+      echo
+      echo "composer.lock changed: composer install will run."
+  fi
+  echo
+
+  # Confirm against the reviewed commit.
+  if [ ! -t 0 ]; then echo "ABORT: needs a terminal to confirm. Nothing changed."; exit 1; fi
+  read -r -p "Type the first 8 characters of the commit you reviewed: " answer
+  answer=$(printf '%s' "$answer" | tr 'A-F' 'a-f' | tr -d '[:space:]')
+  if [ "${#answer}" -lt 8 ] || [ "${target#"$answer"}" = "$target" ]; then
+      echo "ABORT: '$answer' does not match ${target:0:8}. Nothing changed."
+      exit 1
+  fi
+
+  # Move to exactly the commit that was shown, even if main has moved since.
+  g merge --ff-only --quiet "$target"
+  after=$(g rev-parse HEAD)
 
   # Composer only when the lock file changed.
-  if ! sudo -H -u deploy git diff --quiet "$before" "$after" -- composer.lock; then
+  if ! g diff --quiet "$before" "$after" -- composer.lock; then
       sudo -H -u deploy composer install --no-dev --optimize-autoloader --no-interaction
   fi
 
+  # Commented out 2026-11-18 EJK sudo -u www-data php artisan migrate --force
   # Migrations are reported, not run (decided 2026-11-18): production's
   # migrations table does not match its schema, so "migrate" would try to redo
   # changes already made by hand. Developers run migrations themselves, as before.
+  # Normal baseline is 23 not run.
   pending=$(sudo -u www-data php artisan migrate:status | grep -c '| No' || true)
-  if [ "$pending" -gt 0 ]; then echo "NOTE: $pending migration(s) not run. Developers run these by hand."; fi
+  if [ "$pending" -gt 0 ]; then echo "NOTE: $pending migration(s) not run (baseline 23). Run new ones by hand, by name."; fi
   # Config is NOT cached (2026-11-20): app code calls env() directly, which returns nothing once config is cached. Matches the old server.
   sudo -u www-data php artisan config:clear
 
-  echo "$(date -u '+%F %T') $WHO $before -> $after" >> "$LOG"
+  echo "$(date -u '+%F %T') $WHO $before -> $after (confirmed)" >> "$LOG"
   echo "Deployed $after"
   ```
   ```bash
@@ -522,6 +563,10 @@ logs in as `deploy`; commands run as it through `sudo -u deploy`.
   ```bash
   sudo deploy-sportsdata-odds        # prints "Already up to date."
   ```
+  The confirmation prompt (everything from `g fetch` to `g merge`) was added on
+  2026-12-11; before that the script ran `git pull --ff-only` straight away. The
+  previous version is kept on the server at
+  `/root/deploy-sportsdata-odds.bak-2026-12-11`.
   That test passed on 2026-11-16, but it only covers the "nothing to do" path.
   The composer, migration and config steps first run when a new commit lands. If
   one fails, fix the script and correct this page. **Do not run the script again
@@ -977,16 +1022,24 @@ one. Dump `sports_odds` from the new server first if that matters.
    ```
    Or open the commit in GitLab and check that its branch list includes `main`.
 2. **Note any new migrations** in the merge: files added under
-   `database/migrations/`. The developer usually names them.
+   `database/migrations/`. The developer usually names them, and the deploy
+   script lists them before asking for confirmation.
 3. **Deploy:**
    ```bash
    sudo deploy-sportsdata-odds
    ```
-   It pulls `main`, runs `composer install` if `composer.lock` changed,
+   It fetches `main` and, before changing anything, shows the deployed and
+   target commits, the commits that would go live, any new migration files,
+   and whether `composer.lock` changed. It then asks for **the first 8
+   characters of the commit you reviewed**. Anything else, or running it
+   without a terminal, aborts with "Nothing changed". If they match, it
+   fast-forwards to exactly that commit (a push made while you were reading
+   doesn't slip in), runs `composer install` if `composer.lock` changed,
    clears any config cache, and records who deployed which commit in
-   `/var/log/sportsdata-odds/deploy.log`. It does **not** run migrations. It
-   prints `NOTE: N migration(s) not run`; N includes the 23 old unrecorded
-   ones (see [Follow-ups](#follow-ups)) plus any new ones.
+   `/var/log/sportsdata-odds/deploy.log` (the line ends in "(confirmed)"). It
+   does **not** run migrations. It prints `NOTE: N migration(s) not run`; N
+   includes the 23 old unrecorded ones (see [Follow-ups](#follow-ups)) plus
+   any new ones.
 4. **Run each new migration by name, straight away.** Until it runs, any page
    that needs the new column or table may error. `--force` skips the
    production-mode confirmation:
@@ -1027,9 +1080,9 @@ afterwards. Used on 2026-11-25 (`d61efc2c` → `ebfd9f6e`, `/picks` returned 500
    cd /var/www/sportsdata-odds && sudo -H -u deploy git reset --hard <before>
    ```
    This only moves the local `main` back. The next `sudo deploy-sportsdata-odds`
-   fast-forwards it again, because GitLab's `main` builds on `<before>`. So
-   **don't deploy again until the fix is on `main`**, or the broken version
-   comes straight back.
+   offers to fast-forward it again, because GitLab's `main` builds on
+   `<before>`. So **don't confirm a deploy until the fix is on `main`**, or the
+   broken version comes straight back.
 4. **Clear compiled views and config:**
    ```bash
    cd /var/www/sportsdata-odds && sudo -u www-data php artisan view:clear && sudo -u www-data php artisan config:clear
