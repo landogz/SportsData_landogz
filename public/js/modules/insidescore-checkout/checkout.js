@@ -221,7 +221,7 @@
   function loadPaypalSdk(clientId) {
     return new Promise(function (resolve, reject) {
       if (window.paypal) return resolve(window.paypal);
-      if (!clientId) return reject(new Error('PayPal is not configured'));
+      if (!clientId) return reject(new Error('Online checkout is coming soon'));
       if (window.__iscPaypalLoading) {
         window.__iscPaypalLoading.then(resolve).catch(reject);
         return;
@@ -241,7 +241,9 @@
     var clientId = root.getAttribute('data-paypal-client-id') || '';
     var hint = document.getElementById('isc-paypal-hint');
     if (!clientId) {
-      if (hint) hint.textContent = 'PayPal is not configured yet (set PAYPAL_CLIENT_ID).';
+      if (hint) {
+        hint.textContent = 'Online checkout is coming soon. Contact us at mjr@sportsdata.com to subscribe.';
+      }
       return;
     }
     if (state.paypalRendered && state.paypalButtons) {

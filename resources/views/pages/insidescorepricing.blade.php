@@ -1,6 +1,10 @@
 
 @extends('layouts.default')
 @section('content')
+@php
+  $paypalReady = $paypalReady ?? filled(config('services.paypal.client_id'));
+  $iscContact = 'mailto:mjr@sportsdata.com';
+@endphp
 
 <!DOCTYPE html>
 <html lang="en">
@@ -221,6 +225,17 @@ a{text-decoration:none;}
 .btn-sports{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:16px;background:var(--orange);color:#fff;font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;text-align:center;padding:12px 16px;text-transform:uppercase;letter-spacing:0.5px;transition:background 0.2s,box-shadow 0.2s,transform 0.15s;border-radius:1px;-webkit-tap-highlight-color:transparent;}
 .btn-sports:hover,.btn-sports:focus-visible{background:var(--orange-light);box-shadow:0 4px 18px rgba(232,93,4,0.4);}
 .btn-sports:active{transform:translateY(0);background:var(--orange-light);}
+.btn-coming-soon,.btn-signup.btn-coming-soon,.btn-sports.btn-coming-soon,.btn-header.btn-coming-soon{
+  background:#6b7280 !important;color:#fff !important;cursor:pointer;box-shadow:none !important;transform:none !important;
+}
+.btn-coming-soon:hover,.btn-signup.btn-coming-soon:hover,.btn-sports.btn-coming-soon:hover{
+  background:#4b5563 !important;box-shadow:none !important;transform:none !important;
+}
+.isc-coming-banner{
+  max-width:1100px;margin:0 auto 1.25rem;padding:14px 16px;border-radius:8px;
+  background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-weight:600;line-height:1.45;text-align:center;
+}
+.isc-coming-banner a{color:#c2410c;text-decoration:underline;font-weight:700;}
 
 /* Sports icons row */
 .sports-icons{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(18px,3vw,26px);padding-top:clamp(16px,3vw,22px);border-top:1px solid #2a2a2a;}
@@ -339,7 +354,11 @@ a{text-decoration:none;}
     <a href="#membership">Membership</a>
     <a href="#sports-data">Data Plans</a>
     <a href="#includes">Includes</a>
-    <a href="{{ route('insidescore.checkout', ['membership' => 'vip']) }}" class="btn-header">Join Now</a>
+    @if($paypalReady)
+      <a href="{{ route('insidescore.checkout', ['membership' => 'vip']) }}" class="btn-header">Join Now</a>
+    @else
+      <a href="{{ $iscContact }}" class="btn-header btn-coming-soon">Coming Soon</a>
+    @endif
   </nav>
   <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -352,7 +371,11 @@ a{text-decoration:none;}
   <a href="#membership" onclick="closeMobileNav()">Membership Plans</a>
   <a href="#sports-data" onclick="closeMobileNav()">Data Add-Ons</a>
   <a href="#includes" onclick="closeMobileNav()">What's Included</a>
-  <a href="{{ route('insidescore.checkout', ['membership' => 'vip']) }}" onclick="closeMobileNav()">Join Now</a>
+  @if($paypalReady)
+    <a href="{{ route('insidescore.checkout', ['membership' => 'vip']) }}" onclick="closeMobileNav()">Join Now</a>
+  @else
+    <a href="{{ $iscContact }}" onclick="closeMobileNav()">Coming Soon · Contact Us</a>
+  @endif
 </nav>
 
 <!-- HERO -->
@@ -384,6 +407,14 @@ a{text-decoration:none;}
 </div>
 
 <div class="page-wrap">
+
+  @unless($paypalReady)
+    <p class="isc-coming-banner" role="status">
+      Online checkout is coming soon. Contact us at
+      <a href="{{ $iscContact }}">mjr@sportsdata.com</a>
+      to subscribe.
+    </p>
+  @endunless
 
   <!-- MEMBERSHIP ROWS -->
   <section class="main" id="membership">
@@ -452,8 +483,13 @@ a{text-decoration:none;}
         <div class="price-note">Billed once per year</div>
       </div>
       <div class="plan-cta">
-        <a href="{{ route('insidescore.checkout', ['membership' => 'member']) }}" class="btn-signup">Sign Up</a>
-        <div class="cta-note">No auto-charge</div>
+        @if($paypalReady)
+          <a href="{{ route('insidescore.checkout', ['membership' => 'member']) }}" class="btn-signup">Sign Up</a>
+          <div class="cta-note">No auto-charge</div>
+        @else
+          <a href="{{ $iscContact }}" class="btn-signup btn-coming-soon">Coming Soon · Contact Us</a>
+          <div class="cta-note">Online checkout not live yet</div>
+        @endif
       </div>
     </div>
 
@@ -483,8 +519,13 @@ a{text-decoration:none;}
         <div class="price-note">Billed once per year</div>
       </div>
       <div class="plan-cta">
-        <a href="{{ route('insidescore.checkout', ['membership' => 'vip']) }}" class="btn-signup">Sign Up</a>
-        <div class="cta-note">Best value</div>
+        @if($paypalReady)
+          <a href="{{ route('insidescore.checkout', ['membership' => 'vip']) }}" class="btn-signup">Sign Up</a>
+          <div class="cta-note">Best value</div>
+        @else
+          <a href="{{ $iscContact }}" class="btn-signup btn-coming-soon">Coming Soon · Contact Us</a>
+          <div class="cta-note">Online checkout not live yet</div>
+        @endif
       </div>
     </div>
   </section>
@@ -532,7 +573,11 @@ a{text-decoration:none;}
           <li>Scores</li>
           <li>Finals</li>
         </ul>
-        <a href="{{ route('insidescore.checkout', ['package' => 'basic']) }}" class="btn-sports">Choose Basic</a>
+        @if($paypalReady)
+          <a href="{{ route('insidescore.checkout', ['package' => 'basic']) }}" class="btn-sports">Choose Basic</a>
+        @else
+          <a href="{{ $iscContact }}" class="btn-sports btn-coming-soon">Coming Soon · Contact Us</a>
+        @endif
       </div>
 
       <div class="sports-card reveal">
@@ -546,7 +591,11 @@ a{text-decoration:none;}
           <li>Rankings</li>
           <li>Pitchers</li>
         </ul>
-        <a href="{{ route('insidescore.checkout', ['package' => 'stats']) }}" class="btn-sports">Choose Stats</a>
+        @if($paypalReady)
+          <a href="{{ route('insidescore.checkout', ['package' => 'stats']) }}" class="btn-sports">Choose Stats</a>
+        @else
+          <a href="{{ $iscContact }}" class="btn-sports btn-coming-soon">Coming Soon · Contact Us</a>
+        @endif
       </div>
 
       <div class="sports-card reveal">
@@ -558,7 +607,11 @@ a{text-decoration:none;}
           <li>Picks</li>
           <li>Bobos</li>
         </ul>
-        <a href="{{ route('insidescore.checkout', ['package' => 'exotics']) }}" class="btn-sports">Choose Exotics</a>
+        @if($paypalReady)
+          <a href="{{ route('insidescore.checkout', ['package' => 'exotics']) }}" class="btn-sports">Choose Exotics</a>
+        @else
+          <a href="{{ $iscContact }}" class="btn-sports btn-coming-soon">Coming Soon · Contact Us</a>
+        @endif
       </div>
 
     </div>
