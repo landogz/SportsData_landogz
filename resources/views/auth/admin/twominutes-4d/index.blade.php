@@ -62,6 +62,14 @@
   .t4d-table-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
   #t4dTable{width:100%!important;font-size:12px}
   #t4dTable th,#t4dTable td{white-space:nowrap;vertical-align:middle}
+  #t4dTable th.t4d-col-actions,
+  #t4dTable td.t4d-col-actions{
+    position:sticky;right:0;z-index:2;background:#fff;
+    box-shadow:-6px 0 10px -8px rgba(11,37,69,.25);
+  }
+  #t4dTable thead th.t4d-col-actions{z-index:3;background:#f8fafc}
+  #t4dTable.table-striped>tbody>tr:nth-of-type(odd)>td.t4d-col-actions{background:#f8f9fa}
+  #t4dTable.table-hover>tbody>tr:hover>td.t4d-col-actions{background:#eef2f7}
   #t4dTable .t4d-role-btn,#t4dTable .t4d-action-btn{
     appearance:none;border:1px solid #d0d5dd;background:#f8fafc;color:#0b2545;
     border-radius:8px;min-height:44px;padding:.35rem .65rem;
@@ -281,7 +289,7 @@
             <th>SU</th>
             <th>ATS</th>
             <th>OU</th>
-            <th>Actions</th>
+            <th class="t4d-col-actions">Actions</th>
           </tr>
         </thead>
       </table>
@@ -313,5 +321,5 @@
     csrfToken: @json(csrf_token()),
   };
 </script>
-<script src="{{ asset('js/modules/twominutes-4d/admin-board.js') }}?v=11"></script>
+<script src="{{ asset('js/modules/twominutes-4d/admin-board.js') }}?v=12"></script>
 @endpush
