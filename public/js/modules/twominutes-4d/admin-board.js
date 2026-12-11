@@ -200,6 +200,7 @@
           data: null,
           orderable: false,
           searchable: false,
+          className: 't4d-col-actions',
           render: function (_, __, row) {
             return (
               '<div class="t4d-actions">' +

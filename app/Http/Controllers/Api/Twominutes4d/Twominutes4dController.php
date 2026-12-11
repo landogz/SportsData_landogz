@@ -33,6 +33,9 @@ class Twominutes4dController extends Controller
             );
 
             $msg = 'Imported ' . $data['imported'] . ' rows for ' . strtoupper($data['sport']);
+            if (! empty($data['schedule_converted'])) {
+                $msg .= ' · converted Marc schedule dump (no Rot; Z subjects dropped)';
+            }
             if (($data['replace_mode'] ?? '') === 'filename') {
                 $msg .= ' · replaced prior file "' . $data['filename'] . '"';
                 if (($data['replaced'] ?? 0) > 0) {

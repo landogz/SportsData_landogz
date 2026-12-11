@@ -22,7 +22,8 @@ class Twominutes4dService
         private Twominutes4dQualifier $qualifier,
         private Twominutes4dWeekCalendar $weeks,
         private Twominutes4dGradingService $grading,
-        private Twominutes4dTop24Sync $top24Sync
+        private Twominutes4dTop24Sync $top24Sync,
+        private MarcDumpScheduleConverter $marcDumpConverter
     ) {}
 
     public function pageMeta(?string $sport = 'nba'): array
@@ -167,6 +168,7 @@ class Twominutes4dService
             throw new InvalidArgumentException('Upload a daily 2Mins .txt / .csv or .xlsx export.');
         }
 
+        $scheduleConverted = false;
         if (in_array($ext, ['xlsx', 'xls'], true)) {
             [$header, $matrix] = $this->xlsxReader->read($file->getRealPath());
             $rows = $this->mapMatrixRows($header, $matrix, $sport);
@@ -175,11 +177,21 @@ class Twominutes4dService
             if ($raw === false || $raw === '') {
                 throw new InvalidArgumentException('Import file is empty.');
             }
-            $rows = $this->parseDelimited($raw, $sport);
+            // Marc CB-NEW / Claude schedule dumps have no Rot — convert before headerMap.
+            if ($this->marcDumpConverter->looksLikeScheduleDump($raw)) {
+                $rows = $this->marcDumpConverter->convertRaw($raw, $sport, $this->weeks);
+                $scheduleConverted = true;
+            } else {
+                $rows = $this->parseDelimited($raw, $sport);
+            }
         }
 
         if ($rows === []) {
-            throw new InvalidArgumentException('No data rows found in import file.');
+            throw new InvalidArgumentException(
+                $scheduleConverted
+                    ? 'Schedule dump had no non-Z subject rows to import.'
+                    : 'No data rows found in import file.'
+            );
         }
 
         $gameDates = [];
@@ -210,6 +222,7 @@ class Twominutes4dService
             'game_dates' => $gameDates,
             'import_batch' => $batch,
             'filename' => $filename,
+            'schedule_converted' => $scheduleConverted,
         ];
     }
 
