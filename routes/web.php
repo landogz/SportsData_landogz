@@ -152,7 +152,9 @@ Route::get('/lobbyNfl', function () {
 });
 
 Route::get('/insidescorepricing', function () {
-    return view('pages.insidescorepricing');
+    return view('pages.insidescorepricing', [
+        'paypalReady' => filled(config('services.paypal.client_id')),
+    ]);
 })->name('insidescore.pricing');
 
 Route::get('/insidescore/checkout', [\App\Http\Controllers\Insidescore\Checkout\CheckoutPageController::class, 'show'])

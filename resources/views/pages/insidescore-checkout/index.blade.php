@@ -8,6 +8,7 @@
   $memLabels = ['member' => 'Member', 'vip' => 'VIP'];
   $prefillPkg = $pkgLabels[$prefill['package'] ?? ''] ?? null;
   $prefillMem = $memLabels[$prefill['membership'] ?? ''] ?? null;
+  $paypalReady = filled($paypalClientId ?? null);
 @endphp
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 @include('pages.insidescore-checkout.partials.styles')
@@ -30,6 +31,13 @@
     </a>
     <h1>Checkout</h1>
     <p class="isc-sub">One-time payment for InsideScore. No auto-charge — renew anytime from your Member page.</p>
+    @unless($paypalReady)
+      <p class="isc-prefill" role="status">
+        Online checkout is coming soon. Contact us at
+        <a href="mailto:mjr@sportsdata.com">mjr@sportsdata.com</a>
+        to subscribe.
+      </p>
+    @endunless
     @if($prefillPkg || $prefillMem)
       <p class="isc-prefill" role="status">
         Preselected:
@@ -187,5 +195,5 @@
 @section('pagescript')
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="{{ asset('js/modules/insidescore-checkout/checkout.js') }}?v=8"></script>
+<script src="{{ asset('js/modules/insidescore-checkout/checkout.js') }}?v=9"></script>
 @endsection
