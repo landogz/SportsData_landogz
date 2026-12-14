@@ -1124,6 +1124,14 @@ Route::prefix('api/v1/member-promo-codes')->middleware(['auth', 'admin'])->name(
 Route::get('/member-promo-codes', [\App\Http\Controllers\MemberPromo\MemberPromoPageController::class, 'index'])
     ->name('member-promo-codes.index')
     ->middleware(['auth', 'admin']);
+Route::get('/cbb-schedule-builder', [\App\Http\Controllers\CbbScheduleBuilder\CbbScheduleBuilderPageController::class, 'index'])
+    ->name('cbb-schedule-builder.index')
+    ->middleware('auth');
+Route::prefix('api/v1/cbb-schedule-builder')->middleware('auth')->name('api.v1.cbb-schedule-builder.')->group(function () {
+    Route::get('/meta', [\App\Http\Controllers\Api\CbbScheduleBuilder\CbbScheduleBuilderController::class, 'meta'])->name('meta');
+    Route::post('/preview', [\App\Http\Controllers\Api\CbbScheduleBuilder\CbbScheduleBuilderController::class, 'preview'])->name('preview');
+    Route::post('/export', [\App\Http\Controllers\Api\CbbScheduleBuilder\CbbScheduleBuilderController::class, 'export'])->name('export');
+});
 Route::get('/twominutes-4d', [\App\Http\Controllers\Twominutes4d\Twominutes4dPageController::class, 'index'])
     ->name('twominutes-4d.index')
     ->middleware('auth');

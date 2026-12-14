@@ -543,6 +543,13 @@
       </li>
 
       <li class="nav-item">
+        <a class="nav-link collapsed" href="{{ route('cbb-schedule-builder.index') }}">
+          <i class="bi bi-upload"></i>
+          <span>CBB Schedule Builder</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
         <a class="nav-link collapsed" href="{{ url('/blogs/list') }}">
           <i class="bi bi-grid"></i>
           <span>Blogs</span>
@@ -1244,7 +1251,7 @@
             '/dashboard', '/nba2mins-admin', '/sousettings', '/cbbsettings', '/cbbsousettings',
             '/nba4', '/mlbsettings', '/blogs',
             '/email-list', '/home-settings', '/email-sender', '/users', '/member-promo-codes',
-            '/bobos', '/twominutes-4d', '/romper-lobby-marquee-photos', '/insidescore', '/mailbox'
+            '/bobos', '/twominutes-4d', '/cbb-schedule-builder', '/romper-lobby-marquee-photos', '/insidescore', '/mailbox'
         ];
 
         routePatterns.forEach(function(pattern) {

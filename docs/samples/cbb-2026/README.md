@@ -1,36 +1,51 @@
 # CBB 2026 — interpreted schedule (bare bones)
 
-Marc-ready schedule for **Logs Lite (4DC)**. Not a `/twominutes-4d` Rot/TC import.
+Marc-ready schedule for **Logs Lite / local 4D** — not a `/twominutes-4d` Rot/TC import.
 
-Marc adds DonBest Rots himself later. This file does **not** invent Rot numbers.
+Marc adds DonBest Rots in Logs Lite. These files do **not** invent Rot numbers.
 
-## Use this file
+## Test import first (11/3 only)
 
-Open / upload **[`CBB_2026Claude_schedule.txt`](CBB_2026Claude_schedule.txt)** in Logs Lite.
+| File | What’s in it |
+|------|----------------|
+| [`CBB_2026Claude_schedule_1103.txt`](CBB_2026Claude_schedule_1103.txt) | Bare bones (no Line/scores) — **31 rows** |
+| [`CBB_2026Claude_schedule_1103_scores_lines.txt`](CBB_2026Claude_schedule_1103_scores_lines.txt) | **+ Line · OULine · TScore · FScore** (ESPN; ~24/31 have lines) |
 
-Do **not** upload [`CB-NEW_3.txt`](CB-NEW_3.txt) (or the Claude schedule) to `/twominutes-4d` — that page requires a `Rot` column and will show `Missing column: Rot`.
+```text
+Team	Foe	Date	Site	Line	OULine	TScore	FScore	TConf	FConf	RVNG
+```
 
-## Output shape (same as CFB)
+```bash
+python3 build_1103_with_scores_lines.py
+```
+
+Still **no Rot**. Test one of these in Logs Lite / local 4D before the full window.
+
+## Full window (11/3 → 12/11)
+
+**[`CBB_2026Claude_schedule_1103_1211.txt`](CBB_2026Claude_schedule_1103_1211.txt)** — ~2054 rows
+
+- Built from ESPN D1 scoreboard + [`CB_Teams.txt`](CB_Teams.txt) edit list
+- Non-Z subjects only; Z foes when opponent is not on the edit list
+- Site `H#` / `A#` counted from season start (11/1); neutrals `N`
+- `RVNG` = `Z0`
+
+Rebuild full window, then re-slice 11/3:
+
+```bash
+python3 build_espn_interpreted_schedule.py
+```
+
+## Output shape (same as CFB Claude schedule)
 
 ```text
 Team	Foe	Date	Site	TConf	FConf	RVNG
 ```
 
-- Non-Z teams only as **subjects**.
-- Z teams only as **foes**.
-- `RVNG` defaults to `Z0`.
-
-## Inputs
-
-| File | Role |
-|------|------|
-| [`CB-NEW_3.txt`](CB-NEW_3.txt) | Marc CBB dump (source) |
-| [`CB_Teams.txt`](CB_Teams.txt) | Canonical non-Z edit list + conf |
-
-## Re-convert
+## Early dump convert (Nov 1–2 samples only)
 
 ```bash
 python3 convert_to_interpreted.py CB-NEW_3.txt CB_Teams.txt CBB_2026Claude_schedule.txt
 ```
 
-Stdlib only. No Rot columns.
+Dump files (`CB-NEW_*.txt`) are Marc’s schedule-export shape (Line/Site/scores) — convert offline; do not upload dumps to `/twominutes-4d` (that panel wants Rot/TC 2 Mins files).
