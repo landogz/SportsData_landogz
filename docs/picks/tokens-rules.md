@@ -1,0 +1,164 @@
+# Tokens — rules, as reconciled from Marc's five files
+
+Source documents are kept verbatim in `docs/picks/tokens-source/`. Where they
+disagree, this file records which reading the code follows and why. Marc's
+files are the authority on **language**; this one is the authority on **what
+the code does** until he rules otherwise.
+
+Newer of each pair: `Tokens_rules1a.txt` supersedes `Tokens_rules.txt`
+(it adds the pre-paid default rule, rule 1a(d), and examples 6–8), and
+`tokens_MatrixUpdated.txt` supersedes `tokens_Matrix.txt`.
+
+## Two colour vocabularies that share every word
+
+This is the single most dangerous thing in the spec.
+
+| Word | In **grading** (an order) | In the **wallet** (a balance) |
+|---|---|---|
+| Green | Win | Real token, redeemable |
+| Blue | Loss, prepaid | Reusable token, from replenishment |
+| Orange | Loss, no capture | Staff remedy credit |
+| Red | Push | Refills / promos |
+
+A `green` on an order row and a `green` in a balance are unrelated. The code
+keeps them in separate classes — `App\Support\Tokens\TokenColour` for the
+wallet, the order statuses on `PicksOrder` for grading — with no shared base
+and no shared constant, so one can never be passed where the other is meant.
+
+This repo has already lost time to exactly this shape of bug: the picks
+grader understood `WIN`/`W` from one source and silently defaulted on the
+other. Do not merge the two vocabularies into one enum.
+
+## The wallet
+
+| Colour | Column on `users` | Redeemable | Spendable on |
+|---|---|---|---|
+| **Green** | `tokens_purchased` | yes | anything |
+| **Yellow** | `tokens_bonus` | no | anything |
+| **Blue** | `tokens_makeup` | no | picks always; store only category 3 and PKG |
+
+Purple (store points) and orange (staff remedy) appear in the updated matrix
+but are **not** spendable tokens and are not implemented.
+
+**One token is one dollar.** Marc writes a green balance as "$28 Green" and
+then adds green to cash to reach "real dollars". The rate is definitional,
+not configurable.
+
+**Spend order: green → yellow → blue** (`Tokens#3`, "order of use"). Note this
+spends the member's *most* valuable tokens first, which is worse for them than
+the reverse. That is the spec; it is not an oversight to tidy up.
+
+The one thing the planner does that the order alone does not describe: lines
+blue may **not** buy are paid first. Otherwise green gets spent on a
+blue-eligible line while a blue-ineligible line waits, stranding blue the
+member could have used and sending them to the card needlessly. On a
+picks-only cart every line takes blue, so this reduces to plain
+green → yellow → blue, which is what the worked examples show.
+
+## Capture and replenishment
+
+| | Win | Loss / push / no play |
+|---|---|---|
+| **PAW**, card | capture | void |
+| **Prepaid**, card | capture | capture, then replenish the member in **blue** |
+| **Any token sale** | capture | replenish in tokens |
+
+Replenishment colour follows how the line was funded:
+
+- cash, card or **green** used on a **PAW** line → replenished **green**
+- **yellow** or **blue** used on any line, and anything on a **prepaid** line → replenished **blue**
+
+Any sale containing at least one token is **captured**, never authorised —
+including the card used to top up a short token balance.
+
+## Capper distribution — the derived rule
+
+Marc states the inputs and the answers but not the formula. This one
+reproduces examples 1, 2, 3 and 7 exactly, every figure including the odd
+keep-the-change remainders:
+
+```
+nominal      = sum of all winning lines + all losing PREPAID lines
+real_money   = card cents + (green tokens x 100)
+distributable = min(nominal, real_money)        <-- the cap
+per_capper   = floor(distributable / eligible_capper_count)
+keep_change  = distributable - (per_capper x eligible_capper_count)
+```
+
+Eligible cappers are those with a winning line **or** a losing prepaid line.
+A capper whose only line was a losing PAW is not paid — nothing was captured
+from it.
+
+The `min()` cap is what example 7 exists to show. A $270 sale funded almost
+entirely by blue pays its six cappers out of **$11**, not out of $130,
+producing Marc's otherwise baffling "$1 among 6 cappers, $5 to keep the
+change". When the cap bites, green replenishment is zero and everything
+returns as blue.
+
+Verified against the source examples:
+
+| Example | Marc | Formula |
+|---|---|---|
+| 1 | $42 each, $1 change, G25 B0 | match |
+| 2 | $20 each, $0 change, G50 B35 | match |
+| 3 | $21 each, $4 change, G140 B25 | match |
+| 7 | $1 each, $5 change, G0 B165 | match |
+| 8 | $7 each, $1 change, G45 B15 | **conflict — see below** |
+
+## Open conflicts and errors
+
+**1. Example 8 contradicts example 3 on losing-PAW cappers.** In example 3,
+Mark Franco and Joe the Kidd are excluded for having only losing PAWs. In
+example 8, Victor King is paid $7 for a losing $45 PAW. Applying example 8's
+reading to example 3 gives 8 cappers at $16, not Marc's $21 across 6.
+
+> **Decision (Ian, 2026-12-14):** follow example 3 — exclude losing PAW.
+> It matches four of the five examples and both rule files. To be revisited
+> if Marc rules otherwise; phase 2 should put it behind a config flag rather
+> than inline the choice.
+
+**2. Example 3's header names the wrong cappers.** It lists Mark F and Joe TK
+among the six paid; the itemised lines below correctly name Victor K and
+Ross B. The itemised list is right. Treated as a typo.
+
+**3. The "= $110 real dollars" summary lines total the gross sale**, not the
+real dollars named two lines above ($96). Treated as a labelling slip; the
+itemised figures are consistent.
+
+**4. Example 6 is an open question, not a rule.** Member is short $1 and the
+sale fails. Marc asks whether to offer a partial checkout or decline, and
+notes *"we need to identify to the member WHY his sale failed"*. Until he
+answers, `planTokensOnly()` reports the shortfall and declines to invent an
+answer.
+
+## State of the build
+
+**Built** (`app/Services/Tokens/`, `app/Support/Tokens/`):
+
+- `TokenColour` — the wallet vocabulary, deliberately separate from grading
+- `TokenSpendPlanner` → `TokenSpendPlan` — works out the split, writes nothing
+- `TokenLedgerService` — applies a plan under a row lock, records every move
+- `token_ledger_entries` — append-only history, with `reconcile()` to prove
+  the balance columns still match it
+
+36 tests, including all five worked examples asserted against Marc's own
+figures.
+
+**Not built, deliberately:** checkout wiring, card remedy for a short
+balance, capture/replenish on grading, capper distribution, keep-the-change
+ledger, admin screens.
+
+## Before phase 2
+
+`picks_orders` does **not** record who the capper was. The upstream `picks`
+table in `sports_db` has `ecapper_id`, so identity exists — but an order
+settled weeks later should not have to join to a feed row that may have
+changed or gone. Capture `ecapper_id` onto the order at checkout.
+
+Note the fallback already in `PicksPageService::expertsFromCatalogue()`:
+`$pick['ecapper_id'] ?? $pick['expert_name']`. That lets a free-text name
+stand in for an id, which is how the Romper side ended up with 38 spellings
+for ~15 people. Distribution must key on the id alone.
+
+Tokens ride the same checkout rail as cards, which is still on hold behind
+the five go-live blockers. None of this shortens that list.

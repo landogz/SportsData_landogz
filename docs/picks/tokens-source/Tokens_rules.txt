@@ -1,0 +1,214 @@
+
+
+all credit card PAW purchases retain the existing purchasing protocols
+-paw 	= 	auth capture
+	=	if win - capture
+	=	if lose - void
+
+pre-paid credit card purchase novation
+-ppd	=	capture
+	=	if lose - replenish member Token balance with BLUE ( reusable tokens )
+
+************
+
+
+all sales involving TOKENS are considered TOKEN acquisitions
+
+when tokens are used to acquire 'G-picks 4-sale'
+1)	All acquisitions ( sales ) involving a minimum of 1 token ARE Captured 
+	( this includes any use of a credit card to remedy a deficient token purchase 'acquisition' attempt )
+
+2)	All 'G-picks 4-sale' token acquisitions that results in a negative sum/outcome are replenished with Tokens 
+
+**  :replenishments are compensated with Green & Blue tokens accordingly
+    :Green =tokens are added to replenish any Cash and Green tokens acquired/ used to complete a PAW sale
+    :Blue  =tokens are added to replenish any Yellow and/ or Blue tokens acquired/ used to complete ANY PPD sale
+    
+**if any combination of Green, Yellow & Blue tokens are used to complete a PAW acquisition
+-then an equal amount of Green tokens acquired are replenished with Green tokens
+-then an equal amount of Yellow & Blue tokens acquired are replenished with Blue tokens
+
+paw token acquisitions:
+green tokens	= any cash ( credit card sale ) and/ or green tokens that require replenishment
+blue tokens	= any yellow or blue tokens that require replenishment
+
+pre-paid token acquisitions:
+blue tokens	= any green, yellow or blue tokens that require replenishment
+
+
+************
+
+Capper compensation
+
+when a 'G-Picks 4-sale' token acquisition involves only GREEN tokens- existing capper compensation protocols are retained
+when a 'G-Picks 4-sale' token acquisition involves any combination of Cash/credit-card, Green, Yellow and/OR Blue tokens:
+
+then the following rules apply:
+1)	The capper is compensated for ONLY Cash/Credit-card & Green tokens acquired
+2)	If the acquisition requires a decremented Real dollar amount vs. the listed G-Picks 4-sale listed price
+because the member is using a combination of Yellow & Blue tokens to complete the acquisition:
+
+	a)	equally distribute 'whole dollars' for any positive result when multiple cappers are included in the acquisition
+	b)	playbook will retain any '$$ change $$' remaining from the equal calculation distribution
+	c)	keep track of the 'keep the change' activity daily
+
+
+example 1:
+a member wants to acquire four 'G-picks 4-sale' from three individual cappers -checkout w/ tokens
+
+1)	$25 - paw from Marc Lawrence
+2)	$50 - paw from Victor King
+3)	$15 - ppd from Victor King
+4)	$20 - ppd from Rob Vincellti
+
+a member chose to check-out w/ tokens - (his entire sale is CAPTURED)
+he does not have enough tokens to complete the acquisition
+
+1)	his current token balance(s) are:	
+			$28 Green
+			 10 Yellow
+			 04 Blue
+
+2)	member will be required to use his credit card to complete the acquisition
+3)	the required credit card amount is:	$68
+4)	the acquisition is successful and grand total tallies $110
+
+a total of 	$96 real dollars 	were used 		( Cash/ credit-card/ Green tokens )
+a total of  	 14 playbucks tokens 	were used		( Yellow and Blue )
+
+all dollars and tokens are CAPTURED and held temporarily until the results are tabulated:
+
+results: -- from the example above:
+
+1)	$25 - paw from Marc Lawrence 	-- loss
+2)	$50 - paw from Victor King	-- win
+3)	$15 - ppd from Victor King	-- win
+4)	$20 - ppd from Rob Vincellti	-- win
+
+a member chose to check-out w/ tokens - (his entire sale is CAPTURED)
+he does not have enough tokens to complete the acquisition
+	
+$50			= $50 positive
+$15 + $20		= $35 captured from pre-paid
+$25			= $25 negative
+
+distribution/ compensation:	$85 divided equally amongst 2 cappers ( Victor King & Rob Vincellti )
+				$42 added to Victor's 		sales ledger
+				$42 added to Rob V's 		sales ledger
+				$ 1 added to 'keep the change' 	sales ledger
+
+member activity:
+in this scenario - only $85 resulted in a positive - while $35 was CAPTURED for pre-paid acquisitions, $50 acquired for PAW, while $96 real dollars were used  
+
+action:		- 25 Green Tokens would be replenished in the members token balance 
+
+$85 accumulated (+ $25 Green replenished )	= $110 real dollars
+  0 Blue tokens added to the member token balance
+___________________________________________________________________________________________________
+
+
+example 2 (reversing the results)
+a member wants to acquire four 'G-picks 4-sale' from three individual cappers -checkout w/ tokens
+
+1)	$25 - paw from Marc Lawrence
+2)	$50 - paw from Victor King
+3)	$15 - ppd from Victor King
+4)	$20 - ppd from Rob Vincellti
+
+a member chose to check-out w/ tokens - (his entire sale is CAPTURED)
+he does not have enough tokens to complete the acquisition
+
+1)	his current token balance(s) are:	
+			$28 Green
+			 10 Yellow
+			 04 Blue
+
+2)	member will be required to use his credit card to complete the acquisition
+3)	the required credit card amount is:	$68
+4)	the acquisition is successful and grand total tallies $110
+
+a total of 	$96 real dollars 	were used 		( Cash/ credit-card/ Green tokens )
+a total of  	 14 playbucks tokens 	were used		( Yellow and Blue )
+
+all dollars and tokens are CAPTURED and held temporarily until the results are tabulated:
+
+results: -- from the example above:
+
+1)	$25 - paw from Marc Lawrence	-- win
+2)	$50 - paw from Victor King	-- loss
+3)	$15 - ppd from Victor King	-- loss	(captured for distribution)
+4)	$20 - ppd from Rob Vincellti	-- loss	(captured for distribution)
+
+distribution/ compensation:	$60 divided equally amongst 3 cappers ( Marc Lawrence, Victor King, Rob Vincellit )
+				$20 added to Marc's 		sales ledger
+				$20 added to Victor' 		sales ledger
+				$20 added to Rob's 		sales ledger
+				$ 0 added to 'keep the change' 	sales ledger
+
+member activity:
+in this scenario - only $25 resulted in a positive, while $60 was CAPTURED for pre-paid acquisitions, $50 for a losing PAW, while $96 of real dollars were used
+
+action:		$50 Green tokens are replenished - 35 Blue tokens are replenished
+
+$60 accumulated (+ $50 Green replenished )	= $110 real dollars
+  35 Blue tokens added to the member token balance
+___________________________________________________________________________________________________
+
+example 3:
+a member wants to acquire nine 'G-picks 4-sale' from seven individual cappers -checkout w/ tokens
+
+1)	$15 - ppd from Marc Lawrence
+2)	$45 - paw from Marc Lawrence
+3)	$25 - ppd from Victor King
+4)	$40 - ppd from Scott Rickenbach
+5)	$35 - paw from Mark Franco
+6)	$20 - paw from Ross Benjamin
+7)	$60 - paw from Joe the Kidd
+8)	$5 -  ppd from Playbook
+9)	$25 - paw from Richard Witt
+
+a member chose to check-out w/ tokens - (his entire sale is CAPTURED)
+he does not have enough tokens to complete the acquisition
+
+1)	his current token balance(s) are:	
+			$59 Green
+			 18 Yellow
+			 25 Blue
+
+2)	member will be required to use his credit card to complete the acquisition
+3)	the required credit card amount is:	$168
+4)	the acquisition is successful and grand total tallies $270
+				
+a total of 	$227 real dollars 	were used 		( Cash/ credit-card/ Green tokens )
+a total of  	  43 playbucks tokens 	were used		( Yellow and Blue )
+
+all dollars and tokens are CAPTURED and held temporarily until the results are tabulated:
+
+results: -- from the example #3 above:
+
+1)	$15 - ppd from Marc Lawrence	-- win
+2)	$45 - paw from Marc Lawrence	-- loss
+3)	$25 - ppd from Victor King	-- loss	(captured for distribution)
+4)	$40 - ppd from Scott Rickenbach	-- win
+5)	$35 - paw from Mark Franco	-- loss
+6)	$20 - paw from Ross Benjamin	-- win
+7)	$60 - paw from Joe the Kidd	-- loss
+8)	$5 -  ppd from Playbook		-- win
+9)	$25 - paw from Richard Witt	-- win
+
+distribution/ compensation:	$130 divided equally amongst 6 cappers ( Marc Lawrence, Scott R, Mark F, Joe TK, Playbook, Richard W )
+				$21 added to Marc L 		sales ledger
+				$21 added to Victor K 		sales ledger
+				$21 added to Scott R 		sales ledger
+				$21 added to Ross B  		sales ledger
+				$21 added to Playbook- ML 	sales ledger
+				$21 added to Richard W 		sales ledger
+				$4  added to 'keep the change' 	sales ledger
+
+member activity:
+in this scenario - only $105 resulted in a positive, while $25 was CAPTURED for PRE PAID acquisitions, and $140 acquired for losing PAW Token acquisitions...  while $227 of real dollars were used
+
+$140 Green tokens are replenished - 25 Blue tokens are replenished
+
+$130 accumulated (+ $140 Green replenished )	= $270 real dollars
+  25 Blue tokens added to the member token balance

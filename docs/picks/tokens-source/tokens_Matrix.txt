@@ -1,0 +1,51 @@
+Tokens		Grading					Usage/ Member Displays 	Tokens		Grading
+	
+Green		Win					Real Money		Green		Win
+Blue		Loss (( $$ prepaid ))			Replenished		Blue		Loss/push (( $$ prepaid ))
+Orange		Loss (( no money :( ))			( not visible )		Orange		Loss (( no money :( ))			( not visible )
+
+Red		Push - kissed our sister - YUCK !! 	( not visible )
+
+Gold		Pending					( not visible )
+Greyed		No Play- Suspended			( not visible )
+
+Yellow		( not visible )				( Bonus Picks Tk )
+Purple		( not visible )				( Bonus Store Tk )
+
+
+
+	Reporting
+Usage				Type
+T = Token			G = Guaranteed
+C = Card ( credit card )	P = Prepaid
+M = Manual Adjust
+
+
+Usage/ Member Displays	 	Tokens			
+Green				Real Money
+		
+Blue				Replenished
+Orange				Remedy	
+Red				Refill - Buy More promo's	
+
+Yellow				( Bonus Picks Tk )
+Purple				( Bonus Store Tk )
+
+
+
+
+Grading
+	Green		Win
+
+	Blue		Loss (( $$ prepaid )) 
+
+	Orange		Loss (( no money :( ))
+
+	Red		Push - kissed our sister - YUCK !! ( really means paid w/ PAW !! )
+
+	Gold		Pending		
+			
+	Greyed		No Play- Suspended			
+
+
+
