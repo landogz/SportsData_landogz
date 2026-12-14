@@ -73,6 +73,19 @@ return [
             ],
         ],
         [
+            'key' => 'cbb_schedule_builder',
+            'label' => 'CBB Schedule Builder',
+            'icon' => 'bi-upload',
+            'items' => [
+                [
+                    'label' => 'CBB Schedule Builder',
+                    'route' => 'cbb-schedule-builder.index',
+                    'icon' => 'bi-upload',
+                    'keywords' => ['cbb', 'schedule', 'builder', 'import', 'diana', 'msg', 'logs lite', '4dd'],
+                ],
+            ],
+        ],
+        [
             'key' => 'blogs',
             'label' => 'Blogs',
             'icon' => 'bi-grid',
