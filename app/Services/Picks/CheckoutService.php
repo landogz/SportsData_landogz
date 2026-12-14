@@ -551,6 +551,83 @@ class CheckoutService
      * character invoiceNumber limit.
      */
     /**
+     * What the wallet would pay for this cart, without spending anything.
+     *
+     * The page needs this before it can ask for a card: a cart the wallet
+     * covers outright should not show a card form at all, and one it covers
+     * in part must say how much is still owed. Working that out in the
+     * browser would mean a second implementation of the spend order, which
+     * would disagree with this one the first time either changed.
+     *
+     * Prices through the same PriceAuthority as checkout, so a quote and the
+     * charge that follows cannot name different numbers. A test asserts the
+     * two agree for the same cart.
+     *
+     * @param  list<array<string, mixed>>  $items
+     * @return array{ok: bool, code: string, message: string, data: array<string, mixed>}
+     */
+    public function quoteTokens(array $items, ?int $userId): array
+    {
+        if ($items === []) {
+            return $this->fail('empty_cart', 'Your cart is empty.');
+        }
+
+        $member = $userId !== null ? User::find($userId) : null;
+
+        if ($member === null) {
+            return $this->fail('tokens_need_an_account', 'Please sign in to pay with tokens.');
+        }
+
+        $lines = [];
+        $total = 0;
+
+        foreach ($items as $index => $item) {
+            $quote = $this->prices->resolve(
+                isset($item['pick_id']) && $item['pick_id'] !== null ? (string) $item['pick_id'] : null,
+                isset($item['group_key']) ? (string) $item['group_key'] : null,
+                strtoupper((string) ($item['purchase_type'] ?? 'PREPAID'))
+            );
+
+            if (! $quote['ok']) {
+                // A quote does not reconcile the browser's claimed amount —
+                // there is no charge to disagree with yet.
+                return $this->fail(
+                    'cart_changed',
+                    'Some plays in your cart are no longer available. Please review your cart.'
+                );
+            }
+
+            $total += $quote['amount_cents'];
+            $lines[] = [
+                'ref' => (string) $index,
+                'amount_cents' => $quote['amount_cents'],
+                'blue_eligible' => true,
+            ];
+        }
+
+        $balances = $this->ledger->balances($member);
+        $plan = $this->planner->plan($balances, $lines);
+
+        return [
+            'ok' => true,
+            'code' => 'quote',
+            'message' => 'Quote ready.',
+            'data' => [
+                'balances' => $balances,
+                'tokens' => $plan->allTokens(),
+                'tokens_total' => $plan->totalTokens(),
+                'total_cents' => $total,
+                'card_cents' => $plan->cardCents(),
+                'needs_card' => $plan->needsCard(),
+                // What the capper would earn on, so the page can be honest
+                // about which tokens carry real value.
+                'real_money_cents' => $plan->realMoneyCents(),
+                'playbucks' => $plan->playbucks(),
+            ],
+        ];
+    }
+
+    /**
      * The funding split for every line of the cart, keyed by its position.
      *
      * Looked up by the ref the line was planned under rather than by

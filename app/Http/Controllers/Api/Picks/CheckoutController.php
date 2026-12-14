@@ -90,4 +90,30 @@ class CheckoutController extends Controller
             default => 422,
         };
     }
+
+    /**
+     * What the member's wallet would cover for this cart.
+     *
+     * Read-only. Nothing is spent, no row is written, and the answer is
+     * advisory until checkout runs — a balance can move between the two, and
+     * checkout re-plans against the balance it finds then.
+     */
+    public function tokenQuote(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'items' => 'required|array|min:1|max:40',
+            'items.*.pick_id' => 'nullable',
+            'items.*.group_key' => 'nullable|string|max:64',
+            'items.*.purchase_type' => 'required|string|in:PAW,PREPAID',
+        ]);
+
+        $result = $this->checkout->quoteTokens($validated['items'], Auth::id());
+
+        return response()->json([
+            'status' => $result['ok'],
+            'code' => $result['code'],
+            'message' => $result['message'],
+            'data' => $result['data'],
+        ], $result['ok'] ? 200 : 422);
+    }
 }

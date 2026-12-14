@@ -122,7 +122,35 @@
     };
 </script>
 @endif
-<script src="{{ asset('js/modules/picks/storefront-cart.js') }}?v=42"></script>
+{{--
+    The wallet, which is not the card.
+
+    Deliberately outside the gateway block above: a cart the member's tokens
+    cover outright needs no Accept.js, no client key and no card at all, so
+    paying with tokens must keep working on a site where the gateway is off.
+    Balances are rendered for the first paint; the quote endpoint is the
+    authority once a cart exists, because the split depends on what is in it.
+--}}
+@php
+    // Built here rather than inline in @json: Blade finds a directive's
+    // arguments by matching brackets, so a multi-line array literal inside
+    // @json(...) is read as unbalanced and the view fails to compile.
+    $tokenUser = auth()->user();
+    $tokenBalances = [
+        'green' => (int) ($tokenUser->tokens_purchased ?? 0),
+        'yellow' => (int) ($tokenUser->tokens_bonus ?? 0),
+        'blue' => (int) ($tokenUser->tokens_makeup ?? 0),
+    ];
+@endphp
+<script>
+    window.SD_TOKENS = {
+        enabled: @json(auth()->check()),
+        quoteUrl: @json(url('/api/v1/picks/token-quote')),
+        checkoutUrl: @json(url('/api/v1/picks/checkout')),
+        balances: @json($tokenBalances),
+    };
+</script>
+<script src="{{ asset('js/modules/picks/storefront-cart.js') }}?v=43"></script>
 <script src="{{ asset('js/modules/picks/storefront-tabs.js') }}?v=8"></script>
 
 <script>

@@ -2984,4 +2984,90 @@ body:has(.picks-bet-slip--floating:not([hidden])) #button {
     .delivery-meta-table { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .delivery-grade-line { flex: 0 1 220px; }
 }
+
+/* ---- the wallet -------------------------------------------------------
+   Token colours are their own vocabulary and are NOT the grading colours:
+   green here is a redeemable token, not a winning pick. They are written as
+   their own variables rather than reusing --win and --loss so that a change
+   to grading never silently restyles a balance.                          */
+.token-wallet {
+    margin: 14px 0 16px;
+    padding: 14px 16px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+.token-wallet-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.token-wallet-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+.token-wallet-total { font-size: 0.85rem; color: rgba(14, 21, 40, 0.6); }
+.token-balances {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+}
+.token-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    font-size: 0.85rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+.token-chip strong { font-variant-numeric: tabular-nums; }
+.token-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+}
+.token-chip--green .token-dot { background: #1f9d63; }
+.token-chip--yellow .token-dot { background: #e0a800; }
+.token-chip--blue .token-dot { background: #2f6fd0; }
+.token-chip.is-spent { opacity: 0.45; }
+.token-note {
+    margin: 0;
+    font-size: 0.78rem;
+    color: rgba(14, 21, 40, 0.55);
+}
+.token-split {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+}
+.token-split-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 4px;
+    font-size: 0.9rem;
+}
+.token-split-line strong { font-variant-numeric: tabular-nums; }
+.token-split-line.is-card strong { color: var(--accent); }
+.token-split-note {
+    margin: 6px 0 0;
+    font-size: 0.8rem;
+    color: var(--accent);
+}
+.token-split-note.is-covered { color: #1f9d63; }
+@media (max-width: 520px) {
+    .token-balances { gap: 6px; }
+    .token-chip { font-size: 0.8rem; padding: 4px 8px; }
+}
 </style>

@@ -211,9 +211,32 @@ Consequences worth knowing:
 - **A balance that moved between planning and paying fails without spending**
   anything, and without charging the card.
 
+### The front end
+
+`/picks` sends `channel: token` when the buyer presses **Checkout Tokens**.
+
+- `POST /api/v1/picks/token-quote` answers what the wallet would cover.
+  Read-only, spends nothing, and uses the same `PriceAuthority` as checkout
+  so a quote and the charge that follows cannot name different figures — a
+  test asserts they agree for the same cart.
+- The split is never worked out in the browser. The spend order lives in one
+  place; a second copy in JavaScript would disagree the first time either
+  changed.
+- `window.SD_TOKENS` is rendered **outside** the Accept.js block, because a
+  cart the wallet covers needs no card, no client key and no gateway. Paying
+  with tokens keeps working on a site where the gateway is switched off.
+- Quotes are debounced: `render()` runs on every cart touch, so adding four
+  picks asks once, not four times.
+- The **Checkout Tokens** button's visibility is deliberately untouched.
+  Hiding it from a member with an empty wallet would hide the only sign that
+  tokens exist, and hiding it from a signed-out visitor would break the login
+  redirect it already does.
+
+The reserved whitespace right of the cards on `/picks` is untouched. The
+wallet lives in the purchase panel, not in that column.
+
 **Not built, deliberately:** capture/replenish on grading, the distribution
-itself, the keep-the-change ledger, admin screens, and the front end — the
-API accepts `channel: token`, but nothing on `/picks` sends it yet.
+itself, the keep-the-change ledger, and admin screens.
 
 ## Known gaps
 

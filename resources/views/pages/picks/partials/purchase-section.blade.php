@@ -144,6 +144,64 @@
                     </p>
                 </div>
 
+                {{--
+                    The wallet.
+
+                    Hidden until the script confirms there is a signed-in
+                    member with a balance, so a guest or an empty wallet is
+                    not shown a panel of zeros next to a buy button.
+
+                    The split is filled from the server's quote, never worked
+                    out here: the spend order is green, then yellow, then
+                    blue, and a second implementation of it in the browser
+                    would disagree with the real one the first time either
+                    changed. Until the quote lands, no numbers are claimed.
+                --}}
+                <div id="token-wallet" class="token-wallet" hidden>
+                    <div class="token-wallet-head">
+                        <h4 class="token-wallet-title">
+                            <i class="fas fa-coins" aria-hidden="true"></i> Your tokens
+                        </h4>
+                        <span class="token-wallet-total"><strong id="tok-total">0</strong> available</span>
+                    </div>
+
+                    <ul class="token-balances" aria-label="Token balances">
+                        <li class="token-chip token-chip--green">
+                            <span class="token-dot" aria-hidden="true"></span>
+                            Green <strong id="tok-green">0</strong>
+                        </li>
+                        <li class="token-chip token-chip--yellow">
+                            <span class="token-dot" aria-hidden="true"></span>
+                            Yellow <strong id="tok-yellow">0</strong>
+                        </li>
+                        <li class="token-chip token-chip--blue">
+                            <span class="token-dot" aria-hidden="true"></span>
+                            Blue <strong id="tok-blue">0</strong>
+                        </li>
+                    </ul>
+
+                    <p class="token-note">
+                        One token is one dollar. Green is spent first, then Yellow, then Blue.
+                    </p>
+
+                    <div id="token-split" class="token-split" hidden aria-live="polite">
+                        <p class="token-split-line">
+                            <span>Tokens cover</span>
+                            <strong id="tok-covered">$0.00</strong>
+                        </p>
+                        <p class="token-split-line is-card" id="tok-card-line" hidden>
+                            <span>Card pays the rest</span>
+                            <strong id="tok-card">$0.00</strong>
+                        </p>
+                        <p class="token-split-note" id="tok-card-note" hidden>
+                            Your tokens do not cover the whole cart. Add a card above to pay the balance.
+                        </p>
+                        <p class="token-split-note is-covered" id="tok-covered-note" hidden>
+                            Your tokens cover this cart in full &mdash; no card needed.
+                        </p>
+                    </div>
+                </div>
+
                 <div class="cart-actions checkout-actions">
                     <button type="button" id="purchase-checkout-card" class="btn-buy btn-prepaid" aria-label="Checkout Card">
                         <span class="buy-row">

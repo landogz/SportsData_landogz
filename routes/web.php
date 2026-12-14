@@ -298,6 +298,11 @@ Route::get('/api/v1/picks/delivered', [App\Http\Controllers\Api\Picks\DeliveredC
 Route::post('/api/v1/picks/checkout', [App\Http\Controllers\Api\Picks\CheckoutController::class, 'store'])
     ->middleware(['auth', 'throttle:5,1'])
     ->name('api.v1.picks.checkout');
+// What the wallet would cover. Read-only and spends nothing, so it is not
+// throttled as hard as the charge — the cart asks again whenever it changes.
+Route::post('/api/v1/picks/token-quote', [App\Http\Controllers\Api\Picks\CheckoutController::class, 'tokenQuote'])
+    ->middleware(['auth', 'throttle:60,1'])
+    ->name('api.v1.picks.token-quote');
 // Authorize.Net posts here. No 'auth' — there is no session on a server-to-server
 // call — and no CSRF (see VerifyCsrfToken::$except). Authenticated instead by the
 // Signature Key, checked before the body is parsed. Throttled generously: the

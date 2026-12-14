@@ -418,4 +418,87 @@ class CheckoutWithTokensTest extends PicksDatabaseTestCase
         $this->assertSame(30, $orders->sum('tokens_green'), 'the whole wallet, spread over the cart');
         $this->assertSame(2000, $orders->sum('cash_cents'));
     }
+
+    // -----------------------------------------------------------------
+    // The quote the page shows, against the charge that follows
+    // -----------------------------------------------------------------
+
+    public function test_the_quote_says_what_the_wallet_would_cover(): void
+    {
+        $member = $this->member(10, 5, 0);
+
+        $quote = $this->service()->quoteTokens([$this->item(1)], $member->id);
+
+        $this->assertTrue($quote['ok']);
+        $this->assertSame(2500, $quote['data']['total_cents']);
+        $this->assertSame(15, $quote['data']['tokens_total'], '$10 green + $5 yellow');
+        $this->assertSame(1000, $quote['data']['card_cents'], 'and $10 left for the card');
+        $this->assertTrue($quote['data']['needs_card']);
+    }
+
+    public function test_the_quote_spends_nothing(): void
+    {
+        $member = $this->member(50);
+
+        $this->service()->quoteTokens([$this->item(1)], $member->id);
+
+        $this->assertSame(50, (int) $member->fresh()->tokens_purchased);
+        $this->assertSame(0, TokenLedgerEntry::query()->count());
+        $this->assertSame(0, PicksOrder::query()->count(), 'and writes no order');
+    }
+
+    public function test_the_quote_and_the_charge_never_name_different_numbers(): void
+    {
+        $member = $this->member(10);
+
+        $quote = $this->service()->quoteTokens([$this->item(1), $this->item(2)], $member->id);
+        $this->checkout($this->service(), $member, [$this->item(1), $this->item(2)]);
+
+        $this->assertSame(
+            $quote['data']['card_cents'],
+            $this->charged[0]['amount'],
+            'the page would otherwise promise one figure and the card take another'
+        );
+    }
+
+    public function test_the_quote_reports_what_the_capper_would_earn_on(): void
+    {
+        $member = $this->member(10, 15, 0);
+
+        $quote = $this->service()->quoteTokens([$this->item(1)], $member->id);
+
+        // $10 green + $15 yellow against a $25 pick: no card needed, but only
+        // the green half is real money.
+        $this->assertFalse($quote['data']['needs_card']);
+        $this->assertSame(1000, $quote['data']['real_money_cents']);
+        $this->assertSame(15, $quote['data']['playbucks']);
+    }
+
+    public function test_a_wallet_that_covers_the_cart_quotes_no_card(): void
+    {
+        $member = $this->member(100);
+
+        $quote = $this->service()->quoteTokens([$this->item(1)], $member->id);
+
+        $this->assertFalse($quote['data']['needs_card']);
+        $this->assertSame(0, $quote['data']['card_cents']);
+    }
+
+    public function test_quoting_without_an_account_is_refused(): void
+    {
+        $quote = $this->service()->quoteTokens([$this->item(1)], null);
+
+        $this->assertFalse($quote['ok']);
+        $this->assertSame('tokens_need_an_account', $quote['code']);
+    }
+
+    public function test_an_empty_cart_cannot_be_quoted(): void
+    {
+        $member = $this->member(50);
+
+        $quote = $this->service()->quoteTokens([], $member->id);
+
+        $this->assertFalse($quote['ok']);
+        $this->assertSame('empty_cart', $quote['code']);
+    }
 }
