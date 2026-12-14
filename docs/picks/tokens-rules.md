@@ -173,14 +173,47 @@ is reported under an empty key rather than dropped.
   the balance columns still match it
 - `OrderFundingService` — records the split onto orders, sums the basis per
   capper, finds rows that no longer add up
-- Checkout stamps `ecapper_id` and `cash_cents` on every card sale
+- Checkout stamps `ecapper_id` and the funding split on every sale
+- **Token checkout**, on `channel: token`
 
-56 tests, including all five worked examples asserted against Marc's own
+96 tests, including all five worked examples asserted against Marc's own
 figures.
 
-**Not built, deliberately:** token checkout wiring, card remedy for a short
-balance, capture/replenish on grading, the distribution itself, the
-keep-the-change ledger, admin screens.
+### How a token checkout runs
+
+1. Price every line on the server, as before.
+2. Plan the spend against the member's wallet. Nothing is spent yet, so an
+   abandoned or rejected cart costs them nothing.
+3. Write pending rows, each carrying its own funding split.
+4. **Spend the tokens**, before the card is asked for anything.
+5. Charge the card for `cardCents` — what the wallet did not cover. If that
+   is zero, no gateway call is made at all.
+6. If the card declines, hand the tokens straight back.
+
+Tokens go first because they are the half of the payment we control: a
+decline then costs nothing to unwind. Card first would mean a real charge
+standing against a sale that cannot complete, and a refund to argue about.
+The return is written to the ledger as a `reversal` rather than erased — a
+ledger that quietly loses both halves cannot answer "where did my tokens go".
+
+Consequences worth knowing:
+
+- **A PAW paid with any token is captured, not held**, so it leaves nothing
+  for `picks:collect-paw` to come back for. The `pawOnCardAllowed()` guard is
+  skipped for token sales for exactly that reason — it exists for uncollected
+  holds, and this is not one. The order keeps `purchase_type = PAW`.
+- **A token-only sale has no `transaction_id`**, because no transaction was
+  made. `gateway_response_code` is `TOKENS`. Inventing a reference would put
+  a row in the ledger that the Authorize.Net portal cannot find.
+- **An empty wallet on the token channel fails** rather than quietly charging
+  the whole cart to the card, which would be a payment the member did not
+  choose.
+- **A balance that moved between planning and paying fails without spending**
+  anything, and without charging the card.
+
+**Not built, deliberately:** capture/replenish on grading, the distribution
+itself, the keep-the-change ledger, admin screens, and the front end — the
+API accepts `channel: token`, but nothing on `/picks` sends it yet.
 
 ## Known gaps
 

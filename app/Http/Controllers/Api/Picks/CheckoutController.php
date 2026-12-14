@@ -32,8 +32,13 @@ class CheckoutController extends Controller
     {
         $validated = $request->validate([
             // Accept.js opaque data. Single use, expires in about 15 minutes.
-            'data_descriptor' => 'required|string|max:128',
-            'data_value' => 'required|string|max:4096',
+            //
+            // Not required on the token channel: a wallet that covers the cart
+            // needs no card at all. If it turns out not to cover it, the
+            // service answers card_needed rather than charging something the
+            // member did not offer.
+            'data_descriptor' => 'required_unless:channel,token|nullable|string|max:128',
+            'data_value' => 'required_unless:channel,token|nullable|string|max:4096',
             'channel' => 'nullable|string|in:card,token',
 
             'items' => 'required|array|min:1|max:40',
@@ -45,15 +50,19 @@ class CheckoutController extends Controller
         ]);
 
         $user = Auth::user();
+        $channel = (string) ($validated['channel'] ?? 'card');
 
         $result = $this->checkout->checkout(
             $validated['items'],
             // Bound from the session. A client-supplied member is never trusted.
             $this->entitlements->memberRef(),
             $user?->id,
-            $validated['data_descriptor'],
-            $validated['data_value'],
-            $validated['channel'] ?? 'card'
+            (string) ($validated['data_descriptor'] ?? ''),
+            (string) ($validated['data_value'] ?? ''),
+            $channel,
+            // The wallet pays first on the token channel; the card, if one is
+            // needed at all, covers only what is left.
+            $channel === 'token'
         );
 
         return response()->json([

@@ -3,7 +3,13 @@
 namespace App\Services\Picks;
 
 use App\Models\Picks\PicksOrder;
+use App\Models\User;
 use App\Services\Payments\AuthorizeNetGateway;
+use App\Services\Tokens\OrderFundingService;
+use App\Services\Tokens\TokenLedgerService;
+use App\Services\Tokens\TokenSpendPlan;
+use App\Services\Tokens\TokenSpendPlanner;
+use App\Support\Tokens\TokenColour;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -29,11 +35,25 @@ use Illuminate\Support\Str;
  */
 class CheckoutService
 {
+    protected TokenSpendPlanner $planner;
+
+    protected TokenLedgerService $ledger;
+
+    protected OrderFundingService $funding;
+
     public function __construct(
         protected PriceAuthority $prices,
         protected AuthorizeNetGateway $gateway,
-        protected StorefrontCatalogueService $catalogue
+        protected StorefrontCatalogueService $catalogue,
+        ?TokenSpendPlanner $planner = null,
+        ?TokenLedgerService $ledger = null,
+        ?OrderFundingService $funding = null
     ) {
+        // Optional so the three-argument construction this class has always
+        // had keeps working. A cart that pays no tokens never touches them.
+        $this->planner = $planner ?? new TokenSpendPlanner();
+        $this->ledger = $ledger ?? new TokenLedgerService();
+        $this->funding = $funding ?? new OrderFundingService();
     }
 
     /**
@@ -46,7 +66,8 @@ class CheckoutService
         ?int $userId,
         string $dataDescriptor,
         string $dataValue,
-        string $channel = 'card'
+        string $channel = 'card',
+        bool $useTokens = false
     ): array {
         if ($items === []) {
             return $this->fail('empty_cart', 'Your cart is empty.');
@@ -72,7 +93,12 @@ class CheckoutService
 
         // A PAW hold nobody captures is a free pick. Refuse the card path for
         // it until the collector exists — see config/picks.php.
-        if ($purchaseType === 'PAW' && ! $this->pawOnCardAllowed()) {
+        //
+        // Tokens are the exception, and not a loophole: Marc's rule is that
+        // any sale containing at least one token is captured outright, so
+        // such a sale leaves no hold for the collector to come back for. The
+        // guard exists for uncollected holds, and this is not one.
+        if ($purchaseType === 'PAW' && ! $useTokens && ! $this->pawOnCardAllowed()) {
             return $this->fail(
                 'paw_card_unavailable',
                 'Pay After Win cannot be paid by card yet. Please use Pre-Paid for now.'
@@ -138,11 +164,65 @@ class CheckoutService
             return $this->fail('no_total', 'That cart has nothing to charge.');
         }
 
-        // 2. Pending rows first, so a lost response still leaves a trail.
+        // 2. Work out what the wallet pays for, if the member is paying with it.
+        //
+        // Planning only. Nothing is spent here, so a cart that is abandoned
+        // or rejected further down costs the member nothing.
+        $member = null;
+        $plan = null;
+
+        if ($useTokens) {
+            $member = $userId !== null ? User::find($userId) : null;
+
+            if ($member === null) {
+                return $this->fail('tokens_need_an_account', 'Please sign in to pay with tokens.');
+            }
+
+            $lines = [];
+            foreach ($priced as $index => $line) {
+                $lines[] = [
+                    // The cart's own position, because pick_id can be null on
+                    // a group buy and two lines can share one pick.
+                    'ref' => (string) $index,
+                    'amount_cents' => $line['amount_cents'],
+                    // Blue buys any pick — the restriction is a store one.
+                    'blue_eligible' => true,
+                ];
+            }
+
+            $plan = $this->planner->plan($this->ledger->balances($member), $lines);
+
+            if ($plan->totalTokens() === 0) {
+                // They asked to pay with tokens and have none to spend.
+                // Charging the whole cart to their card instead would be a
+                // payment they did not choose.
+                return $this->fail('no_tokens', 'There are no tokens on your account to spend.');
+            }
+        }
+
+        $cardCents = $plan !== null ? $plan->cardCents() : $total;
+
+        // Any sale containing at least one token is captured, never held —
+        // Tokens_rules1a, "All acquisitions involving a minimum of 1 token
+        // ARE Captured", and that includes the card used to make up a short
+        // balance. So the hold only survives a PAW paid entirely by card.
+        $hold = $purchaseType === 'PAW' && $plan === null;
+
+        if ($cardCents > 0 && ($dataValue === '' || $dataDescriptor === '')) {
+            return $this->fail(
+                'card_needed',
+                'Your tokens do not cover this cart. Please add a card to pay the rest.',
+                ['card_cents' => $cardCents]
+            );
+        }
+
+        // 3. Pending rows first, so a lost response still leaves a trail.
         $cartRef = $this->reference('C');
-        $rows = DB::transaction(function () use ($priced, $cartRef, $memberRef, $userId, $purchaseType, $channel) {
+        $funded = $this->fundingByIndex($plan, $priced);
+        $rows = DB::transaction(function () use ($priced, $cartRef, $memberRef, $userId, $purchaseType, $channel, $funded) {
             $created = [];
-            foreach ($priced as $line) {
+            foreach ($priced as $index => $line) {
+                $split = $funded[$index];
                 $created[] = PicksOrder::create([
                     'order_ref' => $this->reference('O'),
                     'cart_ref' => $cartRef,
@@ -160,12 +240,15 @@ class CheckoutService
                     'purchase_type' => $purchaseType,
                     'channel' => $channel,
                     'amount_cents' => $line['amount_cents'],
-                    // This path takes cards only, so every cent of it is
-                    // money. Left unrecorded it would read as "nothing came
-                    // in", and the capper would be paid nothing for a sale
-                    // that paid in full. The token columns stay at zero until
-                    // a wallet checkout writes them.
-                    'cash_cents' => $line['amount_cents'],
+                    // What actually paid for this line. Cash and green earn
+                    // the capper a cut; yellow and blue do not, because no
+                    // money came in for them. Left unrecorded it would read
+                    // as "nothing came in", and the capper would be paid
+                    // nothing for a sale that paid in full.
+                    'cash_cents' => $split['cash_cents'],
+                    'tokens_green' => $split['tokens_green'],
+                    'tokens_yellow' => $split['tokens_yellow'],
+                    'tokens_blue' => $split['tokens_blue'],
                     'currency' => (string) config('authorizenet.currency', 'USD'),
                     'status' => PicksOrder::STATUS_PENDING,
                     'gateway' => 'authorizenet',
@@ -207,23 +290,78 @@ class CheckoutService
         // cart_ref is also the invoiceNumber sent to Authorize.Net, and it is
         // 17 characters, so it survives their 20-character truncation intact
         // and is the key to find the transaction in the portal.
-        PicksOrder::where('cart_ref', $cartRef)->update([
-            'charge_attempted_at' => now(),
-        ]);
+        // 4. Spend the tokens before asking the card for anything.
+        //
+        // Tokens are the half of the payment we control. Spent first, a card
+        // that then declines costs nothing to unwind — they go straight back,
+        // with nothing to ask of the gateway. The other order means a real
+        // charge standing against a sale that cannot complete, and a refund
+        // for someone to argue about.
+        if ($plan !== null) {
+            try {
+                $this->ledger->apply($member, $plan, $cartRef, [
+                    'purchase_type' => $purchaseType,
+                    'card_cents' => $cardCents,
+                ]);
+            } catch (\Throwable $e) {
+                // The balance moved between planning and paying — another
+                // tab, or a replenishment landing. Nothing was spent.
+                DB::transaction(function () use ($cartRef, $e) {
+                    PicksOrder::where('cart_ref', $cartRef)->update([
+                        'status' => PicksOrder::STATUS_FAILED,
+                        'gateway_message' => 'token spend refused: '.$e->getMessage(),
+                    ]);
+                });
 
-        // 3. One charge for the cart.
-        $result = $this->gateway->charge(
-            $dataDescriptor,
-            $dataValue,
-            $total,
-            $cartRef,
-            $purchaseType,
-            $memberRef,
-            $this->describe($priced)
-        );
+                Log::warning('picks.token_spend_refused', [
+                    'cart_ref' => $cartRef,
+                    'member_ref' => $memberRef,
+                    'message' => $e->getMessage(),
+                ]);
 
-        // 4. Record what happened against every row.
-        $hold = $purchaseType === 'PAW';
+                return $this->fail(
+                    'tokens_unavailable',
+                    'Your token balance changed before this went through. Please check your cart and try again.'
+                );
+            }
+        }
+
+        // 5. Charge the card for whatever the wallet did not cover.
+        if ($cardCents > 0) {
+            // Record that the gateway is about to be called, BEFORE calling it.
+            PicksOrder::where('cart_ref', $cartRef)->update([
+                'charge_attempted_at' => now(),
+            ]);
+
+            $result = $this->gateway->charge(
+                $dataDescriptor,
+                $dataValue,
+                // What is left after tokens, not the cart total. Charging the
+                // total would bill the member twice for the same picks.
+                $cardCents,
+                $cartRef,
+                // How the money is to be treated, which is not always the
+                // purchase type: a PAW part-paid with tokens is captured.
+                $hold ? 'PAW' : 'PREPAID',
+                $memberRef,
+                $this->describe($priced)
+            );
+        } else {
+            // The wallet covered everything, so there is no card to charge
+            // and no gateway call to make.
+            $result = $this->paidByTokens();
+        }
+
+        // A declined card leaves the tokens spent against a sale that never
+        // happened. Hand them back before anything else.
+        if (! $result['ok'] && $plan !== null) {
+            $this->ledger->reverse($member, $plan, $cartRef, [
+                'why' => 'card declined',
+                'response_code' => $result['response_code'] ?? null,
+            ]);
+        }
+
+        // 6. Record what happened against every row.
         $status = $result['ok']
             ? ($hold ? PicksOrder::STATUS_AUTHORIZED : PicksOrder::STATUS_CAPTURED)
             : PicksOrder::STATUS_FAILED;
@@ -412,6 +550,85 @@ class CheckoutService
      * Server-owned, unguessable, and short enough for Authorize.Net's 20
      * character invoiceNumber limit.
      */
+    /**
+     * The funding split for every line of the cart, keyed by its position.
+     *
+     * Looked up by the ref the line was planned under rather than by
+     * position in the plan, because the planner is free to reorder its lines
+     * — it pays the ones blue cannot buy first. Zipping the two lists
+     * positionally would quietly pay for the wrong pick with the wrong
+     * tokens, and every total would still add up.
+     *
+     * @param  list<array<string, mixed>>  $priced
+     * @return array<int,array<string,int>>
+     */
+    protected function fundingByIndex(?TokenSpendPlan $plan, array $priced): array
+    {
+        $out = [];
+
+        if ($plan === null) {
+            // No wallet in play: every cent of it is money.
+            foreach ($priced as $index => $line) {
+                $out[$index] = [
+                    'cash_cents' => (int) $line['amount_cents'],
+                    'tokens_green' => 0,
+                    'tokens_yellow' => 0,
+                    'tokens_blue' => 0,
+                ];
+            }
+
+            return $out;
+        }
+
+        $byRef = [];
+        foreach ($plan->lines() as $line) {
+            $byRef[(string) $line['ref']] = $line;
+        }
+
+        foreach ($priced as $index => $line) {
+            $planned = $byRef[(string) $index] ?? null;
+
+            if ($planned === null) {
+                // Cannot happen — the plan was built from this same cart —
+                // but a missing split would silently record a free pick.
+                throw new \RuntimeException("Cart line {$index} has no line in the spend plan.");
+            }
+
+            $tokens = $planned['tokens'] ?? [];
+            $out[$index] = [
+                'cash_cents' => (int) ($planned['card_cents'] ?? 0),
+                'tokens_green' => (int) ($tokens[TokenColour::GREEN] ?? 0),
+                'tokens_yellow' => (int) ($tokens[TokenColour::YELLOW] ?? 0),
+                'tokens_blue' => (int) ($tokens[TokenColour::BLUE] ?? 0),
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * The stand-in for a gateway answer when the wallet paid for everything.
+     *
+     * Same shape as a real charge so the recording below does not have to
+     * know which happened. There is no transaction id because there is no
+     * transaction — nothing was sent to Authorize.Net, and inventing a
+     * reference would put a row in the ledger that their portal cannot find.
+     *
+     * @return array<string,mixed>
+     */
+    protected function paidByTokens(): array
+    {
+        return [
+            'ok' => true,
+            'transaction_id' => null,
+            'auth_code' => null,
+            'response_code' => 'TOKENS',
+            'message' => 'Paid with tokens.',
+            'card_last4' => null,
+            'card_brand' => null,
+        ];
+    }
+
     /**
      * The capper's id from a catalogue pick, or null.
      *

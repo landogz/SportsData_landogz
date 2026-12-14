@@ -32,11 +32,15 @@ class TokenLedgerService
 
     public const REASON_ADJUST = 'adjust';
 
+    /** A spend handed straight back because the sale it paid for did not complete. */
+    public const REASON_REVERSAL = 'reversal';
+
     public const REASONS = [
         self::REASON_ACQUIRE,
         self::REASON_SPEND,
         self::REASON_REPLENISH,
         self::REASON_ADJUST,
+        self::REASON_REVERSAL,
     ];
 
     /**
@@ -90,6 +94,46 @@ class TokenLedgerService
                 }
 
                 $entries[] = $this->move($fresh, $colour, -$count, self::REASON_SPEND, $ref, null, $meta);
+            }
+
+            $fresh->save();
+            $this->syncInMemory($user, $fresh);
+
+            return $entries;
+        });
+    }
+
+    /**
+     * Hand back exactly what a plan spent, because the sale failed.
+     *
+     * Tokens are spent before the card is charged, because they are the half
+     * of the payment we control: if the card then declines, this puts them
+     * back without anything having to be asked of the gateway. The other
+     * order — card first — would mean a real charge for a sale that cannot
+     * complete, and a refund to argue about.
+     *
+     * Deliberately a separate reason rather than a silent delete. The spend
+     * happened and the member may well have seen it; a ledger that quietly
+     * loses both halves cannot answer "where did my tokens go".
+     *
+     * @return array<int,TokenLedgerEntry>
+     */
+    public function reverse(User $user, TokenSpendPlan $plan, ?string $ref = null, array $meta = []): array
+    {
+        if ($plan->totalTokens() === 0) {
+            return [];
+        }
+
+        return DB::transaction(function () use ($user, $plan, $ref, $meta) {
+            $fresh = User::query()->lockForUpdate()->findOrFail($user->getKey());
+
+            $entries = [];
+            foreach ($plan->allTokens() as $colour => $count) {
+                if ($count <= 0) {
+                    continue;
+                }
+
+                $entries[] = $this->move($fresh, $colour, $count, self::REASON_REVERSAL, $ref, null, $meta);
             }
 
             $fresh->save();
