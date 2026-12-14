@@ -61,6 +61,7 @@ abstract class PicksDatabaseTestCase extends TestCase
         foreach ([
             '2026_12_01_090000_create_picks_orders_table.php',
             '2026_12_09_090000_add_charge_attempted_at_to_picks_orders.php',
+            '2026_12_14_100000_add_capper_and_token_funding_to_picks_orders.php',
         ] as $migration) {
             Artisan::call('migrate', [
                 '--database' => self::CONNECTION,

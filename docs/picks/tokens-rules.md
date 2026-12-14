@@ -131,6 +131,37 @@ notes *"we need to identify to the member WHY his sale failed"*. Until he
 answers, `planTokensOnly()` reports the shortfall and declines to invent an
 answer.
 
+## What a capper earns on
+
+**Cash and green only.** Yellow and blue are playbucks: no money came in for
+them, so there is nothing to pass on. Recorded per order line, because it
+cannot be recovered from `amount_cents` after the fact.
+
+| Column on `picks_orders` | |
+|---|---|
+| `ecapper_id` | who sold it — the upstream handle, never the display name |
+| `cash_cents` | the part that arrived as money |
+| `tokens_green` / `tokens_yellow` / `tokens_blue` | whole tokens, by colour |
+
+`PicksOrder::capperBasisCents()` is `cash_cents + tokens_green × 100`. That is
+the **basis**, not the payout — whether the capper is actually paid still
+depends on how the pick graded.
+
+`fundingReconciles()` checks the split still adds up to what was charged.
+`OrderFundingService::mismatched()` finds rows where it stopped doing so,
+which is worth knowing before anyone is paid from them.
+
+`ecapper_id` is denormalised onto the order deliberately. The catalogue is a
+live feed and a pick leaves it once the game ends, so an order settling days
+later cannot join back to find who to pay.
+
+**The id, never the name.** `CheckoutService::capperId()` returns null rather
+than falling back to `expert_name`, unlike the display-oriented fallback in
+`PicksPageService::expertsFromCatalogue()`. A name standing in for an id is
+how the Romper table reached 38 spellings for ~15 people; an unattributed
+sale is visible and fixable, a split identity is neither. Unattributed money
+is reported under an empty key rather than dropped.
+
 ## State of the build
 
 **Built** (`app/Services/Tokens/`, `app/Support/Tokens/`):
@@ -140,25 +171,27 @@ answer.
 - `TokenLedgerService` — applies a plan under a row lock, records every move
 - `token_ledger_entries` — append-only history, with `reconcile()` to prove
   the balance columns still match it
+- `OrderFundingService` — records the split onto orders, sums the basis per
+  capper, finds rows that no longer add up
+- Checkout stamps `ecapper_id` and `cash_cents` on every card sale
 
-36 tests, including all five worked examples asserted against Marc's own
+56 tests, including all five worked examples asserted against Marc's own
 figures.
 
-**Not built, deliberately:** checkout wiring, card remedy for a short
-balance, capture/replenish on grading, capper distribution, keep-the-change
-ledger, admin screens.
+**Not built, deliberately:** token checkout wiring, card remedy for a short
+balance, capture/replenish on grading, the distribution itself, the
+keep-the-change ledger, admin screens.
 
-## Before phase 2
+## Known gaps
 
-`picks_orders` does **not** record who the capper was. The upstream `picks`
-table in `sports_db` has `ecapper_id`, so identity exists — but an order
-settled weeks later should not have to join to a feed row that may have
-changed or gone. Capture `ecapper_id` onto the order at checkout.
+Orders placed before 2026-12-14 have **no `ecapper_id`** — it was never
+recorded, and the order keeps only the display name in `meta.expert`. They
+report as unattributed. Any still present in the feed could be backfilled by
+joining `sports_db.picks` on `pick_id`; the rest cannot be recovered.
 
-Note the fallback already in `PicksPageService::expertsFromCatalogue()`:
-`$pick['ecapper_id'] ?? $pick['expert_name']`. That lets a free-text name
-stand in for an id, which is how the Romper side ended up with 38 spellings
-for ~15 people. Distribution must key on the id alone.
+Their `cash_cents` **was** backfilled from `amount_cents` by the migration,
+which is exact: tokens did not exist to spend, so every one of them was a
+card sale.
 
 Tokens ride the same checkout rail as cards, which is still on hold behind
 the five go-live blockers. None of this shortens that list.

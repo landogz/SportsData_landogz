@@ -44,7 +44,7 @@ class CheckoutChargeRecordTest extends PicksDatabaseTestCase
             'ok' => true,
             'amount_cents' => $cents,
             'reason' => null,
-            'pick' => ['line' => 'Lakers -3.5', 'expert_name' => 'Marc', 'sport' => 'NBA'],
+            'pick' => ['line' => 'Lakers -3.5', 'expert_name' => 'Marc', 'ecapper_id' => 'biglou', 'sport' => 'NBA'],
         ]);
         $prices->shouldReceive('reconcile')->andReturnNull();
 
@@ -436,5 +436,66 @@ class CheckoutChargeRecordTest extends PicksDatabaseTestCase
 
         // And the end that matters: entitlement actually finds it.
         $this->assertTrue(app(PicksEntitlementService::class)->owns('1', null));
+    }
+
+    // -----------------------------------------------------------------
+    // Who sold it, and what it was paid with
+    // -----------------------------------------------------------------
+
+    public function test_the_capper_is_recorded_on_the_order(): void
+    {
+        $this->checkout([$this->item(1)]);
+
+        $this->assertSame('biglou', PicksOrder::query()->value('ecapper_id'));
+    }
+
+    public function test_a_card_sale_records_the_whole_amount_as_money(): void
+    {
+        $this->checkout([$this->item(1)]);
+
+        $order = PicksOrder::query()->first();
+        $this->assertSame(2500, (int) $order->cash_cents);
+        $this->assertSame(0, $order->playbucks(), 'no tokens were involved');
+        $this->assertSame(2500, $order->capperBasisCents(), 'so the capper earns on all of it');
+        $this->assertTrue($order->fundingReconciles());
+    }
+
+    public function test_a_pick_with_no_capper_id_records_null_rather_than_the_name(): void
+    {
+        $prices = Mockery::mock(PriceAuthority::class);
+        $prices->shouldReceive('resolve')->andReturn([
+            'ok' => true,
+            'amount_cents' => 2500,
+            'reason' => null,
+            // A display name but no id — the case that produced 38 spellings
+            // for ~15 people on the Romper side.
+            'pick' => ['line' => 'Lakers -3.5', 'expert_name' => 'Marc Lawrence', 'sport' => 'NBA'],
+        ]);
+        $prices->shouldReceive('reconcile')->andReturnNull();
+
+        $service = new CheckoutService($prices, $this->gateway(true), $this->catalogue());
+        $service->checkout([$this->item(1)], 'm-1', 1, 'COMMON.ACCEPT.INAPP.PAYMENT', 'tok_x', 'card');
+
+        $this->assertNull(
+            PicksOrder::query()->value('ecapper_id'),
+            'better unattributed than a name that splits one person into several'
+        );
+    }
+
+    public function test_an_empty_capper_id_is_stored_as_null_not_an_empty_string(): void
+    {
+        $prices = Mockery::mock(PriceAuthority::class);
+        $prices->shouldReceive('resolve')->andReturn([
+            'ok' => true,
+            'amount_cents' => 2500,
+            'reason' => null,
+            'pick' => ['line' => 'Lakers -3.5', 'ecapper_id' => '   ', 'sport' => 'NBA'],
+        ]);
+        $prices->shouldReceive('reconcile')->andReturnNull();
+
+        $service = new CheckoutService($prices, $this->gateway(true), $this->catalogue());
+        $service->checkout([$this->item(1)], 'm-1', 1, 'COMMON.ACCEPT.INAPP.PAYMENT', 'tok_y', 'card');
+
+        $this->assertNull(PicksOrder::query()->value('ecapper_id'));
     }
 }

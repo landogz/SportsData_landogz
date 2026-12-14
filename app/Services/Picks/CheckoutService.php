@@ -150,9 +150,22 @@ class CheckoutService
                     'member_ref' => $memberRef,
                     'pick_id' => $line['pick_id'],
                     'group_key' => $line['group_key'],
+                    // Who sold it. Denormalised on purpose: the catalogue is a
+                    // live feed and the pick leaves it once the game ends, so
+                    // an order settling days later cannot join back to find
+                    // who to pay. The id, never the name — a display name is
+                    // not something you can pay, and the fallback to one is
+                    // how the Romper side reached 38 spellings for ~15 people.
+                    'ecapper_id' => $this->capperId($line['pick']),
                     'purchase_type' => $purchaseType,
                     'channel' => $channel,
                     'amount_cents' => $line['amount_cents'],
+                    // This path takes cards only, so every cent of it is
+                    // money. Left unrecorded it would read as "nothing came
+                    // in", and the capper would be paid nothing for a sale
+                    // that paid in full. The token columns stay at zero until
+                    // a wallet checkout writes them.
+                    'cash_cents' => $line['amount_cents'],
                     'currency' => (string) config('authorizenet.currency', 'USD'),
                     'status' => PicksOrder::STATUS_PENDING,
                     'gateway' => 'authorizenet',
@@ -399,6 +412,24 @@ class CheckoutService
      * Server-owned, unguessable, and short enough for Authorize.Net's 20
      * character invoiceNumber limit.
      */
+    /**
+     * The capper's id from a catalogue pick, or null.
+     *
+     * Deliberately does NOT fall back to a display name the way
+     * PicksPageService does for its filter list. That fallback is fine for
+     * deciding what to show; it is not fine here, because this value is what
+     * a payout is keyed on. A name that stands in for an id is how one person
+     * becomes several — the Romper table carries 38 spellings for about 15
+     * people. Better a null that reports as unattributed than a string that
+     * quietly splits someone's earnings in two.
+     */
+    protected function capperId(array $pick): ?string
+    {
+        $id = trim((string) ($pick['ecapper_id'] ?? ''));
+
+        return $id === '' ? null : $id;
+    }
+
     protected function reference(string $prefix): string
     {
         return $prefix.now('America/New_York')->format('ymdHis').strtoupper(Str::random(4));
