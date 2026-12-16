@@ -142,6 +142,27 @@ return [
     'storefront_sample_path' => 'fixtures/picks/get_picks.sample.json',
 
     /*
+    |--------------------------------------------------------------------------
+    | Sample picks on an empty board
+    |--------------------------------------------------------------------------
+    |
+    | The live API answering with no picks is a normal, quiet day — not a
+    | fault — so the board shows an empty state rather than the sample. That
+    | leaves nothing to click through on a dev box between slates, which is
+    | what this is for: when the live read succeeds and returns nothing, serve
+    | the bundled fixture instead so the cart and checkout can be exercised.
+    |
+    | OFF by default, and it must stay off in production. These are invented
+    | plays with real Buy buttons: a member could pay real money, or spend
+    | real tokens, on a pick that does not exist. Wherever it is on, the board
+    | says so in a banner on every page that shows them.
+    |
+    | A live read that FAILS still falls back to the sample regardless of this
+    | switch — that path is about the site staying up, and it predates this.
+    */
+    'sample_when_empty' => env('PICKS_SAMPLE_WHEN_EMPTY', false),
+
+    /*
     | Allow PriceAuthority to set prices from the bundled sample fixture.
     |
     | The repository falls back to that fixture on EVERY failure — API off, bad

@@ -67,7 +67,8 @@ class CheckoutService
         string $dataDescriptor,
         string $dataValue,
         string $channel = 'card',
-        bool $useTokens = false
+        bool $useTokens = false,
+        array $tokenCaps = []
     ): array {
         if ($items === []) {
             return $this->fail('empty_cart', 'Your cart is empty.');
@@ -190,7 +191,7 @@ class CheckoutService
                 ];
             }
 
-            $plan = $this->planner->plan($this->ledger->balances($member), $lines);
+            $plan = $this->planner->plan($this->ledger->balances($member), $lines, $tokenCaps);
 
             if ($plan->totalTokens() === 0) {
                 // They asked to pay with tokens and have none to spend.
@@ -566,7 +567,7 @@ class CheckoutService
      * @param  list<array<string, mixed>>  $items
      * @return array{ok: bool, code: string, message: string, data: array<string, mixed>}
      */
-    public function quoteTokens(array $items, ?int $userId): array
+    public function quoteTokens(array $items, ?int $userId, array $tokenCaps = []): array
     {
         if ($items === []) {
             return $this->fail('empty_cart', 'Your cart is empty.');
@@ -606,7 +607,7 @@ class CheckoutService
         }
 
         $balances = $this->ledger->balances($member);
-        $plan = $this->planner->plan($balances, $lines);
+        $plan = $this->planner->plan($balances, $lines, $tokenCaps);
 
         return [
             'ok' => true,

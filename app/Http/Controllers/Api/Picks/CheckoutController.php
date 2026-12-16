@@ -47,6 +47,15 @@ class CheckoutController extends Controller
             'items.*.purchase_type' => 'required|string|in:PAW,PREPAID',
             // Advisory only — the server prices every line itself.
             'items.*.amount_cents' => 'nullable|integer|min:0',
+            // The member's chosen mix: how much of each colour they are
+            // willing to spend. Absent means no limit, which is the default
+            // green-then-yellow-then-blue order. A cap can only hold tokens
+            // back - the planner still clamps every figure to the real
+            // balance, so a large number here spends nothing extra.
+            'use_tokens' => 'nullable|array',
+            'use_tokens.green' => 'nullable|integer|min:0|max:1000000',
+            'use_tokens.yellow' => 'nullable|integer|min:0|max:1000000',
+            'use_tokens.blue' => 'nullable|integer|min:0|max:1000000',
         ]);
 
         $user = Auth::user();
@@ -62,7 +71,8 @@ class CheckoutController extends Controller
             $channel,
             // The wallet pays first on the token channel; the card, if one is
             // needed at all, covers only what is left.
-            $channel === 'token'
+            $channel === 'token',
+            $this->tokenCaps($validated)
         );
 
         return response()->json([
@@ -98,6 +108,30 @@ class CheckoutController extends Controller
      * advisory until checkout runs — a balance can move between the two, and
      * checkout re-plans against the balance it finds then.
      */
+    /**
+     * The member's chosen mix, as the planner wants it.
+     *
+     * A colour the member did not pin stays uncapped rather than becoming
+     * zero - leaving it out means "no preference", not "spend none of it".
+     *
+     * @param  array<string, mixed>  $validated
+     * @return array<string, int>
+     */
+    private function tokenCaps(array $validated): array
+    {
+        $caps = [];
+
+        foreach (['green', 'yellow', 'blue'] as $colour) {
+            $value = $validated['use_tokens'][$colour] ?? null;
+
+            if ($value !== null) {
+                $caps[$colour] = max(0, (int) $value);
+            }
+        }
+
+        return $caps;
+    }
+
     public function tokenQuote(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -105,9 +139,22 @@ class CheckoutController extends Controller
             'items.*.pick_id' => 'nullable',
             'items.*.group_key' => 'nullable|string|max:64',
             'items.*.purchase_type' => 'required|string|in:PAW,PREPAID',
+            // The member's chosen mix: how much of each colour they are
+            // willing to spend. Absent means no limit, which is the default
+            // green-then-yellow-then-blue order. A cap can only hold tokens
+            // back - the planner still clamps every figure to the real
+            // balance, so a large number here spends nothing extra.
+            'use_tokens' => 'nullable|array',
+            'use_tokens.green' => 'nullable|integer|min:0|max:1000000',
+            'use_tokens.yellow' => 'nullable|integer|min:0|max:1000000',
+            'use_tokens.blue' => 'nullable|integer|min:0|max:1000000',
         ]);
 
-        $result = $this->checkout->quoteTokens($validated['items'], Auth::id());
+        $result = $this->checkout->quoteTokens(
+            $validated['items'],
+            Auth::id(),
+            $this->tokenCaps($validated)
+        );
 
         return response()->json([
             'status' => $result['ok'],

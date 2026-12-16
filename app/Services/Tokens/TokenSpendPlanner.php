@@ -21,6 +21,17 @@ use App\Support\Tokens\TokenColour;
  * and this reduces to plain green, yellow, blue — which is what Marc's worked
  * examples show.
  *
+ * A member may cap a colour (see $caps) to hold some of it back - spend the
+ * yellow, keep the green, say. Caps only lower what is reachable; the order
+ * within what remains is unchanged, and no cap can spend a token that is not
+ * there.
+ *
+ * Worth knowing what a cap means beyond the arithmetic: in Marc's rules the
+ * mix decides the payment method and who gets paid. Cappers are compensated
+ * from cash and green only, and a cart paid with yellow and blue alone is
+ * treated as pre-paid. So holding green back is not a neutral preference - it
+ * changes what the cappers on that sale earn.
+ *
  * Nothing here writes. See TokenLedgerService::apply() for that.
  */
 class TokenSpendPlanner
@@ -31,12 +42,25 @@ class TokenSpendPlanner
     /**
      * @param  array<string,int>  $balances  colour => whole tokens available
      * @param  array<int,array<string,mixed>>  $lines  each: ref, amount_cents, blue_eligible
+     * @param  array<string,int|null>  $caps  colour => most the member will
+     *                                        spend of it; absent or null means
+     *                                        no cap. A cap never raises a
+     *                                        balance, only lowers what is
+     *                                        reachable.
      */
-    public function plan(array $balances, array $lines): TokenSpendPlan
+    public function plan(array $balances, array $lines, array $caps = []): TokenSpendPlan
     {
         $available = [];
         foreach (TokenColour::ALL as $colour) {
-            $available[$colour] = max(0, (int) ($balances[$colour] ?? 0));
+            $have = max(0, (int) ($balances[$colour] ?? 0));
+            $cap = $caps[$colour] ?? null;
+
+            // A cap is the member's own ceiling on a colour - it can only hold
+            // tokens back, never conjure them. The spend order within whatever
+            // is left is still Marc's: green, then yellow, then blue.
+            $available[$colour] = $cap === null
+                ? $have
+                : min($have, max(0, (int) $cap));
         }
 
         $spent = array_fill_keys(TokenColour::ALL, 0);
@@ -104,9 +128,9 @@ class TokenSpendPlanner
      * @param  array<string,int>  $balances
      * @param  array<int,array<string,mixed>>  $lines
      */
-    public function planTokensOnly(array $balances, array $lines): TokenSpendPlan
+    public function planTokensOnly(array $balances, array $lines, array $caps = []): TokenSpendPlan
     {
-        $plan = $this->plan($balances, $lines);
+        $plan = $this->plan($balances, $lines, $caps);
 
         if (! $plan->needsCard()) {
             return $plan;

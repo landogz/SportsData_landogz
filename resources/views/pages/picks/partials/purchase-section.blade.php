@@ -167,15 +167,15 @@
 
                     <ul class="token-balances" aria-label="Token balances">
                         <li class="token-chip token-chip--green">
-                            <span class="token-dot" aria-hidden="true"></span>
+                            @include('partials.tokens.icon', ['colour' => 'green', 'size' => 15])
                             Green <strong id="tok-green">0</strong>
                         </li>
                         <li class="token-chip token-chip--yellow">
-                            <span class="token-dot" aria-hidden="true"></span>
+                            @include('partials.tokens.icon', ['colour' => 'yellow', 'size' => 15])
                             Yellow <strong id="tok-yellow">0</strong>
                         </li>
                         <li class="token-chip token-chip--blue">
-                            <span class="token-dot" aria-hidden="true"></span>
+                            @include('partials.tokens.icon', ['colour' => 'blue', 'size' => 15])
                             Blue <strong id="tok-blue">0</strong>
                         </li>
                     </ul>
@@ -183,6 +183,48 @@
                     <p class="token-note">
                         One token is one dollar. Green is spent first, then Yellow, then Blue.
                     </p>
+
+                    {{--
+                        Choosing the mix. Collapsed by default: the order above
+                        is the rule, and this is for the member who wants to
+                        hold a colour back rather than something they must set.
+                    --}}
+                    <details id="token-mix" class="token-mix">
+                        <summary class="token-mix-summary">Choose which tokens to spend</summary>
+
+                        <div class="token-mix-body">
+                            @foreach([['green','Green'],['yellow','Yellow'],['blue','Blue']] as [$slug, $label])
+                                <div class="token-mix-row" data-colour="{{ $slug }}">
+                                    <label class="token-mix-label" for="mix-{{ $slug }}">
+                                        @include('partials.tokens.icon', ['colour' => $slug, 'size' => 15])
+                                        {{ $label }}
+                                    </label>
+                                    <input type="range" class="token-mix-range" id="mix-{{ $slug }}"
+                                           min="0" max="0" step="1" value="0"
+                                           data-mix="{{ $slug }}"
+                                           aria-label="{{ $label }} tokens to spend">
+                                    {{--
+                                        The same number, typeable. A slider is
+                                        quick but cannot hit 137 of 220 without
+                                        a fight, so either control sets the
+                                        value and each follows the other.
+                                    --}}
+                                    <input type="number" class="token-mix-num" id="mix-{{ $slug }}-num"
+                                           min="0" max="0" step="1" value="0"
+                                           inputmode="numeric"
+                                           data-mix-num="{{ $slug }}"
+                                           aria-label="{{ $label }} tokens to spend, as a number">
+                                </div>
+                            @endforeach
+
+                            <div class="token-mix-foot">
+                                <button type="button" class="token-mix-reset" id="token-mix-reset">
+                                    Use the normal order
+                                </button>
+                                <span class="token-mix-hint" id="token-mix-hint"></span>
+                            </div>
+                        </div>
+                    </details>
 
                     <div id="token-split" class="token-split" hidden aria-live="polite">
                         <p class="token-split-line">

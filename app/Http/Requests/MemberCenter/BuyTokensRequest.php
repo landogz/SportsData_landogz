@@ -21,6 +21,11 @@ class BuyTokensRequest extends FormRequest
 
         return [
             'pack' => ['required', 'string', Rule::in($codes)],
+            // From Accept.js. The card itself never reaches us - only this
+            // single-use token does - but without it there is nothing to
+            // charge, and a pack must not be granted unpaid.
+            'data_descriptor' => ['required', 'string', 'max:128'],
+            'data_value' => ['required', 'string', 'max:4096'],
         ];
     }
 }

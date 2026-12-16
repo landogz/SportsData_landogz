@@ -1145,6 +1145,152 @@
     if (el) el.hidden = !show;
   }
 
+  // ---- choosing the token mix ----------------------------------------
+  //
+  // A slider per colour caps how much of it the member is willing to spend.
+  // Untouched, nothing is capped and the plan is the normal green, yellow,
+  // blue order. The split is still worked out by the server - these only say
+  // what the planner may reach for.
+
+  var mixTouched = false;
+
+  // Why the last quote came back empty, so paying can say so.
+  var lastQuoteError = null;
+
+  function mixSliders() {
+    return Array.prototype.slice.call(document.querySelectorAll('[data-mix]'));
+  }
+
+  function mixNumFor(colour) {
+    return document.getElementById('mix-' + colour + '-num');
+  }
+
+  // The slider and the box are two views of one number, so whichever the
+  // member used, the other is brought into line rather than left stale.
+  function setMixValue(colour, value) {
+    var slider = document.getElementById('mix-' + colour);
+    var box = mixNumFor(colour);
+    if (!slider) return 0;
+
+    var max = Number(slider.max || 0);
+    var n = Math.max(0, Math.min(max, Math.round(Number(value) || 0)));
+
+    slider.value = String(n);
+    if (box) box.value = String(n);
+
+    return n;
+  }
+
+  // Slider maxima follow the balance: a member cannot offer what they lack.
+  function syncMixBounds(balances) {
+    var b = balances || {};
+    mixSliders().forEach(function (el) {
+      var colour = el.getAttribute('data-mix');
+      var have = Number(b[colour] || 0);
+      var was = Number(el.value || 0);
+      var box = mixNumFor(colour);
+
+      el.max = String(have);
+      if (box) box.max = String(have);
+
+      // Untouched controls track the balance, so the default reads "all of it".
+      setMixValue(colour, mixTouched ? Math.min(was, have) : have);
+
+      var row = el.closest('.token-mix-row');
+      if (row) row.classList.toggle('is-empty', have === 0);
+      el.disabled = have === 0;
+      if (box) box.disabled = have === 0;
+    });
+  }
+
+  // Null until the member actually moves something, so an untouched cart
+  // sends no caps at all rather than caps that happen to equal the balance.
+  function tokenCaps() {
+    if (!mixTouched) return null;
+
+    var caps = {};
+    mixSliders().forEach(function (el) {
+      caps[el.getAttribute('data-mix')] = Number(el.value || 0);
+    });
+
+    return caps;
+  }
+
+  function mixHint() {
+    var caps = tokenCaps();
+    var hint = document.getElementById('token-mix-hint');
+    if (!hint) return;
+
+    // Worth saying out loud: spending no green means no real money on the
+    // sale, and cappers are paid from cash and green only.
+    hint.textContent = caps && caps.green === 0 && (caps.yellow > 0 || caps.blue > 0)
+      ? 'No Green spent — this is treated as a pre-paid sale.'
+      : '';
+  }
+
+  function resetMix() {
+    mixTouched = false;
+    syncMixBounds((window.SD_TOKENS || {}).balances);
+    mixHint();
+    refreshTokenQuote();
+  }
+
+  function bindMix() {
+    mixSliders().forEach(function (el) {
+      var colour = el.getAttribute('data-mix');
+
+      el.addEventListener('input', function () {
+        mixTouched = true;
+        setMixValue(colour, el.value);
+        mixHint();
+        queueTokenQuote();
+      });
+
+      var box = mixNumFor(colour);
+      if (!box) return;
+
+      box.addEventListener('input', function () {
+        mixTouched = true;
+
+        // An empty box mid-edit is left alone - clearing it to retype should
+        // not snap to 0 under the cursor. 'change' settles it on blur.
+        if (box.value === '') {
+          mixHint();
+          return;
+        }
+
+        setMixValue(colour, box.value);
+        mixHint();
+        queueTokenQuote();
+      });
+
+      box.addEventListener('change', function () {
+        mixTouched = true;
+        setMixValue(colour, box.value === '' ? 0 : box.value);
+        mixHint();
+        queueTokenQuote();
+      });
+
+      // Enter in a number box would otherwise submit something.
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          box.blur();
+        }
+      });
+    });
+
+    var reset = document.getElementById('token-mix-reset');
+    if (reset) reset.addEventListener('click', resetMix);
+  }
+
+  function withCaps(body) {
+    var caps = tokenCaps();
+    if (caps) body.use_tokens = caps;
+
+    return body;
+  }
+
   function renderWalletBalances(balances) {
     var b = balances || {};
     var green = Number(b.green || 0);
@@ -1155,6 +1301,8 @@
     setText('tok-yellow', String(yellow));
     setText('tok-blue', String(blue));
     setText('tok-total', String(green + yellow + blue));
+
+    syncMixBounds({ green: green, yellow: yellow, blue: blue });
 
     var wallet = document.getElementById('token-wallet');
     if (wallet) {
@@ -1214,22 +1362,36 @@
     quoteInFlight = axios
       .post(
         window.SD_TOKENS.quoteUrl,
-        { items: cartItemsForApi(list) },
+        withCaps({ items: cartItemsForApi(list) }),
         { headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' } }
       )
       .then(function (res) {
         var body = (res && res.data) || {};
         var data = body.data || null;
+
+        if (body.status === false) {
+          // The server looked at this cart and refused it. That is an answer,
+          // not a missing one - keep the reason so paying can report it
+          // instead of silently demanding a card.
+          renderTokenSplit(null);
+          lastQuoteError = body.message || 'Your cart could not be priced.';
+          return null;
+        }
+
+        lastQuoteError = null;
+
         if (data) {
           renderWalletBalances(data.balances);
           renderTokenSplit(data);
         }
         return data;
       })
-      .catch(function () {
-        // A quote is a convenience. If it fails the buyer can still pay by
-        // card, so this stays quiet rather than throwing an error at them.
+      .catch(function (err) {
+        // Could not reach the server at all. A quote is a convenience, so
+        // this stays quiet, but the reason is kept for the same purpose.
         renderTokenSplit(null);
+        var body = (err && err.response && err.response.data) || {};
+        lastQuoteError = body.message || null;
         return null;
       });
 
@@ -1260,13 +1422,23 @@
     // Quote first, so the card is only asked for when it is actually needed.
     refreshTokenQuote()
       .then(function (quote) {
-        var needsCard = !quote || quote.needs_card;
+        if (!quote) {
+          // Without a quote there is no split, so asking for a card here
+          // would answer a question the member did not ask - they pressed
+          // Checkout Tokens with a wallet that may well cover the cart. Say
+          // what actually went wrong instead.
+          throw new Error(
+            lastQuoteError || 'Your tokens could not be checked just now. Please try again.'
+          );
+        }
+
+        var needsCard = quote.needs_card;
 
         if (!needsCard) {
           // The wallet covers it. No card, no Accept.js, no gateway.
           return axios.post(
             window.SD_TOKENS.checkoutUrl,
-            { channel: 'token', items: items },
+            withCaps({ channel: 'token', items: items }),
             { headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' } }
           );
         }
@@ -1281,12 +1453,12 @@
           wipeCardFields();
           return axios.post(
             window.SD_TOKENS.checkoutUrl,
-            {
+            withCaps({
               channel: 'token',
               data_descriptor: opaque.dataDescriptor,
               data_value: opaque.dataValue,
               items: items,
-            },
+            }),
             { headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' } }
           );
         });
@@ -1657,6 +1829,7 @@
   // first quote is still in flight.
   if (window.SD_TOKENS && window.SD_TOKENS.enabled) {
     renderWalletBalances(window.SD_TOKENS.balances);
+    bindMix();
   }
 
   // "Your Picks" is whatever the server says this member has paid for.

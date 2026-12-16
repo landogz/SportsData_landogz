@@ -53,6 +53,20 @@
     </form>
 </div>
 
+{{--
+    Sample picks carry real Buy buttons, so the board says plainly what they
+    are. Someone could otherwise spend real money, or real tokens, on a play
+    that was never made.
+--}}
+@if(($catalogueSource ?? '') === 'sample')
+    <div class="sample-banner" role="status">
+        <strong>Sample picks.</strong>
+        These are test plays from a bundled fixture, not real ones &mdash; the board
+        has nothing live on it right now. They disappear as soon as the feed returns
+        a pick.
+    </div>
+@endif
+
 <main class="main"
       data-member-ref="{{ e($buyer['member_ref'] ?? 'guest') }}"
       data-buyer-name="{{ e($buyer['name'] ?? 'Guest') }}"
@@ -150,7 +164,7 @@
         balances: @json($tokenBalances),
     };
 </script>
-<script src="{{ asset('js/modules/picks/storefront-cart.js') }}?v=43"></script>
+<script src="{{ asset('js/modules/picks/storefront-cart.js') }}?v=46"></script>
 <script src="{{ asset('js/modules/picks/storefront-tabs.js') }}?v=8"></script>
 
 <script>

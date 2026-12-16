@@ -3030,15 +3030,10 @@ body:has(.picks-bet-slip--floating:not([hidden])) #button {
     border-radius: 999px;
 }
 .token-chip strong { font-variant-numeric: tabular-nums; }
-.token-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
+.token-coin {
     flex: 0 0 auto;
+    display: block;
 }
-.token-chip--green .token-dot { background: #1f9d63; }
-.token-chip--yellow .token-dot { background: #e0a800; }
-.token-chip--blue .token-dot { background: #2f6fd0; }
 .token-chip.is-spent { opacity: 0.45; }
 .token-note {
     margin: 0;
@@ -3070,4 +3065,110 @@ body:has(.picks-bet-slip--floating:not([hidden])) #button {
     .token-balances { gap: 6px; }
     .token-chip { font-size: 0.8rem; padding: 4px 8px; }
 }
+
+/* Choosing the token mix. */
+.token-mix {
+    margin: 0 0 0.85rem;
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    padding-top: 0.7rem;
+}
+.token-mix-summary {
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #2f6fd0;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.token-mix-summary::-webkit-details-marker { display: none; }
+.token-mix-summary::before { content: '\25B8'; transition: transform 0.15s ease; }
+.token-mix[open] .token-mix-summary::before { transform: rotate(90deg); }
+.token-mix-summary:hover { text-decoration: underline; }
+.token-mix-body { margin-top: 0.7rem; }
+.token-mix-row {
+    display: grid;
+    grid-template-columns: 6.6rem 1fr 4.2rem;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.45rem;
+}
+.token-mix-row.is-empty { opacity: 0.45; }
+.token-mix-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+    margin: 0;
+}
+.token-mix-range { width: 100%; accent-color: #2f6fd0; margin: 0; }
+.token-mix-row[data-colour="green"] .token-mix-range { accent-color: #1f9d63; }
+.token-mix-row[data-colour="yellow"] .token-mix-range { accent-color: #e0a800; }
+.token-mix-num {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.25rem 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #0f172a;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid rgba(15, 23, 42, 0.16);
+    border-radius: 8px;
+    background: #fff;
+}
+.token-mix-num:focus {
+    outline: none;
+    border-color: #2f6fd0;
+    box-shadow: 0 0 0 3px rgba(47, 111, 208, 0.14);
+}
+.token-mix-num:disabled { background: #f1f5f9; color: #94a3b8; }
+.token-mix-row[data-colour="green"] .token-mix-num:focus {
+    border-color: #1f9d63;
+    box-shadow: 0 0 0 3px rgba(31, 157, 99, 0.14);
+}
+.token-mix-row[data-colour="yellow"] .token-mix-num:focus {
+    border-color: #e0a800;
+    box-shadow: 0 0 0 3px rgba(224, 168, 0, 0.16);
+}
+.token-mix-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 0.55rem;
+}
+.token-mix-reset {
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    background: #fff;
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+}
+.token-mix-reset:hover { border-color: #2f6fd0; color: #2f6fd0; }
+.token-mix-hint { font-size: 0.75rem; color: #b45309; }
+@media (max-width: 480px) {
+    .token-mix-row { grid-template-columns: 5.2rem 1fr 3.6rem; gap: 0.4rem; }
+}
+
+/* Sample picks are invented plays with real Buy buttons: say so loudly. */
+.sample-banner {
+    max-width: var(--page-max, 1280px);
+    margin: 0 auto 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px dashed #f59e0b;
+    border-left: 4px solid #f59e0b;
+    border-radius: 10px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 0.86rem;
+    line-height: 1.45;
+}
+.sample-banner strong { color: #78350f; }
 </style>

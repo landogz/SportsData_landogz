@@ -481,7 +481,17 @@ Route::middleware('auth')->group(function () {
 Route::prefix('api/v1/member-center')->middleware('auth')->name('api.v1.member-center.')->group(function () {
     Route::get('/entitlements', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'entitlements'])->name('entitlements');
     Route::post('/subscribe', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'subscribe'])->name('subscribe');
-    Route::post('/tokens', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'buyTokens'])->name('tokens');
+    // Payment endpoints are rate limited: these take money and credit
+    // spendable balance, so they are worth far more to hammer than a read.
+    Route::post('/tokens', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'buyTokens'])
+        ->middleware('throttle:12,1')
+        ->name('tokens');
+    Route::post('/tokens/paypal/create', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'payPalCreateTokens'])
+        ->middleware('throttle:12,1')
+        ->name('tokens.paypal.create');
+    Route::post('/tokens/paypal/capture', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'payPalCaptureTokens'])
+        ->middleware('throttle:12,1')
+        ->name('tokens.paypal.capture');
     Route::post('/promo', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'redeemPromo'])->name('promo');
     Route::get('/email-settings', [\App\Http\Controllers\Api\MemberEmailSettings\MemberEmailSettingsController::class, 'show'])->name('email-settings.show');
     Route::put('/email-settings', [\App\Http\Controllers\Api\MemberEmailSettings\MemberEmailSettingsController::class, 'update'])->name('email-settings.update');

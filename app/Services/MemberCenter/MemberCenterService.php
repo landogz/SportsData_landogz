@@ -9,6 +9,7 @@ use App\Services\MemberAccess\MemberAccessService;
 use App\Services\MemberPromo\PromoCodeService;
 use Carbon\Carbon;
 use InvalidArgumentException;
+use RuntimeException;
 
 class MemberCenterService
 {
@@ -41,12 +42,7 @@ class MemberCenterService
                     ? 'Active'
                     : ($user->subscription_expires_at ? 'Expired' : 'No plan'),
             ],
-            'tokens' => [
-                'purchased' => (int) $user->tokens_purchased,
-                'bonus' => (int) $user->tokens_bonus,
-                'makeup' => (int) $user->tokens_makeup,
-                'total' => $user->tokensTotal(),
-            ],
+            'tokens' => $this->tokenBalances($user),
             'plans' => array_values(config('member_center.plans', [])),
             'sports' => $this->earlySportOptions(),
             'products' => $this->access->entitlementsPayload($user)['products'],
@@ -194,9 +190,28 @@ class MemberCenterService
      */
     public function tokenPage(User $user): array
     {
+        // Reads the balance straight off the user rather than building the
+        // whole dashboard and discarding all but one key of it. The dashboard
+        // also loads entitlements, recent orders and InsideScore orders, so
+        // the token page used to fail outright wherever InsideScore was not
+        // installed - and ran several queries to show four numbers that cost
+        // none.
         return [
-            'tokens' => $this->dashboard($user)['tokens'],
+            'tokens' => $this->tokenBalances($user),
             'packs' => config('member_center.token_packs', []),
+        ];
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    private function tokenBalances(User $user): array
+    {
+        return [
+            'purchased' => (int) $user->tokens_purchased,
+            'bonus' => (int) $user->tokens_bonus,
+            'makeup' => (int) $user->tokens_makeup,
+            'total' => $user->tokensTotal(),
         ];
     }
 
@@ -305,49 +320,24 @@ class MemberCenterService
     /**
      * @return array<string, mixed>
      */
+    /**
+     * Removed: this granted a pack and wrote the order as paid without ever
+     * charging a card. A token is a dollar and Green counts toward what a
+     * capper is paid, so an unpaid grant was a way to mint real money, and
+     * every signed-in member could reach it.
+     *
+     * Buying tokens now goes through TokenPurchaseService, which charges
+     * first and credits through the ledger only once the gateway captures.
+     *
+     * @deprecated Use App\Services\Tokens\TokenPurchaseService::purchase().
+     *
+     * @throws RuntimeException  always
+     */
     public function buyTokens(User $user, string $packCode): array
     {
-        $pack = collect(config('member_center.token_packs', []))
-            ->first(fn ($p) => ($p['code'] ?? '') === $packCode);
-
-        if (!$pack) {
-            throw new InvalidArgumentException('Unknown token pack.');
-        }
-
-        $tokens = (int) ($pack['tokens'] ?? 0);
-        $bonus = (int) ($pack['bonus'] ?? 0);
-
-        $order = $this->repository->createOrder([
-            'user_id' => $user->id,
-            'kind' => 'token',
-            'plan_code' => $pack['code'],
-            'label' => $pack['name'] . ' (' . $tokens . ($bonus ? '+' . $bonus . ' bonus' : '') . ' tokens)',
-            'amount' => (float) $pack['price'],
-            'status' => 'paid',
-            'meta' => [
-                'tokens' => $tokens,
-                'bonus' => $bonus,
-                'gateway' => 'member_center_placeholder',
-            ],
-        ]);
-
-        $this->repository->updateUser($user, [
-            'tokens_purchased' => (int) $user->tokens_purchased + $tokens,
-            'tokens_bonus' => (int) $user->tokens_bonus + $bonus,
-        ]);
-
-        $fresh = $user->fresh();
-
-        return [
-            'order' => $this->orderPayload($order),
-            'tokens' => [
-                'purchased' => (int) $fresh->tokens_purchased,
-                'bonus' => (int) $fresh->tokens_bonus,
-                'makeup' => (int) $fresh->tokens_makeup,
-                'total' => $fresh->tokensTotal(),
-            ],
-            'message' => 'Added ' . $tokens . ($bonus ? ' + ' . $bonus . ' bonus' : '') . ' tokens.',
-        ];
+        throw new RuntimeException(
+            'Tokens cannot be granted without payment. Use TokenPurchaseService::purchase().'
+        );
     }
 
     /**

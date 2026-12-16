@@ -209,4 +209,98 @@ class TokenSpendPlannerTest extends TestCase
         $this->assertSame(10, $wallet[TokenColour::YELLOW]);
         $this->assertSame(4, $wallet[TokenColour::BLUE]);
     }
+
+    // ---- the member's chosen mix ----------------------------------------
+
+    public function test_a_cap_holds_a_colour_back_and_the_card_covers_it(): void
+    {
+        $plan = (new TokenSpendPlanner())->plan(
+            [TokenColour::GREEN => 100, TokenColour::YELLOW => 0, TokenColour::BLUE => 0],
+            [['ref' => 'a', 'amount_cents' => 5000, 'blue_eligible' => true]],
+            [TokenColour::GREEN => 20]
+        );
+
+        // Asked to spend at most 20 green on a $50 cart: 20 tokens, $30 card.
+        $this->assertSame(20, $plan->tokens(TokenColour::GREEN));
+        $this->assertSame(3000, $plan->cardCents());
+    }
+
+    public function test_capping_green_to_zero_spends_yellow_instead(): void
+    {
+        $plan = (new TokenSpendPlanner())->plan(
+            [TokenColour::GREEN => 100, TokenColour::YELLOW => 40, TokenColour::BLUE => 0],
+            [['ref' => 'a', 'amount_cents' => 3000, 'blue_eligible' => true]],
+            [TokenColour::GREEN => 0]
+        );
+
+        // This is the case worth being deliberate about: no green spent means
+        // no real money on the sale, which changes what the cappers earn.
+        $this->assertSame(0, $plan->tokens(TokenColour::GREEN));
+        $this->assertSame(30, $plan->tokens(TokenColour::YELLOW));
+        $this->assertSame(0, $plan->cardCents());
+        $this->assertSame(0, $plan->realMoneyCents());
+    }
+
+    public function test_a_cap_cannot_spend_tokens_the_member_does_not_have(): void
+    {
+        $plan = (new TokenSpendPlanner())->plan(
+            [TokenColour::GREEN => 5, TokenColour::YELLOW => 0, TokenColour::BLUE => 0],
+            [['ref' => 'a', 'amount_cents' => 5000, 'blue_eligible' => true]],
+            [TokenColour::GREEN => 900]
+        );
+
+        $this->assertSame(5, $plan->tokens(TokenColour::GREEN));
+        $this->assertSame(4500, $plan->cardCents());
+    }
+
+    public function test_a_negative_cap_is_read_as_none(): void
+    {
+        $plan = (new TokenSpendPlanner())->plan(
+            [TokenColour::GREEN => 50, TokenColour::YELLOW => 0, TokenColour::BLUE => 0],
+            [['ref' => 'a', 'amount_cents' => 2000, 'blue_eligible' => true]],
+            [TokenColour::GREEN => -10]
+        );
+
+        $this->assertSame(0, $plan->tokens(TokenColour::GREEN));
+        $this->assertSame(2000, $plan->cardCents());
+    }
+
+    public function test_an_uncapped_colour_is_not_treated_as_zero(): void
+    {
+        $plan = (new TokenSpendPlanner())->plan(
+            [TokenColour::GREEN => 10, TokenColour::YELLOW => 40, TokenColour::BLUE => 0],
+            [['ref' => 'a', 'amount_cents' => 3000, 'blue_eligible' => true]],
+            // Only green is pinned; yellow said nothing, so it stays available.
+            [TokenColour::GREEN => 10]
+        );
+
+        $this->assertSame(10, $plan->tokens(TokenColour::GREEN));
+        $this->assertSame(20, $plan->tokens(TokenColour::YELLOW));
+        $this->assertSame(0, $plan->cardCents());
+    }
+
+    public function test_no_caps_is_the_plain_green_yellow_blue_order(): void
+    {
+        $planner = new TokenSpendPlanner();
+        $balances = [TokenColour::GREEN => 10, TokenColour::YELLOW => 10, TokenColour::BLUE => 10];
+        $lines = [['ref' => 'a', 'amount_cents' => 2500, 'blue_eligible' => true]];
+
+        $this->assertEquals(
+            $planner->plan($balances, $lines)->toArray(),
+            $planner->plan($balances, $lines, [])->toArray()
+        );
+    }
+
+    public function test_a_cap_cannot_lift_the_blue_restriction(): void
+    {
+        $plan = (new TokenSpendPlanner())->plan(
+            [TokenColour::GREEN => 0, TokenColour::YELLOW => 0, TokenColour::BLUE => 100],
+            [['ref' => 'a', 'amount_cents' => 4000, 'blue_eligible' => false]],
+            [TokenColour::BLUE => 100]
+        );
+
+        // Blue still may not buy a line it is not allowed to buy.
+        $this->assertSame(0, $plan->tokens(TokenColour::BLUE));
+        $this->assertSame(4000, $plan->cardCents());
+    }
 }

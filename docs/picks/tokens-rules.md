@@ -235,6 +235,115 @@ Consequences worth knowing:
 The reserved whitespace right of the cards on `/picks` is untouched. The
 wallet lives in the purchase panel, not in that column.
 
+
+### Buying tokens
+
+`POST /api/v1/member-center/tokens` charges before it credits.
+
+The member's card is tokenised by Accept.js in the browser; only the
+single-use token is posted. The **price is read from `member_center.token_packs`
+server-side** - a posted amount would let the member name their own.
+
+Order of operations, and it matters: charge, then credit, in one transaction
+with the order row. The gateway is asked for an auth-capture (`PREPAID`),
+and nothing is credited unless it says captured.
+
+- Green gets `tokens`, Yellow gets `bonus` - a pack's bonus is Yellow, not Green.
+- Both go through `TokenLedgerService::credit()` with reason `acquire` and
+  share the order ref, so a balance can be traced back to the charge that
+  paid for it, and `reconcile()` agrees afterwards.
+- With the gateway switched off the sale is **refused**. It never falls back
+  to granting the pack.
+
+**What this replaced.** `MemberCenterService::buyTokens()` credited the pack
+outright and wrote the order `status => 'paid'` with
+`gateway => 'member_center_placeholder'`, having charged nothing. Any
+signed-in member could call it, repeatedly. Once tokens became spendable at
+picks checkout that was a way to mint real money - Green counts toward a
+capper's basis, so free tokens would have driven real payouts. The method now
+throws; the route goes through `TokenPurchaseService`.
+
+### Choosing the mix
+
+The wallet on `/picks` has a slider *and* a number box per colour under
+**Choose which tokens to spend** - two views of one number, either one sets
+it and the other follows. A slider is quick; a box is how you hit 137 of 220
+without a fight. Both clamp to the balance, and an empty box mid-edit is left
+alone until blur so clearing it to retype does not snap to zero under the
+cursor.
+
+Each caps how much of that colour the planner may reach for;
+untouched, nothing is capped and the plan is the plain green, yellow, blue
+order. A cap only ever holds tokens back - it is clamped to the real balance,
+so a large number spends nothing extra, and it cannot lift the Blue
+restriction.
+
+Sent as `use_tokens: {green, yellow, blue}` on both `token-quote` and
+`checkout`, so the quote and the charge plan the same way. A colour the member
+did not pin is left out rather than sent as zero: absent means *no
+preference*, zero means *spend none of it*.
+
+**This is not only a preference - it moves money.** Cappers are compensated
+from cash and Green alone, and a cart paid with Yellow and Blue only is
+treated as pre-paid (`Tokens_rules1a`, the bracketed rule). So a member who
+holds Green back reduces what the cappers on that sale earn. The panel says
+so when Green is set to zero, but whether members should be able to choose at
+all is Marc's call, not a UI decision.
+
+### Paying with PayPal
+
+Token packs can be bought with PayPal as well as a card. Picks checkout is
+**card or tokens only** - PayPal honours an authorization for about three
+days, so it cannot hold a Pay After Win bet that may sit over a weekend.
+PayPal still reaches the whole catalogue indirectly: it buys tokens, and
+tokens buy any pick, PAW included.
+
+Two endpoints, both rate limited:
+
+| Route | Does |
+|---|---|
+| `POST /api/v1/member-center/tokens/paypal/create` | opens a PayPal order at **our** price. Credits nothing |
+| `POST /api/v1/member-center/tokens/paypal/capture` | captures, verifies, credits |
+
+The browser hands us a PayPal order id, so it can hand us an old one, a
+cheaper one, or the same one twice. Before a single token is written:
+
+1. PayPal must report the capture `COMPLETED`;
+2. the captured amount must equal the pack's configured price **to the cent,
+   in USD** - approving the $25 pack must not credit the $50 one;
+3. no ledger entry may already exist for that PayPal order.
+
+The member row is locked for the duration, so two captures arriving together
+cannot both pass check 3. The guard is keyed on the **ledger**, not the order
+row, because the ledger is what the balance is built from. `ref` is
+`PP-<paypal order id>`.
+
+`PayPalClient` lives in `App\Services\Payments` alongside `AuthorizeNetGateway`.
+It was in `App\Services\Insidescore\Checkout`, which would have made the
+token wallet import from InsideScore - the same accidental coupling that made
+`/token` crash when an InsideScore table was missing.
+
+Only `PAYPAL_CLIENT_ID` reaches the browser; it identifies the merchant in the
+SDK URL and is public by design. The secret and webhook id never leave the
+server.
+
+### Sample picks on an empty board
+
+`PICKS_SAMPLE_WHEN_EMPTY` (config `picks.sample_when_empty`, **default off**).
+
+When the live read *succeeds and returns nothing*, the board serves the
+bundled fixture instead, so a dev box between slates still has something to
+put in a cart. One live pick is enough to hide them again - the sample is for
+an empty board, never padding for a thin one.
+
+`/picks` shows a dashed warning whenever `catalogueSource === 'sample'`.
+These are invented plays with real Buy buttons: without the banner a member
+could spend real money, or real tokens, on a play nobody made. **Must stay
+off in production.**
+
+A live read that *fails* still falls back to the sample regardless of this
+switch. That is a different concern - keeping the site up - and predates it.
+
 **Not built, deliberately:** capture/replenish on grading, the distribution
 itself, the keep-the-change ledger, and admin screens.
 
