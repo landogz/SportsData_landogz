@@ -38,6 +38,16 @@ class MemberCenterRepository
         return MemberOrder::query()->create($data);
     }
 
+    public function findOrderForUser(string $uuid, int $userId): ?MemberOrder
+    {
+        return MemberOrder::query()->where('uuid', $uuid)->where('user_id', $userId)->first();
+    }
+
+    public function lockOrder(int $id): ?MemberOrder
+    {
+        return MemberOrder::query()->whereKey($id)->lockForUpdate()->first();
+    }
+
     /**
      * @param  array<string, mixed>  $data
      */

@@ -5,17 +5,22 @@ namespace App\Services\MemberCenter;
 use App\Models\User;
 use App\Repositories\Insidescore\Checkout\CheckoutOrderRepository;
 use App\Repositories\MemberCenter\MemberCenterRepository;
+use App\Services\Insidescore\Checkout\PayPalClient;
 use App\Services\MemberAccess\MemberAccessService;
 use App\Services\MemberPromo\PromoCodeService;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
+use RuntimeException;
 
 class MemberCenterService
 {
     public function __construct(
         protected MemberCenterRepository $repository,
         protected MemberAccessService $access,
-        protected CheckoutOrderRepository $insidescoreOrders
+        protected CheckoutOrderRepository $insidescoreOrders,
+        protected PayPalClient $paypal
     ) {
     }
 
@@ -158,7 +163,9 @@ class MemberCenterService
         return [
             'user' => $this->userPayload($user),
             'subscription' => $this->dashboard($user)['subscription'],
-            'plans' => array_values(config('member_center.plans', [])),
+            'plans' => array_map(fn ($p) => $p + ['token_cost' => $this->planTokenCost($p)], array_values(config('member_center.plans', []))),
+            'tokens' => $this->dashboard($user)['tokens'],
+            'paypal_client_id' => (string) config('services.paypal.client_id'),
             'sports' => $this->earlySportOptions(),
             'insidescore' => $this->insidescorePayload($user->id),
         ];
@@ -197,6 +204,7 @@ class MemberCenterService
         return [
             'tokens' => $this->dashboard($user)['tokens'],
             'packs' => config('member_center.token_packs', []),
+            'paypal_client_id' => (string) config('services.paypal.client_id'),
         ];
     }
 
@@ -215,56 +223,140 @@ class MemberCenterService
     }
 
     /**
-     * Activate / extend a subscription plan (gateway placeholder — activates immediately).
+     * Pay for a plan with tokens (spends makeup, then bonus, then purchased tokens).
      *
      * @return array<string, mixed>
      */
-    public function subscribe(User $user, string $planCode, ?string $entitledSport = null): array
+    public function subscribeWithTokens(User $user, string $planCode, ?string $entitledSport = null): array
+    {
+        $plan = $this->planOrFail($planCode);
+        $sports = $this->entitledSportsFor($plan, $entitledSport);
+        $cost = $this->planTokenCost($plan);
+
+        return DB::transaction(function () use ($user, $plan, $sports, $cost) {
+            $locked = User::query()->whereKey($user->id)->lockForUpdate()->firstOrFail();
+            if ($locked->tokensTotal() < $cost) {
+                throw new InvalidArgumentException('Not enough tokens: ' . $plan['name'] . ' costs ' . $cost . ' tokens (you have ' . $locked->tokensTotal() . ').');
+            }
+
+            $remaining = $cost;
+            foreach (['tokens_makeup', 'tokens_bonus', 'tokens_purchased'] as $col) {
+                $take = min((int) $locked->{$col}, $remaining);
+                $locked->{$col} = (int) $locked->{$col} - $take;
+                $remaining -= $take;
+            }
+            $locked->save();
+
+            $order = $this->repository->createOrder([
+                'user_id' => $locked->id,
+                'kind' => 'subscription',
+                'plan_code' => $plan['code'],
+                'label' => $this->planLabel($plan),
+                'amount' => (float) $plan['price'],
+                'status' => 'paid',
+                'meta' => $this->planOrderMeta($plan, $sports) + ['gateway' => 'tokens', 'tokens_spent' => $cost],
+            ]);
+
+            $expires = $this->activatePlan($locked, $plan, $sports);
+            $user->refresh();
+
+            return $this->subscriptionResult($user, $order, $plan, $expires);
+        });
+    }
+
+    /**
+     * Step 1 of a PayPal plan purchase: pending order + PayPal order. Plan is only granted on capture.
+     *
+     * @return array{order_uuid: string, paypal_order_id: string}
+     */
+    public function createSubscriptionOrder(User $user, string $planCode, ?string $entitledSport = null): array
+    {
+        $plan = $this->planOrFail($planCode);
+        $sports = $this->entitledSportsFor($plan, $entitledSport);
+
+        $order = $this->repository->createOrder([
+            'user_id' => $user->id,
+            'kind' => 'subscription',
+            'plan_code' => $plan['code'],
+            'label' => $this->planLabel($plan),
+            'amount' => (float) $plan['price'],
+            'status' => 'pending',
+            'meta' => $this->planOrderMeta($plan, $sports) + ['gateway' => 'paypal'],
+        ]);
+
+        return $this->startPaypalOrder($order, (string) $plan['price']);
+    }
+
+    /** @return array<string, mixed> */
+    private function planOrFail(string $planCode): array
     {
         $plan = $this->planByCode($planCode);
         if (! $plan) {
             throw new InvalidArgumentException('Unknown subscription plan.');
         }
 
+        return $plan;
+    }
+
+    /** @return list<string>|null */
+    private function entitledSportsFor(array $plan, ?string $entitledSport): ?array
+    {
+        if (strtolower($plan['code'] ?? '') !== (string) config('member_access.early_plan_code', 'early')) {
+            return null;
+        }
+        $sport = strtolower(trim((string) $entitledSport));
+        if ($sport === '') {
+            throw new InvalidArgumentException('Pick a sport for Early Access.');
+        }
+        if (! in_array($sport, array_keys((array) config('member_access.sports', [])), true)) {
+            throw new InvalidArgumentException('Invalid sport for Early Access.');
+        }
+
+        return [$sport];
+    }
+
+    private function planTokenCost(array $plan): int
+    {
+        return max(1, (int) ($plan['tokens'] ?? ceil((float) $plan['price'])));
+    }
+
+    private function planLabel(array $plan): string
+    {
+        $days = max(1, (int) ($plan['days'] ?? 1));
+
+        return $plan['name'] . ' · ' . $days . ' day' . ($days === 1 ? '' : 's');
+    }
+
+    /** @return array<string, mixed> */
+    private function planOrderMeta(array $plan, ?array $sports): array
+    {
+        return [
+            'interval' => $plan['interval'] ?? 'day',
+            'days' => max(1, (int) ($plan['days'] ?? 1)),
+            'entitled_sports' => $sports,
+        ];
+    }
+
+    /** Extend from the current expiry when still active, then grant the plan. */
+    private function activatePlan(User $user, array $plan, ?array $sports): Carbon
+    {
         $days = max(1, (int) ($plan['days'] ?? 1));
         $base = $user->subscription_expires_at && $user->subscription_expires_at->isFuture()
             ? $user->subscription_expires_at->copy()
             : now();
         $expires = $base->copy()->addDays($days);
-
-        $sports = null;
-        if (strtolower($plan['code'] ?? '') === (string) config('member_access.early_plan_code', 'early')) {
-            $sport = strtolower(trim((string) $entitledSport));
-            if ($sport === '') {
-                throw new InvalidArgumentException('Pick a sport for Early Access.');
-            }
-            $valid = array_keys((array) config('member_access.sports', []));
-            if (! in_array($sport, $valid, true)) {
-                throw new InvalidArgumentException('Invalid sport for Early Access.');
-            }
-            $sports = [$sport];
-        }
-
-        $order = $this->repository->createOrder([
-            'user_id' => $user->id,
-            'kind' => 'subscription',
-            'plan_code' => $plan['code'],
-            'label' => $plan['name'] . ' · ' . $days . ' day' . ($days === 1 ? '' : 's'),
-            'amount' => (float) $plan['price'],
-            'status' => 'paid',
-            'meta' => [
-                'interval' => $plan['interval'] ?? 'day',
-                'days' => $days,
-                'entitled_sports' => $sports,
-                'gateway' => 'member_center_placeholder',
-            ],
-        ]);
-
         $this->grantSubscription($user, (string) $plan['code'], $expires, $sports);
 
+        return $expires;
+    }
+
+    /** @return array<string, mixed> */
+    private function subscriptionResult(User $user, $order, array $plan, Carbon $expires): array
+    {
         return [
-            'order' => $this->orderPayload($order),
+            'order' => $this->orderPayload($order->fresh()),
             'subscription' => $this->dashboard($user->fresh())['subscription'],
+            'tokens' => $this->dashboard($user->fresh())['tokens'],
             'message' => $plan['name'] . ' activated through ' . $expires->format('M j, Y g:i A') . '.',
         ];
     }
@@ -303,51 +395,132 @@ class MemberCenterService
     }
 
     /**
-     * @return array<string, mixed>
+     * Step 1 of a PayPal token purchase: pending order + PayPal order. Tokens are only credited on capture.
+     *
+     * @return array{order_uuid: string, paypal_order_id: string}
      */
-    public function buyTokens(User $user, string $packCode): array
+    public function createTokenOrder(User $user, string $packCode): array
     {
         $pack = collect(config('member_center.token_packs', []))
             ->first(fn ($p) => ($p['code'] ?? '') === $packCode);
 
-        if (!$pack) {
+        if (! $pack) {
             throw new InvalidArgumentException('Unknown token pack.');
         }
 
         $tokens = (int) ($pack['tokens'] ?? 0);
         $bonus = (int) ($pack['bonus'] ?? 0);
+        $label = $pack['name'] . ' (' . $tokens . ($bonus ? '+' . $bonus . ' bonus' : '') . ' tokens)';
 
         $order = $this->repository->createOrder([
             'user_id' => $user->id,
             'kind' => 'token',
             'plan_code' => $pack['code'],
-            'label' => $pack['name'] . ' (' . $tokens . ($bonus ? '+' . $bonus . ' bonus' : '') . ' tokens)',
+            'label' => $label,
             'amount' => (float) $pack['price'],
-            'status' => 'paid',
-            'meta' => [
-                'tokens' => $tokens,
-                'bonus' => $bonus,
-                'gateway' => 'member_center_placeholder',
-            ],
+            'status' => 'pending',
+            'meta' => ['tokens' => $tokens, 'bonus' => $bonus, 'gateway' => 'paypal'],
         ]);
 
-        $this->repository->updateUser($user, [
-            'tokens_purchased' => (int) $user->tokens_purchased + $tokens,
-            'tokens_bonus' => (int) $user->tokens_bonus + $bonus,
-        ]);
+        return $this->startPaypalOrder($order, (string) $pack['price']);
+    }
 
-        $fresh = $user->fresh();
+    /**
+     * Create the PayPal order for a pending member order; marks the order failed if PayPal refuses.
+     *
+     * @return array{order_uuid: string, paypal_order_id: string}
+     */
+    private function startPaypalOrder($order, string $price): array
+    {
+        try {
+            $paypal = $this->paypal->createOrder($price, 'USD', $order->uuid, (string) $order->label, $order->uuid);
+            $paypalId = (string) ($paypal['id'] ?? '');
+            if ($paypalId === '') {
+                throw new RuntimeException('PayPal did not return an order id.');
+            }
+        } catch (\Throwable $e) {
+            $order->status = 'failed';
+            $order->save();
+            throw $e;
+        }
 
-        return [
-            'order' => $this->orderPayload($order),
-            'tokens' => [
-                'purchased' => (int) $fresh->tokens_purchased,
-                'bonus' => (int) $fresh->tokens_bonus,
-                'makeup' => (int) $fresh->tokens_makeup,
-                'total' => $fresh->tokensTotal(),
-            ],
-            'message' => 'Added ' . $tokens . ($bonus ? ' + ' . $bonus . ' bonus' : '') . ' tokens.',
-        ];
+        $order->meta = array_merge((array) $order->meta, ['paypal_order_id' => $paypalId]);
+        $order->save();
+
+        return ['order_uuid' => $order->uuid, 'paypal_order_id' => $paypalId];
+    }
+
+    /**
+     * Step 2: capture the approved PayPal order, verify amount, fulfil once (idempotent).
+     * Works for token packs and subscription plans.
+     *
+     * @return array<string, mixed>
+     */
+    public function captureOrder(User $user, string $uuid): array
+    {
+        return DB::transaction(function () use ($user, $uuid) {
+            $found = $this->repository->findOrderForUser($uuid, (int) $user->id);
+            $order = $found ? $this->repository->lockOrder((int) $found->id) : null;
+            if (! $order || ! in_array($order->kind, ['token', 'subscription'], true)) {
+                throw new InvalidArgumentException('Order not found.');
+            }
+
+            $meta = (array) $order->meta;
+            $justPaid = false;
+            if ($order->status !== 'paid') {
+                if ($order->status !== 'pending' || empty($meta['paypal_order_id'])) {
+                    throw new RuntimeException('This order cannot be captured.');
+                }
+
+                $capture = $this->paypal->captureOrder((string) $meta['paypal_order_id']);
+                $row = data_get($capture, 'purchase_units.0.payments.captures.0', []);
+                $row = is_array($row) ? $row : [];
+                $status = strtoupper((string) ($row['status'] ?? $capture['status'] ?? ''));
+                $got = isset($row['amount']['value']) ? number_format((float) $row['amount']['value'], 2, '.', '') : '';
+                $currency = strtoupper((string) ($row['amount']['currency_code'] ?? ''));
+                if ($status !== 'COMPLETED' || $got !== number_format((float) $order->amount, 2, '.', '') || $currency !== 'USD') {
+                    Log::warning('Member order capture mismatch', ['order' => $order->uuid, 'status' => $status, 'amount' => $got]);
+                    throw new RuntimeException('PayPal payment could not be verified.');
+                }
+
+                $order->meta = $meta = array_merge($meta, ['paypal_capture_id' => (string) ($row['id'] ?? '')]);
+                $order->status = 'paid';
+                $order->save();
+                $justPaid = true;
+            }
+
+            if ($order->kind === 'subscription') {
+                $plan = $this->planOrFail((string) $order->plan_code);
+                $expires = $user->fresh()->subscription_expires_at;
+                if ($justPaid) {
+                    $expires = $this->activatePlan($user->fresh(), $plan, $meta['entitled_sports'] ?? null);
+                }
+
+                return $this->subscriptionResult($user, $order, $plan, $expires ?? now());
+            }
+
+            $tokens = (int) ($meta['tokens'] ?? 0);
+            $bonus = (int) ($meta['bonus'] ?? 0);
+            if ($justPaid) {
+                $user->increment('tokens_purchased', $tokens);
+                if ($bonus > 0) {
+                    $user->increment('tokens_bonus', $bonus);
+                }
+            }
+
+            $fresh = $user->fresh();
+
+            return [
+                'order' => $this->orderPayload($order->fresh()),
+                'tokens' => [
+                    'purchased' => (int) $fresh->tokens_purchased,
+                    'bonus' => (int) $fresh->tokens_bonus,
+                    'makeup' => (int) $fresh->tokens_makeup,
+                    'total' => $fresh->tokensTotal(),
+                ],
+                'message' => 'Added ' . $tokens . ($bonus ? ' + ' . $bonus . ' bonus' : '') . ' tokens.',
+            ];
+        });
     }
 
     /**

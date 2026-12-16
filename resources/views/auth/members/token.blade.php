@@ -5,6 +5,7 @@
   $page = $page ?? [];
   $tokens = $page['tokens'] ?? [];
   $packs = $page['packs'] ?? [];
+  $paypalReady = filled($page['paypal_client_id'] ?? null);
 @endphp
 @include('auth.members.partials.styles')
 @include('auth.members.partials.header', [
@@ -53,11 +54,11 @@
             + <strong style="color:#059669;">{{ (int) $pack['bonus'] }}</strong> bonus
           @endif
         </p>
-        <button type="button" class="mc-btn mc-btn-primary mc-btn-block mt-auto"
-          data-mc-token="{{ $pack['code'] }}"
-          data-mc-name="{{ $pack['name'] }}">
-          Buy pack
-        </button>
+        @if($paypalReady)
+          <div class="mt-auto" data-mc-paypal="{{ $pack['code'] }}" style="min-height:48px;" aria-live="polite"></div>
+        @else
+          <a href="mailto:mjr@sportsdata.com" class="mc-btn mc-btn-primary mc-btn-block mt-auto" style="opacity:.6;">Coming soon · Contact us</a>
+        @endif
       </article>
     @endforeach
   </div>

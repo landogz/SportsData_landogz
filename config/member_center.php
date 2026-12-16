@@ -12,6 +12,7 @@ return [
     'plans' => [
         'early' => [
             'code' => 'early',
+            'tokens' => 3, // token price (1 token = $1)
             'name' => 'Early Access Daily',
             'price' => 3.00,
             'interval' => 'day',
@@ -27,6 +28,7 @@ return [
         ],
         'daily' => [
             'code' => 'daily',
+            'tokens' => 5, // token price (1 token = $1)
             'name' => 'Daily Full',
             'price' => 5.00,
             'interval' => 'day',
@@ -43,6 +45,7 @@ return [
         ],
         'weekly' => [
             'code' => 'weekly',
+            'tokens' => 15, // token price (1 token = $1)
             'name' => 'Weekly Gateway',
             'price' => 15.00,
             'interval' => 'week',
