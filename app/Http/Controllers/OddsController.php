@@ -908,7 +908,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             $current = $stripO($current);
             $ats = $na($row->ats ?? '');
             $teamName = $row->team_name ?? $row->team_abbreviation ?? '';
-            $numName = (string)$row->rot . ' ' . $teamName;
+            $numName = ! empty($row->rot_blank) ? (string) $teamName : (string)$row->rot . ' ' . $teamName;
             return compact('open', 'current', 'mline', 'firstH', 'f5sc', 'ats', 'numName');
         };
 
@@ -971,7 +971,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                 }
                 foreach ($pair as $row) {
                     $d = $getRowData($row);
-                    $rot = str_pad((string) ($row->rot ?? ''), 3, '0', STR_PAD_LEFT);
+                    $rot = ! empty($row->rot_blank) ? '' : str_pad((string) ($row->rot ?? ''), 3, '0', STR_PAD_LEFT);
                     $teamName = (string) ($row->team_name ?? $row->team_abbreviation ?? '');
                     $d['numName'] = $this->inmateExchangePad(trim($rot.' '.$teamName), $w['numName']);
                     $gline = $formatNhlGline($row);
@@ -1127,7 +1127,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                     $abbr = strtoupper(substr($abbr, 0, 3));
                 }
 
-                return trim((string)($row->rot ?? '')) . ' ' . $abbr;
+                return ! empty($row->rot_blank) ? $abbr : trim((string)($row->rot ?? '')) . ' ' . $abbr;
             };
             // MLB columns align with resources/views/pages/odds/details.blade.php consensus (league_id 5):
             // Open / Current / F5-ish "1st5L" / Rline = spread (+/-1.5) then game_price (e.g. +1.5 -155).

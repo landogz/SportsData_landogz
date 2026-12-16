@@ -335,7 +335,7 @@
                         <input class="form-check-input" type="checkbox" role="switch" name="use_espn" value="1" id="use_espn" {{ $espnOn ? 'checked' : '' }}>
                         <label class="form-check-label" for="use_espn">
                             Use ESPN data
-                            <span class="ie-espn-hint">Builds the slate from ESPN (games, open/current lines, finals) and does not use the odds feed. Rotation numbers are assigned in start-time order. NFL, CFB, NBA, CBB, WNBA, MLB, NHL only. Off = odds feed.</span>
+                            <span class="ie-espn-hint">Builds the slate from ESPN (games, open/current lines, finals) and does not use the odds feed. Rotation numbers are left blank. NFL, CFB, NBA, CBB, WNBA, MLB, NHL only. Off = odds feed.</span>
                         </label>
                     </div>
                 </div>

@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
  * so the existing displayOddsDetails ATS / FScore / 1HSc logic and the league text layouts run unchanged.
  * The odds feed is not queried.
  *
- * ESPN has no rotation numbers (assigned in start-time order). Open / current lines come from ESPN core odds.
+ * ESPN has no rotation numbers: rot is kept only to order/pair games; rot_blank makes the text output leave it empty. Open / current lines come from ESPN core odds.
  */
 class InmateExchangeEspnRowBuilder
 {
@@ -63,6 +63,7 @@ class InmateExchangeEspnRowBuilder
                 $name = in_array($leagueId, [2, 4], true) ? $e[$side.'_name'] : $e[$side.'_display'];
                 $row = $base + [
                     'rot' => (string) ($rot + $i),
+                    'rot_blank' => true,
                     'side' => strtoupper($side),
                     'team_name' => $name !== '' ? $name : $e[$side.'_display'],
                     'team_abbreviation' => $e[$side.'_abbr'],

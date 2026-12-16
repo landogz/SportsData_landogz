@@ -552,7 +552,7 @@ class InmateExchangeController extends Controller
     {
         $s = InmateExchangeEspnRowBuilder::pullStats();
 
-        return 'ESPN data: built '.$s['games'].' game(s) ('.$s['finals'].' final) from ESPN — odds feed not used. Rotation numbers are assigned in start-time order.';
+        return 'ESPN data: built '.$s['games'].' game(s) ('.$s['finals'].' final) from ESPN — odds feed not used. Rotation numbers are left blank.';
     }
 
     /**
