@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Insidescore\Checkout;
+namespace App\Services\Payments;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;

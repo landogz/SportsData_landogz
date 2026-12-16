@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api\Insidescore\Checkout;
 
 use App\Http\Controllers\Controller;
 use App\Services\Insidescore\Checkout\CheckoutService;
-use App\Services\Insidescore\Checkout\PayPalClient;
+use App\Services\Payments\PayPalClient;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Throwable;
