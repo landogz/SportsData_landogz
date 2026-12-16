@@ -471,7 +471,7 @@ class MemberCenterService
                     throw new RuntimeException('This order cannot be captured.');
                 }
 
-                $capture = $this->captureOrRecover((string) $meta['paypal_order_id']);
+                $capture = $this->paypal->captureOrRecover((string) $meta['paypal_order_id']);
                 $row = $this->captureRow($capture);
                 if (! $this->captureMatches($order, $row, (string) ($capture['status'] ?? ''))) {
                     throw new RuntimeException('PayPal payment could not be verified.');
@@ -502,34 +502,6 @@ class MemberCenterService
                 'message' => 'Added ' . $tokens . ($bonus ? ' + ' . $bonus . ' bonus' : '') . ' tokens.',
             ];
         });
-    }
-
-    /**
-     * Capture; if that fails (timeout, "already captured") ask PayPal for the order and
-     * finish it when the money was in fact taken. Otherwise rethrow the original error.
-     *
-     * @return array<string, mixed>
-     */
-    private function captureOrRecover(string $paypalOrderId): array
-    {
-        try {
-            return $this->paypal->captureOrder($paypalOrderId);
-        } catch (\Throwable $e) {
-            try {
-                $remote = $this->paypal->getOrder($paypalOrderId);
-            } catch (\Throwable $ignored) {
-                throw $e;
-            }
-            if (strtoupper((string) ($remote['status'] ?? '')) !== 'COMPLETED') {
-                throw $e;
-            }
-            Log::warning('Member order recovered from PayPal after capture error', [
-                'paypal_order' => $paypalOrderId,
-                'error' => $e->getMessage(),
-            ]);
-
-            return $remote;
-        }
     }
 
     /** @return array<string, mixed> */
@@ -587,19 +559,9 @@ class MemberCenterService
             return;
         }
 
-        // A refund resource is the refund itself; its capture is the "up" link.
-        $captureId = (string) ($resource['id'] ?? '');
-        if ($type === 'PAYMENT.CAPTURE.REFUNDED') {
-            $captureId = '';
-            foreach ((array) ($resource['links'] ?? []) as $link) {
-                if (($link['rel'] ?? '') === 'up' && preg_match('#/captures/([^/?]+)#', (string) ($link['href'] ?? ''), $m)) {
-                    $captureId = $m[1];
-                }
-            }
-        }
         $found = $this->repository->findPaypalOrder(
             (string) data_get($resource, 'supplementary_data.related_ids.order_id', ''),
-            $captureId
+            $this->paypal->captureIds($resource)
         );
         if (! $found) {
             return;

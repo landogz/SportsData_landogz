@@ -53,7 +53,7 @@ sudo chmod -R 775 storage bootstrap/cache
 
 ```bash
 sudo -u $WEB_USER php artisan config:clear
-sudo -u $WEB_USER php artisan config:cache
+# do not run config:cache on production (breaks /picks)
 sudo -u $WEB_USER php artisan oddsscores:store
 ```
 

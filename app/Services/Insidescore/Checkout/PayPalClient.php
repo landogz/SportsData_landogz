@@ -5,6 +5,7 @@ namespace App\Services\Insidescore\Checkout;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
 class PayPalClient
@@ -109,6 +110,52 @@ class PayPalClient
         }
 
         return $json;
+    }
+
+    /**
+     * Capture; if that fails (timeout, "already captured") ask PayPal for the order and return it
+     * when the money was in fact taken. Otherwise rethrow the original error.
+     *
+     * @return array<string, mixed>
+     */
+    public function captureOrRecover(string $paypalOrderId): array
+    {
+        try {
+            return $this->captureOrder($paypalOrderId);
+        } catch (\Throwable $e) {
+            try {
+                $remote = $this->getOrder($paypalOrderId);
+            } catch (\Throwable $ignored) {
+                throw $e;
+            }
+            if (strtoupper((string) ($remote['status'] ?? '')) !== 'COMPLETED') {
+                throw $e;
+            }
+            Log::warning('PayPal order recovered after capture error', [
+                'paypal_order' => $paypalOrderId,
+                'error' => $e->getMessage(),
+            ]);
+
+            return $remote;
+        }
+    }
+
+    /**
+     * Capture ids a webhook resource can point at: its own id (capture events) and the
+     * capture in its "up" link (refund events, where the resource is the refund).
+     *
+     * @return list<string>
+     */
+    public function captureIds(array $resource): array
+    {
+        $ids = [(string) ($resource['id'] ?? '')];
+        foreach ((array) ($resource['links'] ?? []) as $link) {
+            if (($link['rel'] ?? '') === 'up' && preg_match('#/captures/([^/?]+)#', (string) ($link['href'] ?? ''), $m)) {
+                $ids[] = $m[1];
+            }
+        }
+
+        return array_values(array_unique(array_filter($ids, fn ($id) => $id !== '')));
     }
 
     /**
