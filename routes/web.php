@@ -295,8 +295,12 @@ Route::get('/api/v1/picks/delivered', [App\Http\Controllers\Api\Picks\DeliveredC
     ->name('api.v1.picks.delivered');
 // Takes the card. Throttled harder than the rest: a card endpoint is a tempting
 // place to test stolen numbers, and a real buyer checks out once.
+// 10 a minute. Tight enough that this is no use for card testing, loose
+// enough that a buyer who mistypes a card, fixes it, and adjusts their token
+// mix is not locked out mid-purchase. The quote beside it allows 60 - reading
+// what the wallet would cover spends nothing.
 Route::post('/api/v1/picks/checkout', [App\Http\Controllers\Api\Picks\CheckoutController::class, 'store'])
-    ->middleware(['auth', 'throttle:5,1'])
+    ->middleware(['auth', 'throttle:10,1'])
     ->name('api.v1.picks.checkout');
 // What the wallet would cover. Read-only and spends nothing, so it is not
 // throttled as hard as the charge — the cart asks again whenever it changes.

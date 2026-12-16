@@ -164,7 +164,7 @@
         balances: @json($tokenBalances),
     };
 </script>
-<script src="{{ asset('js/modules/picks/storefront-cart.js') }}?v=46"></script>
+<script src="{{ asset('js/modules/picks/storefront-cart.js') }}?v=49"></script>
 <script src="{{ asset('js/modules/picks/storefront-tabs.js') }}?v=8"></script>
 
 <script>

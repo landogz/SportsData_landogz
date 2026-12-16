@@ -61,13 +61,20 @@
                     </div>
                 </div>
 
-                <div class="checkout-pack-row" role="group" aria-label="Pack prices">
+                {{--
+                    These are the WHOLE BOARD's totals - every pick added up,
+                    priced each way - not this cart. Sitting unlabelled inside
+                    the checkout panel they read as the buyer's own subtotals,
+                    which is a bad place to be wrong about money.
+                --}}
+                <div class="checkout-pack-row" role="group" aria-label="Price for the whole board">
+                    <p class="checkout-pack-caption">Whole board &mdash; all {{ (int) (($soloCount ?? 0) + ($multiCount ?? 0)) }} plays</p>
                     <div class="checkout-pack-tile is-prepaid">
-                        <span class="checkout-pack-label">Pre-Paid</span>
+                        <span class="checkout-pack-label">All Pre-Paid</span>
                         <span class="checkout-pack-amount">${{ number_format((float) ($packTotalPrepaid ?? 0), 2) }}</span>
                     </div>
                     <div class="checkout-pack-tile is-paw">
-                        <span class="checkout-pack-label">PAW</span>
+                        <span class="checkout-pack-label">All PAW</span>
                         <span class="checkout-pack-amount">${{ number_format((float) ($packTotalPaw ?? 0), 2) }}</span>
                     </div>
                 </div>
@@ -167,15 +174,15 @@
 
                     <ul class="token-balances" aria-label="Token balances">
                         <li class="token-chip token-chip--green">
-                            @include('partials.tokens.icon', ['colour' => 'green', 'size' => 15])
+                            @include('partials.tokens.icon', ['colour' => 'green', 'size' => 20])
                             Green <strong id="tok-green">0</strong>
                         </li>
                         <li class="token-chip token-chip--yellow">
-                            @include('partials.tokens.icon', ['colour' => 'yellow', 'size' => 15])
+                            @include('partials.tokens.icon', ['colour' => 'yellow', 'size' => 20])
                             Yellow <strong id="tok-yellow">0</strong>
                         </li>
                         <li class="token-chip token-chip--blue">
-                            @include('partials.tokens.icon', ['colour' => 'blue', 'size' => 15])
+                            @include('partials.tokens.icon', ['colour' => 'blue', 'size' => 20])
                             Blue <strong id="tok-blue">0</strong>
                         </li>
                     </ul>
@@ -196,7 +203,7 @@
                             @foreach([['green','Green'],['yellow','Yellow'],['blue','Blue']] as [$slug, $label])
                                 <div class="token-mix-row" data-colour="{{ $slug }}">
                                     <label class="token-mix-label" for="mix-{{ $slug }}">
-                                        @include('partials.tokens.icon', ['colour' => $slug, 'size' => 15])
+                                        @include('partials.tokens.icon', ['colour' => $slug, 'size' => 19])
                                         {{ $label }}
                                     </label>
                                     <input type="range" class="token-mix-range" id="mix-{{ $slug }}"
@@ -245,20 +252,20 @@
                 </div>
 
                 <div class="cart-actions checkout-actions">
-                    <button type="button" id="purchase-checkout-card" class="btn-buy btn-prepaid" aria-label="Checkout Card">
+                    <button type="button" id="purchase-checkout-card" class="btn-buy btn-prepaid" aria-label="Checkout using Card">
                         <span class="buy-row">
                             <i class="far fa-credit-card buy-icon" aria-hidden="true"></i>
                             <span class="buy-copy">
-                                <span class="buy-label">Checkout Card</span>
+                                <span class="buy-label">Checkout using Card</span>
                                 <span class="buy-price js-slip-total">$0.00</span>
                             </span>
                         </span>
                     </button>
-                    <button type="button" id="purchase-checkout-tokens" class="btn-buy btn-paw" aria-label="Checkout Tokens">
+                    <button type="button" id="purchase-checkout-tokens" class="btn-buy btn-paw" aria-label="Checkout using Tokens">
                         <span class="buy-row">
                             <i class="fas fa-coins buy-icon" aria-hidden="true"></i>
                             <span class="buy-copy">
-                                <span class="buy-label">Checkout Tokens</span>
+                                <span class="buy-label">Checkout using Tokens</span>
                                 <span class="buy-price js-slip-total">$0.00</span>
                             </span>
                         </span>

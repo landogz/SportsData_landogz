@@ -1315,7 +1315,8 @@
     // a member with an empty wallet would also hide the only sign that
     // tokens exist, and hiding it from a signed-out visitor would break the
     // login redirect the button already does. Pressing it with nothing to
-    // spend answers plainly instead.
+    // spend is caught in payWithTokens, which says so rather than falling
+    // through to the card form.
   }
 
   function renderTokenSplit(data) {
@@ -1332,6 +1333,27 @@
 
     toggle('token-split', true);
     toggle('tok-card-line', card > 0);
+
+    // "Add a card" is the right answer only when the wallet is genuinely
+    // short. A member who capped themselves below the cart total already
+    // holds the tokens, and telling them to find a card reads as a fault in
+    // the page rather than a limit they set a moment ago.
+    var note = document.getElementById('tok-card-note');
+    if (note) {
+      var held = 0;
+      var b = data.balances || {};
+      ['green', 'yellow', 'blue'].forEach(function (c) { held += Number(b[c] || 0); });
+
+      var shortBy = Math.ceil(card / 100);
+      var cappedShort = card > 0 && held >= Number(data.tokens_total || 0) + shortBy;
+
+      note.textContent = cappedShort
+        ? 'You are ' + money(card / 100) + ' short because of the limits you set - '
+          + 'you hold ' + held + ' tokens. Raise one, or use the normal order.'
+        : 'Your tokens do not cover the whole cart. Add a card above to pay the balance.';
+
+      note.classList.toggle('is-capped', cappedShort);
+    }
     toggle('tok-card-note', card > 0);
     toggle('tok-covered-note', card === 0);
 
@@ -1418,6 +1440,7 @@
     }
 
     var items = cartItemsForApi(list);
+    var needsCardForThisAttempt = false;
 
     // Quote first, so the card is only asked for when it is actually needed.
     refreshTokenQuote()
@@ -1432,7 +1455,16 @@
           );
         }
 
+        // An empty wallet is not a card payment. Falling through to the card
+        // form here asked for a card number and then complained the card
+        // number was missing - to someone who pressed a button labelled
+        // Checkout Tokens and never mentioned a card.
+        if (Number(quote.tokens_total || 0) === 0) {
+          throw new Error('You have no tokens to spend. Buy tokens first, or use Checkout Card.');
+        }
+
         var needsCard = quote.needs_card;
+        needsCardForThisAttempt = needsCard;
 
         if (!needsCard) {
           // The wallet covers it. No card, no Accept.js, no gateway.
@@ -1505,8 +1537,15 @@
         });
       })
       .catch(function (err) {
-        var body = err && err.response && err.response.data;
+        var res = err && err.response;
+        var body = res && res.data;
         var message = (body && body.message) || (err && err.message) || 'Payment failed. Please try again.';
+
+        // Too many attempts in a minute. The raw 429 body says nothing a buyer
+        // can act on, so say what actually happened.
+        if (res && res.status === 429) {
+          message = 'Too many checkout attempts. Please wait a minute and try again.';
+        }
 
         // A balance that moved under the buyer is worth re-reading before
         // they try again, so the panel does not keep showing the old split.
@@ -1514,10 +1553,15 @@
           refreshTokenQuote();
         }
 
-        if (typeof cardError === 'function') {
+        // A toast, always. The card error box sits in the CARD DETAILS block,
+        // a long way above the token panel and usually off screen when paying
+        // by wallet - writing only there looks exactly like the button doing
+        // nothing at all.
+        toast(message, false);
+
+        // The card box too, but only when a card was actually part of this.
+        if (needsCardForThisAttempt && typeof cardError === 'function') {
           cardError(message);
-        } else {
-          toast(message, false);
         }
       })
       .then(release, release);
