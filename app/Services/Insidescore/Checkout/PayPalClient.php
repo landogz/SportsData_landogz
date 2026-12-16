@@ -2,12 +2,20 @@
 
 namespace App\Services\Insidescore\Checkout;
 
+use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
 class PayPalClient
 {
+    /** Every PayPal call gets a hard timeout so a slow PayPal never hangs a request. */
+    private function http(): PendingRequest
+    {
+        return Http::timeout((int) config('services.paypal.timeout', 15))
+            ->withOptions(['connect_timeout' => (int) config('services.paypal.connect_timeout', 5)]);
+    }
+
     public function baseUrl(): string
     {
         $mode = strtolower((string) config('services.paypal.mode', 'sandbox'));
@@ -32,7 +40,7 @@ class PayPalClient
             throw new RuntimeException('PayPal credentials are not configured.');
         }
 
-        $response = Http::asForm()
+        $response = $this->http()->asForm()
             ->withBasicAuth($clientId, $secret)
             ->post($this->baseUrl().'/v1/oauth2/token', [
                 'grant_type' => 'client_credentials',
@@ -67,7 +75,7 @@ class PayPalClient
             ]],
         ];
 
-        $response = Http::withToken($this->accessToken())
+        $response = $this->http()->withToken($this->accessToken())
             ->withHeaders([
                 'PayPal-Request-Id' => $requestId,
                 'Content-Type' => 'application/json',
@@ -87,7 +95,7 @@ class PayPalClient
     public function captureOrder(string $paypalOrderId): array
     {
         // Laravel 8 Http::post() requires array $data — use withBody for PayPal's {}.
-        $response = Http::withToken($this->accessToken())
+        $response = $this->http()->withToken($this->accessToken())
             ->withBody('{}', 'application/json')
             ->post($this->baseUrl().'/v2/checkout/orders/'.rawurlencode($paypalOrderId).'/capture');
 
@@ -98,6 +106,24 @@ class PayPalClient
         $json = $response->json();
         if (! is_array($json)) {
             throw new RuntimeException('PayPal capture returned an empty body.');
+        }
+
+        return $json;
+    }
+
+    /**
+     * Fetch an order's current state (used to finish an order whose capture reply we never received).
+     *
+     * @return array<string, mixed>
+     */
+    public function getOrder(string $paypalOrderId): array
+    {
+        $response = $this->http()->withToken($this->accessToken())
+            ->get($this->baseUrl().'/v2/checkout/orders/'.rawurlencode($paypalOrderId));
+
+        $json = $response->json();
+        if (! $response->successful() || ! is_array($json)) {
+            throw new RuntimeException('PayPal order lookup failed: '.$response->body());
         }
 
         return $json;
@@ -123,7 +149,7 @@ class PayPalClient
             'webhook_event' => json_decode($rawBody, true) ?: new \stdClass(),
         ];
 
-        $response = Http::withToken($this->accessToken())
+        $response = $this->http()->withToken($this->accessToken())
             ->post($this->baseUrl().'/v1/notifications/verify-webhook-signature', $payload);
 
         if (! $response->successful()) {

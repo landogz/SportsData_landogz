@@ -466,48 +466,29 @@ class MemberCenterService
             }
 
             $meta = (array) $order->meta;
-            $justPaid = false;
             if ($order->status !== 'paid') {
                 if ($order->status !== 'pending' || empty($meta['paypal_order_id'])) {
                     throw new RuntimeException('This order cannot be captured.');
                 }
 
-                $capture = $this->paypal->captureOrder((string) $meta['paypal_order_id']);
-                $row = data_get($capture, 'purchase_units.0.payments.captures.0', []);
-                $row = is_array($row) ? $row : [];
-                $status = strtoupper((string) ($row['status'] ?? $capture['status'] ?? ''));
-                $got = isset($row['amount']['value']) ? number_format((float) $row['amount']['value'], 2, '.', '') : '';
-                $currency = strtoupper((string) ($row['amount']['currency_code'] ?? ''));
-                if ($status !== 'COMPLETED' || $got !== number_format((float) $order->amount, 2, '.', '') || $currency !== 'USD') {
-                    Log::warning('Member order capture mismatch', ['order' => $order->uuid, 'status' => $status, 'amount' => $got]);
+                $capture = $this->captureOrRecover((string) $meta['paypal_order_id']);
+                $row = $this->captureRow($capture);
+                if (! $this->captureMatches($order, $row, (string) ($capture['status'] ?? ''))) {
                     throw new RuntimeException('PayPal payment could not be verified.');
                 }
 
-                $order->meta = $meta = array_merge($meta, ['paypal_capture_id' => (string) ($row['id'] ?? '')]);
-                $order->status = 'paid';
-                $order->save();
-                $justPaid = true;
+                $this->markPaidAndFulfil($order, $user, $row);
+                $meta = (array) $order->meta;
             }
 
             if ($order->kind === 'subscription') {
                 $plan = $this->planOrFail((string) $order->plan_code);
-                $expires = $user->fresh()->subscription_expires_at;
-                if ($justPaid) {
-                    $expires = $this->activatePlan($user->fresh(), $plan, $meta['entitled_sports'] ?? null);
-                }
 
-                return $this->subscriptionResult($user, $order, $plan, $expires ?? now());
+                return $this->subscriptionResult($user, $order, $plan, $user->fresh()->subscription_expires_at ?? now());
             }
 
             $tokens = (int) ($meta['tokens'] ?? 0);
             $bonus = (int) ($meta['bonus'] ?? 0);
-            if ($justPaid) {
-                $user->increment('tokens_purchased', $tokens);
-                if ($bonus > 0) {
-                    $user->increment('tokens_bonus', $bonus);
-                }
-            }
-
             $fresh = $user->fresh();
 
             return [
@@ -521,6 +502,173 @@ class MemberCenterService
                 'message' => 'Added ' . $tokens . ($bonus ? ' + ' . $bonus . ' bonus' : '') . ' tokens.',
             ];
         });
+    }
+
+    /**
+     * Capture; if that fails (timeout, "already captured") ask PayPal for the order and
+     * finish it when the money was in fact taken. Otherwise rethrow the original error.
+     *
+     * @return array<string, mixed>
+     */
+    private function captureOrRecover(string $paypalOrderId): array
+    {
+        try {
+            return $this->paypal->captureOrder($paypalOrderId);
+        } catch (\Throwable $e) {
+            try {
+                $remote = $this->paypal->getOrder($paypalOrderId);
+            } catch (\Throwable $ignored) {
+                throw $e;
+            }
+            if (strtoupper((string) ($remote['status'] ?? '')) !== 'COMPLETED') {
+                throw $e;
+            }
+            Log::warning('Member order recovered from PayPal after capture error', [
+                'paypal_order' => $paypalOrderId,
+                'error' => $e->getMessage(),
+            ]);
+
+            return $remote;
+        }
+    }
+
+    /** @return array<string, mixed> */
+    private function captureRow(array $capture): array
+    {
+        $row = data_get($capture, 'purchase_units.0.payments.captures.0', []);
+
+        return is_array($row) ? $row : [];
+    }
+
+    /** True only for a COMPLETED USD capture of exactly the order amount. */
+    private function captureMatches($order, array $row, string $fallbackStatus = ''): bool
+    {
+        $status = strtoupper((string) ($row['status'] ?? $fallbackStatus));
+        $got = isset($row['amount']['value']) ? number_format((float) $row['amount']['value'], 2, '.', '') : '';
+        $currency = strtoupper((string) ($row['amount']['currency_code'] ?? ''));
+        $ok = $status === 'COMPLETED' && $got === number_format((float) $order->amount, 2, '.', '') && $currency === 'USD';
+        if (! $ok) {
+            Log::warning('Member order capture mismatch', ['order' => $order->uuid, 'status' => $status, 'amount' => $got]);
+        }
+
+        return $ok;
+    }
+
+    /** Mark a locked pending order paid and grant tokens / plan. Caller verified the capture. */
+    private function markPaidAndFulfil($order, User $user, array $row): void
+    {
+        $meta = array_merge((array) $order->meta, ['paypal_capture_id' => (string) ($row['id'] ?? '')]);
+        $order->meta = $meta;
+        $order->status = 'paid';
+        $order->save();
+
+        if ($order->kind === 'subscription') {
+            $this->activatePlan($user->fresh(), $this->planOrFail((string) $order->plan_code), $meta['entitled_sports'] ?? null);
+
+            return;
+        }
+
+        $user->increment('tokens_purchased', (int) ($meta['tokens'] ?? 0));
+        if ((int) ($meta['bonus'] ?? 0) > 0) {
+            $user->increment('tokens_bonus', (int) $meta['bonus']);
+        }
+    }
+
+    /**
+     * PayPal webhook for member orders (same endpoint as Inside Score): finish a pending order
+     * when the payment completed, take the tokens / plan back on a refund or chargeback.
+     * Unknown orders are ignored, so Inside Score events pass through untouched.
+     */
+    public function handlePaypalEvent(array $event): void
+    {
+        $type = (string) ($event['event_type'] ?? '');
+        $resource = is_array($event['resource'] ?? null) ? $event['resource'] : [];
+        if (! in_array($type, ['PAYMENT.CAPTURE.COMPLETED', 'PAYMENT.CAPTURE.REFUNDED', 'PAYMENT.CAPTURE.REVERSED'], true)) {
+            return;
+        }
+
+        // A refund resource is the refund itself; its capture is the "up" link.
+        $captureId = (string) ($resource['id'] ?? '');
+        if ($type === 'PAYMENT.CAPTURE.REFUNDED') {
+            $captureId = '';
+            foreach ((array) ($resource['links'] ?? []) as $link) {
+                if (($link['rel'] ?? '') === 'up' && preg_match('#/captures/([^/?]+)#', (string) ($link['href'] ?? ''), $m)) {
+                    $captureId = $m[1];
+                }
+            }
+        }
+        $found = $this->repository->findPaypalOrder(
+            (string) data_get($resource, 'supplementary_data.related_ids.order_id', ''),
+            $captureId
+        );
+        if (! $found) {
+            return;
+        }
+
+        DB::transaction(function () use ($found, $type, $resource) {
+            $order = $this->repository->lockOrder((int) $found->id);
+            if (! $order) {
+                return;
+            }
+            if ($type === 'PAYMENT.CAPTURE.COMPLETED') {
+                $this->completeFromWebhook($order, $resource);
+            } else {
+                $this->takeBack($order, $type === 'PAYMENT.CAPTURE.REVERSED' ? 'reversed' : 'refunded', $resource);
+            }
+        });
+    }
+
+    private function completeFromWebhook($order, array $row): void
+    {
+        if ($order->status !== 'pending') {
+            return;
+        }
+        $user = $this->repository->findUser((int) $order->user_id);
+        if ($user && $this->captureMatches($order, $row)) {
+            $this->markPaidAndFulfil($order, $user, $row);
+            Log::info('Member order completed by PayPal webhook', ['order' => $order->uuid]);
+        }
+    }
+
+    /** Reverse a paid order: remove purchased tokens, or cut the plan's days off the expiry. */
+    private function takeBack($order, string $reason, array $resource): void
+    {
+        if ($order->status !== 'paid') {
+            return;
+        }
+        // Partial refund: not enough to reverse the whole order automatically.
+        $amount = (float) data_get($resource, 'amount.value', 0);
+        if ($reason === 'refunded' && $amount > 0 && $amount + 0.004 < (float) $order->amount) {
+            Log::warning('Member order partially refunded, review manually', ['order' => $order->uuid, 'refund' => $amount]);
+
+            return;
+        }
+
+        $user = User::query()->whereKey($order->user_id)->lockForUpdate()->first();
+        $meta = (array) $order->meta;
+        $shortfall = 0;
+        if ($user && $order->kind === 'token') {
+            foreach (['tokens_purchased' => (int) ($meta['tokens'] ?? 0), 'tokens_bonus' => (int) ($meta['bonus'] ?? 0)] as $col => $want) {
+                $take = min((int) $user->{$col}, $want);
+                $shortfall += $want - $take;
+                $user->{$col} = (int) $user->{$col} - $take;
+            }
+            $user->save();
+        } elseif ($user && $order->kind === 'subscription') {
+            $expires = $user->subscription_expires_at
+                ? $user->subscription_expires_at->copy()->subDays(max(1, (int) ($meta['days'] ?? 1)))
+                : null;
+            if ($expires && $expires->isFuture()) {
+                $this->repository->updateUser($user, ['subscription_expires_at' => $expires]);
+            } else {
+                $this->revokeSubscription($user);
+            }
+        }
+
+        $order->status = 'refunded';
+        $order->meta = array_merge($meta, ['refund_reason' => $reason, 'tokens_already_spent' => $shortfall]);
+        $order->save();
+        Log::warning('Member order taken back after PayPal ' . $reason, ['order' => $order->uuid, 'tokens_already_spent' => $shortfall]);
     }
 
     /**

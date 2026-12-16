@@ -43,6 +43,26 @@ class MemberCenterRepository
         return MemberOrder::query()->where('uuid', $uuid)->where('user_id', $userId)->first();
     }
 
+    /** Match a PayPal-paid member order by PayPal order id or capture id. */
+    public function findPaypalOrder(string $paypalOrderId, string $captureId): ?MemberOrder
+    {
+        if ($paypalOrderId === '' && $captureId === '') {
+            return null;
+        }
+
+        return MemberOrder::query()
+            ->whereIn('kind', ['token', 'subscription'])
+            ->where(function ($q) use ($paypalOrderId, $captureId) {
+                if ($paypalOrderId !== '') {
+                    $q->orWhere('meta->paypal_order_id', $paypalOrderId);
+                }
+                if ($captureId !== '') {
+                    $q->orWhere('meta->paypal_capture_id', $captureId);
+                }
+            })
+            ->first();
+    }
+
     public function lockOrder(int $id): ?MemberOrder
     {
         return MemberOrder::query()->whereKey($id)->lockForUpdate()->first();
