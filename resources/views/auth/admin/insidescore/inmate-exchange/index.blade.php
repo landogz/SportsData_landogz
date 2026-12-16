@@ -223,17 +223,6 @@
     }
     .ie-wnba-sync-wrap.is-visible { display: block; }
     .ie-wnba-sync-wrap .form-check-label { font-size: 0.9rem; color: #9a3412; }
-    .ie-espn-wrap {
-        margin-top: 1rem;
-        padding: 0.85rem 1rem;
-        background: #f0fdf4;
-        border: 1px solid #bbf7d0;
-        border-radius: 10px;
-    }
-    .ie-espn-wrap .form-check { display: flex; align-items: flex-start; gap: 0.65rem; min-height: 44px; margin: 0; padding-left: 0; }
-    .ie-espn-wrap .form-check-input { float: none; flex: 0 0 auto; margin: 0.2rem 0 0; width: 2.5rem; height: 1.35rem; cursor: pointer; }
-    .ie-espn-wrap .form-check-label { font-size: 0.9rem; font-weight: 600; color: #166534; cursor: pointer; min-width: 0; }
-    .ie-espn-wrap .ie-espn-hint { display: block; margin-top: 0.15rem; font-size: 0.78rem; font-weight: 500; color: #4b7a5a; }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 
@@ -329,16 +318,6 @@
                         </label>
                     </div>
                 </div>
-                @php $espnOn = (bool) old('use_espn', session('use_espn')); @endphp
-                <div class="ie-espn-wrap">
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" role="switch" name="use_espn" value="1" id="use_espn" {{ $espnOn ? 'checked' : '' }}>
-                        <label class="form-check-label" for="use_espn">
-                            Use ESPN data
-                            <span class="ie-espn-hint">Builds the slate from ESPN (games, open/current lines, finals) and does not use the odds feed. Rotation numbers are left blank. NFL, CFB, NBA, CBB, WNBA, MLB, NHL only. Off = odds feed.</span>
-                        </label>
-                    </div>
-                </div>
                 <button type="submit" class="btn ie-btn-generate" id="btn-generate"><i class="bi bi-eye me-2"></i>Preview &amp; Generate</button>
             </div>
         </form>
@@ -368,9 +347,6 @@
                             <input type="hidden" name="leagues[]" value="{{ $g }}">
                             @endforeach
                             <input type="hidden" name="date" value="{{ $generatedDate }}">
-                            @if(session('use_espn'))
-                            <input type="hidden" name="use_espn" value="1">
-                            @endif
                             @if(!empty($generatedSwoop))
                             <input type="hidden" name="swoop" value="{{ $generatedSwoop }}">
                             @endif

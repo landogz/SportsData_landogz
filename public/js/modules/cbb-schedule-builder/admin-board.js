@@ -117,6 +117,11 @@
           if (!dateFrom || !dateFrom.value || !dateTo || !dateTo.value) {
             throw new Error('Pick range from / to dates');
           }
+          var maxDays = cfg.maxRangeDaysWithOdds || 3;
+          var spanDays = Math.abs(new Date(dateTo.value) - new Date(dateFrom.value)) / 86400000 + 1;
+          if (withOdds && withOdds.checked && spanDays > maxDays) {
+            throw new Error('ESPN lines are limited to ' + maxDays + ' days per request. Shorten the range or untick Include ESPN lines.');
+          }
           fd.append('date_from', dateFrom.value);
           fd.append('date_to', dateTo.value);
         } else {

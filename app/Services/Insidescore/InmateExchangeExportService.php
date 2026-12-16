@@ -19,6 +19,9 @@ class InmateExchangeExportService
      */
     public const NFL_WEEKLY_APPEND_CHAR_LIMIT = 12700;
 
+    /** Leagues ESPN can build a slate for (automatic fallback when the odds feed has no games). */
+    public const ESPN_LEAGUES = ['NFL', 'NCAAFB', 'NBA', 'NCAAB', 'WNBA', 'MLB', 'NHL'];
+
     private const DISK = 'public';
 
     private const RELATIVE_ROOT = 'insidescore/inmate-exchange';
@@ -722,11 +725,25 @@ class InmateExchangeExportService
             if (strpos($withFinals, 'Unknown league') === false && $this->hasOddsData($withFinals)) {
                 $text = $withFinals;
             } else {
-                return $this->leagueTextCache[$cacheKey] = '';
+                return $this->leagueTextCache[$cacheKey] = $this->espnFallbackText($league, $date, false);
             }
         }
 
         return $this->leagueTextCache[$cacheKey] = $this->stripThanksAndBeSafe($text);
+    }
+
+    /** Odds feed (DonBest) had no games for this league/date: build the block from ESPN instead. */
+    private function espnFallbackText(string $league, string $date, bool $finalsOnly): string
+    {
+        if (! in_array(strtoupper($league), self::ESPN_LEAGUES, true)) {
+            return '';
+        }
+        $text = $this->oddsController->generateOddsText($league, $date, 158, true, $finalsOnly, true);
+        if (strpos($text, 'Unknown league') !== false || ! $this->hasOddsData($text)) {
+            return '';
+        }
+
+        return $this->stripThanksAndBeSafe($text);
     }
 
     /**
@@ -744,7 +761,7 @@ class InmateExchangeExportService
             return $this->leagueTextCache[$cacheKey] = '';
         }
         if (! $this->hasOddsData($text)) {
-            return $this->leagueTextCache[$cacheKey] = '';
+            return $this->leagueTextCache[$cacheKey] = $this->espnFallbackText($league, $date, true);
         }
 
         return $this->leagueTextCache[$cacheKey] = $this->stripThanksAndBeSafe($text);

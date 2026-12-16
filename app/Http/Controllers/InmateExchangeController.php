@@ -12,6 +12,14 @@ use Illuminate\Support\Facades\Response;
 
 class InmateExchangeController extends Controller
 {
+    /** Leagues ESPN can build a slate for (auto fallback when the odds feed has no games). */
+    protected const ESPN_LEAGUES = InmateExchangeExportService::ESPN_LEAGUES;
+
+    /** @var array<string, true> leagues filled from ESPN because the odds feed had nothing */
+    protected array $espnFallbackLeagues = [];
+
+    protected bool $espnFallbackTried = false;
+
     public function index()
     {
         $generatedText = session('generated_text');
@@ -104,6 +112,24 @@ class InmateExchangeController extends Controller
      */
     protected function generateLeagueText(OddsController $oddsController, string $league, string $date, bool $includeFinalScore, bool $useEspn = false): array
     {
+        $gen = $this->generateLeagueTextFrom($oddsController, $league, $date, $includeFinalScore, $useEspn);
+        // Odds feed (DonBest) down / empty for this league + date -> fall back to ESPN automatically.
+        if ($gen['text'] === '' && ! $useEspn && in_array($league, self::ESPN_LEAGUES, true)) {
+            $this->espnFallbackTried = true;
+            $espn = $this->generateLeagueTextFrom($oddsController, $league, $date, $includeFinalScore, true);
+            if ($espn['text'] !== '') {
+                $this->espnFallbackLeagues[$league] = true;
+
+                return $espn;
+            }
+        }
+
+        return $gen;
+    }
+
+    /** @return array{text: string, used_final_scores: bool} */
+    protected function generateLeagueTextFrom(OddsController $oddsController, string $league, string $date, bool $includeFinalScore, bool $useEspn): array
+    {
         $text = $oddsController->generateOddsText($league, $date, 158, $includeFinalScore, false, $useEspn);
         if (strpos($text, 'Unknown league') !== false) {
             return ['text' => '', 'used_final_scores' => $includeFinalScore];
@@ -144,6 +170,9 @@ class InmateExchangeController extends Controller
             $lines[] = strtoupper($league) . ' dates on file: ' . implode(', ', $bits) . '.';
         }
         $lines[] = 'Pick a date that has games loaded, or import odds for your target date first.';
+        if ($this->espnFallbackTried) {
+            $lines[] = 'ESPN was tried automatically and had no games either.';
+        }
 
         return implode(' ', $lines);
     }
@@ -355,7 +384,7 @@ class InmateExchangeController extends Controller
         $useEspn = $request->boolean('use_espn');
         $swoop = $this->resolveSwoop($request);
         if ($swoop !== null) {
-            InmateExchangeEspnRowBuilder::pullStats();
+            $this->resetEspnTracking();
             $built = $this->buildSwoop($swoop, $useEspn);
             $flash = [
                 'generated_text'    => $built['text'],
@@ -368,7 +397,7 @@ class InmateExchangeController extends Controller
             if ($built['notice'] !== null) {
                 $flash['ie_notice'] = $built['notice'];
             }
-            if ($useEspn && ($espnInfo = $this->espnInfo()) !== '') {
+            if (($espnInfo = $this->espnInfo($useEspn)) !== '') {
                 $flash['ie_info'] = $espnInfo;
             }
 
@@ -393,7 +422,7 @@ class InmateExchangeController extends Controller
         $prependPriorDay = $exportService->isEarlyMorningWindow($nowEt) && $requestDate === $todayEt;
         $eveningTomorrow = $exportService->isEveningTomorrowWindow($nowEt) && $requestDate === $todayEt;
 
-        InmateExchangeEspnRowBuilder::pullStats();
+        $this->resetEspnTracking();
         $blocks = [];
         foreach ($exportDates as $exportDate) {
             foreach ($leagues as $l) {
@@ -406,7 +435,7 @@ class InmateExchangeController extends Controller
 
         $nflWeeklyAppended = false;
         $nhlOmitted = false;
-        if (! $useEspn && $blocks !== [] && in_array('NFL', $leagues, true)) {
+        if (! $useEspn && ! isset($this->espnFallbackLeagues['NFL']) && $blocks !== [] && in_array('NFL', $leagues, true)) {
             [$blocks, $nflWeeklyAppended, $nhlOmitted] = $exportService->applyNflWeeklyAppend($blocks);
         }
 
@@ -456,7 +485,7 @@ class InmateExchangeController extends Controller
             } elseif (! $useEspn && $exportService->isNflWeeklyAppendWindow() && in_array('NFL', $leagues, true)) {
                 $infos[] = '7 AM–2 PM ET: NFL Weekly Update omitted (kept NHL; still over '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars, or no weekly games).';
             }
-            if ($useEspn && ($espnInfo = $this->espnInfo()) !== '') {
+            if (($espnInfo = $this->espnInfo($useEspn)) !== '') {
                 $infos[] = $espnInfo;
             }
             if ($infos !== []) {
@@ -481,6 +510,7 @@ class InmateExchangeController extends Controller
             'use_espn' => 'nullable|boolean',
         ]);
         $useEspn = $request->boolean('use_espn');
+        $this->resetEspnTracking();
         $swoop = $this->resolveSwoop($request);
         if ($swoop !== null) {
             $built = $this->buildSwoop($swoop, $useEspn);
@@ -523,7 +553,7 @@ class InmateExchangeController extends Controller
                 }
             }
         }
-        if (! $useEspn && $blocks !== [] && in_array('NFL', $leagues, true)) {
+        if (! $useEspn && ! isset($this->espnFallbackLeagues['NFL']) && $blocks !== [] && in_array('NFL', $leagues, true)) {
             [$blocks] = $exportService->applyNflWeeklyAppend($blocks);
         }
         $parts = array_column($blocks, 'text');
@@ -547,10 +577,25 @@ class InmateExchangeController extends Controller
         ]);
     }
 
-    /** Info banner text for the "Use ESPN data" toggle. */
-    protected function espnInfo(): string
+    protected function resetEspnTracking(): void
+    {
+        InmateExchangeEspnRowBuilder::pullStats();
+        $this->espnFallbackLeagues = [];
+        $this->espnFallbackTried = false;
+    }
+
+    /** Info banner for the "Use ESPN data" toggle or the automatic ESPN fallback. */
+    protected function espnInfo(bool $useEspn): string
     {
         $s = InmateExchangeEspnRowBuilder::pullStats();
+        if (! $useEspn) {
+            if ($this->espnFallbackLeagues === []) {
+                return '';
+            }
+
+            return 'Odds feed had no games for '.implode(', ', array_keys($this->espnFallbackLeagues)).' — used ESPN automatically ('
+                .$s['games'].' game(s), '.$s['finals'].' final). Rotation numbers are left blank.';
+        }
 
         return 'ESPN data: built '.$s['games'].' game(s) ('.$s['finals'].' final) from ESPN — odds feed not used. Rotation numbers are left blank.';
     }

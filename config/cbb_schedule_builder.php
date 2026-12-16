@@ -17,6 +17,11 @@ return [
 
     'season_start' => '2026-11-01',
 
+    /*
+    | Max days (inclusive) per request when "Include ESPN lines" is on: lines cost one ESPN call per game.
+    */
+    'max_range_days_with_odds' => 3,
+
     'export_header' => [
         'Team', 'Foe', 'Date', 'Site', 'Line', 'OULine', 'TScore', 'FScore',
         'TConf', 'FConf', 'RVNG', 'Key',
@@ -28,5 +33,8 @@ return [
         'user_agent' => 'sportsdata-odds-cbb-schedule-builder/1.0',
         'timeout' => 45,
         'odds_pause_ms' => 80,
+        // Cache for scoreboard + per-game lines so Download reuses what Preview fetched.
+        'ttl_past' => 21600,
+        'ttl_live' => 300,
     ],
 ];

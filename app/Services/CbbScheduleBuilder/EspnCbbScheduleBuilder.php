@@ -3,6 +3,7 @@
 namespace App\Services\CbbScheduleBuilder;
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -11,6 +12,9 @@ use Illuminate\Support\Facades\Log;
  */
 class EspnCbbScheduleBuilder
 {
+    /** True when the last fetchOdds() was served from cache (so no ESPN pause is needed). */
+    private bool $lastOddsCached = false;
+
     public function __construct(
         private EspnTeamMapper $mapper,
     ) {}
@@ -37,7 +41,7 @@ class EspnCbbScheduleBuilder
             $siteCounters['a'] = [];
         }
 
-        $events = $this->fetchScoreboard($ymd);
+        $events = $this->cachedScoreboard($ymd);
         $rows = [];
         $pause = (int) config('cbb_schedule_builder.espn.odds_pause_ms', 80);
 
@@ -99,12 +103,12 @@ class EspnCbbScheduleBuilder
             $ou = null;
             $eid = (string) ($ev['id'] ?? '');
             if ($withOdds && $eid !== '') {
-                $odds = $this->fetchOdds($eid);
+                $odds = $this->cachedOdds($eid, $ymd);
                 if (is_array($odds)) {
                     $homeSpread = $odds['home_spread'] ?? null;
                     $ou = $odds['ou'] ?? null;
                 }
-                if ($pause > 0) {
+                if ($pause > 0 && ! $this->lastOddsCached) {
                     usleep($pause * 1000);
                 }
             }
@@ -182,8 +186,51 @@ class EspnCbbScheduleBuilder
         return ['by_date' => $byDate, 'all' => $all];
     }
 
+    private function cacheTtl(string $ymd): int
+    {
+        $isPast = $ymd < Carbon::now('America/New_York')->format('Ymd');
+
+        return (int) config($isPast ? 'cbb_schedule_builder.espn.ttl_past' : 'cbb_schedule_builder.espn.ttl_live', 300);
+    }
+
     /** @return list<array<string, mixed>> */
-    private function fetchScoreboard(string $ymd): array
+    private function cachedScoreboard(string $ymd): array
+    {
+        $key = "cbb_sb:v1:{$ymd}";
+        $hit = Cache::get($key);
+        if (is_array($hit)) {
+            return $hit;
+        }
+        $events = $this->fetchScoreboard($ymd);
+        if ($events === null) {
+            return [];
+        }
+        Cache::put($key, $events, $this->cacheTtl($ymd));
+
+        return $events;
+    }
+
+    /** @return array{home_spread: ?float, ou: ?float}|null */
+    private function cachedOdds(string $eventId, string $ymd): ?array
+    {
+        $key = "cbb_odds:v1:{$eventId}";
+        $hit = Cache::get($key);
+        if (is_array($hit)) {
+            $this->lastOddsCached = true;
+
+            return $hit === [] ? null : $hit;
+        }
+        $this->lastOddsCached = false;
+        $odds = $this->fetchOdds($eventId);
+        if ($odds !== null) {
+            Cache::put($key, $odds, $this->cacheTtl($ymd));
+        }
+
+        return $odds === [] ? null : $odds;
+    }
+
+    /** @return list<array<string, mixed>>|null null = request failed (never cached) */
+    private function fetchScoreboard(string $ymd): ?array
     {
         $base = (string) config('cbb_schedule_builder.espn.scoreboard');
         $ua = (string) config('cbb_schedule_builder.espn.user_agent');
@@ -198,7 +245,7 @@ class EspnCbbScheduleBuilder
                     'limit' => 400,
                 ]);
             if (! $resp->successful()) {
-                return [];
+                return null;
             }
             $data = $resp->json();
 
@@ -209,11 +256,11 @@ class EspnCbbScheduleBuilder
                 'error' => $e->getMessage(),
             ]);
 
-            return [];
+            return null;
         }
     }
 
-    /** @return array{home_spread: ?float, ou: ?float}|null */
+    /** @return array{home_spread: ?float, ou: ?float}|array{}|null [] = ESPN answered without lines; null = request failed */
     private function fetchOdds(string $eventId): ?array
     {
         $base = (string) config('cbb_schedule_builder.espn.summary');
@@ -237,6 +284,8 @@ class EspnCbbScheduleBuilder
                     'ou' => isset($p0['overUnder']) && is_numeric($p0['overUnder']) ? (float) $p0['overUnder'] : null,
                 ];
             }
+
+            return []; // ESPN answered, game has no lines (cache it so it is not re-fetched)
         } catch (\Throwable $e) {
             Log::warning('CbbScheduleBuilder ESPN day odds failed', [
                 'event' => $eventId,

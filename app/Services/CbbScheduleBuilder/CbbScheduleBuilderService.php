@@ -3,6 +3,7 @@
 namespace App\Services\CbbScheduleBuilder;
 
 use App\Repositories\CbbScheduleBuilder\CbbScheduleBuilderRepository;
+use Carbon\Carbon;
 use Illuminate\Http\UploadedFile;
 use ZipArchive;
 
@@ -16,7 +17,7 @@ class CbbScheduleBuilderService
         private EspnCbbScheduleBuilder $espnCbbScheduleBuilder,
     ) {}
 
-    /** @return array{conferences: list<string>, default_conferences: list<string>, season_start: string} */
+    /** @return array{conferences: list<string>, default_conferences: list<string>, season_start: string, max_range_days_with_odds: int} */
     public function meta(): array
     {
         $m = $this->repository->meta();
@@ -25,7 +26,25 @@ class CbbScheduleBuilderService
             'conferences' => $m['conferences'],
             'default_conferences' => $m['default_conferences'],
             'season_start' => (string) config('cbb_schedule_builder.season_start', '2026-11-01'),
+            'max_range_days_with_odds' => (int) config('cbb_schedule_builder.max_range_days_with_odds', 3),
         ];
+    }
+
+    /** Server-side limit: ESPN lines cost one call per game, so only short ranges may include them. */
+    private function assertRangeAllowed(string $from, string $to, bool $withOdds): void
+    {
+        $max = (int) config('cbb_schedule_builder.max_range_days_with_odds', 3);
+        if (! $withOdds || $max < 1) {
+            return;
+        }
+        $a = Carbon::createFromFormat('Ymd', ScheduleRowHelper::dateToYmd($from));
+        $b = Carbon::createFromFormat('Ymd', ScheduleRowHelper::dateToYmd($to));
+        $days = (int) $a->startOfDay()->diffInDays($b->startOfDay(), true) + 1;
+        if ($days > $max) {
+            throw new \InvalidArgumentException(
+                "ESPN lines are limited to {$max} days per request. Shorten the range or untick Include ESPN lines."
+            );
+        }
     }
 
     /**
@@ -106,6 +125,7 @@ class CbbScheduleBuilderService
         $teams = $this->repository->loadTeams();
         $from = ScheduleRowHelper::normalizeDate($dateFrom);
         $to = ScheduleRowHelper::normalizeDate($dateTo);
+        $this->assertRangeAllowed($from, $to, $withOdds);
         $range = $this->espnCbbScheduleBuilder->buildRange($from, $to, $teams, $withOdds);
 
         $tmp = tempnam(sys_get_temp_dir(), 'csb_zip_');
@@ -174,6 +194,7 @@ class CbbScheduleBuilderService
                 $to = ScheduleRowHelper::normalizeDate($dateTo);
                 $metaFrom = $from;
                 $metaTo = $to;
+                $this->assertRangeAllowed($from, $to, $withOdds);
                 $range = $this->espnCbbScheduleBuilder->buildRange($from, $to, $teams, $withOdds);
                 $all = $range['all'];
             } else {

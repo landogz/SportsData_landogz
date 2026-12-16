@@ -6,6 +6,7 @@
   $defaults = $meta['default_conferences'] ?? [];
   $conferences = $meta['conferences'] ?? [];
   $seasonStart = $meta['season_start'] ?? '2026-11-01';
+  $maxLineDays = (int) ($meta['max_range_days_with_odds'] ?? 3);
   $today = now()->toDateString();
 @endphp
 
@@ -250,7 +251,7 @@
       </label>
       <label class="csb-toggle">
         <input type="checkbox" id="csbWithOdds" checked>
-        Include ESPN lines
+        Include ESPN lines (ranges: max {{ $maxLineDays }} days)
       </label>
     </div>
 
@@ -344,7 +345,8 @@
     csrfToken: @json(csrf_token()),
     defaultConferences: @json($defaults),
     seasonStart: @json($seasonStart),
+    maxRangeDaysWithOdds: @json($maxLineDays),
   };
 </script>
-<script src="{{ asset('js/modules/cbb-schedule-builder/admin-board.js') }}?v=6"></script>
+<script src="{{ asset('js/modules/cbb-schedule-builder/admin-board.js') }}?v=7"></script>
 @endpush
