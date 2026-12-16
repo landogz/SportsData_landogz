@@ -110,7 +110,9 @@ a{text-decoration:none;}
 .main-header{padding:clamp(16px,3vw,22px) clamp(16px,4vw,28px) 0;background:var(--white);}
 .main-header-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:4px;}
 .main-header h2{font-family:'Oswald',sans-serif;font-size:clamp(20px,4vw,26px);font-weight:700;color:var(--dark);margin-bottom:0;}
-.main-header p{font-size:13px;color:#777;margin-top:3px;}
+.main-header p{font-size:13px;color:#555;margin-top:3px;}
+.main-header .section-label{margin-bottom:6px;}
+.main{border-top:3px solid var(--orange);margin-top:clamp(14px,3vw,22px);}
 
 /* Civilians box + payments */
 .civilians-row{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 18px 0 18px;gap:18px;}
@@ -199,26 +201,25 @@ a{text-decoration:none;}
 .compare-table .dash{color:#ccc;}
 
 /* ============================================================  SPORTS DATA  */
-.sports-section{background:var(--dark);padding:clamp(22px,4vw,32px) clamp(16px,4vw,28px) clamp(26px,5vw,40px);border-top:3px solid var(--orange);position:relative;overflow:hidden;}
-.sports-section::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(31,128,128,0.12) 0%,transparent 70%);pointer-events:none;}
-.sports-section h2{font-family:'Oswald',sans-serif;font-size:clamp(18px,4vw,26px);font-weight:700;color:#fff;margin-bottom:6px;line-height:1.2;position:relative;}
+.sports-section{background:var(--white);padding:clamp(22px,4vw,32px) clamp(16px,4vw,28px) clamp(26px,5vw,40px);border-top:3px solid var(--orange);border-bottom:1px solid var(--border);position:relative;overflow:hidden;box-shadow:var(--shadow);}
+.sports-section h2{font-family:'Oswald',sans-serif;font-size:clamp(18px,4vw,26px);font-weight:700;color:var(--dark);margin-bottom:6px;line-height:1.2;position:relative;}
 .sports-section h2 span{color:var(--orange);}
 .sports-section h2 a{color:var(--orange);}
-.sub-desc{color:#888;font-size:13px;margin-bottom:clamp(14px,3vw,22px);line-height:1.55;max-width:680px;}
-.sub-desc a{color:var(--orange);}
+.sub-desc{color:#444;font-size:14px;margin-bottom:clamp(14px,3vw,22px);line-height:1.55;max-width:680px;}
+.sub-desc a{color:var(--dark-orange);font-weight:600;}
 .sub-desc a:hover{text-decoration:underline;}
 
 .sports-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,16px);position:relative;}
-.sports-card{background:var(--card-bg);border:1px solid #333;padding:clamp(14px,3vw,22px) clamp(14px,2.5vw,20px);position:relative;transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s;display:flex;flex-direction:column;border-radius:2px;}
-.sports-card:hover{border-color:var(--orange);transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,0.35);}
-.sports-card.active{border-color:var(--orange);background:linear-gradient(145deg,#2a1a0e,#1e1e1e);}
+.sports-card{background:#fff;border:1px solid var(--border);padding:clamp(14px,3vw,22px) clamp(14px,2.5vw,20px);position:relative;transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s;display:flex;flex-direction:column;border-radius:2px;}
+.sports-card:hover{border-color:var(--orange);transform:translateY(-3px);box-shadow:var(--shadow);}
+.sports-card.active{border-color:var(--orange);background:linear-gradient(145deg,#fff5ec,#fff);}
 .sports-card.active::before{content:'';position:absolute;inset:0;border-radius:2px;background:radial-gradient(ellipse at top left,rgba(232,93,4,0.08),transparent 60%);pointer-events:none;}
 
-.card-label{font-family:'Oswald',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--orange);margin-bottom:5px;}
-.card-title{font-family:'Oswald',sans-serif;font-size:clamp(15px,3vw,20px);color:#fff;margin-bottom:12px;line-height:1.2;}
+.card-label{font-family:'Oswald',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--dark-orange);margin-bottom:5px;}
+.card-title{font-family:'Oswald',sans-serif;font-size:clamp(15px,3vw,20px);color:var(--dark);margin-bottom:12px;line-height:1.2;}
 .card-price{font-family:'Oswald',sans-serif;font-size:clamp(24px,4.5vw,36px);font-weight:700;color:var(--orange);line-height:1;margin-bottom:2px;}
-.card-price-note{font-size:11px;color:#777;margin-bottom:14px;line-height:1.45;word-break:break-word;}
-.sports-card ul{list-style:none;font-size:12px;color:#999;line-height:1.95;flex:1;}
+.card-price-note{font-size:12px;color:#444;margin-bottom:14px;line-height:1.45;word-break:break-word;}
+.sports-card ul{list-style:none;font-size:13px;color:#333;line-height:1.95;flex:1;}
 .sports-card ul li{display:flex;align-items:flex-start;gap:6px;}
 .sports-card ul li::before{content:"▸";color:var(--orange);flex-shrink:0;}
 
@@ -238,9 +239,9 @@ a{text-decoration:none;}
 .isc-coming-banner a{color:#c2410c;text-decoration:underline;font-weight:700;}
 
 /* Sports icons row */
-.sports-icons{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(18px,3vw,26px);padding-top:clamp(16px,3vw,22px);border-top:1px solid #2a2a2a;}
-.sport-chip{display:flex;align-items:center;gap:5px;background:#1e1e1e;border:1px solid #333;border-radius:20px;padding:5px 12px;font-size:11px;color:#aaa;font-weight:600;transition:border-color 0.2s,color 0.2s;}
-.sport-chip:hover{border-color:var(--orange);color:#fff;}
+.sports-icons{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(18px,3vw,26px);padding-top:clamp(16px,3vw,22px);border-top:1px solid var(--border);}
+.sport-chip{display:flex;align-items:center;gap:5px;background:#f7f7f7;border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;color:#333;font-weight:600;transition:border-color 0.2s,color 0.2s;}
+.sport-chip:hover{border-color:var(--orange);color:var(--dark);}
 .sport-chip .emoji{font-size:13px;}
 
 /* ============================================================  EMAIL INCLUDES  */
@@ -416,9 +417,86 @@ a{text-decoration:none;}
     </p>
   @endunless
 
+  <!-- SPORTS DATA SECTION — May 2026: Basic $9 · Stats $19 · Exotics $29 (30 days) -->
+  <section class="sports-section reveal" id="sports-data">
+    <div class="section-label" style="color:var(--orange);opacity:0.8;">Sports Data Packages</div>
+    <h2>Powered by <a href="https://sportsdata.com" target="_blank" rel="noopener">SportsData.com</a></h2>
+    <p class="sub-desc"><strong>30-day (1 month)</strong> donations — schedules, scores, lines, and more delivered to your inbox. Member &amp; VIP rates apply on Basic. <a href="https://sportsdata.com" target="_blank" rel="noopener">Explore full coverage →</a></p>
+
+    <div class="sports-tiers">
+
+      <div class="sports-card active reveal">
+        <div class="card-label">✅ Available Now</div>
+        <div class="card-title">Basic Package</div>
+        <div class="card-price">$9<span style="font-size:16px;font-weight:400"> / month</span></div>
+        <div class="card-price-note">Member <strong>$7/mo</strong> &nbsp;|&nbsp; VIP <strong style="color:var(--orange)">$5/mo</strong></div>
+        <ul>
+          <li>Schedules</li>
+          <li>Lines</li>
+          <li>Scores</li>
+          <li>Finals</li>
+        </ul>
+        @if($paypalReady)
+          <a href="{{ route('insidescore.checkout', ['package' => 'basic']) }}" class="btn-sports">Choose Basic</a>
+        @else
+          <a href="{{ $iscContact }}" class="btn-sports btn-coming-soon">Coming Soon · Contact Us</a>
+        @endif
+      </div>
+
+      <div class="sports-card reveal">
+        <div class="card-label">✅ Available Now</div>
+        <div class="card-title">Stats Package</div>
+        <div class="card-price">$19<span style="font-size:16px;font-weight:400"> / month</span></div>
+        <div class="card-price-note">30-day term &nbsp;|&nbsp; Standings &amp; more</div>
+        <ul>
+          <li>Stats</li>
+          <li>Standings</li>
+          <li>Rankings</li>
+          <li>Pitchers</li>
+        </ul>
+        @if($paypalReady)
+          <a href="{{ route('insidescore.checkout', ['package' => 'stats']) }}" class="btn-sports">Choose Stats</a>
+        @else
+          <a href="{{ $iscContact }}" class="btn-sports btn-coming-soon">Coming Soon · Contact Us</a>
+        @endif
+      </div>
+
+      <div class="sports-card reveal">
+        <div class="card-label">✅ Available Now</div>
+        <div class="card-title">Exotics Package</div>
+        <div class="card-price">$29<span style="font-size:16px;font-weight:400"> / month</span></div>
+        <div class="card-price-note">30-day term &nbsp;|&nbsp; Picks &amp; bobos</div>
+        <ul>
+          <li>Picks</li>
+          <li>Bobos</li>
+        </ul>
+        @if($paypalReady)
+          <a href="{{ route('insidescore.checkout', ['package' => 'exotics']) }}" class="btn-sports">Choose Exotics</a>
+        @else
+          <a href="{{ $iscContact }}" class="btn-sports btn-coming-soon">Coming Soon · Contact Us</a>
+        @endif
+      </div>
+
+    </div>
+
+    <!-- SPORTS CHIPS -->
+    <div class="sports-icons reveal">
+      <div class="sport-chip"><span class="emoji">🏈</span> NFL</div>
+      <div class="sport-chip"><span class="emoji">🏀</span> NBA</div>
+      <div class="sport-chip"><span class="emoji">⚾</span> MLB</div>
+      <div class="sport-chip"><span class="emoji">🏒</span> NHL</div>
+      <div class="sport-chip"><span class="emoji">⚽</span> MLS</div>
+      <div class="sport-chip"><span class="emoji">🎾</span> Tennis</div>
+      <div class="sport-chip"><span class="emoji">🏌️</span> Golf</div>
+      <div class="sport-chip"><span class="emoji">🥊</span> MMA</div>
+      <div class="sport-chip"><span class="emoji">🏇</span> Racing</div>
+    </div>
+  </section>
+
   <!-- MEMBERSHIP ROWS -->
   <section class="main" id="membership">
     <div class="main-header">
+      <div class="section-label">After-Market Items</div>
       <div class="main-header-top">
         <h2>Choose Your Membership 🏆</h2>
         <div class="payments-box">
@@ -447,6 +525,7 @@ a{text-decoration:none;}
           </div>
         </div>
       </div>
+      <p><strong>$14 Member</strong> and <strong>$25 VIP</strong> are optional after-market add-ons. Pick a Sports Data Package above first &mdash; membership then lowers your package and shipping prices.</p>
     </div>
 
     <!-- $14 Member -->
@@ -552,82 +631,6 @@ a{text-decoration:none;}
         <tr><td>Basic Package add-on (30-day)</td><td class="col-plan" style="font-size:12px;color:#888">$7/mo</td><td class="col-vip" style="font-size:12px;color:var(--orange);font-weight:700">$5/mo</td></tr>
       </tbody>
     </table>
-  </section>
-
-  <!-- SPORTS DATA SECTION — May 2026: Basic $9 · Stats $19 · Exotics $29 (30 days) -->
-  <section class="sports-section reveal" id="sports-data">
-    <div class="section-label" style="color:var(--orange);opacity:0.8;">Sports Data Packages</div>
-    <h2>Powered by <a href="https://sportsdata.com" target="_blank" rel="noopener">SportsData.com</a></h2>
-    <p class="sub-desc"><strong>30-day (1 month)</strong> donations — schedules, scores, lines, and more delivered to your inbox. Member &amp; VIP rates apply on Basic. <a href="https://sportsdata.com" target="_blank" rel="noopener">Explore full coverage →</a></p>
-
-    <div class="sports-tiers">
-
-      <div class="sports-card active reveal">
-        <div class="card-label">✅ Available Now</div>
-        <div class="card-title">Basic Package</div>
-        <div class="card-price">$9<span style="font-size:16px;font-weight:400"> / month</span></div>
-        <div class="card-price-note">Member <strong>$7/mo</strong> &nbsp;|&nbsp; VIP <strong style="color:var(--orange)">$5/mo</strong></div>
-        <ul>
-          <li>Schedules</li>
-          <li>Lines</li>
-          <li>Scores</li>
-          <li>Finals</li>
-        </ul>
-        @if($paypalReady)
-          <a href="{{ route('insidescore.checkout', ['package' => 'basic']) }}" class="btn-sports">Choose Basic</a>
-        @else
-          <a href="{{ $iscContact }}" class="btn-sports btn-coming-soon">Coming Soon · Contact Us</a>
-        @endif
-      </div>
-
-      <div class="sports-card reveal">
-        <div class="card-label">✅ Available Now</div>
-        <div class="card-title">Stats Package</div>
-        <div class="card-price">$19<span style="font-size:16px;font-weight:400"> / month</span></div>
-        <div class="card-price-note">30-day term &nbsp;|&nbsp; Standings &amp; more</div>
-        <ul>
-          <li>Stats</li>
-          <li>Standings</li>
-          <li>Rankings</li>
-          <li>Pitchers</li>
-        </ul>
-        @if($paypalReady)
-          <a href="{{ route('insidescore.checkout', ['package' => 'stats']) }}" class="btn-sports">Choose Stats</a>
-        @else
-          <a href="{{ $iscContact }}" class="btn-sports btn-coming-soon">Coming Soon · Contact Us</a>
-        @endif
-      </div>
-
-      <div class="sports-card reveal">
-        <div class="card-label">✅ Available Now</div>
-        <div class="card-title">Exotics Package</div>
-        <div class="card-price">$29<span style="font-size:16px;font-weight:400"> / month</span></div>
-        <div class="card-price-note">30-day term &nbsp;|&nbsp; Picks &amp; bobos</div>
-        <ul>
-          <li>Picks</li>
-          <li>Bobos</li>
-        </ul>
-        @if($paypalReady)
-          <a href="{{ route('insidescore.checkout', ['package' => 'exotics']) }}" class="btn-sports">Choose Exotics</a>
-        @else
-          <a href="{{ $iscContact }}" class="btn-sports btn-coming-soon">Coming Soon · Contact Us</a>
-        @endif
-      </div>
-
-    </div>
-
-    <!-- SPORTS CHIPS -->
-    <div class="sports-icons reveal">
-      <div class="sport-chip"><span class="emoji">🏈</span> NFL</div>
-      <div class="sport-chip"><span class="emoji">🏀</span> NBA</div>
-      <div class="sport-chip"><span class="emoji">⚾</span> MLB</div>
-      <div class="sport-chip"><span class="emoji">🏒</span> NHL</div>
-      <div class="sport-chip"><span class="emoji">⚽</span> MLS</div>
-      <div class="sport-chip"><span class="emoji">🎾</span> Tennis</div>
-      <div class="sport-chip"><span class="emoji">🏌️</span> Golf</div>
-      <div class="sport-chip"><span class="emoji">🥊</span> MMA</div>
-      <div class="sport-chip"><span class="emoji">🏇</span> Racing</div>
-    </div>
   </section>
 
   <!-- EMAIL INCLUDES -->

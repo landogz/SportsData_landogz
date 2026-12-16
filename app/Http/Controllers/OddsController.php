@@ -19,6 +19,7 @@ use Carbon\Carbon;
 use App\Services\CfbHelmet\CfbHelmetService;
 use App\Services\NflHelmet\NflHelmetService;
 use App\Services\WnbaTeamService;
+use App\Services\Insidescore\InmateExchangeEspn\InmateExchangeEspnRowBuilder;
 
 class OddsController extends Controller
 {
@@ -51,12 +52,12 @@ class OddsController extends Controller
      * Function Display Odds Details
      *
     */
-    public function displayOddsDetails($league_id = null, $sport_id = null, $sportsbook_id = null, $default = true, bool $uniqueByEventRot = false){
+    public function displayOddsDetails($league_id = null, $sport_id = null, $sportsbook_id = null, $default = true, bool $uniqueByEventRot = false, ?string $espnDate = null){
 
         $group_odds = array();
         $count = 0;
         $odd_arr = array();
-        $odds = $this->getCompleteOddsDetails($league_id, $sport_id, $sportsbook_id, $default, $uniqueByEventRot);
+        $odds = $this->getCompleteOddsDetails($league_id, $sport_id, $sportsbook_id, $default, $uniqueByEventRot, $espnDate);
         $wnbaTeamService = app(WnbaTeamService::class);
         $cfbHelmetService = app(CfbHelmetService::class);
         $nflHelmetService = app(NflHelmetService::class);
@@ -751,8 +752,9 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
      *
      * @return array{0: array, 1: string} [filtered pairs, league abbrev]
      */
-    public function getFilteredOddsPairsForInmateExchange(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true, bool $finalsOnly = false): array
+    public function getFilteredOddsPairsForInmateExchange(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true, bool $finalsOnly = false, bool $useEspn = false): array
     {
+        $espnDate = $useEspn ? $date : null;
         $leagueMap = [
             'NFL' => 'nfl', 'NBA' => 'nba', 'NCAAB' => 'cbk', 'CBB' => 'cbk',
             'NCAAFB' => 'cfb', 'CFB' => 'cfb', 'MLB' => 'mlb', 'NHL' => 'nhl',
@@ -765,9 +767,9 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         }
         $league_id = $config['league_id'];
         $sport_id = $config['sport_id'];
-        if ($key === 'cbk') {
-            $odds52 = $this->displayOddsDetails($league_id, $sport_id, 52, false, true);
-            $odds158 = $this->displayOddsDetails($league_id, $sport_id, 158, false, true);
+        if ($key === 'cbk' && $espnDate === null) {
+            $odds52 = $this->displayOddsDetails($league_id, $sport_id, 52, false, true, $espnDate);
+            $odds158 = $this->displayOddsDetails($league_id, $sport_id, 158, false, true, $espnDate);
             $eventIds = [];
             $odds = [];
             foreach (array_merge($odds52, $odds158) as $pair) {
@@ -781,7 +783,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
                 }
             }
         } else {
-            $odds = $this->displayOddsDetails($league_id, $sport_id, $sportsbook_id, false, true);
+            $odds = $this->displayOddsDetails($league_id, $sport_id, $sportsbook_id, false, true, $espnDate);
         }
         $filtered = array_values(array_filter($odds, function ($pair) use ($date) {
             return $this->oddsPairMatchesInmateExchangeDate($pair, $date);
@@ -823,7 +825,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
         return [$filtered, $leagueAbbrev];
     }
 
-    public function generateOddsText(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true, bool $finalsOnly = false)
+    public function generateOddsText(string $leagueKey, string $date, int $sportsbook_id = 158, bool $includeFinalScore = true, bool $finalsOnly = false, bool $useEspn = false)
     {
         $leagueMap = [
             'NFL' => 'nfl', 'NBA' => 'nba', 'NCAAB' => 'cbk', 'CBB' => 'cbk',
@@ -839,7 +841,7 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
             $includeFinalScore = true;
         }
 
-        [$filtered, $leagueAbbrev] = $this->getFilteredOddsPairsForInmateExchange($leagueKey, $date, $sportsbook_id, $includeFinalScore, $finalsOnly);
+        [$filtered, $leagueAbbrev] = $this->getFilteredOddsPairsForInmateExchange($leagueKey, $date, $sportsbook_id, $includeFinalScore, $finalsOnly, $useEspn);
         $targetDate = Carbon::parse($date, 'America/New_York')->startOfDay();
         $dateFormatted = $targetDate->format('m.d.y');
         $formatLeague = strtoupper($leagueKey);
@@ -1439,8 +1441,13 @@ if ($odd->away_score_nhlats > $odd->home_score_nhlats) {
      * @param $sport_id integer
      * @return data array
     */
-public function getCompleteOddsDetails($league_id = null, $sport_id = null, $sportsbook_id = null, $default = true, bool $uniqueByEventRot = false)
+public function getCompleteOddsDetails($league_id = null, $sport_id = null, $sportsbook_id = null, $default = true, bool $uniqueByEventRot = false, ?string $espnDate = null)
 {
+    if ($espnDate !== null) {
+        // Inmate Exchange "Use ESPN data": slate comes from ESPN only — the odds table is not queried.
+        return app(InmateExchangeEspnRowBuilder::class)->rows((int) $league_id, $espnDate);
+    }
+
     $odds = Odds::selectRaw("
         odds.*,
         IF(flagged.is_flagged IS NOT NULL, 1, 0) AS is_flagged,

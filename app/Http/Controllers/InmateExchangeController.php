@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\OddsController;
+use App\Services\Insidescore\InmateExchangeEspn\InmateExchangeEspnRowBuilder;
 use App\Services\Insidescore\InmateExchangeExportService;
 use App\Services\WnbaInmateExchange\WnbaInmateExchangeSyncService;
 use Carbon\Carbon;
@@ -101,9 +102,9 @@ class InmateExchangeController extends Controller
      *
      * @return array{text: string, used_final_scores: bool}
      */
-    protected function generateLeagueText(OddsController $oddsController, string $league, string $date, bool $includeFinalScore): array
+    protected function generateLeagueText(OddsController $oddsController, string $league, string $date, bool $includeFinalScore, bool $useEspn = false): array
     {
-        $text = $oddsController->generateOddsText($league, $date, 158, $includeFinalScore);
+        $text = $oddsController->generateOddsText($league, $date, 158, $includeFinalScore, false, $useEspn);
         if (strpos($text, 'Unknown league') !== false) {
             return ['text' => '', 'used_final_scores' => $includeFinalScore];
         }
@@ -111,13 +112,20 @@ class InmateExchangeController extends Controller
             return ['text' => self::stripThanksAndBeSafe($text), 'used_final_scores' => $includeFinalScore];
         }
         if (! $includeFinalScore) {
-            $withFinals = $oddsController->generateOddsText($league, $date, 158, true);
+            $withFinals = $oddsController->generateOddsText($league, $date, 158, true, false, $useEspn);
             if (strpos($withFinals, 'Unknown league') === false && self::hasOddsData($withFinals)) {
                 return ['text' => self::stripThanksAndBeSafe($withFinals), 'used_final_scores' => true];
             }
         }
 
         return ['text' => '', 'used_final_scores' => $includeFinalScore];
+    }
+
+    /** Empty-result notice for ESPN mode: never touches the odds tables. */
+    protected function buildEmptyEspnNotice(array $leagues, string $date): string
+    {
+        return 'No ESPN games found for '.Carbon::parse($date)->format('m/d/Y').' ('.implode(', ', $leagues).
+            '). ESPN covers NFL, NCAAFB, NBA, NCAAB, WNBA, MLB and NHL only — try another date or turn off Use ESPN data.';
     }
 
     protected function buildEmptyOddsNotice(array $leagues, string $date): string
@@ -206,12 +214,12 @@ class InmateExchangeController extends Controller
     /**
      * @param  list<string>  $dates
      */
-    protected function stackLeagueDates(string $league, array $dates): string
+    protected function stackLeagueDates(string $league, array $dates, bool $useEspn = false): string
     {
         $oddsController = app(OddsController::class);
         $parts = [];
         foreach ($dates as $date) {
-            $gen = $this->generateLeagueText($oddsController, $league, $date, true);
+            $gen = $this->generateLeagueText($oddsController, $league, $date, true, $useEspn);
             if ($gen['text'] !== '') {
                 $parts[] = $gen['text'];
             }
@@ -227,9 +235,9 @@ class InmateExchangeController extends Controller
     /**
      * @param  list<string>  $dates
      */
-    protected function stackCfbDates(array $dates): string
+    protected function stackCfbDates(array $dates, bool $useEspn = false): string
     {
-        return $this->stackLeagueDates('NCAAFB', $dates);
+        return $this->stackLeagueDates('NCAAFB', $dates, $useEspn);
     }
 
     protected function resolveSwoop(Request $request): ?string
@@ -242,10 +250,10 @@ class InmateExchangeController extends Controller
     /**
      * @return array{text: string, leagues: list<string>, date: string, swoop: string, notice: string|null}
      */
-    protected function buildCfbSwoop(string $swoop): array
+    protected function buildCfbSwoop(string $swoop, bool $useEspn = false): array
     {
         $dates = $swoop === 'bowl' ? $this->cfbBowlDates() : $this->upcomingWeekDates();
-        $text = $this->stackLeagueDates('NCAAFB', $dates);
+        $text = $this->stackLeagueDates('NCAAFB', $dates, $useEspn);
         $labelDate = $dates[0] ?? Carbon::now('America/New_York')->toDateString();
         $notice = null;
         if ($text === '') {
@@ -275,10 +283,10 @@ class InmateExchangeController extends Controller
      *
      * @return array{text: string, leagues: list<string>, date: string, swoop: string, notice: string|null}
      */
-    protected function buildNflWeeklySwoop(): array
+    protected function buildNflWeeklySwoop(bool $useEspn = false): array
     {
         $dates = $this->upcomingWeekDates();
-        $text = $this->stackLeagueDates('NFL', $dates);
+        $text = $this->stackLeagueDates('NFL', $dates, $useEspn);
         $labelDate = $dates[0] ?? Carbon::now('America/New_York')->toDateString();
         $notice = null;
         if ($text === '') {
@@ -302,13 +310,13 @@ class InmateExchangeController extends Controller
     /**
      * @return array{text: string, leagues: list<string>, date: string, swoop: string, notice: string|null}
      */
-    protected function buildSwoop(string $swoop): array
+    protected function buildSwoop(string $swoop, bool $useEspn = false): array
     {
         if ($swoop === 'nfl-weekly') {
-            return $this->buildNflWeeklySwoop();
+            return $this->buildNflWeeklySwoop($useEspn);
         }
 
-        return $this->buildCfbSwoop($swoop);
+        return $this->buildCfbSwoop($swoop, $useEspn);
     }
 
     /** Resolve list of league keys from request (supports single league, ALL, or leagues[] array). */
@@ -342,19 +350,26 @@ class InmateExchangeController extends Controller
             'date'    => 'required|date',
             'swoop'   => 'nullable|string|in:weekly,bowl,nfl-weekly',
             'feed_wnba4core' => 'nullable|boolean',
+            'use_espn' => 'nullable|boolean',
         ]);
+        $useEspn = $request->boolean('use_espn');
         $swoop = $this->resolveSwoop($request);
         if ($swoop !== null) {
-            $built = $this->buildSwoop($swoop);
+            InmateExchangeEspnRowBuilder::pullStats();
+            $built = $this->buildSwoop($swoop, $useEspn);
             $flash = [
                 'generated_text'    => $built['text'],
                 'generated_league'  => $built['leagues'][0] ?? 'NCAAFB',
                 'generated_leagues' => $built['leagues'],
                 'generated_date'    => $built['date'],
                 'generated_swoop'   => $built['swoop'],
+                'use_espn'          => $useEspn,
             ];
             if ($built['notice'] !== null) {
                 $flash['ie_notice'] = $built['notice'];
+            }
+            if ($useEspn && ($espnInfo = $this->espnInfo()) !== '') {
+                $flash['ie_info'] = $espnInfo;
             }
 
             return redirect()->route('inmate-exchange.index')->withInput()->with($flash);
@@ -378,10 +393,11 @@ class InmateExchangeController extends Controller
         $prependPriorDay = $exportService->isEarlyMorningWindow($nowEt) && $requestDate === $todayEt;
         $eveningTomorrow = $exportService->isEveningTomorrowWindow($nowEt) && $requestDate === $todayEt;
 
+        InmateExchangeEspnRowBuilder::pullStats();
         $blocks = [];
         foreach ($exportDates as $exportDate) {
             foreach ($leagues as $l) {
-                $gen = $this->generateLeagueText($oddsController, $l, $exportDate, $includeFinalScore);
+                $gen = $this->generateLeagueText($oddsController, $l, $exportDate, $includeFinalScore, $useEspn);
                 if ($gen['text'] !== '') {
                     $blocks[] = ['league' => $l, 'text' => $gen['text']];
                 }
@@ -390,7 +406,7 @@ class InmateExchangeController extends Controller
 
         $nflWeeklyAppended = false;
         $nhlOmitted = false;
-        if ($blocks !== [] && in_array('NFL', $leagues, true)) {
+        if (! $useEspn && $blocks !== [] && in_array('NFL', $leagues, true)) {
             [$blocks, $nflWeeklyAppended, $nhlOmitted] = $exportService->applyNflWeeklyAppend($blocks);
         }
 
@@ -413,9 +429,12 @@ class InmateExchangeController extends Controller
             'generated_swoop'   => null,
             'wnba4core_sync'    => $wnbaSyncStats,
             'feed_wnba4core'    => $feedWnba4Core,
+            'use_espn'          => $useEspn,
         ];
         if ($text === '') {
-            $empty = $this->buildEmptyOddsNotice($leagues, $displayDate);
+            $empty = $useEspn
+                ? $this->buildEmptyEspnNotice($leagues, $displayDate)
+                : $this->buildEmptyOddsNotice($leagues, $displayDate);
             if ($prependPriorDay) {
                 $empty = 'Early morning (1–6 AM ET) tried yesterday + today, but no game rows were found. '.$empty;
             } elseif ($eveningTomorrow) {
@@ -434,8 +453,11 @@ class InmateExchangeController extends Controller
                 $infos[] = '7 AM–2 PM ET: NFL Weekly appended; NHL omitted to stay under '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars.';
             } elseif ($nflWeeklyAppended) {
                 $infos[] = '7 AM–2 PM ET: NFL Weekly Update appended at the bottom (under '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars).';
-            } elseif ($exportService->isNflWeeklyAppendWindow() && in_array('NFL', $leagues, true)) {
+            } elseif (! $useEspn && $exportService->isNflWeeklyAppendWindow() && in_array('NFL', $leagues, true)) {
                 $infos[] = '7 AM–2 PM ET: NFL Weekly Update omitted (kept NHL; still over '.number_format(InmateExchangeExportService::NFL_WEEKLY_APPEND_CHAR_LIMIT).' chars, or no weekly games).';
+            }
+            if ($useEspn && ($espnInfo = $this->espnInfo()) !== '') {
+                $infos[] = $espnInfo;
             }
             if ($infos !== []) {
                 $flash['ie_info'] = implode(' ', $infos);
@@ -456,10 +478,12 @@ class InmateExchangeController extends Controller
             'leagues.*' => 'string|in:NFL,NBA,NCAAB,NCAAFB,MLB,NHL,CFL,WNBA,SOCCER,GOLF',
             'date'    => 'required|date',
             'swoop'   => 'nullable|string|in:weekly,bowl,nfl-weekly',
+            'use_espn' => 'nullable|boolean',
         ]);
+        $useEspn = $request->boolean('use_espn');
         $swoop = $this->resolveSwoop($request);
         if ($swoop !== null) {
-            $built = $this->buildSwoop($swoop);
+            $built = $this->buildSwoop($swoop, $useEspn);
             if ($built['text'] === '') {
                 return redirect()->route('inmate-exchange.index')
                     ->withInput()
@@ -493,13 +517,13 @@ class InmateExchangeController extends Controller
         $blocks = [];
         foreach ($exportDates as $exportDate) {
             foreach ($leagues as $l) {
-                $gen = $this->generateLeagueText($oddsController, $l, $exportDate, $includeFinalScore);
+                $gen = $this->generateLeagueText($oddsController, $l, $exportDate, $includeFinalScore, $useEspn);
                 if ($gen['text'] !== '') {
                     $blocks[] = ['league' => $l, 'text' => $gen['text']];
                 }
             }
         }
-        if ($blocks !== [] && in_array('NFL', $leagues, true)) {
+        if (! $useEspn && $blocks !== [] && in_array('NFL', $leagues, true)) {
             [$blocks] = $exportService->applyNflWeeklyAppend($blocks);
         }
         $parts = array_column($blocks, 'text');
@@ -508,7 +532,9 @@ class InmateExchangeController extends Controller
         if ($text === '') {
             return redirect()->route('inmate-exchange.index')
                 ->withInput()
-                ->with('ie_notice', $this->buildEmptyOddsNotice($leagues, $fileDate));
+                ->with('ie_notice', $useEspn
+                    ? $this->buildEmptyEspnNotice($leagues, $fileDate)
+                    : $this->buildEmptyOddsNotice($leagues, $fileDate));
         }
         $slug = count($leagues) === 1 ? $leagues[0] : 'multi';
         $dateSlug = count($exportDates) > 1
@@ -519,6 +545,14 @@ class InmateExchangeController extends Controller
             'Content-Type'        => 'text/plain; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="' . $filename . '"',
         ]);
+    }
+
+    /** Info banner text for the "Use ESPN data" toggle. */
+    protected function espnInfo(): string
+    {
+        $s = InmateExchangeEspnRowBuilder::pullStats();
+
+        return 'ESPN data: built '.$s['games'].' game(s) ('.$s['finals'].' final) from ESPN — odds feed not used. Rotation numbers are assigned in start-time order.';
     }
 
     /**
