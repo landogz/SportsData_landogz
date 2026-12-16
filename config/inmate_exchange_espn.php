@@ -12,7 +12,16 @@
 */
 return [
     'user_agent' => 'sportsdata-odds-inmate-exchange/1.0',
-    'timeout' => 20,
+
+    // Master switch for ESPN data in Inmate Exchange (admin page, API, exports, and the
+    // manual use_espn flag). OFF by default: ESPN data is not approved for customers yet.
+    'fallback_enabled' => (bool) env('INMATE_EXCHANGE_ESPN_FALLBACK', false),
+
+    // Short on purpose: a slow ESPN must never hold up customer messages. After the first
+    // timeout / connection error / 5xx the client stops calling ESPN for 60 s (per process).
+    'timeout' => 5,
+    'connect_timeout' => 3,
+    'down_seconds' => 60,
     'base' => 'https://site.api.espn.com/apis/site/v2/sports',
     'core_base' => 'https://sports.core.api.espn.com/v2/sports',
 

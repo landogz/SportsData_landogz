@@ -2,6 +2,7 @@
 
 namespace App\Services\Insidescore;
 
+use App\Services\Insidescore\InmateExchangeEspn\InmateExchangeEspnClient;
 use App\Http\Controllers\OddsController;
 use App\Models\InmateAccount;
 use Carbon\Carbon;
@@ -735,7 +736,7 @@ class InmateExchangeExportService
     /** Odds feed (DonBest) had no games for this league/date: build the block from ESPN instead. */
     private function espnFallbackText(string $league, string $date, bool $finalsOnly): string
     {
-        if (! in_array(strtoupper($league), self::ESPN_LEAGUES, true)) {
+        if (! InmateExchangeEspnClient::fallbackEnabled() || ! in_array(strtoupper($league), self::ESPN_LEAGUES, true)) {
             return '';
         }
         $text = $this->oddsController->generateOddsText($league, $date, 158, true, $finalsOnly, true);

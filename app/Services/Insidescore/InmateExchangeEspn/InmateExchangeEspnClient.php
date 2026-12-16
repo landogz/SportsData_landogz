@@ -15,6 +15,25 @@ class InmateExchangeEspnClient
 {
     public const TZ = 'America/New_York';
 
+    /** Unix time until which ESPN is treated as down (set after the first timeout / 5xx). */
+    private static int $downUntil = 0;
+
+    /** Master switch (INMATE_EXCHANGE_ESPN_FALLBACK, default off). */
+    public static function fallbackEnabled(): bool
+    {
+        return (bool) config('inmate_exchange_espn.fallback_enabled', false);
+    }
+
+    private static function markDown(): void
+    {
+        self::$downUntil = time() + (int) config('inmate_exchange_espn.down_seconds', 60);
+    }
+
+    private static function isDown(): bool
+    {
+        return time() < self::$downUntil;
+    }
+
     public function supports(int $leagueId): bool
     {
         return is_array(config("inmate_exchange_espn.leagues.{$leagueId}"));
@@ -39,9 +58,17 @@ class InmateExchangeEspnClient
             return $this->hydrate($cached);
         }
 
+        if (self::isDown()) {
+            return [];
+        }
+
         $out = [];
         $ok = true;
         foreach ($cfg['groups'] ?? [null] as $group) {
+            if (self::isDown()) {
+                $ok = false;
+                break;
+            }
             $raw = $this->fetchScoreboard((string) $cfg['path'], $date, $group);
             if ($raw === null) {
                 $ok = false;
@@ -56,7 +83,15 @@ class InmateExchangeEspnClient
         }
         $out = array_values($out);
 
-        $out = $this->withLines((string) $cfg['path'], $out);
+        $linesFailed = 0;
+        $out = $this->withLines((string) $cfg['path'], $out, $linesFailed);
+        if ($linesFailed > 0) {
+            // Games would otherwise be cached (and sent) with blank lines.
+            $ok = false;
+            Log::warning('InmateExchange ESPN lines incomplete, not caching', [
+                'league_id' => $leagueId, 'date' => $date, 'failed' => $linesFailed, 'games' => count($out),
+            ]);
+        }
         usort($out, fn ($a, $b) => [$a['start']?->timestamp ?? 0, $a['home'][0] ?? ''] <=> [$b['start']?->timestamp ?? 0, $b['home'][0] ?? '']);
 
         // Never cache a failed pull — the next request retries ESPN.
@@ -70,7 +105,8 @@ class InmateExchangeEspnClient
     private function http(): \Illuminate\Http\Client\PendingRequest
     {
         return Http::withHeaders(['User-Agent' => (string) config('inmate_exchange_espn.user_agent')])
-            ->timeout((int) config('inmate_exchange_espn.timeout', 20));
+            ->withOptions(['connect_timeout' => (int) config('inmate_exchange_espn.connect_timeout', 3)])
+            ->timeout((int) config('inmate_exchange_espn.timeout', 5));
     }
 
     private function base(string $path): string
@@ -89,12 +125,18 @@ class InmateExchangeEspnClient
         try {
             $resp = $this->http()->get($this->base($path).'/scoreboard', $params);
             if (! $resp->successful()) {
+                if ($resp->serverError()) {
+                    self::markDown();
+                }
+                Log::warning('InmateExchange ESPN scoreboard HTTP error', ['path' => $path, 'date' => $date, 'status' => $resp->status()]);
+
                 return null;
             }
             $events = $resp->json('events');
 
             return is_array($events) ? $events : [];
         } catch (\Throwable $e) {
+            self::markDown();
             Log::warning('InmateExchange ESPN scoreboard failed', ['path' => $path, 'date' => $date, 'error' => $e->getMessage()]);
 
             return null;
@@ -105,9 +147,10 @@ class InmateExchangeEspnClient
      * Lines (open / current spread, total, moneyline) come from the small ESPN core odds endpoint per game.
      *
      * @param  list<array<string, mixed>>  $events
+     * @param  int  $failed  set to the number of games whose lines could not be fetched (404 = no lines, not a failure)
      * @return list<array<string, mixed>>
      */
-    private function withLines(string $path, array $events): array
+    private function withLines(string $path, array $events, int &$failed = 0): array
     {
         [$sport, $league] = explode('/', $path, 2) + [1 => ''];
         $core = rtrim((string) config('inmate_exchange_espn.core_base'), '/')."/{$sport}/leagues/{$league}/events";
@@ -119,11 +162,14 @@ class InmateExchangeEspnClient
                         $id = $events[$i]['id'];
                         $pool->as((string) $i)
                             ->withHeaders(['User-Agent' => (string) config('inmate_exchange_espn.user_agent')])
-                            ->timeout((int) config('inmate_exchange_espn.timeout', 20))
+                            ->withOptions(['connect_timeout' => (int) config('inmate_exchange_espn.connect_timeout', 3)])
+                            ->timeout((int) config('inmate_exchange_espn.timeout', 5))
                             ->get("{$core}/{$id}/competitions/{$id}/odds");
                     }
                 });
             } catch (\Throwable $e) {
+                self::markDown();
+                $failed += count($chunk);
                 Log::warning('InmateExchange ESPN lines failed', ['path' => $path, 'error' => $e->getMessage()]);
                 continue;
             }
@@ -131,6 +177,13 @@ class InmateExchangeEspnClient
                 $r = $responses[(string) $i] ?? null;
                 if ($r instanceof \Illuminate\Http\Client\Response && $r->successful()) {
                     $events[$i]['line'] = $this->parseOdds($r->json('items.0') ?? []);
+                } elseif ($r instanceof \Illuminate\Http\Client\Response && $r->status() === 404) {
+                    // ESPN has no odds for this game: legitimate, cacheable.
+                } else {
+                    $failed++;
+                    if (! $r instanceof \Illuminate\Http\Client\Response || $r->serverError()) {
+                        self::markDown();
+                    }
                 }
             }
         }

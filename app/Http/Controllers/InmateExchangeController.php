@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\OddsController;
+use App\Services\Insidescore\InmateExchangeEspn\InmateExchangeEspnClient;
 use App\Services\Insidescore\InmateExchangeEspn\InmateExchangeEspnRowBuilder;
 use App\Services\Insidescore\InmateExchangeExportService;
 use App\Services\WnbaInmateExchange\WnbaInmateExchangeSyncService;
@@ -114,7 +115,7 @@ class InmateExchangeController extends Controller
     {
         $gen = $this->generateLeagueTextFrom($oddsController, $league, $date, $includeFinalScore, $useEspn);
         // Odds feed (DonBest) down / empty for this league + date -> fall back to ESPN automatically.
-        if ($gen['text'] === '' && ! $useEspn && in_array($league, self::ESPN_LEAGUES, true)) {
+        if ($gen['text'] === '' && ! $useEspn && InmateExchangeEspnClient::fallbackEnabled() && in_array($league, self::ESPN_LEAGUES, true)) {
             $this->espnFallbackTried = true;
             $espn = $this->generateLeagueTextFrom($oddsController, $league, $date, $includeFinalScore, true);
             if ($espn['text'] !== '') {
@@ -381,7 +382,7 @@ class InmateExchangeController extends Controller
             'feed_wnba4core' => 'nullable|boolean',
             'use_espn' => 'nullable|boolean',
         ]);
-        $useEspn = $request->boolean('use_espn');
+        $useEspn = $request->boolean('use_espn') && InmateExchangeEspnClient::fallbackEnabled();
         $swoop = $this->resolveSwoop($request);
         if ($swoop !== null) {
             $this->resetEspnTracking();
@@ -509,7 +510,7 @@ class InmateExchangeController extends Controller
             'swoop'   => 'nullable|string|in:weekly,bowl,nfl-weekly',
             'use_espn' => 'nullable|boolean',
         ]);
-        $useEspn = $request->boolean('use_espn');
+        $useEspn = $request->boolean('use_espn') && InmateExchangeEspnClient::fallbackEnabled();
         $this->resetEspnTracking();
         $swoop = $this->resolveSwoop($request);
         if ($swoop !== null) {
