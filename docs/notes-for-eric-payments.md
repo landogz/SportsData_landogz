@@ -3,9 +3,11 @@
 Consolidated **2026-12-17** by Ian. Supersedes nothing — it collects what was
 scattered across six documents and adds two findings from 2026-12-17.
 
-**Revised later the same day:** PayPal sandbox credentials arrived and were
-verified against PayPal's servers. See §7 — it is the only section that
-changed.
+**Revised later the same day**, twice. PayPal sandbox credentials arrived and
+were verified against PayPal's servers (§7). Then main was merged, which
+brought a working PayPal webhook for token packs — so §7's "no webhook" is
+gone — and Marc raised breakage, which is now §8. Sections 9–11 are the old
+8–10, renumbered.
 
 **Nothing is live.** The hold from the 2026-12-02 group review stands, and
 production keys are still to be regenerated at go-live.
@@ -23,6 +25,7 @@ Every config value quoted here was read from the running application on
 | **Needs building upstream** | `settle_purchase` endpoint · token-colour columns on `sd_purchases` |
 | **Needs a decision from you** | a public host for two webhooks · who holds the production Authorize.Net keys |
 | **Sandbox proven, production empty** | PayPal — sandbox verified end to end 2026-12-17; **no live credentials anywhere** |
+| **Unsized** | the Green token float — a real-money liability with no report and no expiry policy (§8) |
 
 There is no code waiting to be written on the sportsdata.com side. Everything
 below is a secret, a server setting, a host, or work in the `SportsDataExperts`
@@ -114,23 +117,29 @@ the collector finds no graded rows, reports `waiting`, and PAW is quietly free.
 
 ## 4. Where the dev box stands today
 
-For contrast, so nothing here is mistaken for a production reading:
+For contrast, so nothing here is mistaken for a production reading. Re-read
+from the running application on 2026-12-17, after the PayPal credentials
+arrived:
 
 ```
 APP_ENV                    local
 ANET_ENV                   sandbox
 ANET_ENABLED               true
 PAYPAL_MODE                sandbox
-paypal client_id           NOT SET
-paypal webhook_id          NOT SET
+paypal client_id           set          <- sandbox, arrived 2026-12-17
+paypal secret              set          <- sandbox
+paypal webhook_id          NOT SET      <- so the webhook rejects everything
 catalogue_api_active       true
 purchase_api_active        false
 storefront_api_key         set
-storefront_signing_secret  NOT SET
+storefront_signing_secret  NOT SET      <- the one that blocks four things
 allow_paw_on_card          true
 allow_unpaid_record        NULL
 sdxperts_api_base          https://sportsdataexperts.test
 ```
+
+Two of these are the whole story: `storefront_signing_secret` is §2 item 1,
+and `paypal webhook_id` is what makes §7's webhook inert.
 
 ---
 
@@ -265,16 +274,103 @@ packs on `/token` and the InsideScore checkout at
 `live` puts **both** live in the same instant, and InsideScore checkout has
 never taken a real payment either.
 
-**Token purchases have no webhook.** Only InsideScore has one. If PayPal
-captures but our capture call dies in flight, the member is charged and no
-tokens are credited, and nothing reconciles it afterwards. The double-credit
-guard is keyed on the ledger so a manual retry is safe — but somebody has to
-notice first. Decision needed: add a webhook, or accept manual reconciliation
-and name who watches for it.
+**Token purchases now have a webhook — but it is inert.** This changed with
+the merge of main on 2026-12-17. `PayPalWebhookController` verifies once and
+dispatches the same event to both InsideScore and the member centre, so a
+token pack whose capture call dies in flight is finished by the webhook
+instead of being lost. Refunds and chargebacks take the tokens back.
+
+What stops it working is one missing value:
+
+```php
+$webhookId = (string) config('services.paypal.webhook_id');
+if ($webhookId === '') {
+    return false;          // fails closed - every event rejected 400
+}
+```
+
+`PAYPAL_WEBHOOK_ID` is unset in every environment, so **every event is
+rejected before it reaches either handler**. Failing closed is the right
+behaviour — an unverified webhook could credit tokens on a forged payload —
+but it does mean the recovery path is built, wired, tested and switched off.
+
+- [ ] Register the webhook in the PayPal dashboard and set `PAYPAL_WEBHOOK_ID`
+- [ ] Send one test event and confirm a 2xx rather than a 400
 
 ---
 
-## 8. Decisions I need from you
+## 8. The token float — an open-ended liability nobody has sized
+
+Raised by Marc on 2026-12-17, in the context of gift-card **breakage**: the
+share of stored value that is bought and never redeemed. His recollection was
+an industry average around 12%.
+
+That matters here because **one token is one dollar**, so unspent tokens are
+money taken for a product not yet delivered. It is a liability on the books,
+not revenue.
+
+### Only Green is real
+
+| Colour | Column | Breakage costs us |
+|---|---|---|
+| **Green** | `tokens_purchased` | **yes** — cash came in |
+| Yellow | `tokens_bonus` | no — never was money |
+| Blue | `tokens_makeup` | no — never was money |
+
+So the exposure is the Green column alone. Dev box today (test data, but the
+shape of the report somebody will have to produce):
+
+```
+green 228   yellow 70   blue 0   across 3 holders
+real-money liability = $228
+```
+
+There is **no report of this anywhere** in the application. Producing one is a
+sum over a column, but nothing does it today.
+
+### Our design leaks far less than a gift card
+
+Marc's mechanic is that people strand a remainder rather than reach for cash
+to top it up. Measured against a real board (picks at 12/14/15/21/28), tokens
+only:
+
+```
+pack      tokens  spendable  stranded   rate
+tok_25        25         21         4    16%
+tok_60        60         57         3     5%
+tok_140      140         90        50    36%
+```
+
+The $25 pack does strand 16%. (The 140 figure is an artefact of a five-pick
+board costing only 90 — that rolls to tomorrow, it is not breakage.)
+
+But a gift card strands value because the card is the *only* tender. Picks
+checkout takes **tokens and card on the same line**, so a leftover 4 tokens
+still buys a $12 pick with $8 on the card. The member never faces the
+"reach for more cash" decision as a separate act. The remainder stays
+spendable down to the last token.
+
+### Three things that need deciding, none of them yours alone
+
+1. **Tokens never expire.** Verified — no expiry, no dormancy, no mention of
+   breakage anywhere in the token services or `docs/picks/tokens-rules.md`.
+   That is the member-friendly and legally safest answer, but it was never a
+   decision, just an absence. It leaves the Green float open-ended.
+2. **Breakage cannot be booked as income on sale.** Under ASC 606 it is
+   recognised in proportion to actual redemptions. An accountant's call, not
+   ours.
+3. **Escheatment.** Some states require unredeemed stored value to be remitted
+   — reportedly New York and Georgia in full. I could not verify that against
+   a primary source and would not act on it without one. Worth putting to
+   whoever handles the company's filings **before** tokens take real money,
+   not after.
+
+- [ ] Build a Green-float report before go-live, so the liability is visible
+- [ ] Put expiry, ASC 606 and escheatment to Marc and the accountant together
+
+---
+
+## 9. Decisions I need from you
 
 1. **A public host for the two webhooks** — staging or production. Both
    receivers are built; neither can be registered without a reachable URL.
@@ -284,11 +380,12 @@ and name who watches for it.
 3. **Which branch the deployed devexperts runs.** Everything in §5 and §6 was
    read from the checkout on Ian's machine. If production runs something else,
    both findings need re-checking against it.
-4. **PayPal: webhook or manual reconciliation** for token packs (§7).
+4. **How long unspent tokens stay on the books** (§8). Not a technical
+   question — it decides a liability, and nobody has made the call.
 
 ---
 
-## 9. What is safe about the current state
+## 10. What is safe about the current state
 
 - `ANET_ENV` points at **sandbox**; the collector stops with "Gateway not
   configured" before reaching a gateway when `ANET_ENABLED` is false.
@@ -303,7 +400,7 @@ and name who watches for it.
 
 ---
 
-## 10. Other notes addressed to you
+## 11. Other notes addressed to you
 
 Still open, different subject — not folded in here because it is unrelated to
 payments:
