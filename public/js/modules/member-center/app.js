@@ -90,11 +90,31 @@
     });
   }
 
+  // PayPal's SDK draws every funding source it supports unless told not to,
+  // and one of them is "Debit or Credit Card" - its own guest checkout. On a
+  // page that already offers OUR card button that is two card buttons side by
+  // side, processed by two different companies: two fee schedules, two
+  // dashboards to reconcile, and a refund that has to go back through
+  // whichever one happened to take it. The member cannot tell them apart.
+  //
+  // So it is turned off exactly where our own card button exists, and nowhere
+  // else. On the subscriptions page there is no Accept.js path at all, so
+  // PayPal's card button is the ONLY way to pay by card there and must stay.
+  // Same on InsideScore checkout, which has its own copy of this loader.
+  function ourCardButtonIsOnThisPage() {
+    return !!document.querySelector('[data-mc-token]');
+  }
+
   function loadPaypalSdk(clientId) {
     return new Promise(function (resolve, reject) {
       if (window.paypal) return resolve(window.paypal);
+      var src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(clientId)
+        + '&currency=USD&intent=capture';
+      if (ourCardButtonIsOnThisPage()) {
+        src += '&disable-funding=card';
+      }
       var s = document.createElement('script');
-      s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(clientId) + '&currency=USD&intent=capture';
+      s.src = src;
       s.onload = function () { resolve(window.paypal); };
       s.onerror = function () { reject(new Error('PayPal failed to load')); };
       document.head.appendChild(s);

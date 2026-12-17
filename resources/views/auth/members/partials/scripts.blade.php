@@ -38,5 +38,5 @@
     loads it. The client id is public by design; the secret is never rendered
     and only leaves the server in the token request PayPalClient makes.
 --}}
-<script src="{{ asset('js/modules/member-center/app.js') }}?v=5"></script>
+<script src="{{ asset('js/modules/member-center/app.js') }}?v=6"></script>
 <script src="{{ asset('js/modules/member-email-settings/index.js') }}?v=1"></script>
