@@ -131,6 +131,24 @@ notes *"we need to identify to the member WHY his sale failed"*. Until he
 answers, `planTokensOnly()` reports the shortfall and declines to invent an
 answer.
 
+**5. The subscription checkout spends in the opposite order.** Arrived with
+the merge of `main` on 2026-12-17 (`4fca2091`).
+`MemberCenterService::subscribeWithTokens()` spends **blue → yellow → green**,
+and lets blue pay for a subscription, where the wallet table above calls blue
+picks-only.
+
+There is a reading on which that is right and this document is the thing
+that is stale. On a **pick**, spending green pays the capper — green is the
+real-money half of `capperBasisCents()`. On a **subscription** there is no
+capper to pay, so burning blue first leaves the member's green intact for
+the one place it compensates somebody. Spending green first on a
+subscription burns real money on the only thing that pays nobody.
+
+> **Not decided.** The behaviour was preserved exactly as it arrived and
+> routed through the ledger, so whichever order wins the balance stays
+> explainable. Put to Marc 2026-12-17; two questions — which order on a
+> subscription, and whether blue may pay for one at all.
+
 ## What a capper earns on
 
 **Cash and green only.** Yellow and blue are playbucks: no money came in for
@@ -161,6 +179,78 @@ than falling back to `expert_name`, unlike the display-oriented fallback in
 how the Romper table reached 38 spellings for ~15 people; an unattributed
 sale is visible and fixable, a split identity is neither. Unattributed money
 is reported under an empty key rather than dropped.
+
+## The float — tokens bought and not yet spent
+
+Raised by Marc on 2026-12-17, by way of gift-card **breakage**: the share of
+stored value that is sold and never redeemed. His recollection was an
+industry average near 12%, possibly falling.
+
+Because **one token is one dollar**, an unspent token is money taken for a
+product not delivered. It is a liability, not revenue, and the distinction
+matters before any of this takes real money.
+
+### Only green is a liability
+
+| Colour | Breakage costs us | Why |
+|---|---|---|
+| **Green** | **yes** | cash came in for it |
+| Yellow | no | a bonus; never was money |
+| Blue | no | a makeup; never was money |
+
+So the exposure is `SUM(users.tokens_purchased)` and nothing else. **Nothing
+in the application reports that number today.** It is one query, but no page,
+command or admin screen runs it.
+
+### Stranding: the mechanic, and why it mostly does not apply here
+
+Marc's point is that a holder rarely buys to the exact balance, and rather
+than reach for cash to clear the remainder, they leave it. Measured against a
+real board — prepaid picks at 12 / 14 / 15 / 21 / 28, each buyable once —
+with tokens as the **only** tender:
+
+| Pack | Tokens | Best spend | Stranded | Rate |
+|---|---|---|---|---|
+| `tok_25` | 25 | 21 | **4** | **16%** |
+| `tok_60` | 60 | 57 | 3 | 5% |
+| `tok_140` | 140 | 90 | 50 | 36% |
+
+The $25 pack does strand 16%, above Marc's average. The 140 row is an
+artefact of a five-pick board costing only 90 — that rolls to the next
+slate and is not breakage.
+
+**But a gift card strands value because the card is the only tender.** This
+checkout takes tokens and card on the same line, so 4 leftover tokens still
+buy a $12 pick with $8 on the card. The member never meets the "reach for
+more cash" decision as a separate act — the card is already in the checkout,
+for a play they want. The remainder stays spendable to the last token.
+
+That is the anti-breakage property, and it is a consequence of the mixed
+tender rather than anything aimed at this. Worth knowing before anyone
+"simplifies" the checkout into tokens-or-card.
+
+One exception, self-inflicted: the per-colour caps on the picks checkout let
+a member deliberately hold green back and strand it. Small, and their choice,
+but it exists because we built it.
+
+### Three things nobody has decided
+
+**1. Tokens never expire.** Verified 2026-12-17 — no expiry, no dormancy, no
+mention of breakage anywhere in `app/Services/Tokens`, `app/Support/Tokens`
+or this document. That is the member-friendly answer and the legally safest
+one, but it was never a decision; it is an absence. It leaves the green float
+open-ended.
+
+**2. Breakage is not income on sale.** Under ASC 606 it is recognised in
+proportion to actual redemptions, not booked when the pack is sold. An
+accountant's call.
+
+**3. Escheatment.** Some US states require unredeemed stored value to be
+remitted as unclaimed property — reportedly New York and Georgia in full,
+with many states exempting gift cards entirely. **That breakdown is from
+secondary sources and is not verified**; it is recorded here so somebody asks
+the question, not so somebody acts on it. It belongs with whoever handles the
+company's filings, and it belongs there *before* tokens take real money.
 
 ## State of the build
 
