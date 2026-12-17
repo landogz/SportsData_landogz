@@ -336,8 +336,10 @@
       <thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead>
       <tbody>
         <tr><td>GET</td><td><code>/api/v1/member-center/entitlements</code></td><td>Plan, expiry, products locked + CTA</td></tr>
-        <tr><td>POST</td><td><code>/api/v1/member-center/subscribe</code></td><td>Activate plan (+ sport for early)</td></tr>
-        <tr><td>POST</td><td><code>/api/v1/member-center/tokens</code></td><td>Buy token pack</td></tr>
+        <tr><td>POST</td><td><code>/api/v1/member-center/subscribe/tokens</code></td><td>Pay for a plan with tokens (makeup, bonus, then purchased)</td></tr>
+        <tr><td>POST</td><td><code>/api/v1/member-center/tokens/orders</code></td><td>Start PayPal token purchase (pending order)</td></tr>
+        <tr><td>POST</td><td><code>/api/v1/member-center/subscribe/orders</code></td><td>Start PayPal plan purchase (pending order)</td></tr>
+        <tr><td>POST</td><td><code>/api/v1/member-center/orders/{uuid}/capture</code></td><td>Capture PayPal payment (token pack or plan), fulfil once</td></tr>
         <tr><td>POST</td><td><code>/api/v1/member-center/promo</code></td><td>Redeem promo</td></tr>
       </tbody>
     </table>

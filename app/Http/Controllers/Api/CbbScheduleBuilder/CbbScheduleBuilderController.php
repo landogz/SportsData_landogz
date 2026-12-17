@@ -28,17 +28,16 @@ class CbbScheduleBuilderController extends Controller
     public function preview(PreviewCbbScheduleRequest $request): JsonResponse
     {
         try {
-            $files = $request->file('files', []);
-            if (! is_array($files)) {
-                $files = [$files];
-            }
-            $conferences = $request->input('conferences', []);
-            if (! is_array($conferences)) {
-                $conferences = [];
-            }
-            $fillEspn = $request->boolean('fill_espn', true);
-
-            $data = $this->service->preview($files, $conferences, $fillEspn);
+            $data = $this->service->preview(
+                $this->files($request),
+                $this->conferences($request),
+                $request->boolean('fill_espn', true),
+                (string) $request->input('source', 'upload'),
+                $request->input('date'),
+                $request->input('date_from'),
+                $request->input('date_to'),
+                $request->boolean('with_odds', true),
+            );
 
             return response()->json([
                 'status' => true,
@@ -57,22 +56,20 @@ class CbbScheduleBuilderController extends Controller
     public function export(ExportCbbScheduleRequest $request): Response|JsonResponse
     {
         try {
-            $files = $request->file('files', []);
-            if (! is_array($files)) {
-                $files = [$files];
-            }
-            $conferences = $request->input('conferences', []);
-            if (! is_array($conferences)) {
-                $conferences = [];
-            }
-            $fillEspn = $request->boolean('fill_espn', true);
+            $out = $this->service->export(
+                $this->files($request),
+                $this->conferences($request),
+                $request->boolean('fill_espn', true),
+                (string) $request->input('source', 'upload'),
+                $request->input('date'),
+                $request->input('date_from'),
+                $request->input('date_to'),
+                $request->boolean('with_odds', true),
+            );
 
-            $tsv = $this->service->exportTsv($files, $conferences, $fillEspn);
-            $filename = $this->exportFilenameFromUploads($files);
-
-            return response($tsv, 200, [
-                'Content-Type' => 'text/tab-separated-values; charset=UTF-8',
-                'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+            return response($out['body'], 200, [
+                'Content-Type' => $out['content_type'],
+                'Content-Disposition' => 'attachment; filename="'.$out['filename'].'"',
             ]);
         } catch (Throwable $e) {
             return response()->json([
@@ -83,32 +80,22 @@ class CbbScheduleBuilderController extends Controller
         }
     }
 
-    /**
-     * @param  list<\Illuminate\Http\UploadedFile|null>  $files
-     */
-    private function exportFilenameFromUploads(array $files): string
+    /** @return list<\Illuminate\Http\UploadedFile> */
+    private function files(PreviewCbbScheduleRequest|ExportCbbScheduleRequest $request): array
     {
-        $stems = [];
-        foreach ($files as $file) {
-            if (! $file) {
-                continue;
-            }
-            $base = pathinfo((string) $file->getClientOriginalName(), PATHINFO_FILENAME);
-            $base = preg_replace('/[^A-Za-z0-9._-]+/', '_', (string) $base) ?: '';
-            $base = trim($base, '._-');
-            if ($base !== '') {
-                $stems[] = $base;
-            }
+        $files = $request->file('files', []);
+        if (! is_array($files)) {
+            $files = $files ? [$files] : [];
         }
 
-        if ($stems === []) {
-            return 'cbb_schedule_'.now()->format('Ymd_His').'.txt';
-        }
+        return array_values(array_filter($files));
+    }
 
-        if (count($stems) === 1) {
-            return $stems[0].'_schedule.txt';
-        }
+    /** @return list<string> */
+    private function conferences(PreviewCbbScheduleRequest|ExportCbbScheduleRequest $request): array
+    {
+        $conferences = $request->input('conferences', []);
 
-        return $stems[0].'_plus'.(count($stems) - 1).'_schedule.txt';
+        return is_array($conferences) ? $conferences : [];
     }
 }

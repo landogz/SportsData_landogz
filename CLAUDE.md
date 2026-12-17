@@ -72,6 +72,12 @@ A card should answer in ~3s: edge/even → key rhythm live? → where do they co
 - Every scheduled command prints counts (`graded / unchanged / skipped`) so a repeat run visibly does no writes.
 - When adding a command to the `odds-pipeline` closure, re-read and re-verify the comment on it (run time, write pattern) — it went stale once already.
 
+## Deploy — never `php artisan config:cache` in production
+
+- **Do not tell anyone to run `php artisan config:cache` (or `route:cache`) on production.** Parts of the app call `env()` outside `config/`; once config is cached those return nothing. It broke `/picks` (500s) and the WeatherAPI key. Decision + detail: `docs/server-rebuild-ubuntu-2026.md` ("Config is not cached").
+- A `.env` edit takes effect on the next request. If it doesn't, use `php artisan config:clear`.
+- Do not add `config:cache` to deploy notes, messages for Eric, or PR text. New settings go in `config/*.php` via `env()` there, and are read with `config()`.
+
 ## NBA 4 Core
 
 - **Automation brief:** `docs/nba-4core-automation.md` — port of the WNBA 4 Core services; Marc's qualifier rule is already live in `Wnba4CoreQualificationHelper`

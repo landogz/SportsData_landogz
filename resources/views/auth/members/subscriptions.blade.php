@@ -9,11 +9,13 @@
   $insidescore = $page['insidescore'] ?? [];
   $active = !empty($sub['active']);
   $earlyCode = config('member_access.early_plan_code', 'early');
+  $tokenTotal = (int) ($page['tokens']['total'] ?? 0);
+  $paypalReady = filled($page['paypal_client_id'] ?? null);
 @endphp
 @include('auth.members.partials.styles')
 @include('auth.members.partials.header', [
   'mcTitle' => 'Subscriptions',
-  'mcSubtitle' => 'Member Center gateway — $3 Early Access · $5 Daily Full · $15 Weekly.',
+  'mcSubtitle' => 'Member Center gateway — $3 Early Access · $5 Daily Full · $15 Weekly. Pay with tokens or PayPal.',
 ])
 
 <div class="container-fluid px-3 px-md-4 mc-page mc-wrap">
@@ -63,12 +65,26 @@
             @endforeach
           </select>
         @endif
-        <button type="button" class="mc-btn mc-btn-primary mc-btn-block mt-auto"
-          data-mc-subscribe="{{ $plan['code'] }}"
-          data-mc-name="{{ $plan['name'] }}"
-          data-mc-price="{{ number_format((float) $plan['price'], 2, '.', '') }}">
-          {{ ($sub['plan_code'] ?? '') === ($plan['code'] ?? '') && $active ? 'Extend plan' : 'Activate plan' }}
-        </button>
+        @php $cost = (int) ($plan['token_cost'] ?? 0); @endphp
+        <div class="mt-auto d-grid gap-2">
+          @if($tokenTotal >= $cost)
+            <button type="button" class="mc-btn mc-btn-primary mc-btn-block"
+              data-mc-subscribe="{{ $plan['code'] }}"
+              data-mc-name="{{ $plan['name'] }}"
+              data-mc-cost="{{ $cost }}">
+              Pay {{ $cost }} {{ $cost === 1 ? 'token' : 'tokens' }}
+              ({{ ($sub['plan_code'] ?? '') === ($plan['code'] ?? '') && $active ? 'extend' : 'activate' }})
+            </button>
+          @else
+            <a href="{{ route('token') }}" class="mc-btn mc-btn-block" style="border:1px solid #cbd5e1;">
+              Need {{ $cost }} tokens (you have {{ $tokenTotal }}) · Buy tokens
+            </a>
+          @endif
+          @if($paypalReady)
+            <div class="text-center" style="font-size:.78rem;color:#64748b;">or pay ${{ number_format((float) $plan['price'], 2) }} with PayPal</div>
+            <div data-mc-paypal-plan="{{ $plan['code'] }}" style="min-height:48px;" aria-live="polite"></div>
+          @endif
+        </div>
       </article>
     @endforeach
   </div>

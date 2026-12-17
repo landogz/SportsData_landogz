@@ -484,18 +484,21 @@ Route::middleware('auth')->group(function () {
 
 Route::prefix('api/v1/member-center')->middleware('auth')->name('api.v1.member-center.')->group(function () {
     Route::get('/entitlements', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'entitlements'])->name('entitlements');
-    Route::post('/subscribe', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'subscribe'])->name('subscribe');
     // Payment endpoints are rate limited: these take money and credit
     // spendable balance, so they are worth far more to hammer than a read.
+    //
+    // Two tenders, deliberately not one route. The card path is ours and
+    // charges inline through Authorize.Net. The PayPal path is the member
+    // -order flow - create, then capture - because PayPal approval happens
+    // off-site and the webhook needs a durable order row to finish against
+    // if our capture call never lands. Both credit through the token ledger.
+    Route::post('/subscribe/tokens', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'subscribe'])->middleware('throttle:20,1')->name('subscribe');
+    Route::post('/subscribe/orders', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'createSubscriptionOrder'])->middleware('throttle:10,1')->name('subscribe.orders.store');
     Route::post('/tokens', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'buyTokens'])
         ->middleware('throttle:12,1')
         ->name('tokens');
-    Route::post('/tokens/paypal/create', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'payPalCreateTokens'])
-        ->middleware('throttle:12,1')
-        ->name('tokens.paypal.create');
-    Route::post('/tokens/paypal/capture', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'payPalCaptureTokens'])
-        ->middleware('throttle:12,1')
-        ->name('tokens.paypal.capture');
+    Route::post('/tokens/orders', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'createTokenOrder'])->middleware('throttle:10,1')->name('tokens.orders.store');
+    Route::post('/orders/{uuid}/capture', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'captureOrder'])->middleware('throttle:10,1')->name('orders.capture');
     Route::post('/promo', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'redeemPromo'])->name('promo');
     Route::get('/email-settings', [\App\Http\Controllers\Api\MemberEmailSettings\MemberEmailSettingsController::class, 'show'])->name('email-settings.show');
     Route::put('/email-settings', [\App\Http\Controllers\Api\MemberEmailSettings\MemberEmailSettingsController::class, 'update'])->name('email-settings.update');

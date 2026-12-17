@@ -97,7 +97,7 @@ See [Environment variables](#environment-variables) below.
 
 ```bash
 php artisan storage:link
-php artisan config:cache
+# Do not run config:cache on production (breaks /picks) - see CLAUDE.md
 ```
 
 ### 5. Database
@@ -253,7 +253,7 @@ php artisan migrate
 
 1. Set `APP_ENV=production`, `APP_DEBUG=false`, and a strong `APP_KEY`.
 2. Point document root to `public/`.
-3. Run `composer install --no-dev`, `php artisan migrate --force`, `php artisan config:cache`, `php artisan route:cache`, `php artisan view:cache`.
+3. Run `composer install --no-dev`, `php artisan migrate --force`, `php artisan view:cache`. Do not run `config:cache` or `route:cache` (breaks `/picks`, see `CLAUDE.md`).
 4. Ensure storage is writable: `storage/`, `bootstrap/cache/`.
 5. Configure queue worker or scheduler if you add queues/cron later.
 6. Use HTTPS and a valid `APP_URL` in production.

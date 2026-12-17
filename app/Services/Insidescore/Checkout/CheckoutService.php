@@ -166,7 +166,7 @@ class CheckoutService
                 throw new RuntimeException('Missing PayPal order id.');
             }
 
-            $capture = $this->paypal->captureOrder((string) $order->paypal_order_id);
+            $capture = $this->paypal->captureOrRecover((string) $order->paypal_order_id);
             $this->applyCaptureResult($order, $capture);
 
             return $this->orderPayload($order->fresh());
@@ -218,12 +218,14 @@ class CheckoutService
         }
 
         if ($eventType === 'PAYMENT.CAPTURE.REFUNDED' || $eventType === 'PAYMENT.CAPTURE.REVERSED') {
-            $captureId = (string) ($resource['id'] ?? data_get($resource, 'links.0.href', ''));
-            // Prefer nested capture id on refund resource
-            $captureId = (string) ($resource['id'] ?? '');
-            $order = $this->orders->findByPaypalCaptureId($captureId);
-            if (! $order && isset($resource['supplementary_data']['related_ids']['order_id'])) {
-                $order = $this->orders->findByPaypalOrderId((string) $resource['supplementary_data']['related_ids']['order_id']);
+            // A refund resource is the refund itself; its capture is the "up" link.
+            $order = null;
+            foreach ($this->paypal->captureIds($resource) as $captureId) {
+                $order = $order ?: $this->orders->findByPaypalCaptureId($captureId);
+            }
+            $paypalOrderId = (string) data_get($resource, 'supplementary_data.related_ids.order_id', '');
+            if (! $order && $paypalOrderId !== '') {
+                $order = $this->orders->findByPaypalOrderId($paypalOrderId);
             }
             if (! $order) {
                 return;

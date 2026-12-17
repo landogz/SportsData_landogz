@@ -222,12 +222,45 @@ class TokenPurchaseServiceTest extends TokensDatabaseTestCase
         $this->assertSame('1111', $this->lastOrder['meta']['card_last4']);
     }
 
-    public function test_the_old_free_grant_path_now_refuses(): void
+    /**
+     * The free grant is gone, not merely guarded.
+     *
+     * MemberCenterService::buyTokens() credited a pack and wrote the order
+     * paid without charging anything, so any signed-in member could mint
+     * spendable balance - and green counts toward what a capper is paid. It
+     * was first replaced with a throwing stub; main then removed it outright,
+     * which is the stronger answer, so this asserts absence rather than a
+     * thrown exception.
+     *
+     * Kept as a test because the failure mode is somebody re-adding a
+     * convenience method of that name, and nothing else would notice.
+     */
+    public function test_the_old_free_grant_path_is_gone(): void
     {
-        $user = $this->member();
+        $this->assertFalse(
+            method_exists(\App\Services\MemberCenter\MemberCenterService::class, 'buyTokens'),
+            'MemberCenterService::buyTokens() grants tokens without payment and must not exist. '
+            .'Buying goes through TokenPurchaseService (card) or createTokenOrder + captureOrder (PayPal).'
+        );
+    }
 
-        $this->expectException(RuntimeException::class);
+    /** Every paid path must credit through the ledger, never a raw column write. */
+    public function test_the_member_service_never_writes_a_balance_directly(): void
+    {
+        $source = file_get_contents(app_path('Services/MemberCenter/MemberCenterService.php'));
 
-        app(\App\Services\MemberCenter\MemberCenterService::class)->buyTokens($user, 'tok_60');
+        foreach (['tokens_purchased', 'tokens_bonus', 'tokens_makeup'] as $column) {
+            $this->assertStringNotContainsString(
+                "increment('".$column."'",
+                $source,
+                $column.' is being incremented directly. Credit through TokenLedgerService '
+                .'or reconcile() can no longer explain the balance.'
+            );
+            $this->assertStringNotContainsString(
+                "decrement('".$column."'",
+                $source,
+                $column.' is being decremented directly. Debit through TokenLedgerService instead.'
+            );
+        }
     }
 }

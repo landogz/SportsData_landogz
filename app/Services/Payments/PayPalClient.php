@@ -2,12 +2,21 @@
 
 namespace App\Services\Payments;
 
+use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
 class PayPalClient
 {
+    /** Every PayPal call gets a hard timeout so a slow PayPal never hangs a request. */
+    private function http(): PendingRequest
+    {
+        return Http::timeout((int) config('services.paypal.timeout', 15))
+            ->withOptions(['connect_timeout' => (int) config('services.paypal.connect_timeout', 5)]);
+    }
+
     public function baseUrl(): string
     {
         $mode = strtolower((string) config('services.paypal.mode', 'sandbox'));
@@ -32,7 +41,7 @@ class PayPalClient
             throw new RuntimeException('PayPal credentials are not configured.');
         }
 
-        $response = Http::asForm()
+        $response = $this->http()->asForm()
             ->withBasicAuth($clientId, $secret)
             ->post($this->baseUrl().'/v1/oauth2/token', [
                 'grant_type' => 'client_credentials',
@@ -67,7 +76,7 @@ class PayPalClient
             ]],
         ];
 
-        $response = Http::withToken($this->accessToken())
+        $response = $this->http()->withToken($this->accessToken())
             ->withHeaders([
                 'PayPal-Request-Id' => $requestId,
                 'Content-Type' => 'application/json',
@@ -87,7 +96,7 @@ class PayPalClient
     public function captureOrder(string $paypalOrderId): array
     {
         // Laravel 8 Http::post() requires array $data — use withBody for PayPal's {}.
-        $response = Http::withToken($this->accessToken())
+        $response = $this->http()->withToken($this->accessToken())
             ->withBody('{}', 'application/json')
             ->post($this->baseUrl().'/v2/checkout/orders/'.rawurlencode($paypalOrderId).'/capture');
 
@@ -98,6 +107,70 @@ class PayPalClient
         $json = $response->json();
         if (! is_array($json)) {
             throw new RuntimeException('PayPal capture returned an empty body.');
+        }
+
+        return $json;
+    }
+
+    /**
+     * Capture; if that fails (timeout, "already captured") ask PayPal for the order and return it
+     * when the money was in fact taken. Otherwise rethrow the original error.
+     *
+     * @return array<string, mixed>
+     */
+    public function captureOrRecover(string $paypalOrderId): array
+    {
+        try {
+            return $this->captureOrder($paypalOrderId);
+        } catch (\Throwable $e) {
+            try {
+                $remote = $this->getOrder($paypalOrderId);
+            } catch (\Throwable $ignored) {
+                throw $e;
+            }
+            if (strtoupper((string) ($remote['status'] ?? '')) !== 'COMPLETED') {
+                throw $e;
+            }
+            Log::warning('PayPal order recovered after capture error', [
+                'paypal_order' => $paypalOrderId,
+                'error' => $e->getMessage(),
+            ]);
+
+            return $remote;
+        }
+    }
+
+    /**
+     * Capture ids a webhook resource can point at: its own id (capture events) and the
+     * capture in its "up" link (refund events, where the resource is the refund).
+     *
+     * @return list<string>
+     */
+    public function captureIds(array $resource): array
+    {
+        $ids = [(string) ($resource['id'] ?? '')];
+        foreach ((array) ($resource['links'] ?? []) as $link) {
+            if (($link['rel'] ?? '') === 'up' && preg_match('#/captures/([^/?]+)#', (string) ($link['href'] ?? ''), $m)) {
+                $ids[] = $m[1];
+            }
+        }
+
+        return array_values(array_unique(array_filter($ids, fn ($id) => $id !== '')));
+    }
+
+    /**
+     * Fetch an order's current state (used to finish an order whose capture reply we never received).
+     *
+     * @return array<string, mixed>
+     */
+    public function getOrder(string $paypalOrderId): array
+    {
+        $response = $this->http()->withToken($this->accessToken())
+            ->get($this->baseUrl().'/v2/checkout/orders/'.rawurlencode($paypalOrderId));
+
+        $json = $response->json();
+        if (! $response->successful() || ! is_array($json)) {
+            throw new RuntimeException('PayPal order lookup failed: '.$response->body());
         }
 
         return $json;
@@ -123,7 +196,7 @@ class PayPalClient
             'webhook_event' => json_decode($rawBody, true) ?: new \stdClass(),
         ];
 
-        $response = Http::withToken($this->accessToken())
+        $response = $this->http()->withToken($this->accessToken())
             ->post($this->baseUrl().'/v1/notifications/verify-webhook-signature', $payload);
 
         if (! $response->successful()) {

@@ -5,6 +5,11 @@
   $page = $page ?? [];
   $tokens = $page['tokens'] ?? [];
   $packs = $page['packs'] ?? [];
+  $paypalReady = filled($page['paypal_client_id'] ?? null);
+  // Two tenders, two gates. Card goes through Accept.js and our own
+  // dialog; PayPal draws its own button and runs the member-order flow.
+  // Either can be off without taking the other down with it.
+  $cardReady = (bool) config('authorizenet.enabled') && filled(config('authorizenet.public_client_key'));
 @endphp
 @include('auth.members.partials.styles')
 @include('auth.members.partials.header', [
@@ -73,13 +78,29 @@
             + <strong style="color:#a37400;">{{ (int) $pack['bonus'] }}</strong> yellow bonus
           @endif
         </p>
-        <button type="button" class="mc-btn mc-btn-primary mc-btn-block mt-auto"
-          data-mc-token="{{ $pack['code'] }}"
-          data-mc-name="{{ $pack['name'] }}"
-          data-mc-price="{{ number_format((float) $pack['price'], 0) }}"
-          data-mc-grants="{{ $packGrants }}">
-          Buy pack
-        </button>
+        {{--
+          Both tenders, side by side. The card runs through our own dialog
+          (Accept.js tokenises in the browser); PayPal draws its own button
+          and runs the member-order flow, which the webhook can finish if our
+          capture call dies in flight. Either gateway can be off on its own.
+        --}}
+        <div class="mt-auto d-grid gap-2">
+          @if($cardReady)
+            <button type="button" class="mc-btn mc-btn-primary mc-btn-block"
+              data-mc-token="{{ $pack['code'] }}"
+              data-mc-name="{{ $pack['name'] }}"
+              data-mc-price="{{ number_format((float) $pack['price'], 0) }}"
+              data-mc-grants="{{ $packGrants }}">
+              Buy with card
+            </button>
+          @endif
+          @if($paypalReady)
+            <div data-mc-paypal="{{ $pack['code'] }}" style="min-height:48px;" aria-live="polite"></div>
+          @endif
+          @unless($cardReady || $paypalReady)
+            <a href="mailto:mjr@sportsdata.com" class="mc-btn mc-btn-primary mc-btn-block" style="opacity:.6;">Coming soon · Contact us</a>
+          @endunless
+        </div>
       </article>
     @endforeach
   </div>

@@ -61,7 +61,7 @@
         }
         var plan = btn.getAttribute('data-mc-subscribe');
         var name = btn.getAttribute('data-mc-name') || plan;
-        var price = btn.getAttribute('data-mc-price') || '';
+        var cost = btn.getAttribute('data-mc-cost') || '';
         var sportEl = document.querySelector('[data-mc-sport-for="' + plan + '"]');
         var sport = sportEl ? String(sportEl.value || '').trim() : '';
         var earlyCode = (window.MemberCenterConfig || {}).earlyPlanCode || 'early';
@@ -70,10 +70,9 @@
           return;
         }
         confirmAction({
-          title: 'Activate ' + name + '?',
-          html: 'Gateway placeholder — activates <strong>' + name + '</strong>' +
-            (price ? ' for <strong>$' + price + '</strong>' : '') + ' now.',
-          confirmText: 'Activate',
+          title: 'Pay with tokens?',
+          html: 'Spend <strong>' + cost + ' tokens</strong> to activate <strong>' + name + '</strong> now.',
+          confirmText: 'Pay tokens',
         }).then(function (res) {
           if (!res.isConfirmed) return;
           btn.disabled = true;
@@ -91,16 +90,78 @@
     });
   }
 
-  // ---- Buying tokens -------------------------------------------------
+  function loadPaypalSdk(clientId) {
+    return new Promise(function (resolve, reject) {
+      if (window.paypal) return resolve(window.paypal);
+      var s = document.createElement('script');
+      s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(clientId) + '&currency=USD&intent=capture';
+      s.onload = function () { resolve(window.paypal); };
+      s.onerror = function () { reject(new Error('PayPal failed to load')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function bindPaypal() {
+    var mounts = document.querySelectorAll('[data-mc-paypal], [data-mc-paypal-plan]');
+    if (!mounts.length) return;
+    var cfg = window.MemberCenterConfig || {};
+    if (!initAxios()) {
+      toast('error', 'Axios failed to load');
+      return;
+    }
+    loadPaypalSdk(cfg.paypalClientId).then(function (paypal) {
+      mounts.forEach(function (el) {
+        var pack = el.getAttribute('data-mc-paypal');
+        var plan = el.getAttribute('data-mc-paypal-plan');
+        var orderUuid = null;
+        paypal.Buttons({
+          style: { layout: 'vertical', shape: 'rect', label: 'paypal', height: 45 },
+          createOrder: function () {
+            var url = cfg.tokenOrdersUrl;
+            var payload = { pack: pack };
+            if (plan) {
+              url = cfg.subscribeOrdersUrl;
+              payload = { plan: plan };
+              var sportEl = document.querySelector('[data-mc-sport-for="' + plan + '"]');
+              var sport = sportEl ? String(sportEl.value || '').trim() : '';
+              if (plan === (cfg.earlyPlanCode || 'early') && !sport) {
+                toast('error', 'Choose a sport for Early Access');
+                return Promise.reject(new Error('sport'));
+              }
+              if (sport) payload.sport = sport;
+            }
+            return axios.post(url, payload)
+              .then(function (r) {
+                orderUuid = r.data.data.order_uuid;
+                return r.data.data.paypal_order_id;
+              })
+              .catch(function (err) { if (err.message !== 'sport') toast('error', firstError(err)); throw err; });
+          },
+          onApprove: function () {
+            return axios.post(cfg.orderCaptureUrl + '/' + encodeURIComponent(orderUuid) + '/capture')
+              .then(function (r) {
+                toast('success', (r.data && r.data.message) || 'Payment complete');
+                setTimeout(function () { window.location.reload(); }, 900);
+              })
+              .catch(function (err) { toast('error', firstError(err)); });
+          },
+          onCancel: function () { toast('info', 'Payment cancelled'); },
+          onError: function () { /* createOrder / capture already toasted */ }
+        }).render(el);
+      });
+    }).catch(function (err) { toast('error', err.message || 'PayPal failed to load'); });
+  }
+
+  // ---- Buying tokens by card -----------------------------------------
   //
   // The card is tokenised by Accept.js in the browser and only the resulting
   // single-use token is posted. The card number never touches our server, and
   // the price is never sent - the server reads it from config, so a member
   // cannot name their own.
-
-  function payPalReady() {
-    return !!(window.SD_PAYPAL && window.SD_PAYPAL.enabled && window.paypal);
-  }
+  //
+  // PayPal is NOT handled here. It has its own button on the pack card,
+  // drawn by bindPaypal() above, and runs the member-order flow so a dropped
+  // capture can still be finished by the webhook.
 
   function payReady() {
     return !!(window.SD_PAY && window.SD_PAY.clientKey && window.Accept);
@@ -149,15 +210,9 @@
         ? '<p class="tokpay-sandbox">&#9888; Sandbox mode &mdash; test cards only. No real money moves.</p>'
         : '')
         : '')
-      + (payPalReady()
-        ? (payReady() ? '<div class="tokpay-or"><span>or</span></div>' : '')
-          + '<div id="tokPayPal" class="tokpay-paypal"></div>'
-        : '')
       + '</div>';
   }
 
-  // Light formatting as the member types. Nothing here validates the card -
-  // the gateway does that - it only keeps the field readable.
   function wireCardFields() {
     var card = document.getElementById('tokCard');
     var exp = document.getElementById('tokExp');
@@ -199,7 +254,6 @@
     });
   }
 
-  // Marks the offending field so the member can see which one to fix.
   function markBad(id) {
     var el = document.getElementById(id);
     if (el) { el.classList.add('is-bad'); el.focus(); }
@@ -211,7 +265,6 @@
     });
   }
 
-  // Resolves with {dataDescriptor, dataValue}, or rejects with a message.
   function tokeniseCard(fields) {
     return new Promise(function (resolve, reject) {
       var card = String(fields.card || '').replace(/\D/g, '');
@@ -260,62 +313,6 @@
     });
   }
 
-  /**
-   * Draw PayPal's buttons into the open dialog.
-   *
-   * Nothing here decides what was paid or what is credited - the server reads
-   * the price from config, and checks with PayPal what was actually captured
-   * before writing a single token. This code only moves an order id.
-   */
-  function mountPayPal(pack, price, closeDialog) {
-    if (!payPalReady()) return;
-
-    var slot = document.getElementById('tokPayPal');
-    if (!slot) return;
-
-    window.paypal.Buttons({
-      style: { layout: 'horizontal', height: 38, tagline: false },
-
-      createOrder: function () {
-        return axios
-          .post(window.SD_PAYPAL.createUrl, { pack: pack })
-          .then(function (res) {
-            var id = ((res.data || {}).data || {}).paypal_order_id;
-            if (!id) throw new Error('PayPal could not start that payment.');
-            return id;
-          });
-      },
-
-      onApprove: function (data) {
-        // Approval is not payment. The tokens appear only once the server has
-        // captured and checked the amount, so the dialog stays shut until the
-        // capture call answers.
-        return axios
-          .post(window.SD_PAYPAL.captureUrl, {
-            pack: pack,
-            paypal_order_id: data.orderID
-          })
-          .then(function (res) {
-            var body = res.data || {};
-            closeDialog();
-            toast('success', body.message || 'Tokens added.');
-            setTimeout(function () { window.location.reload(); }, 900);
-          })
-          .catch(function (err) {
-            var body = (err.response || {}).data || {};
-            closeDialog();
-            // Say nothing reassuring here: if the capture half-failed the
-            // money may have moved, and support needs to hear about it.
-            toast('error', body.message || 'The PayPal payment could not be completed.');
-          });
-      },
-
-      onError: function () {
-        toast('error', 'PayPal could not be reached. Please try again.');
-      }
-    }).render(slot);
-  }
-
   function bindTokens() {
     document.querySelectorAll('[data-mc-token]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -323,8 +320,8 @@
           toast('error', 'Axios failed to load');
           return;
         }
-        if (!payReady() && !payPalReady()) {
-          toast('error', 'Payments are not available right now.');
+        if (!payReady()) {
+          toast('error', 'Card payments are not available right now.');
           return;
         }
 
@@ -341,9 +338,7 @@
           buttonsStyling: false,
           width: 440,
           showCancelButton: true,
-          // With no card gateway there is nothing for Pay to submit; PayPal
-          // draws its own button inside the dialog.
-          showConfirmButton: payReady(),
+          showConfirmButton: true,
           confirmButtonText: 'Pay $' + price,
           cancelButtonText: 'Cancel',
           reverseButtons: true,
@@ -351,7 +346,6 @@
           showLoaderOnConfirm: true,
           didOpen: function () {
             wireCardFields();
-            mountPayPal(pack, price, function () { window.Swal.close(); });
           },
           allowOutsideClick: function () { return !window.Swal.isLoading(); },
           preConfirm: function () {
@@ -465,6 +459,7 @@
 
   function init() {
     bindSubscribe();
+    bindPaypal();
     bindTokens();
     bindPromo();
     bindProfile();

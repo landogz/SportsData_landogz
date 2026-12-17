@@ -4,13 +4,13 @@ namespace App\Http\Controllers\Api\MemberCenter;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\MemberCenter\BuyTokensRequest;
+use App\Http\Requests\MemberCenter\CreateTokenOrderRequest;
 use App\Http\Requests\MemberCenter\RedeemPromoRequest;
 use App\Http\Requests\MemberCenter\SubscribeRequest;
 use App\Services\MemberCenter\MemberCenterService;
 use App\Services\Tokens\TokenPurchaseService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
 use RuntimeException;
 use Throwable;
@@ -26,7 +26,7 @@ class MemberCenterController extends Controller
     public function subscribe(SubscribeRequest $request): JsonResponse
     {
         try {
-            $data = $this->service->subscribe(
+            $data = $this->service->subscribeWithTokens(
                 $request->user(),
                 (string) $request->input('plan'),
                 $request->input('sport') ? (string) $request->input('sport') : null
@@ -54,82 +54,37 @@ class MemberCenterController extends Controller
         }
     }
 
-    /**
-     * Open a PayPal order for a token pack. Credits nothing.
-     */
-    public function payPalCreateTokens(Request $request): JsonResponse
+    public function createSubscriptionOrder(SubscribeRequest $request): JsonResponse
     {
-        $request->validate(['pack' => ['required', 'string', 'max:64']]);
-
         try {
-            $data = $this->tokens->beginPayPal(
+            $data = $this->service->createSubscriptionOrder(
                 $request->user(),
-                (string) $request->input('pack')
+                (string) $request->input('plan'),
+                $request->input('sport') ? (string) $request->input('sport') : null
             );
 
-            return response()->json(['status' => true, 'data' => $data]);
-        } catch (InvalidArgumentException|RuntimeException $e) {
-            return response()->json([
-                'status' => false,
-                'message' => $e->getMessage(),
-                'errors' => [],
-            ], 422);
+            return response()->json(['status' => true, 'message' => 'Order created.', 'data' => $data], 201);
+        } catch (InvalidArgumentException $e) {
+            return response()->json(['status' => false, 'message' => $e->getMessage(), 'errors' => []], 422);
         } catch (Throwable $e) {
-            Log::error('PayPal token order failed', [
-                'user_id' => optional($request->user())->id,
-                'message' => $e->getMessage(),
-            ]);
+            report($e);
 
-            return response()->json([
-                'status' => false,
-                'message' => 'Could not start the PayPal payment.',
-                'errors' => [],
-            ], 500);
+            return response()->json(['status' => false, 'message' => 'Unable to start PayPal checkout.', 'errors' => []], 502);
         }
     }
 
-    /**
-     * Capture an approved PayPal order and credit the pack.
-     */
-    public function payPalCaptureTokens(Request $request): JsonResponse
+    public function createTokenOrder(CreateTokenOrderRequest $request): JsonResponse
     {
-        $request->validate([
-            'pack' => ['required', 'string', 'max:64'],
-            'paypal_order_id' => ['required', 'string', 'max:64'],
-        ]);
-
         try {
-            $data = $this->tokens->completePayPal(
-                $request->user(),
-                (string) $request->input('pack'),
-                (string) $request->input('paypal_order_id')
-            );
+            $data = $this->service->createTokenOrder($request->user(), (string) $request->input('pack'));
 
-            return response()->json([
-                'status' => true,
-                'message' => $data['message'],
-                'data' => $data,
-            ]);
-        } catch (InvalidArgumentException|RuntimeException $e) {
-            return response()->json([
-                'status' => false,
-                'message' => $e->getMessage(),
-                'errors' => [],
-            ], 422);
+            return response()->json(['status' => true, 'message' => 'Order created.', 'data' => $data], 201);
+        } catch (InvalidArgumentException $e) {
+            return response()->json(['status' => false, 'message' => $e->getMessage(), 'errors' => []], 422);
         } catch (Throwable $e) {
-            // The money may well have moved, so this is logged loudly rather
-            // than retried: crediting twice is worse than crediting late.
-            Log::error('PayPal token capture failed', [
-                'user_id' => optional($request->user())->id,
-                'paypal_order_id' => $request->input('paypal_order_id'),
-                'message' => $e->getMessage(),
-            ]);
+            report($e);
 
-            return response()->json([
-                'status' => false,
-                'message' => 'The payment could not be completed. Please contact support before trying again.',
-                'errors' => [],
-            ], 500);
+            return response()->json(['status' => false, 'message' => 'Unable to start PayPal checkout.', 'errors' => []], 502);
         }
     }
 
@@ -174,6 +129,23 @@ class MemberCenterController extends Controller
                 'message' => 'Unable to purchase tokens.',
                 'errors' => [],
             ], 500);
+        }
+    }
+
+    public function captureOrder(Request $request, string $uuid): JsonResponse
+    {
+        try {
+            $data = $this->service->captureOrder($request->user(), $uuid);
+
+            return response()->json(['status' => true, 'message' => $data['message'], 'data' => $data]);
+        } catch (InvalidArgumentException $e) {
+            return response()->json(['status' => false, 'message' => $e->getMessage(), 'errors' => []], 404);
+        } catch (RuntimeException $e) {
+            return response()->json(['status' => false, 'message' => $e->getMessage(), 'errors' => []], 422);
+        } catch (Throwable $e) {
+            report($e);
+
+            return response()->json(['status' => false, 'message' => 'Unable to capture payment.', 'errors' => []], 502);
         }
     }
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Insidescore\Checkout;
 
 use App\Http\Controllers\Controller;
 use App\Services\Insidescore\Checkout\CheckoutService;
+use App\Services\MemberCenter\MemberCenterService;
 use App\Services\Payments\PayPalClient;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -13,7 +14,8 @@ class PayPalWebhookController extends Controller
 {
     public function __construct(
         protected PayPalClient $paypal,
-        protected CheckoutService $checkout
+        protected CheckoutService $checkout,
+        protected MemberCenterService $member
     ) {
     }
 
@@ -52,10 +54,25 @@ class PayPalWebhookController extends Controller
             ], 400);
         }
 
-        try {
-            $this->checkout->handleWebhook($event);
-        } catch (Throwable $e) {
-            report($e);
+        // Either handler failing answers 500 so PayPal retries the event (both are idempotent).
+        $failed = false;
+        foreach ([
+            fn () => $this->checkout->handleWebhook($event),
+            fn () => $this->member->handlePaypalEvent($event),
+        ] as $handler) {
+            try {
+                $handler();
+            } catch (Throwable $e) {
+                report($e);
+                $failed = true;
+            }
+        }
+
+        if ($failed) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Webhook processing failed.',
+            ], 500);
         }
 
         return response()->json([
