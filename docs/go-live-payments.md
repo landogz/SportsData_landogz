@@ -1,6 +1,6 @@
 # Payments go-live checklist
 
-Status as of **2026-12-16**. Nothing in this document has been switched on.
+Status as of **2026-12-17**. Nothing in this document has been switched on.
 
 The hold comes from the WhatsApp message of **2026-12-02**: five items before
 card payments go live, and production keys regenerated at go-live.
@@ -66,6 +66,10 @@ never reported to the experts' API. Cappers would not see their sales.
 - [ ] Set `PICKS_PURCHASE_API_ACTIVE=true` in production
 - [ ] Verify a test sale appears on the experts' side before opening to members
 
+> **Read item 9 before flipping this.** The moment reporting is on, every sale
+> is reported at its full price with no record of how it was funded, so the
+> experts' capper report counts Yellow and Blue as revenue.
+
 ### 5. Webhook registration — open, external
 
 The endpoints exist. What is missing is registering their URLs in the
@@ -111,6 +115,82 @@ real cards charged invented amounts for picks nobody made.
 
 - [ ] `PICKS_ALLOW_SAMPLE_PRICING` — absent or false in production
 - [ ] `PICKS_SAMPLE_WHEN_EMPTY` — absent or false in production
+
+### 9. Token colour does not survive the wire to the Experts app
+
+Found 2026-12-17. **Blocks item 4.**
+
+Marc's rule: a pick bought with **cash or Green** earns the capper a cut; one
+bought with **Yellow or Blue** does not, because no money came in for it.
+
+This app already enforces it. `picks_orders` carries the split per line
+(`cash_cents`, `tokens_green`, `tokens_yellow`, `tokens_blue`), and
+`PicksOrder::capperBasisCents()` is `cash_cents + tokens_green * 100`.
+
+The Experts app has no idea. `record_purchase` builds its row from a fixed
+whitelist — `order_ref`, `member_ref`, `pick_id`, `group_key`,
+`purchase_type`, `amount_cents`, `currency`, `payment_ref` — and nothing else.
+Searching `Api.php` and `sql-storefront-api.sql` for `channel`, `token`,
+`green`, `yellow`, `blue` or `tender` returns **zero hits in either file**.
+
+We do send `channel` (`card` / `token`) from `StorefrontCatalogueService:268`.
+It is never read upstream. It could not carry the rule anyway — it is one flat
+value and cannot tell Green from Blue.
+
+So `sd_purchases.amount_cents` is the **full price**, and the capper report
+(`Admin.php` → `capper_sales`) sums exactly that:
+
+```sql
+SUM(sd.amount_cents) / 100  AS gross
+GROUP BY sd.ecapper_id
+```
+
+A $30 pick paid entirely in Blue reports **$30 of capper gross upstream** while
+this side correctly says the basis is **$0**. Two systems, two numbers, nothing
+to reconcile them with — the colour never crossed the wire.
+
+Nothing has been sent yet (`PICKS_PURCHASE_API_ACTIVE=false`), so no report is
+wrong today. Turning item 4 on is what makes it wrong.
+
+The fix is a change to the **Experts repo**, not this one. This side already
+holds every number it would need to send:
+
+- [ ] Add `cash_cents`, `tokens_green`, `tokens_playbucks` to `sd_purchases` (nullable — old rows have no split)
+- [ ] Read all three in `record_purchase`, defaulting to `amount_cents` in cash when absent, so existing callers are unchanged
+- [ ] Change `capper_sales` gross to `cash_cents + tokens_green`, falling back to `amount_cents` where the split is null
+- [ ] Send the three fields from `StorefrontCatalogueService::recordPurchase()`
+- [ ] Carry the rule into the Experts repo's own notes — here it lives only in `docs/picks/tokens-rules.md` ("What a capper earns on"), which nobody working on that side reads
+
+**This collides with an existing prompt.** `prompt-devexperts-settle-purchase.md`
+carries the hard rule *"No schema change. Every column needed already exists."*
+That was true when it was written and is no longer true: the capper share cannot
+be computed correctly without the three new columns above. Whoever runs that
+prompt needs to know the rule has been superseded, or they will correctly refuse
+to add them.
+
+### 10. `settle_purchase` is specced but not built
+
+Confirmed 2026-12-17. **Already known** — recorded here because it sits in the
+same reporting path and nothing on this checklist pointed at it.
+
+`StorefrontCatalogueService::settlePurchase()` posts to a `settle_purchase`
+endpoint that does not exist yet. On the Experts branch checked out locally —
+`feature/picks-matchup-and-delegation`, in sync with its remote — `Api.php`
+defines `get_picks`, `record_purchase`, `get_pick_content` and
+`get_purchase_results`, and nothing else. That call would 404.
+
+This is not a discovery. `docs/prompt-devexperts-settle-purchase.md` specifies
+the endpoint in full, and `picks-payments-blocker-status.md` lists it as
+prompt 2 of 4. It has simply never been run, because it is untestable until
+the signing secret exists (prompt 1).
+
+Without it, a PAW order is filed `PENDING` upstream and never moves, so
+`capper_sales` counts **every PAW order's full amount in gross whether the play
+won or lost** — inflating the share of any capper whose plays lose.
+
+- [ ] Run prompt 1 (signing secret) — `settle_purchase` is untestable before it
+- [ ] Run `prompt-devexperts-settle-purchase.md` against the Experts repo
+- [ ] Exercise one PAW settlement end to end once item 4 is on — a silent 404 here leaves every PAW order counted at full gross forever
 
 ---
 
