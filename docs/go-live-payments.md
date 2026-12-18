@@ -1,6 +1,6 @@
 # Payments go-live checklist
 
-Status as of **2026-12-17**. Nothing in this document has been switched on.
+Status as of **2026-12-18**. Nothing in this document has been switched on.
 
 The hold comes from the WhatsApp message of **2026-12-02**: five items before
 card payments go live, and production keys regenerated at go-live.
@@ -193,6 +193,63 @@ won or lost** — inflating the share of any capper whose plays lose.
 - [ ] Exercise one PAW settlement end to end once item 4 is on — a silent 404 here leaves every PAW order counted at full gross forever
 
 ---
+
+### 11. Eric's MR review — 2026-12-18
+
+Eric reviewed the Picks MR and cleared it to merge and deploy **with payments
+off**: blockers 1–4 properly fixed, defaults safe. He found two things that had
+to be fixed before card payments are turned on. Both were real, both are fixed
+in `33e38424`, and both are covered by tests that fail against the old code.
+
+**A. A declined card unlocked paid picks.** `AuthorizeNetWebhook::handle()`
+took the status from `eventType` alone and never read `payload.responseCode`.
+Authorize.Net sends `authcapture.created` for a transaction its fraud filter
+declined — `responseCode` 2, with a real transaction id — so the order became
+`captured` and the buyer owned the pick. `mayMoveTo()` also allowed
+`failed → captured`, so an order already written off could be flipped to paid.
+
+Now a `responseCode` present and not 1 is never acted on, whatever the event
+says; an absent one may still release a void or refund but never a capture or
+an authorisation; and `failed` is terminal for webhooks.
+
+**B. A charge that timed out was thrown away.** On `unreachable` or
+`bad_response` the card may well have been charged. Those rows were marked
+`failed` with no transaction id, which put them beyond every recovery path at
+once — `picks:reconcile-orders` only scans `pending`, and the webhook matches
+on transaction id. They now stay `pending`, which lands them in reconcile's
+"reached the gateway and was never recorded" list.
+
+Two consequences, both deliberate: the tokens are **not** handed back on an
+unresolved charge (the order is still live, and returning them on a charge that
+did go through leaves the member with their tokens *and* a debited card), and
+the member is told `payment_unconfirmed`, not that the payment failed.
+
+**Also fixed from the same review:**
+
+- Nothing stopped buying the same pick twice — in one cart, or one already
+  owned. Both are now refused (`duplicate_in_cart`, `already_owned`). The
+  ownership check counts `captured`, `authorized` and `pending` only, so a
+  refunded, voided or failed order still allows a repurchase.
+- `picks:collect-paw` logged a failure every 15 minutes while the gateway was
+  off, with no holds in the system. It now exits cleanly when there is nothing
+  to settle, and still fails loudly when holds are waiting.
+
+**Still open from that review — needs a decision, not a guess:**
+
+- `idempotency_key` exists on `picks_orders` as a unique column and is still
+  never written. The duplicate guard above covers the harm Eric named, but it
+  does not protect against the same cart being submitted twice in the same
+  instant (a double-click, a retry). Doing that properly needs a key the
+  **page** supplies and reuses across retries; deriving one server-side from
+  member + pick would permanently block legitimate repurchases after a refund.
+  Left undone on purpose.
+
+**Eric's heads-up, not a bug:** after deploy, `/picks` shows analysis only for
+picks bought by card. While payments are off, anyone buying through the old
+record-only path sees "Analysis posting soon."
+
+His message was cut off mid-sentence at "the `settle_purchase` MR on the
+experts side, Marc's…" — the rest of that list has not been read.
 
 ## 4. The switch itself
 

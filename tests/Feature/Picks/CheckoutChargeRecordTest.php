@@ -618,4 +618,113 @@ class CheckoutChargeRecordTest extends PicksDatabaseTestCase
             'unreadable reply' => ['bad_response'],
         ];
     }
+
+    // -----------------------------------------------------------------
+    // Nothing is bought twice
+    //
+    // Raised by Eric, 2026-12-18. The same pick could sit in one cart
+    // twice, and a pick already owned could be bought again. Either way the
+    // member is charged a second time for something they already have.
+    // -----------------------------------------------------------------
+
+    public function test_the_same_pick_twice_in_one_cart_is_refused(): void
+    {
+        $result = $this->checkout([$this->item(1), $this->item(1)]);
+
+        $this->assertFalse($result['ok']);
+        $this->assertSame('duplicate_in_cart', $result['code']);
+        $this->assertSame(0, PicksOrder::query()->count(), 'Nothing may be written, and nothing charged.');
+    }
+
+    /** @dataProvider ownedStatuses */
+    public function test_a_pick_already_owned_cannot_be_bought_again(string $status): void
+    {
+        $this->ownedOrder(1, $status);
+
+        $result = $this->checkout([$this->item(1)]);
+
+        $this->assertFalse($result['ok']);
+        $this->assertSame('already_owned', $result['code']);
+
+        // Still just the one order - the pre-existing one.
+        $this->assertSame(1, PicksOrder::query()->count());
+    }
+
+    /**
+     * The statuses that must NOT block a repurchase.
+     *
+     * A refunded, voided or failed order means the member does not have the
+     * pick. Blocking those would lock someone out of a pick they tried to buy
+     * and never got, which is worse than the bug this guard fixes.
+     *
+     * @dataProvider unownedStatuses
+     */
+    public function test_a_refunded_or_failed_pick_can_be_bought_again(string $status): void
+    {
+        $this->ownedOrder(1, $status);
+
+        $result = $this->checkout([$this->item(1)]);
+
+        $this->assertTrue(
+            $result['ok'],
+            'A '.$status.' order does not mean the member owns the pick.'
+        );
+    }
+
+    /** The guard must not touch an ordinary cart of different picks. */
+    public function test_a_cart_of_different_picks_still_goes_through(): void
+    {
+        $result = $this->checkout([$this->item(1), $this->item(2), $this->item(3)]);
+
+        $this->assertTrue($result['ok']);
+        $this->assertSame(3, PicksOrder::query()->count());
+    }
+
+    /** One member owning a pick does not stop anybody else buying it. */
+    public function test_another_members_order_does_not_block_the_buyer(): void
+    {
+        $this->ownedOrder(1, PicksOrder::STATUS_CAPTURED, 'someone-else');
+
+        $result = $this->checkout([$this->item(1)]);
+
+        $this->assertTrue($result['ok'], 'The guard is per member, not per pick.');
+    }
+
+    /** @return array<string, array{string}> */
+    public static function ownedStatuses(): array
+    {
+        return [
+            'paid for' => [PicksOrder::STATUS_CAPTURED],
+            'a PAW hold' => [PicksOrder::STATUS_AUTHORIZED],
+            'a charge in flight' => [PicksOrder::STATUS_PENDING],
+        ];
+    }
+
+    /** @return array<string, array{string}> */
+    public static function unownedStatuses(): array
+    {
+        return [
+            'refunded' => [PicksOrder::STATUS_REFUNDED],
+            'voided' => [PicksOrder::STATUS_VOIDED],
+            'failed' => [PicksOrder::STATUS_FAILED],
+        ];
+    }
+
+    private function ownedOrder(int $pickId, string $status, string $memberRef = 'm-1'): PicksOrder
+    {
+        return PicksOrder::create([
+            'order_ref' => 'SD-OWNED-'.$pickId.'-'.$status.'-'.$memberRef,
+            'cart_ref' => 'CART-OWNED-'.$pickId.'-'.$status,
+            'member_ref' => $memberRef,
+            'pick_id' => $pickId,
+            'purchase_type' => 'PREPAID',
+            'status' => $status,
+            'amount_cents' => 2500,
+            'currency' => 'USD',
+            'gateway' => 'authorizenet',
+            'channel' => 'card',
+            'bought_at' => now(),
+            'meta' => [],
+        ]);
+    }
 }

@@ -115,6 +115,87 @@ class CheckoutService
             );
         }
 
+        // ------------------------------------------------------------------
+        // Nothing may be bought twice.
+        //
+        // Raised by Eric, 2026-12-18. Neither half of this was checked: the
+        // same pick could sit in one cart twice, and a pick already owned
+        // could be bought again. Both charge the member a second time for
+        // something they already have, and the second charge is as real as
+        // the first.
+        //
+        // Refused outright rather than quietly de-duplicated. Dropping a line
+        // silently would charge a total the page never showed, which is its
+        // own kind of wrong - the member should see what happened and decide.
+        // ------------------------------------------------------------------
+        $keyOf = static function (array $i): string {
+            $pickId = isset($i['pick_id']) && $i['pick_id'] !== null ? (string) $i['pick_id'] : '';
+            $groupKey = isset($i['group_key']) && $i['group_key'] !== null ? (string) $i['group_key'] : '';
+
+            return $groupKey !== '' ? 'g:'.$groupKey : 'p:'.$pickId;
+        };
+
+        $keys = array_map($keyOf, $items);
+
+        if (count($keys) !== count(array_unique($keys))) {
+            return $this->fail(
+                'duplicate_in_cart',
+                'The same pick is in your cart more than once. Please remove the duplicate and try again.'
+            );
+        }
+
+        // Already owned. Only statuses that mean they HAVE it, or are in the
+        // middle of paying for it:
+        //
+        //   captured   paid for outright
+        //   authorized a PAW hold - they have the pick, the money comes later
+        //   pending    a charge in flight, including one being reconciled
+        //
+        // refunded, voided and failed are deliberately absent. Those members
+        // do not have the pick and must be able to buy it again.
+        $owned = PicksOrder::query()
+            ->where('member_ref', $memberRef)
+            ->whereIn('status', [
+                PicksOrder::STATUS_CAPTURED,
+                PicksOrder::STATUS_AUTHORIZED,
+                PicksOrder::STATUS_PENDING,
+            ])
+            ->where(function ($q) use ($items) {
+                foreach ($items as $i) {
+                    $groupKey = isset($i['group_key']) && $i['group_key'] !== null ? (string) $i['group_key'] : '';
+                    $pickId = isset($i['pick_id']) && $i['pick_id'] !== null ? (string) $i['pick_id'] : '';
+
+                    if ($groupKey !== '') {
+                        $q->orWhere('group_key', $groupKey);
+                    } elseif ($pickId !== '') {
+                        $q->orWhere('pick_id', $pickId);
+                    }
+                }
+            })
+            ->get();
+
+        if ($owned->isNotEmpty()) {
+            // Said plainly, because the two cases need different actions from
+            // the member: one is already theirs to read, the other is money
+            // already in flight that they must not send again.
+            $inFlight = $owned->where('status', PicksOrder::STATUS_PENDING)->isNotEmpty();
+
+            Log::info('picks.duplicate_purchase_refused', [
+                'member_ref' => $memberRef,
+                'orders' => $owned->pluck('order_ref')->all(),
+                'in_flight' => $inFlight,
+            ]);
+
+            return $this->fail(
+                'already_owned',
+                $inFlight
+                    ? 'A payment for one of these picks is still going through. '
+                      .'Please wait for it to finish rather than paying again.'
+                    : 'You already own one of these picks. It is on your picks page.',
+                ['orders' => $owned->pluck('order_ref')->all()]
+            );
+        }
+
         // 1. Price on the server.
         $priced = [];
         $rejected = [];

@@ -5,6 +5,7 @@ namespace Tests\Feature\Picks;
 use App\Models\Picks\PicksOrder;
 use App\Services\Payments\AuthorizeNetGateway;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Artisan;
 use Mockery;
 
 /**
@@ -29,6 +30,19 @@ class CollectPawHoldsTest extends PicksDatabaseTestCase
     {
         Mockery::close();
         parent::tearDown();
+    }
+
+    /** A gateway that is switched off, as it is while payments are not live. */
+    private function gatewayOff(): AuthorizeNetGateway
+    {
+        $gateway = Mockery::mock(AuthorizeNetGateway::class);
+        $gateway->shouldReceive('isReady')->andReturn(false);
+        $gateway->shouldNotReceive('capture');
+        $gateway->shouldNotReceive('void');
+
+        $this->app->instance(AuthorizeNetGateway::class, $gateway);
+
+        return $gateway;
     }
 
     /**
@@ -334,5 +348,40 @@ class CollectPawHoldsTest extends PicksDatabaseTestCase
 
         $this->assertTrue(data_get($order->fresh()->meta, 'settled.reported'));
         Http::assertSent(fn ($r) => str_contains($r->url(), 'settle_purchase'));
+    }
+
+    // -----------------------------------------------------------------
+    // Quiet when there is nothing to do
+    //
+    // Raised by Eric, 2026-12-18: with the gateway off the scheduler logged
+    // a failure every 15 minutes, with no holds in the system. A monitor
+    // that cries wolf four times an hour is one nobody reads by the time it
+    // matters.
+    // -----------------------------------------------------------------
+
+    public function test_no_gateway_and_no_holds_exits_cleanly(): void
+    {
+        $this->gatewayOff();
+
+        $code = Artisan::call('picks:collect-paw');
+
+        $this->assertSame(
+            0,
+            $code,
+            'With no holds there is nothing the missing gateway could have done.'
+        );
+        $this->assertStringContainsString('no holds to settle', Artisan::output());
+    }
+
+    public function test_no_gateway_with_holds_waiting_still_fails_loudly(): void
+    {
+        $this->gatewayOff();
+        $this->grade(1, 'WIN');
+        $this->hold('SD-1', 1);
+
+        $code = Artisan::call('picks:collect-paw');
+
+        $this->assertSame(1, $code, 'A hold waiting with no gateway is a real failure.');
+        $this->assertStringContainsString('Gateway not configured', Artisan::output());
     }
 }
