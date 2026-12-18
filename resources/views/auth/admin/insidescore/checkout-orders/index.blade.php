@@ -108,5 +108,5 @@
     csrf: @json(csrf_token()),
   };
 </script>
-<script src="{{ asset('js/modules/insidescore-checkout/orders-admin.js') }}?v=5"></script>
+<script src="{{ asset('js/modules/insidescore-checkout/orders-admin.js') }}?v=6"></script>
 @endpush
