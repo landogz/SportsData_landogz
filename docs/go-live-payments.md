@@ -244,6 +244,48 @@ the member is told `payment_unconfirmed`, not that the payment failed.
   member + pick would permanently block legitimate repurchases after a refund.
   Left undone on purpose.
 
+### 12. The ownership guard cannot see legacy purchases
+
+Found while checking whether the Experts app needed matching changes for
+item 11. It did not — but this turned up.
+
+The `already_owned` guard added in `75e099ea` reads local `picks_orders` only.
+The legacy `POST /api/v1/picks/record-purchase` writes **no local row at all**
+— it calls `recordPurchases()` straight through to the Experts app. So a pick
+acquired that way is invisible to the guard, and could in principle be bought
+again by card.
+
+**Largely self-limiting.** `unpaidRecordingAllowed()` falls back to
+`! config('authorizenet.enabled')`, so the legacy route closes itself the
+moment cards go live. That leaves one residual window: picks bought through
+the legacy path *before* go-live that are still on sale *after* it. Narrow,
+because picks are tied to games — but not zero for packages sharing a
+`group_key`, which outlive a single fixture.
+
+**The Experts app cannot answer this today.** `get_purchase_results` is
+settlement-only (`WHERE p.is_done = 'Y'`, filtered by grading date), so it
+cannot say whether a member owns an *ungraded* pick currently on sale.
+Closing the gap properly would need a new "what does this member own"
+endpoint upstream.
+
+Not recommending that. The window is small, it shuts permanently at go-live,
+and a new endpoint on the money path carries more risk than the case it
+covers. Recorded so the decision is visible rather than forgotten — if
+packages are found spanning the go-live date, revisit it.
+
+**What the Experts app did NOT need.** Checked and confirmed, so nobody
+repeats the work:
+
+- `record_purchase` is already idempotent on `(source, order_ref)` — it checks
+  before inserting and returns `duplicate: true`, re-checking on insert race.
+  Item 11's fix B means a sale can now be reported days late and possibly
+  twice; neither double-counts capper revenue.
+- `pending` is deliberately absent from `SalesLedgerService::BILLABLE`, so an
+  unresolved order is not reportable until a person moves it to `captured`.
+  The existing retry endpoint then covers it. No new endpoint needed.
+- The `responseCode` check, the duplicate guard and the `collect-paw` reorder
+  never cross the wire.
+
 **Eric's heads-up, not a bug:** after deploy, `/picks` shows analysis only for
 picks bought by card. While payments are off, anyone buying through the old
 record-only path sees "Analysis posting soon."
