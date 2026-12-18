@@ -202,7 +202,11 @@ Only after everything above.
 - [ ] Regenerate production Authorize.Net keys: login id, transaction key, signature key, public client key
 - [ ] `ANET_ENV=live`, `ANET_ENABLED=true`
 - [ ] Regenerate PayPal live credentials; `PAYPAL_MODE=live`, `PAYPAL_CLIENT_ID`, `PAYPAL_SECRET`, `PAYPAL_WEBHOOK_ID`
-- [ ] `php artisan config:cache` after the environment changes
+- [ ] **Do not run `config:cache`.** A `.env` edit takes effect on the next
+      request. Parts of this app call `env()` outside `config/`, and caching
+      config makes those return nothing — it has already 500'd `/picks` and
+      killed the WeatherAPI key. If a change does not take, `config:clear`.
+      See `docs/server-rebuild-ubuntu-2026.md` ("Config is not cached").
 - [ ] One real card for the smallest pack, then refund it
 - [ ] One real PayPal purchase, then refund it
 - [ ] Confirm `token_ledger_entries` reconciles for both buyers
