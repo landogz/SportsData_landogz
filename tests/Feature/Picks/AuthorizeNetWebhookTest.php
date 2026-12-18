@@ -52,19 +52,38 @@ class AuthorizeNetWebhookTest extends PicksDatabaseTestCase
         );
     }
 
-    private function event(string $type, string $transactionId, string $notificationId = 'n-1'): string
-    {
+    /**
+     * A notification as Authorize.Net sends it.
+     *
+     * responseCode defaults to 1 (approved) because that is what a real
+     * payment carries. Pass 2 for a decline, or null to leave the field out
+     * entirely — both are refused for anything that would grant access.
+     *
+     * @param  int|null  $responseCode  1 approved · 2 declined · 3 error · 4 held
+     */
+    private function event(
+        string $type,
+        string $transactionId,
+        string $notificationId = 'n-1',
+        ?int $responseCode = 1
+    ): string {
+        $payload = ['id' => $transactionId, 'entityName' => 'transaction'];
+
+        if ($responseCode !== null) {
+            $payload['responseCode'] = $responseCode;
+        }
+
         return json_encode([
             'notificationId' => $notificationId,
             'eventType' => $type,
-            'payload' => ['id' => $transactionId, 'entityName' => 'transaction'],
+            'payload' => $payload,
         ]);
     }
 
-    private function order(string $status, string $txn = 'txn-1'): PicksOrder
+    private function order(string $status, string $txn = 'txn-1', string $orderRef = 'SD-1'): PicksOrder
     {
         return PicksOrder::create([
-            'order_ref' => 'SD-1',
+            'order_ref' => $orderRef,
             'cart_ref' => 'CART-1',
             'member_ref' => 'm-1',
             'pick_id' => 1,
@@ -244,5 +263,133 @@ class AuthorizeNetWebhookTest extends PicksDatabaseTestCase
             ->assertJson(['reason' => 'unknown_transaction']);
 
         $this->assertSame(PicksOrder::STATUS_AUTHORIZED, $order->fresh()->status);
+    }
+
+    // -----------------------------------------------------------------
+    // The event type is not the outcome
+    //
+    // Reported by Eric, 2026-12-18, reviewing the Picks MR. The handler read
+    // eventType and nothing else, and mayMoveTo() allowed failed -> captured.
+    // Authorize.Net sends authcapture.created for a transaction its fraud
+    // filter declined, with responseCode 2 and a real transaction id, so a
+    // declined card unlocked the pick.
+    // -----------------------------------------------------------------
+
+    public function test_a_declined_capture_does_not_unlock_the_pick(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_PENDING);
+
+        // The exact shape Eric described: the "created" event, a real
+        // transaction id, and responseCode 2 for an FDS/AVS decline.
+        $body = $this->event('net.authorize.payment.authcapture.created', 'txn-1', 'n-1', 2);
+
+        $this->send($body)->assertOk();
+
+        $this->assertSame(
+            PicksOrder::STATUS_PENDING,
+            $order->fresh()->status,
+            'A declined payment must never move an order to captured.'
+        );
+    }
+
+    public function test_a_declined_authorization_does_not_authorize(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_PENDING);
+        $body = $this->event('net.authorize.payment.authorization.created', 'txn-1', 'n-1', 2);
+
+        $this->send($body)->assertOk();
+
+        $this->assertSame(PicksOrder::STATUS_PENDING, $order->fresh()->status);
+    }
+
+    /** 3 is a gateway error and 4 is held for review. Neither is money taken. */
+    public function test_only_response_code_one_is_treated_as_paid(): void
+    {
+        foreach ([2, 3, 4] as $code) {
+            $order = $this->order(PicksOrder::STATUS_PENDING, 'txn-'.$code, 'SD-'.$code);
+            $body = $this->event(
+                'net.authorize.payment.authcapture.created',
+                'txn-'.$code,
+                'n-'.$code,
+                $code
+            );
+
+            $this->send($body)->assertOk();
+
+            $this->assertSame(
+                PicksOrder::STATUS_PENDING,
+                $order->fresh()->status,
+                'responseCode '.$code.' is not an approval.'
+            );
+        }
+    }
+
+    /**
+     * No code at all cannot grant access either.
+     *
+     * Missing a real payment is recoverable - the row stays pending and
+     * reconcile lists it. Granting an unpaid one is not.
+     */
+    public function test_a_capture_with_no_response_code_is_not_applied(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_PENDING);
+        $body = $this->event('net.authorize.payment.authcapture.created', 'txn-1', 'n-1', null);
+
+        $this->send($body)->assertOk();
+
+        $this->assertSame(PicksOrder::STATUS_PENDING, $order->fresh()->status);
+    }
+
+    /**
+     * A void with no code still applies.
+     *
+     * Voids and refunds take access away. They cannot hand anything out, so
+     * holding them back for a missing field would only strand an order in a
+     * paid state after the money had gone.
+     */
+    public function test_a_void_with_no_response_code_still_applies(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_AUTHORIZED);
+        $body = $this->event('net.authorize.payment.void.created', 'txn-1', 'n-1', null);
+
+        $this->send($body)->assertOk();
+
+        $this->assertSame(PicksOrder::STATUS_VOIDED, $order->fresh()->status);
+    }
+
+    /** A failed order is never revived, even by a perfectly approved capture. */
+    public function test_a_failed_order_cannot_be_captured_by_a_webhook(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_FAILED);
+        $body = $this->event('net.authorize.payment.authcapture.created', 'txn-1');
+
+        $this->send($body)->assertOk();
+
+        $this->assertSame(
+            PicksOrder::STATUS_FAILED,
+            $order->fresh()->status,
+            'failed -> captured was the second half of the exploit.'
+        );
+    }
+
+    public function test_a_failed_order_cannot_be_authorized_by_a_webhook(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_FAILED);
+        $body = $this->event('net.authorize.payment.authorization.created', 'txn-1');
+
+        $this->send($body)->assertOk();
+
+        $this->assertSame(PicksOrder::STATUS_FAILED, $order->fresh()->status);
+    }
+
+    /** The good path still works - this is a narrowing, not a wall. */
+    public function test_an_approved_capture_still_captures(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_PENDING);
+        $body = $this->event('net.authorize.payment.authcapture.created', 'txn-1', 'n-1', 1);
+
+        $this->send($body)->assertOk();
+
+        $this->assertSame(PicksOrder::STATUS_CAPTURED, $order->fresh()->status);
     }
 }

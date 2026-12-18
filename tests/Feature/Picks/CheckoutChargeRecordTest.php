@@ -78,6 +78,43 @@ class CheckoutChargeRecordTest extends PicksDatabaseTestCase
         return $gateway;
     }
 
+    /**
+     * A gateway whose call did not resolve: a timeout, or a reply we could
+     * not read. Note what it does NOT return - no transaction id, no response
+     * code. That is the whole difficulty: nothing downstream can match on it.
+     */
+    private function unresolvedGateway(string $status): AuthorizeNetGateway
+    {
+        $gateway = Mockery::mock(AuthorizeNetGateway::class);
+        $gateway->shouldReceive('isReady')->andReturn(true);
+        $gateway->shouldReceive('charge')->andReturn([
+            'ok' => false,
+            'status' => $status,
+            'transaction_id' => null,
+            'auth_code' => null,
+            'response_code' => null,
+            'message' => $status === 'unreachable'
+                ? 'We could not reach the card network. Please try again.'
+                : 'The card network returned something we could not read.',
+            'card_last4' => null,
+            'card_brand' => null,
+        ]);
+
+        return $gateway;
+    }
+
+    /** @param list<array<string, mixed>> $items */
+    private function checkoutUnresolved(array $items, string $status): array
+    {
+        $service = new CheckoutService(
+            $this->prices(),
+            $this->unresolvedGateway($status),
+            $this->catalogue(true)
+        );
+
+        return $service->checkout($items, 'm-1', 1, 'COMMON.ACCEPT.INAPP.PAYMENT', 'tok_'.uniqid(), 'card');
+    }
+
     private function catalogue(bool $reports = true): StorefrontCatalogueService
     {
         $catalogue = Mockery::mock(StorefrontCatalogueService::class);
@@ -497,5 +534,88 @@ class CheckoutChargeRecordTest extends PicksDatabaseTestCase
         $service->checkout([$this->item(1)], 'm-1', 1, 'COMMON.ACCEPT.INAPP.PAYMENT', 'tok_y', 'card');
 
         $this->assertNull(PicksOrder::query()->value('ecapper_id'));
+    }
+
+    // -----------------------------------------------------------------
+    // A charge whose outcome we never learned
+    //
+    // Reported by Eric, 2026-12-18. A timeout or an unreadable reply was
+    // written off as failed. The card may well have been charged - failed
+    // rows carry no transaction id, picks:reconcile-orders only scans
+    // pending, and the webhook matches on transaction id, so nothing could
+    // ever find them again. The buyer had paid and had nothing.
+    // -----------------------------------------------------------------
+
+    /**
+     * @dataProvider unresolvedStatuses
+     */
+    public function test_an_unresolved_charge_stays_pending(string $status): void
+    {
+        $result = $this->checkoutUnresolved([$this->item(1)], $status);
+
+        $this->assertFalse($result['ok']);
+
+        $order = PicksOrder::query()->first();
+        $this->assertSame(
+            PicksOrder::STATUS_PENDING,
+            $order->status,
+            $status.' means we do not know, not that it failed. Marked failed, '
+            .'the row is invisible to reconcile and to the webhook, and the money is lost.'
+        );
+    }
+
+    /**
+     * @dataProvider unresolvedStatuses
+     */
+    public function test_an_unresolved_charge_is_visible_to_reconcile(string $status): void
+    {
+        $this->checkoutUnresolved([$this->item(1)], $status);
+
+        $order = PicksOrder::query()->first();
+
+        // This pair is exactly what ReconcileOrders partitions on: pending,
+        // with the gateway provably reached. Anything else lands in the
+        // "never reached the gateway" bucket, which --abandon may close out.
+        $this->assertSame(PicksOrder::STATUS_PENDING, $order->status);
+        $this->assertNotNull(
+            $order->charge_attempted_at,
+            'Without this the row reads as abandoned and can be written off.'
+        );
+    }
+
+    /**
+     * @dataProvider unresolvedStatuses
+     */
+    public function test_an_unresolved_charge_does_not_claim_the_payment_failed(string $status): void
+    {
+        $result = $this->checkoutUnresolved([$this->item(1)], $status);
+
+        $this->assertSame(
+            'payment_unconfirmed',
+            $result['code'] ?? null,
+            'Telling someone their payment failed when their card may be debited '
+            .'is the one answer guaranteed to be wrong half the time.'
+        );
+    }
+
+    /** A real decline is still a real decline - this must not swallow those. */
+    public function test_a_declined_charge_is_still_marked_failed(): void
+    {
+        $this->checkout([$this->item(1)], false);
+
+        $this->assertSame(
+            PicksOrder::STATUS_FAILED,
+            PicksOrder::query()->first()->status,
+            'A decline is a known outcome. Leaving it pending would strand it in reconcile forever.'
+        );
+    }
+
+    /** @return array<string, array{string}> */
+    public static function unresolvedStatuses(): array
+    {
+        return [
+            'timed out' => ['unreachable'],
+            'unreadable reply' => ['bad_response'],
+        ];
     }
 }

@@ -25,6 +25,23 @@ class AuthorizeNetWebhook
     private const SEEN_TTL_HOURS = 72;
 
     /**
+     * Authorize.Net's transaction response codes.
+     *
+     *   1 approved · 2 declined · 3 error · 4 held for review
+     *
+     * Only 1 means money moved. A decline still carries a transaction id and
+     * still arrives as a "created" event, so the event type alone says
+     * nothing about whether the charge succeeded.
+     */
+    private const RESPONSE_APPROVED = 1;
+
+    /** Statuses that hand the buyer their picks. These need proof of payment. */
+    private const GRANTING = [
+        PicksOrder::STATUS_AUTHORIZED,
+        PicksOrder::STATUS_CAPTURED,
+    ];
+
+    /**
      * Event types we act on. Anything else is acknowledged and ignored —
      * refusing unknown events would make Authorize.Net retry them forever.
      */
@@ -133,6 +150,44 @@ class AuthorizeNetWebhook
 
         $status = self::HANDLED[$type];
 
+        // ------------------------------------------------------------------
+        // The event type is NOT the outcome.
+        //
+        // Authorize.Net sends authcapture.created for a transaction its fraud
+        // filter declined (FDS/AVS), with responseCode 2 and a real
+        // transaction id. Reading the type alone turned that into a captured
+        // order, and the buyer owned the pick without paying for it.
+        //
+        // So: a code that is present and not 1 is never acted on, whatever
+        // the event says. A code that is ABSENT may still release a void or a
+        // refund - those take access away and cannot hand anything out - but
+        // never a capture or an authorisation. An unexplained capture is left
+        // alone and the order stays pending, where picks:reconcile-orders
+        // lists it for somebody to check against the portal. Missing a real
+        // payment is recoverable; granting an unpaid one is not.
+        // ------------------------------------------------------------------
+        $responseCode = $event['payload']['responseCode'] ?? null;
+        $granting = in_array($status, self::GRANTING, true);
+
+        if ($responseCode !== null && (int) $responseCode !== self::RESPONSE_APPROVED) {
+            Log::warning('anet.webhook_not_approved', [
+                'type' => $type,
+                'transaction_id' => $transactionId,
+                'response_code' => (int) $responseCode,
+            ]);
+
+            return ['handled' => true, 'reason' => 'not_approved', 'orders' => 0];
+        }
+
+        if ($responseCode === null && $granting) {
+            Log::warning('anet.webhook_no_response_code', [
+                'type' => $type,
+                'transaction_id' => $transactionId,
+            ]);
+
+            return ['handled' => true, 'reason' => 'no_response_code', 'orders' => 0];
+        }
+
         $orders = PicksOrder::where('gateway_transaction_id', $transactionId)->get();
 
         if ($orders->isEmpty()) {
@@ -188,6 +243,25 @@ class AuthorizeNetWebhook
 
         // Terminal states. Nothing reopens them.
         if (in_array($from, [PicksOrder::STATUS_REFUNDED, PicksOrder::STATUS_VOIDED], true)) {
+            return false;
+        }
+
+        // A failed order is never revived by a webhook.
+        //
+        // This used to be allowed, so failed -> captured was reachable: a
+        // declined charge that we had already recorded as failed could be
+        // flipped to paid by a later notification. Combined with reading the
+        // event type as the outcome, that was the whole exploit.
+        //
+        // The legitimate case this seems to block - a charge that really did
+        // go through but whose reply we lost - is handled where it belongs.
+        // CheckoutService no longer marks those failed at all; it leaves them
+        // pending, which is both true and visible to picks:reconcile-orders.
+        if ($from === PicksOrder::STATUS_FAILED) {
+            Log::warning('anet.webhook_refused_on_failed_order', [
+                'to' => $to,
+            ]);
+
             return false;
         }
 

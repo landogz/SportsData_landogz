@@ -35,6 +35,15 @@ use Illuminate\Support\Str;
  */
 class CheckoutService
 {
+    /**
+     * Gateway statuses that mean "we do not know", not "it failed".
+     *
+     * AuthorizeNetGateway returns these when the call timed out or the reply
+     * could not be read. The charge may have gone through. An order in this
+     * state is left pending so picks:reconcile-orders can surface it.
+     */
+    private const UNKNOWN_OUTCOME = ['unreachable', 'bad_response'];
+
     protected TokenSpendPlanner $planner;
 
     protected TokenLedgerService $ledger;
@@ -353,9 +362,36 @@ class CheckoutService
             $result = $this->paidByTokens();
         }
 
+        // ------------------------------------------------------------------
+        // Not every failure is a decline. Two of them mean we do not KNOW.
+        //
+        // 'unreachable' is a timeout or a dead connection; 'bad_response' is
+        // a reply we could not parse. In both, the request may well have
+        // reached Authorize.Net and the card may well have been charged - we
+        // simply never heard. Writing those rows off as failed lost the money
+        // outright: failed rows carry no transaction id, picks:reconcile-orders
+        // only scans pending, and the webhook matches on transaction id, so
+        // nothing downstream could ever find them again. The buyer had paid
+        // and had nothing, and the only trace was a log line.
+        //
+        // So an unknown outcome stays PENDING. charge_attempted_at was
+        // stamped before the call, which puts the row straight into
+        // reconcile's "reached the gateway and was never recorded" list,
+        // where it is looked up in the portal by cart_ref - the same string
+        // we send as the invoice number.
+        // ------------------------------------------------------------------
+        $outcomeUnknown = ! $result['ok']
+            && in_array($result['status'] ?? '', self::UNKNOWN_OUTCOME, true);
+
         // A declined card leaves the tokens spent against a sale that never
         // happened. Hand them back before anything else.
-        if (! $result['ok'] && $plan !== null) {
+        //
+        // Only on a definite decline. When the outcome is unknown the order
+        // is still live, so the tokens stay spent against it: handing them
+        // back on a charge that did go through would give the member their
+        // tokens AND their card debited. Whoever resolves the row in the
+        // portal resolves the tokens with it.
+        if (! $result['ok'] && ! $outcomeUnknown && $plan !== null) {
             $this->ledger->reverse($member, $plan, $cartRef, [
                 'why' => 'card declined',
                 'response_code' => $result['response_code'] ?? null,
@@ -363,9 +399,11 @@ class CheckoutService
         }
 
         // 6. Record what happened against every row.
-        $status = $result['ok']
-            ? ($hold ? PicksOrder::STATUS_AUTHORIZED : PicksOrder::STATUS_CAPTURED)
-            : PicksOrder::STATUS_FAILED;
+        $status = match (true) {
+            $result['ok'] => $hold ? PicksOrder::STATUS_AUTHORIZED : PicksOrder::STATUS_CAPTURED,
+            $outcomeUnknown => PicksOrder::STATUS_PENDING,
+            default => PicksOrder::STATUS_FAILED,
+        };
 
         // All rows or none. A cart charged once must not end up half recorded:
         // the paid-for rows that did not get written would stay pending, which
@@ -393,6 +431,22 @@ class CheckoutService
                 'status' => $result['status'],
                 'total_cents' => $total,
             ]);
+
+            if ($outcomeUnknown) {
+                // Deliberately not "payment failed". We do not know that, and
+                // telling someone their payment failed when their card may be
+                // debited is the one answer guaranteed to be wrong half the
+                // time. They are told it is unresolved and that nobody will
+                // be charged twice, because the row is pending and reconcile
+                // has it.
+                return $this->fail(
+                    'payment_unconfirmed',
+                    'We could not confirm this payment with the card network. '
+                    .'Do not try again yet - your order is being checked, and '
+                    .'you will not be charged twice. Reference '.$cartRef.'.',
+                    ['cart_ref' => $cartRef, 'gateway_status' => $result['status']]
+                );
+            }
 
             return $this->fail('payment_failed', $result['message'], [
                 'cart_ref' => $cartRef,
