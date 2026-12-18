@@ -71,8 +71,12 @@
       return [row.membership_code, row.package_code].filter(Boolean).join(' · ') || '—';
     }
 
+    function inmateNumber(row) {
+      return String((row && (row.inmate_number || row.inmate_number_masked)) || '').trim();
+    }
+
     function isDonation(row) {
-      return row && (row.status === 'donation' || (!row.inmate_number_masked && /donation/i.test(String(row.inmate_name || ''))));
+      return row && (row.status === 'donation' || (!inmateNumber(row) && /donation/i.test(String(row.inmate_name || ''))));
     }
 
     function inmatePrimary(row) {
@@ -83,8 +87,8 @@
 
     function inmateIdLabel(row) {
       if (!row) return '—';
-      if (isDonation(row) || !row.inmate_number_masked) return 'No inmate #';
-      return row.inmate_number_masked;
+      if (isDonation(row) || !inmateNumber(row)) return 'No inmate #';
+      return inmateNumber(row);
     }
 
     function hideCtx() {
@@ -313,7 +317,7 @@
           data: null,
           render: function (row) {
             var label = inmateIdLabel(row);
-            var muted = isDonation(row) || !row.inmate_number_masked;
+            var muted = isDonation(row) || !inmateNumber(row);
             return muted
               ? '<span class="isco-muted">' + escapeHtml(label) + '</span>'
               : escapeHtml(label);

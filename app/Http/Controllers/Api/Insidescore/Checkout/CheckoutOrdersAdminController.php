@@ -35,6 +35,8 @@ class CheckoutOrdersAdminController extends Controller
                 'currency' => $order->currency,
                 'membership_code' => $order->membership_code,
                 'package_code' => $order->package_code,
+                // Admin page: full inmate id (buyer receipts stay masked via orderPayload).
+                'inmate_number' => (string) $order->inmate_number,
                 'inmate_number_masked' => $this->checkout->maskInmate((string) $order->inmate_number),
                 'inmate_name' => $order->inmate_name,
                 'buyer_email' => optional($order->user)->email,
