@@ -35,12 +35,25 @@ class TokenLedgerService
     /** A spend handed straight back because the sale it paid for did not complete. */
     public const REASON_REVERSAL = 'reversal';
 
+    /**
+     * The balance a member already had when the ledger was introduced.
+     *
+     * Kept distinct from `adjust` on purpose. An adjustment is somebody
+     * deciding to change a balance; an opening entry is this system admitting
+     * it was not watching yet. Told apart, a balance that does not add up can
+     * be traced to one or the other - told apart only in a note, it cannot.
+     *
+     * Written once per member per colour by `tokens:opening-balances`.
+     */
+    public const REASON_OPENING = 'opening';
+
     public const REASONS = [
         self::REASON_ACQUIRE,
         self::REASON_SPEND,
         self::REASON_REPLENISH,
         self::REASON_ADJUST,
         self::REASON_REVERSAL,
+        self::REASON_OPENING,
     ];
 
     /**
@@ -240,6 +253,77 @@ class TokenLedgerService
         }
 
         return $out;
+    }
+
+    /**
+     * Record a balance the ledger was not around to see.
+     *
+     * This is the ONE write that does not move a balance, and that is the
+     * whole point of it. The tokens are already in the column - they were put
+     * there before this ledger existed. What is missing is the entry
+     * explaining them, so only the entry is written.
+     *
+     * Using credit() here was my first attempt and it was wrong: it adds the
+     * tokens as well, so a member holding 58 ended up with 116. The test
+     * asserting the balance never changes is what caught it, and it is the
+     * reason that test exists.
+     *
+     * @throws RuntimeException if the ledger already accounts for more than
+     *                          the column holds, which is a real discrepancy
+     *                          and not an opening balance.
+     */
+    public function recordOpening(
+        User $user,
+        string $colour,
+        int $tokens,
+        array $meta = []
+    ): TokenLedgerEntry {
+        TokenColour::assertValid($colour);
+
+        if ($tokens <= 0) {
+            throw new RuntimeException('An opening entry must be for at least one token.');
+        }
+
+        return DB::transaction(function () use ($user, $colour, $tokens, $meta) {
+            $fresh = User::query()->lockForUpdate()->findOrFail($user->getKey());
+            $column = TokenColour::column($colour);
+            $held = (int) $fresh->{$column};
+
+            $recorded = (int) TokenLedgerEntry::query()
+                ->where('user_id', $fresh->getKey())
+                ->where('colour', $colour)
+                ->sum('delta');
+
+            // Re-checked under the lock, not trusted from the caller: two runs
+            // at once would otherwise both see the same shortfall and both
+            // write it.
+            if ($recorded + $tokens > $held) {
+                throw new RuntimeException(sprintf(
+                    'Opening entry of %d would put the %s ledger (%d) past the balance (%d).',
+                    $tokens,
+                    $colour,
+                    $recorded,
+                    $held
+                ));
+            }
+
+            $entry = TokenLedgerEntry::create([
+                'user_id' => $fresh->getKey(),
+                'colour' => $colour,
+                'delta' => $tokens,
+                // The balance as it already stands, which is what this entry
+                // is explaining - not a balance this entry produced.
+                'balance_after' => $recorded + $tokens,
+                'reason' => self::REASON_OPENING,
+                'ref' => 'OPENING',
+                'actor_id' => null,
+                'meta' => $meta ?: null,
+            ]);
+
+            // Deliberately no save() on the user and no syncInMemory(): the
+            // balance is untouched, so there is nothing to write back.
+            return $entry;
+        });
     }
 
     /**
