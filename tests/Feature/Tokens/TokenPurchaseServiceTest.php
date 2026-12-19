@@ -50,7 +50,15 @@ class TokenPurchaseServiceTest extends TokensDatabaseTestCase
 
         $charge = $gateway->shouldReceive('charge');
         $expectCharge ? $charge->once() : $charge->never();
-        $charge->andReturn(array_merge([
+
+        // Lets one test see what had been written by the time the card was
+        // touched, without a second gateway mock.
+        $charge->andReturnUsing(function () use ($result) {
+            if ($this->observeChargeTime) {
+                $this->chargeTimeOrder = $this->lastOrder;
+            }
+
+            return array_merge([
             'ok' => true,
             'status' => 'captured',
             'transaction_id' => '80012345678',
@@ -58,17 +66,55 @@ class TokenPurchaseServiceTest extends TokensDatabaseTestCase
             'response_code' => '1',
             'message' => 'Approved',
             'card_last4' => '1111',
-            'card_brand' => 'Visa',
-            'raw' => [],
-        ], $result));
+                'card_brand' => 'Visa',
+                'raw' => [],
+            ], $result);
+        });
 
         $repository = Mockery::mock(MemberCenterRepository::class);
         $repository->shouldReceive('createOrder')->andReturnUsing(function (array $data) {
+            // What the row looked like when it was FIRST written. The card
+            // path now writes it pending before charging, so this is the
+            // pending row; $this->settledOrder is what it became.
             $this->lastOrder = $data;
 
             // The repository is typed to return a MemberOrder; nothing is
             // written, since the order row is not what these tests are about.
-            return (new MemberOrder())->forceFill($data + ['id' => 9001]);
+            // save() is intercepted so the settle step can be observed
+            // without a database.
+            $order = new class() extends MemberOrder
+            {
+                /** @var callable|null */
+                public $onSave = null;
+
+                public function save(array $options = [])
+                {
+                    if ($this->onSave !== null) {
+                        ($this->onSave)($this->getAttributes());
+                    }
+
+                    return true;
+                }
+            };
+
+            $order->forceFill($data + ['id' => 9001]);
+            // Eloquent's update() returns false without saving when exists is
+            // false, and a real createOrder() returns a saved row. Without
+            // this the settle step would silently do nothing here while
+            // working in production - the test would be lying, not the code.
+            $order->exists = true;
+            $order->onSave = function (array $attributes) {
+                // meta has an array cast, so getAttributes() hands it back
+                // JSON-encoded. Decoded here so the assertions read it the
+                // way the rest of the app does.
+                if (isset($attributes['meta']) && is_string($attributes['meta'])) {
+                    $attributes['meta'] = json_decode($attributes['meta'], true) ?: [];
+                }
+
+                $this->settledOrder = $attributes;
+            };
+
+            return $order;
         });
 
         return new TokenPurchaseService(
@@ -80,6 +126,16 @@ class TokenPurchaseServiceTest extends TokensDatabaseTestCase
             Mockery::mock(PayPalClient::class)
         );
     }
+
+    /** What had been written when charge() ran, for the ordering test. */
+    /** @var array<string, mixed>|null */
+    private $chargeTimeOrder = null;
+
+    private bool $observeChargeTime = false;
+
+    /** What the order row became after the charge settled it. */
+    /** @var array<string, mixed>|null */
+    private $settledOrder = null;
 
     /** @var array<string, mixed>|null */
     private $lastOrder = null;
@@ -214,12 +270,27 @@ class TokenPurchaseServiceTest extends TokensDatabaseTestCase
         $this->service()->purchase($user, 'tok_60', 'DESC', 'VALUE');
 
         $this->assertSame('token', $this->lastOrder['kind']);
-        $this->assertSame('paid', $this->lastOrder['status']);
+
+        // Written pending BEFORE the card is charged, then settled to paid.
+        // Eric, 2026-12-19: it used to be created only after a successful
+        // charge, so a failure in between left a charged card with no row.
+        $this->assertSame('pending', $this->lastOrder['status']);
+        $this->assertSame('paid', $this->settledOrder['status'] ?? null);
         $this->assertSame(50.0, (float) $this->lastOrder['amount']);
+
+        // The pending row already names the member, the pack and the
+        // reference - which is the whole point of writing it first. What it
+        // cannot know yet is what the gateway said.
         $this->assertSame('authorizenet', $this->lastOrder['meta']['gateway']);
-        $this->assertSame('80012345678', $this->lastOrder['meta']['transaction_id']);
-        $this->assertSame('Visa', $this->lastOrder['meta']['card_brand']);
-        $this->assertSame('1111', $this->lastOrder['meta']['card_last4']);
+        $this->assertSame('tok_60', $this->lastOrder['plan_code']);
+        $this->assertArrayHasKey('order_ref', $this->lastOrder['meta']);
+        $this->assertArrayNotHasKey('transaction_id', $this->lastOrder['meta']);
+
+        // The card details arrive with the settle.
+        $settled = $this->settledOrder['meta'] ?? [];
+        $this->assertSame('80012345678', $settled['transaction_id'] ?? null);
+        $this->assertSame('Visa', $settled['card_brand'] ?? null);
+        $this->assertSame('1111', $settled['card_last4'] ?? null);
     }
 
     /**
@@ -262,5 +333,103 @@ class TokenPurchaseServiceTest extends TokensDatabaseTestCase
                 $column.' is being decremented directly. Debit through TokenLedgerService instead.'
             );
         }
+    }
+
+    // -----------------------------------------------------------------
+    // The order exists before the card is charged
+    //
+    // Raised by Eric, 2026-12-19: the charge ran first and the order was
+    // created only on success. A failure in between left a charged card with
+    // no row naming the member, the pack or the reference - nothing to trace
+    // and nothing to refund against.
+    // -----------------------------------------------------------------
+
+    public function test_the_order_is_written_before_the_gateway_is_called(): void
+    {
+        $user = $this->member();
+
+        // lastOrder is captured by the repository mock the moment a row is
+        // written, and the charge mock records what it saw. If the row were
+        // still created after the charge, this would be null.
+        $this->chargeTimeOrder = null;
+        $this->observeChargeTime = true;
+
+        $this->service()->purchase($user, 'tok_60', 'DESC', 'VALUE');
+
+        $seenAtChargeTime = $this->chargeTimeOrder;
+
+        $this->assertNotNull(
+            $seenAtChargeTime,
+            'There must already be a row when the gateway is called. Written afterwards, '
+            .'a charge that succeeds while the save fails leaves money with no record.'
+        );
+        $this->assertSame('pending', $seenAtChargeTime['status']);
+        $this->assertSame($user->id, $seenAtChargeTime['user_id']);
+        $this->assertSame('tok_60', $seenAtChargeTime['plan_code']);
+    }
+
+    /** A declined card closes the row rather than leaving litter behind. */
+    public function test_a_declined_card_marks_the_pending_order_failed(): void
+    {
+        $user = $this->member();
+
+        try {
+            $this->service(['ok' => false, 'status' => 'declined', 'response_code' => '2', 'message' => 'Declined', 'transaction_id' => null])->purchase($user, 'tok_60', 'DESC', 'VALUE');
+            $this->fail('A declined card must throw.');
+        } catch (RuntimeException $e) {
+            // Expected.
+        }
+
+        $this->assertSame('pending', $this->lastOrder['status'], 'Written pending first.');
+        $this->assertSame('failed', $this->settledOrder['status'] ?? null, 'Then closed.');
+    }
+
+    /**
+     * An unresolved outcome is NOT closed.
+     *
+     * A timeout may still have taken the money, so the row stays pending with
+     * the reason on it - the same distinction the picks checkout makes.
+     */
+    public function test_an_unresolved_charge_leaves_the_order_pending(): void
+    {
+        $user = $this->member();
+
+        try {
+            $this->service([
+                'ok' => false,
+                'status' => 'unreachable',
+                'transaction_id' => null,
+                'auth_code' => null,
+                'response_code' => null,
+                'message' => 'We could not reach the card network. Please try again.',
+                'card_last4' => null,
+                'card_brand' => null,
+            ])->purchase($user, 'tok_60', 'DESC', 'VALUE');
+            $this->fail('An unresolved charge must throw.');
+        } catch (RuntimeException $e) {
+            // Expected.
+        }
+
+        $this->assertSame(
+            'pending',
+            $this->settledOrder['status'] ?? null,
+            'A timeout may have taken the money. Closing it would hide that.'
+        );
+        $this->assertSame('unreachable', $this->settledOrder['meta']['gateway_status'] ?? null);
+    }
+
+    /** No tokens are credited on any of those paths. */
+    public function test_a_failed_charge_credits_nothing(): void
+    {
+        $user = $this->member();
+        $before = (int) $user->fresh()->tokens_purchased;
+
+        try {
+            $this->service(['ok' => false, 'status' => 'declined', 'response_code' => '2', 'message' => 'Declined', 'transaction_id' => null])->purchase($user, 'tok_60', 'DESC', 'VALUE');
+        } catch (RuntimeException $e) {
+            // Expected.
+        }
+
+        $this->assertSame($before, (int) $user->fresh()->tokens_purchased);
     }
 }

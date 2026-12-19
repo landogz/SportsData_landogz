@@ -271,6 +271,21 @@ class CheckoutService
             return $this->fail('no_total', 'That cart has nothing to charge.');
         }
 
+        // Refused before a single token is planned, let alone spent.
+        if ($useTokens && ! $this->tokenCheckoutAllowed()) {
+            // No cart_ref to log: this fires before one is minted, which is
+            // the point - nothing is written and nothing is reserved.
+            Log::warning('picks.token_checkout_disabled', [
+                'member_ref' => $memberRef,
+                'items' => count($items),
+            ]);
+
+            return $this->fail(
+                'token_checkout_disabled',
+                'Paying with tokens is not available yet. Please use a card.'
+            );
+        }
+
         // 2. Work out what the wallet pays for, if the member is paying with it.
         //
         // Planning only. Nothing is spent here, so a cart that is abandoned
@@ -685,6 +700,19 @@ class CheckoutService
      * captures or voids the holds, the answer is no. Null, not '', because
      * env() turns "false" into boolean false, which casts to an empty string.
      */
+    /**
+     * May picks be paid for with tokens at all?
+     *
+     * Off by default and checked here rather than only at the edge, because
+     * token checkout never touches the card gateway: with the gateway off it
+     * would otherwise still take real money off members' wallets. Eric,
+     * 2026-12-19.
+     */
+    private function tokenCheckoutAllowed(): bool
+    {
+        return (bool) config('picks.token_checkout_active', false);
+    }
+
     protected function pawOnCardAllowed(): bool
     {
         $setting = config('picks.allow_paw_on_card');
@@ -740,6 +768,13 @@ class CheckoutService
      */
     public function quoteTokens(array $items, ?int $userId, array $tokenCaps = []): array
     {
+        if (! $this->tokenCheckoutAllowed()) {
+            return $this->fail(
+                'token_checkout_disabled',
+                'Paying with tokens is not available yet. Please use a card.'
+            );
+        }
+
         if ($items === []) {
             return $this->fail('empty_cart', 'Your cart is empty.');
         }

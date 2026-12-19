@@ -3,6 +3,7 @@
 namespace App\Services\Tokens;
 
 use App\Models\Tokens\TokenLedgerEntry;
+use App\Models\MemberOrder;
 use App\Models\User;
 use App\Repositories\MemberCenter\MemberCenterRepository;
 use App\Services\Payments\AuthorizeNetGateway;
@@ -112,6 +113,38 @@ class TokenPurchaseService
 
         $orderRef = 'TOK-' . strtoupper(Str::random(10));
 
+        // ------------------------------------------------------------------
+        // The order is written BEFORE the card is touched.
+        //
+        // Raised by Eric, 2026-12-19: the charge used to run first and the
+        // order was created only on success, inside creditPack(). If anything
+        // failed in between - a database error, a dropped connection, the
+        // process dying - the card had been charged and there was no row
+        // anywhere naming the member, the pack or the reference. Nothing to
+        // trace, nothing to refund against.
+        //
+        // Same rule the picks checkout already follows: a record that the
+        // gateway is about to be called, written before calling it. A pending
+        // row with no charge behind it is litter; a charge with no row is
+        // somebody's money.
+        // ------------------------------------------------------------------
+        $pendingOrder = $this->repository->createOrder([
+            'user_id' => $user->id,
+            'kind' => 'token',
+            'plan_code' => $packCode,
+            'label' => ($pack['name'] ?? 'Token pack') . ' (' . $green
+                . ($yellow ? '+' . $yellow . ' bonus' : '') . ' tokens)',
+            'amount' => $amountCents / 100,
+            'status' => 'pending',
+            'meta' => [
+                'tokens' => $green,
+                'bonus' => $yellow,
+                'order_ref' => $orderRef,
+                'gateway' => 'authorizenet',
+                'charge_attempted_at' => now()->toIso8601String(),
+            ],
+        ]);
+
         $result = $this->gateway->charge(
             $dataDescriptor,
             $dataValue,
@@ -124,17 +157,39 @@ class TokenPurchaseService
         );
 
         if (! ($result['ok'] ?? false)) {
+            $status = (string) ($result['status'] ?? '');
+
+            // A decline is final, so the row is closed. An unresolved or held
+            // outcome is NOT: the card may have been charged, or may be about
+            // to be, so the row stays pending with the reason on it for
+            // somebody to settle against the portal. Same distinction the
+            // picks checkout makes.
+            $settled = ! in_array($status, ['unreachable', 'bad_response', 'held_for_review'], true);
+
+            $pendingOrder->update([
+                'status' => $settled ? 'failed' : 'pending',
+                'meta' => array_merge((array) $pendingOrder->meta, [
+                    'gateway_status' => $status,
+                    'response_code' => $result['response_code'] ?? null,
+                    'transaction_id' => $result['transaction_id'] ?? null,
+                    'failed_at' => $settled ? now()->toIso8601String() : null,
+                ]),
+            ]);
+
             Log::warning('Token pack charge refused', [
                 'user_id' => $user->id,
                 'pack' => $packCode,
                 'order_ref' => $orderRef,
+                'order_uuid' => $pendingOrder->uuid,
+                'gateway_status' => $status,
                 'response_code' => $result['response_code'] ?? null,
+                'left_pending' => ! $settled,
             ]);
 
             throw new RuntimeException($result['message'] ?: 'The card was declined.');
         }
 
-        return $this->creditPack($user, $packCode, $pack, $green, $yellow, $amountCents, $orderRef, [
+        return $this->creditPack($user, $packCode, $pack, $green, $yellow, $amountCents, $orderRef, $pendingOrder, [
             'gateway' => 'authorizenet',
             'transaction_id' => $result['transaction_id'] ?? null,
             'auth_code' => $result['auth_code'] ?? null,
@@ -163,12 +218,13 @@ class TokenPurchaseService
         int $yellow,
         int $amountCents,
         string $orderRef,
+        ?MemberOrder $existing,
         array $gatewayMeta
     ): array {
         return DB::transaction(function () use (
-            $user, $packCode, $pack, $green, $yellow, $amountCents, $orderRef, $gatewayMeta
+            $user, $packCode, $pack, $green, $yellow, $amountCents, $orderRef, $existing, $gatewayMeta
         ) {
-            $order = $this->repository->createOrder([
+            $attributes = [
                 'user_id' => $user->id,
                 'kind' => 'token',
                 'plan_code' => $packCode,
@@ -181,7 +237,23 @@ class TokenPurchaseService
                     'bonus' => $yellow,
                     'order_ref' => $orderRef,
                 ], $gatewayMeta),
-            ]);
+            ];
+
+            // The card path writes its order before charging, so there is one
+            // to settle. PayPal has already captured by the time it gets here
+            // and passes null, so one is created. Either way exactly one row
+            // ends up paid - never two for the same purchase.
+            if ($existing !== null) {
+                $existing->update([
+                    'status' => 'paid',
+                    'meta' => array_merge((array) $existing->meta, $attributes['meta']),
+                ]);
+                // No fresh() - update() has already filled the attributes,
+                // and the only thing read from here is the id.
+                $order = $existing;
+            } else {
+                $order = $this->repository->createOrder($attributes);
+            }
 
             $meta = [
                 'pack' => $packCode,
@@ -370,7 +442,7 @@ class TokenPurchaseService
                 throw new RuntimeException('That PayPal payment has already been credited.');
             }
 
-            return $this->creditPack($user, $packCode, $pack, $green, $yellow, $amountCents, $ref, [
+            return $this->creditPack($user, $packCode, $pack, $green, $yellow, $amountCents, $ref, null, [
                 'gateway' => 'paypal',
                 'transaction_id' => $transactionId !== '' ? $transactionId : null,
                 'paypal_order_id' => $paypalOrderId,

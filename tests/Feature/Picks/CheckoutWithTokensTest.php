@@ -39,6 +39,12 @@ class CheckoutWithTokensTest extends PicksDatabaseTestCase
 
         // users and token_ledger_entries now come from PicksDatabaseTestCase,
         // which needs both for the close-out path. They used to be built here.
+
+        // Token checkout is OFF by default - it never calls the card gateway,
+        // so it would otherwise take real money off wallets while payments are
+        // switched off (Eric, 2026-12-19). Every test in this class is about
+        // what happens once it is on, so it is turned on here, explicitly.
+        config(['picks.token_checkout_active' => true]);
     }
 
     protected function tearDown(): void
@@ -487,5 +493,76 @@ class CheckoutWithTokensTest extends PicksDatabaseTestCase
 
         $this->assertFalse($quote['ok']);
         $this->assertSame('empty_cart', $quote['code']);
+    }
+
+    // -----------------------------------------------------------------
+    // The off switch
+    //
+    // Raised by Eric, 2026-12-19: token checkout never calls the card
+    // gateway, so with payments switched off it still worked. Turning on
+    // PICKS_CATALOGUE_API_ACTIVE - which only means "read live prices" -
+    // would have started real token sales before cards were approved.
+    // -----------------------------------------------------------------
+
+    public function test_token_checkout_is_off_unless_switched_on(): void
+    {
+        // Not config() in a test - the real default, read from the file the
+        // way a deployment reads it. A switch that defaults ON is the bug.
+        $fresh = require config_path('picks.php');
+
+        $this->assertFalse(
+            $fresh['token_checkout_active'],
+            'PICKS_TOKEN_CHECKOUT_ACTIVE unset must mean off.'
+        );
+    }
+
+    public function test_spending_tokens_is_refused_while_it_is_off(): void
+    {
+        config(['picks.token_checkout_active' => false]);
+
+        $member = $this->member(100);
+        $before = (int) $member->fresh()->tokens_purchased;
+
+        $result = $this->checkout($this->service(), $member, [$this->item(1)]);
+
+        $this->assertFalse($result['ok']);
+        $this->assertSame('token_checkout_disabled', $result['code']);
+        $this->assertSame(
+            $before,
+            (int) $member->fresh()->tokens_purchased,
+            'Not one token may move while the switch is off.'
+        );
+        $this->assertSame(0, PicksOrder::query()->count());
+    }
+
+    public function test_quoting_tokens_is_refused_while_it_is_off(): void
+    {
+        config(['picks.token_checkout_active' => false]);
+
+        $member = $this->member(100);
+        $result = $this->service()->quoteTokens([$this->item(1)], $member->id);
+
+        $this->assertFalse($result['ok']);
+        $this->assertSame('token_checkout_disabled', $result['code']);
+    }
+
+    /** It must not inherit from the other picks flags - that is the coupling. */
+    public function test_it_does_not_follow_the_other_picks_switches(): void
+    {
+        config([
+            'picks.storefront_api_active' => true,
+            'picks.catalogue_api_active' => true,
+            'picks.purchase_api_active' => true,
+            'picks.token_checkout_active' => false,
+        ]);
+
+        $member = $this->member(100);
+        $result = $this->checkout($this->service(), $member, [$this->item(1)]);
+
+        $this->assertSame(
+            'token_checkout_disabled',
+            $result['code'],
+            'Turning the catalogue on must not start token sales.'
+        );
     }
 }

@@ -136,6 +136,33 @@ return [
     'storefront_api_active' => $picksApiActive,
     'catalogue_api_active' => $picksFlag('PICKS_CATALOGUE_API_ACTIVE'),
     'purchase_api_active' => $picksFlag('PICKS_PURCHASE_API_ACTIVE'),
+    /*
+    |--------------------------------------------------------------------------
+    | Token checkout
+    |--------------------------------------------------------------------------
+    |
+    | Whether picks may be paid for with tokens at all.
+    |
+    | Raised by Eric, 2026-12-19: token checkout works even when the card
+    | gateway is off, because it never calls the gateway. So turning on
+    | PICKS_CATALOGUE_API_ACTIVE - which only means "read live prices" - would
+    | have started real token sales before card payments were approved.
+    |
+    | Deliberately NOT built with $picksFlag(): that helper falls back to
+    | PICKS_API_ACTIVE when unset, and inheriting is the exact coupling this
+    | switch exists to break. Unset means OFF, on every environment, including
+    | one where every other picks flag is on.
+    |
+    | Enforced in CheckoutService, not only in the controller or the page, so
+    | that a request made directly cannot spend tokens while it is off.
+    |
+    |   PICKS_TOKEN_CHECKOUT_ACTIVE=true
+    */
+    'token_checkout_active' => filter_var(
+        env('PICKS_TOKEN_CHECKOUT_ACTIVE', false),
+        FILTER_VALIDATE_BOOLEAN
+    ),
+
     'storefront_api_key' => env('PICKS_STOREFRONT_API_KEY', ''),
     'storefront_signing_secret' => env('PICKS_STOREFRONT_SIGNING_SECRET', ''),
     // Relative to resource_path() — tracked in git (not storage/app).
