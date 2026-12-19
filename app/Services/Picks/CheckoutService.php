@@ -93,7 +93,8 @@ class CheckoutService
         string $dataValue,
         string $channel = 'card',
         bool $useTokens = false,
-        array $tokenCaps = []
+        array $tokenCaps = [],
+        ?string $idempotencyKey = null
     ): array {
         if ($items === []) {
             return $this->fail('empty_cart', 'Your cart is empty.');
@@ -129,6 +130,38 @@ class CheckoutService
                 'paw_card_unavailable',
                 'Pay After Win cannot be paid by card yet. Please use Pre-Paid for now.'
             );
+        }
+
+        // ------------------------------------------------------------------
+        // The same attempt, sent twice.
+        //
+        // Eric, 2026-12-19: the page mints a key per checkout attempt, reuses
+        // it on a retry, and mints a fresh one after a definite decline. A
+        // repeat must return the ORIGINAL result, not an error - the buyer
+        // double-clicked or the connection dropped, and they should see what
+        // actually happened, not a second opinion.
+        //
+        // The guard stands here, before pricing and before the gateway, so a
+        // repeat costs one indexed lookup and never a second charge. The
+        // duplicate-pick guard below cannot do this job: a retry of a cart
+        // that SUCCEEDED looks exactly like buying an owned pick again, and
+        // would be refused rather than answered.
+        // ------------------------------------------------------------------
+        if ($idempotencyKey !== null && $idempotencyKey !== '') {
+            $previous = PicksOrder::query()
+                ->where('idempotency_key', 'like', $this->idempotencyPrefix($idempotencyKey).'%')
+                ->orderBy('id')
+                ->get();
+
+            if ($previous->isNotEmpty()) {
+                Log::info('picks.checkout_replayed', [
+                    'member_ref' => $memberRef,
+                    'cart_ref' => (string) $previous->first()->cart_ref,
+                    'orders' => $previous->count(),
+                ]);
+
+                return $this->replay($previous);
+            }
         }
 
         // ------------------------------------------------------------------
@@ -341,7 +374,7 @@ class CheckoutService
         // 3. Pending rows first, so a lost response still leaves a trail.
         $cartRef = $this->reference('C');
         $funded = $this->fundingByIndex($plan, $priced);
-        $rows = DB::transaction(function () use ($priced, $cartRef, $memberRef, $userId, $purchaseType, $channel, $funded) {
+        $rows = DB::transaction(function () use ($priced, $cartRef, $memberRef, $userId, $purchaseType, $channel, $funded, $idempotencyKey) {
             $created = [];
             foreach ($priced as $index => $line) {
                 $split = $funded[$index];
@@ -367,6 +400,12 @@ class CheckoutService
                     // money came in for them. Left unrecorded it would read
                     // as "nothing came in", and the capper would be paid
                     // nothing for a sale that paid in full.
+                    // One row per pick, one unique key per row, all sharing
+                    // the attempt's prefix so a repeat can find them. The
+                    // index makes that a prefix lookup, not a scan.
+                    'idempotency_key' => $idempotencyKey !== null && $idempotencyKey !== ''
+                        ? $this->idempotencyPrefix($idempotencyKey).$index
+                        : null,
                     'cash_cents' => $split['cash_cents'],
                     'tokens_green' => $split['tokens_green'],
                     'tokens_yellow' => $split['tokens_yellow'],
@@ -700,6 +739,90 @@ class CheckoutService
      * captures or voids the holds, the answer is no. Null, not '', because
      * env() turns "false" into boolean false, which casts to an empty string.
      */
+    /**
+     * The stored form of an attempt key.
+     *
+     * Normalised and trimmed so a stray space or case difference cannot make a
+     * retry look like a new attempt. The dash separates the attempt from the
+     * line number, and idempotency_key is 64 characters, so the key itself is
+     * capped well inside that - a UUID is 36.
+     */
+    private function idempotencyPrefix(string $key): string
+    {
+        return substr(strtolower(trim($key)), 0, 48).'-';
+    }
+
+    /**
+     * Answer a repeated attempt with what happened the first time.
+     *
+     * Rebuilt from the rows rather than cached: the rows ARE the record, and
+     * they stay correct if the outcome moved on afterwards - a held payment
+     * since approved, a charge since reconciled. A cached reply would answer
+     * with a state that is no longer true.
+     *
+     * @param  \Illuminate\Support\Collection<int, PicksOrder>  $rows
+     * @return array<string, mixed>
+     */
+    private function replay($rows): array
+    {
+        $first = $rows->first();
+        $statuses = $rows->pluck('status')->unique();
+
+        $paid = $statuses->every(fn (string $s): bool => in_array($s, [
+            PicksOrder::STATUS_CAPTURED,
+            PicksOrder::STATUS_AUTHORIZED,
+        ], true));
+
+        $pending = $statuses->contains(PicksOrder::STATUS_PENDING);
+
+        $data = [
+            'cart_ref' => (string) $first->cart_ref,
+            'transaction_id' => $first->gateway_transaction_id,
+            'total_cents' => (int) $rows->sum('amount_cents'),
+            'purchase_type' => (string) $first->purchase_type,
+            'card_last4' => $first->card_last4,
+            'card_brand' => $first->card_brand,
+            'replayed' => true,
+            'orders' => $rows->map(static fn (PicksOrder $o): array => [
+                'order_ref' => $o->order_ref,
+                'pick_id' => $o->pick_id,
+                'group_key' => $o->group_key,
+                'amount_cents' => $o->amount_cents,
+                'status' => $o->status,
+            ])->all(),
+        ];
+
+        if ($paid) {
+            $hold = $first->status === PicksOrder::STATUS_AUTHORIZED;
+
+            return [
+                'ok' => true,
+                'code' => $hold ? 'authorized' : 'captured',
+                'message' => $hold
+                    ? 'Card authorised. You are charged only if the play wins.'
+                    : 'Payment approved. Your plays are unlocked.',
+                'data' => $data,
+            ];
+        }
+
+        if ($pending) {
+            return $this->fail(
+                'payment_unconfirmed',
+                'We are still confirming this payment. Please do not pay again. '
+                .'Reference '.$first->cart_ref.'.',
+                $data
+            );
+        }
+
+        // Everything else - failed, voided, refunded - did not leave the buyer
+        // with the picks, and the honest answer is the original one.
+        return $this->fail(
+            'payment_failed',
+            (string) ($first->gateway_message ?: 'That payment did not go through.'),
+            $data
+        );
+    }
+
     /**
      * May picks be paid for with tokens at all?
      *

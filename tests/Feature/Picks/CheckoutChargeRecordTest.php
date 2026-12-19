@@ -128,6 +128,31 @@ class CheckoutChargeRecordTest extends PicksDatabaseTestCase
         return $gateway;
     }
 
+    /**
+     * @param  list<array<string, mixed>>  $items
+     * @return array<string, mixed>
+     */
+    private function checkoutWithKey(array $items, string $key, bool $approved = true): array
+    {
+        $service = new CheckoutService(
+            $this->prices(),
+            $this->gateway($approved),
+            $this->catalogue(true)
+        );
+
+        return $service->checkout(
+            $items,
+            'm-1',
+            1,
+            'COMMON.ACCEPT.INAPP.PAYMENT',
+            'tok_'.uniqid(),
+            'card',
+            false,
+            [],
+            $key
+        );
+    }
+
     /** @param list<array<string, mixed>> $items */
     private function checkoutHeld(array $items): array
     {
@@ -802,5 +827,122 @@ class CheckoutChargeRecordTest extends PicksDatabaseTestCase
         $result = $this->checkoutHeld([$this->item(1)]);
 
         $this->assertSame('payment_in_review', $result['code'] ?? null);
+    }
+
+    // -----------------------------------------------------------------
+    // The same attempt, sent twice
+    //
+    // Eric's answer, 2026-12-19: the page mints a key per checkout attempt,
+    // reuses it on a retry, and a repeat returns the ORIGINAL result rather
+    // than an error. The buyer double-clicked or the connection dropped -
+    // they should see what actually happened, not a second opinion.
+    // -----------------------------------------------------------------
+
+    public function test_a_repeated_attempt_charges_only_once(): void
+    {
+        $key = 'attempt-aaaa';
+
+        $this->checkoutWithKey([$this->item(1)], $key);
+        $this->checkoutWithKey([$this->item(1)], $key);
+
+        $this->assertSame(
+            1,
+            PicksOrder::query()->count(),
+            'The second send must not create a second order, nor a second charge.'
+        );
+    }
+
+    public function test_a_repeated_attempt_returns_the_original_result(): void
+    {
+        $key = 'attempt-bbbb';
+
+        $first = $this->checkoutWithKey([$this->item(1)], $key);
+        $second = $this->checkoutWithKey([$this->item(1)], $key);
+
+        $this->assertTrue($second['ok'], 'A repeat of a success is a success, not an error.');
+        $this->assertSame($first['code'], $second['code']);
+        $this->assertSame(
+            $first['data']['cart_ref'],
+            $second['data']['cart_ref'],
+            'The same cart, not a new one.'
+        );
+        $this->assertTrue($second['data']['replayed']);
+    }
+
+    /**
+     * A retry of a SUCCESSFUL cart must be answered, not refused.
+     *
+     * This is why the replay guard stands in front of the duplicate-pick
+     * guard: to that one, a retry of a paid cart looks exactly like buying a
+     * pick you already own.
+     */
+    public function test_a_retry_of_a_paid_cart_is_not_refused_as_a_duplicate(): void
+    {
+        $key = 'attempt-cccc';
+
+        $this->checkoutWithKey([$this->item(1)], $key);
+        $second = $this->checkoutWithKey([$this->item(1)], $key);
+
+        $this->assertNotSame('already_owned', $second['code'] ?? null);
+        $this->assertTrue($second['ok']);
+    }
+
+    /** A different attempt is a different purchase, and still guarded. */
+    public function test_a_new_key_for_an_owned_pick_is_still_refused(): void
+    {
+        $this->checkoutWithKey([$this->item(1)], 'attempt-dddd');
+        $second = $this->checkoutWithKey([$this->item(1)], 'attempt-eeee');
+
+        $this->assertSame(
+            'already_owned',
+            $second['code'] ?? null,
+            'A fresh attempt on a pick they own is the case the duplicate guard is for.'
+        );
+    }
+
+    public function test_a_repeated_decline_replays_the_decline(): void
+    {
+        $key = 'attempt-ffff';
+
+        $this->checkoutWithKey([$this->item(1)], $key, approved: false);
+        $second = $this->checkoutWithKey([$this->item(1)], $key, approved: false);
+
+        $this->assertFalse($second['ok']);
+        $this->assertSame('payment_failed', $second['code']);
+        $this->assertSame(1, PicksOrder::query()->count());
+    }
+
+    /** Each line gets its own key, because the column is unique per row. */
+    public function test_every_row_of_a_cart_gets_its_own_key(): void
+    {
+        $this->checkoutWithKey([$this->item(1), $this->item(2), $this->item(3)], 'attempt-gggg');
+
+        $keys = PicksOrder::query()->pluck('idempotency_key');
+
+        $this->assertCount(3, $keys);
+        $this->assertCount(3, array_unique($keys->all()), 'A unique column cannot take the same value twice.');
+
+        foreach ($keys as $k) {
+            $this->assertStringStartsWith('attempt-gggg-', (string) $k);
+        }
+    }
+
+    /** Without a key nothing changes - the column stays null, as it was. */
+    public function test_a_checkout_without_a_key_still_works(): void
+    {
+        $result = $this->checkout([$this->item(1)]);
+
+        $this->assertTrue($result['ok']);
+        $this->assertNull(PicksOrder::query()->first()->idempotency_key);
+    }
+
+    /** Spacing and case must not make a retry look like a new attempt. */
+    public function test_the_key_is_normalised(): void
+    {
+        $this->checkoutWithKey([$this->item(1)], 'Attempt-HHHH');
+        $second = $this->checkoutWithKey([$this->item(1)], '  attempt-hhhh  ');
+
+        $this->assertTrue($second['data']['replayed'] ?? false);
+        $this->assertSame(1, PicksOrder::query()->count());
     }
 }

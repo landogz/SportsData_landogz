@@ -1032,6 +1032,53 @@
     });
   }
 
+  // ------------------------------------------------------------------
+  // One key per checkout ATTEMPT.
+  //
+  // Eric, 2026-12-19. Reused on a retry, so a double-click or a dropped
+  // connection is answered with the original outcome instead of charging
+  // twice. Replaced after a DEFINITE decline, because that is a new attempt
+  // with a new card - reusing it would replay the decline forever.
+  //
+  // Deliberately not replaced after an unconfirmed or in-review outcome:
+  // those may still complete, and a fresh key on the retry is exactly how a
+  // buyer gets charged twice for one cart.
+  // ------------------------------------------------------------------
+  var attemptKey = null;
+
+  function currentAttemptKey() {
+    if (!attemptKey) {
+      attemptKey = newAttemptKey();
+    }
+
+    return attemptKey;
+  }
+
+  function newAttemptKey() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+
+    // Older Safari. Random enough for this: it only has to be unique per
+    // member per attempt, and the server scopes it to the rows it wrote.
+    if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+      var bytes = new Uint8Array(16);
+      window.crypto.getRandomValues(bytes);
+
+      return Array.prototype.map
+        .call(bytes, function (b) {
+          return ('0' + b.toString(16)).slice(-2);
+        })
+        .join('');
+    }
+
+    return 'k' + Date.now().toString(16) + Math.random().toString(16).slice(2, 10);
+  }
+
+  function clearAttemptKey() {
+    attemptKey = null;
+  }
+
   function chargeCard() {
     var list = readCart();
     if (!list.length) { toast('Cart is empty', false); return; }
@@ -1062,6 +1109,7 @@
             data_value: opaque.dataValue,
             channel: 'card',
             items: items,
+            idempotency_key: currentAttemptKey(),
           },
           { headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' } }
         );
@@ -1083,6 +1131,11 @@
         writeCart([]);
         render();
         showSlipSuccess();
+
+        // This cart is paid for and emptied, so the next checkout is a new
+        // attempt. Without this, a member who buys again without reloading
+        // would send the old key and be answered with the old receipt.
+        clearAttemptKey();
         notifyCard({
           icon: 'success',
           title: body.code === 'authorized' ? 'Card authorised' : 'Payment approved',
@@ -1101,6 +1154,18 @@
       })
       .catch(function (err) {
         var body = err && err.response && err.response.data;
+        var code = (body && body.code) || '';
+
+        // A new attempt only after a DEFINITE no. payment_unconfirmed and
+        // payment_in_review may still complete, so their retry has to carry
+        // the same key - a fresh one is exactly how a buyer pays twice for
+        // one cart. Anything else (a declined card, a rejected cart, a
+        // network error with no answer) is over, and the next try is a new
+        // attempt.
+        if (code !== 'payment_unconfirmed' && code !== 'payment_in_review') {
+          clearAttemptKey();
+        }
+
         cardError((body && body.message) || (err && err.message) || 'Payment failed. Please try again.');
       })
       .then(function () {

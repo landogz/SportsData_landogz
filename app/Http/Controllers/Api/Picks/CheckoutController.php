@@ -56,6 +56,13 @@ class CheckoutController extends Controller
             'use_tokens.green' => 'nullable|integer|min:0|max:1000000',
             'use_tokens.yellow' => 'nullable|integer|min:0|max:1000000',
             'use_tokens.blue' => 'nullable|integer|min:0|max:1000000',
+
+            // One per checkout ATTEMPT, minted by the page, reused on a retry
+            // and replaced after a definite decline (Eric, 2026-12-19). A
+            // repeat is answered with the original outcome rather than
+            // charged again. 48 is the room the stored form leaves inside the
+            // 64-character unique column once the line suffix is added.
+            'idempotency_key' => 'nullable|string|max:48',
         ]);
 
         $user = Auth::user();
@@ -72,7 +79,8 @@ class CheckoutController extends Controller
             // The wallet pays first on the token channel; the card, if one is
             // needed at all, covers only what is left.
             $channel === 'token',
-            $this->tokenCaps($validated)
+            $this->tokenCaps($validated),
+            isset($validated['idempotency_key']) ? (string) $validated['idempotency_key'] : null
         );
 
         return response()->json([
