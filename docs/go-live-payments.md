@@ -1,6 +1,6 @@
 # Payments go-live checklist
 
-Status as of **2026-12-18**. Nothing in this document has been switched on.
+Status as of **2026-12-19**. Nothing in this document has been switched on.
 
 The hold comes from the WhatsApp message of **2026-12-02**: five items before
 card payments go live, and production keys regenerated at go-live.
@@ -292,6 +292,73 @@ record-only path sees "Analysis posting soon."
 
 His message was cut off mid-sentence at "the `settle_purchase` MR on the
 experts side, Marc's…" — the rest of that list has not been read.
+
+### 13. Eric's second review — 2026-12-19
+
+He confirmed the fixes from item 11, answered the open questions, and raised
+five more. All are done. Commits `1cd813c2`, `e2a8aadb`, `4e5bb125`,
+`fa456752`.
+
+**His answers to the open questions:**
+
+- Tokens on an unresolved charge: keep them spent — but closing the order has
+  to give them back, which it did not. That became item 2 below.
+- "Could not confirm" wording: agreed.
+- The old `/record-purchase` ownership gap (§12): agreed, not worth a new
+  endpoint.
+- `idempotency_key`: the page mints one per checkout attempt, reuses it on a
+  retry, mints a new one after a definite decline, and a repeat returns the
+  original result. Built to that spec.
+- The truncated tail of his first message was: *"…the signing secret (I'll set
+  both ends), the `settle_purchase` MR on the experts side, Marc's sign-off,
+  and new Authorize.Net keys at go-live."*
+
+**1. Opening ledger entries — done.** Balances predating
+`token_ledger_entries` had nothing in the ledger accounting for them, so
+`reconcile()` reported a mismatch for every such member, permanently and
+identically to a real bug. `tokens:opening-balances` writes one `opening`
+entry per member per colour for whatever the ledger does not explain. Reports
+by default, writes with `--write`. **Not yet run anywhere** — it reports 3
+holders locally, 2 needing an entry.
+
+**2. Stuck orders with tokens — done.** `--abandon` marked rows failed
+without returning the tokens. New `OrderCloseoutService` is the single path
+for writing an order off, reads what is owed out of the ledger, and is
+idempotent by netting spends against reversals. The at-risk report now shows
+the card amount and the tokens rather than the list price — a part-token cart
+was reporting a figure that never appears in the portal.
+
+**3. Held for review — done, and it was a regression I introduced.** Making
+`failed` terminal closed the declined-card exploit but also trapped
+`responseCode` 4: checkout wrote those as failed, so a reviewer's later
+approval could never apply. They now stay pending with the transaction id
+kept, and the webhook handles `fraud.approved`, `fraud.declined` and
+`fraud.held`.
+
+> **Open question for Eric.** `fraud.approved` is allowed to apply with no
+> `responseCode`, on the reasoning that for a `*.created` event the name says
+> only that a transaction was attempted — which is why the code must be read —
+> whereas for a review decision the name *is* the decision. A code that
+> contradicts the name still blocks it. **Whether these payloads carry
+> `responseCode` at all is not confirmed against a real delivery.** If they
+> do, this can be tightened to require 1.
+
+**4. Token packs by card — done.** The charge ran before anything was saved,
+so a failure in between left a charged card with no row. The order is now
+written pending before the gateway is touched and settled afterwards. A
+decline closes it; an unresolved or held outcome leaves it pending.
+
+**5. Token checkout off switch — done.** `PICKS_TOKEN_CHECKOUT_ACTIVE`, off by
+default, enforced in `CheckoutService` rather than at the edge. Deliberately
+not built with the `$picksFlag()` helper, which falls back to
+`PICKS_API_ACTIVE` — inheriting is the coupling the switch exists to break.
+
+**One mistake worth recording.** The first implementation of the opening
+entries used `TokenLedgerService::credit()`, which moves the balance as well
+as writing the entry — a member holding 58 ended up with 116. The test
+asserting the balance never changes caught it. The fix is `recordOpening()`,
+the one ledger write that deliberately does not move a balance: the tokens are
+already in the column, only the entry explaining them is missing.
 
 ## 4. The switch itself
 
