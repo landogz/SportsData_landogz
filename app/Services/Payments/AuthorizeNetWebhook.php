@@ -3,6 +3,7 @@
 namespace App\Services\Payments;
 
 use App\Models\Picks\PicksOrder;
+use App\Services\Picks\OrderCloseoutService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
@@ -21,6 +22,10 @@ use Illuminate\Support\Facades\Log;
  */
 class AuthorizeNetWebhook
 {
+    public function __construct(private OrderCloseoutService $closeout)
+    {
+    }
+
     /** How long a notification id is remembered, to swallow repeat deliveries. */
     private const SEEN_TTL_HOURS = 72;
 
@@ -52,6 +57,25 @@ class AuthorizeNetWebhook
         'net.authorize.payment.void.created' => PicksOrder::STATUS_VOIDED,
         'net.authorize.payment.refund.created' => PicksOrder::STATUS_REFUNDED,
     ];
+
+    /**
+     * A reviewer's decision on a held transaction.
+     *
+     * These are not in HANDLED because fraud.approved has no fixed target: a
+     * held PAW authorisation becomes `authorized`, a held sale becomes
+     * `captured`. The order itself says which, so the status is derived per
+     * row in applyFraudApproval().
+     *
+     * Requested by Eric, 2026-12-19, as the other half of leaving
+     * held_for_review pending - without these, a held order stays pending
+     * until somebody notices it.
+     */
+    private const FRAUD_APPROVED = 'net.authorize.payment.fraud.approved';
+
+    private const FRAUD_DECLINED = 'net.authorize.payment.fraud.declined';
+
+    /** Held for review. Recorded, but changes nothing: the row is already pending. */
+    private const FRAUD_HELD = 'net.authorize.payment.fraud.held';
 
     /**
      * Is this really from Authorize.Net?
@@ -138,6 +162,45 @@ class AuthorizeNetWebhook
                 return ['handled' => true, 'reason' => 'duplicate', 'orders' => 0];
             }
             Cache::put($cacheKey, true, now()->addHours(self::SEEN_TTL_HOURS));
+        }
+
+        // ------------------------------------------------------------------
+        // A reviewer's decision on a held transaction.
+        //
+        // Handled before HANDLED because the target status is not fixed by the
+        // event - it depends on what the order was. Taken ahead of the
+        // responseCode gate below too, and deliberately: for a *.created
+        // event the name says only that a transaction was ATTEMPTED, which is
+        // why the code has to be read. For a fraud decision the name IS the
+        // outcome, and these arrive signed. A code that is present and not 1
+        // still blocks it, so the narrower reading is kept wherever
+        // Authorize.Net gives us one.
+        //
+        // NOTE: whether these payloads carry responseCode at all is not
+        // confirmed against a real delivery. If they do, this can be tightened
+        // to require 1 - see the open question in go-live-payments.md.
+        // ------------------------------------------------------------------
+        if ($type === self::FRAUD_HELD) {
+            // Nothing to do: checkout already left the row pending. Recorded
+            // so the review is visible in the log beside its resolution.
+            Log::info('anet.webhook_fraud_held', ['transaction_id' => $transactionId]);
+
+            return ['handled' => true, 'reason' => 'fraud_held', 'orders' => 0];
+        }
+
+        if ($type === self::FRAUD_APPROVED || $type === self::FRAUD_DECLINED) {
+            $code = $event['payload']['responseCode'] ?? null;
+
+            if ($code !== null && (int) $code !== self::RESPONSE_APPROVED && $type === self::FRAUD_APPROVED) {
+                Log::warning('anet.webhook_fraud_approved_not_approved', [
+                    'transaction_id' => $transactionId,
+                    'response_code' => (int) $code,
+                ]);
+
+                return ['handled' => true, 'reason' => 'not_approved', 'orders' => 0];
+            }
+
+            return $this->applyFraudDecision($type, $transactionId);
         }
 
         if (! array_key_exists($type, self::HANDLED)) {
@@ -228,6 +291,79 @@ class AuthorizeNetWebhook
         ]);
 
         return ['handled' => true, 'reason' => 'applied', 'orders' => $changed];
+    }
+
+    /**
+     * Apply a reviewer's decision to the orders on a held transaction.
+     *
+     * Only orders still PENDING are touched. A held transaction whose order
+     * has since been resolved by hand in the portal is left exactly as the
+     * person left it - their decision is better informed than this one.
+     *
+     * @return array{handled: bool, reason: string, orders: int}
+     */
+    private function applyFraudDecision(string $type, string $transactionId): array
+    {
+        $orders = PicksOrder::where('gateway_transaction_id', $transactionId)->get();
+
+        if ($orders->isEmpty()) {
+            Log::warning('anet.webhook_unknown_transaction', [
+                'type' => $type,
+                'transaction_id' => $transactionId,
+            ]);
+
+            return ['handled' => true, 'reason' => 'unknown_transaction', 'orders' => 0];
+        }
+
+        $approved = $type === self::FRAUD_APPROVED;
+        $changed = 0;
+
+        foreach ($orders as $order) {
+            if ($order->status !== PicksOrder::STATUS_PENDING) {
+                continue;
+            }
+
+            if (! $approved) {
+                // Through the close-out path, so the tokens spent on this
+                // cart go back. Writing `failed` here directly would leave
+                // the member short the tokens and without the pick - the same
+                // hole Eric found in --abandon.
+                //
+                // It closes the whole cart, so one pass settles every row;
+                // the loop then finds the rest already failed and skips them.
+                $this->closeout->closeOut($order, 'Declined after review.');
+                $changed++;
+
+                continue;
+            }
+
+            // A held PAW hold becomes authorized; a held sale becomes
+            // captured. The order knows which it was - the event does not.
+            $status = $order->purchase_type === 'PAW'
+                ? PicksOrder::STATUS_AUTHORIZED
+                : PicksOrder::STATUS_CAPTURED;
+
+            $order->update([
+                'status' => $status,
+                'captured_at' => $status === PicksOrder::STATUS_CAPTURED
+                    ? ($order->captured_at ?? now())
+                    : $order->captured_at,
+                'gateway_message' => 'Approved after review.',
+                'meta' => array_merge((array) $order->meta, [
+                    'last_webhook' => ['type' => $type, 'at' => now()->toIso8601String()],
+                ]),
+            ]);
+            $changed++;
+        }
+
+        Log::info('anet.webhook_fraud_decision', [
+            'type' => $type,
+            'transaction_id' => $transactionId,
+            'approved' => $approved,
+            'orders_changed' => $changed,
+        ]);
+
+        return ['handled' => true, 'reason' => 'fraud_decision', 'orders' => $changed];
     }
 
     /**

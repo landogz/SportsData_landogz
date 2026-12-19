@@ -103,6 +103,43 @@ class CheckoutChargeRecordTest extends PicksDatabaseTestCase
         return $gateway;
     }
 
+    /**
+     * A gateway whose transaction is held for review.
+     *
+     * Unlike the unresolved cases this DOES carry a transaction id - the
+     * transaction exists, a person is looking at it. That is what lets the
+     * fraud.* webhook find the order later.
+     */
+    private function heldGateway(): AuthorizeNetGateway
+    {
+        $gateway = Mockery::mock(AuthorizeNetGateway::class);
+        $gateway->shouldReceive('isReady')->andReturn(true);
+        $gateway->shouldReceive('charge')->andReturn([
+            'ok' => false,
+            'status' => 'held_for_review',
+            'transaction_id' => 'txn-held-1',
+            'auth_code' => null,
+            'response_code' => '4',
+            'message' => 'This payment is being reviewed. We will confirm shortly.',
+            'card_last4' => '1111',
+            'card_brand' => 'Visa',
+        ]);
+
+        return $gateway;
+    }
+
+    /** @param list<array<string, mixed>> $items */
+    private function checkoutHeld(array $items): array
+    {
+        $service = new CheckoutService(
+            $this->prices(),
+            $this->heldGateway(),
+            $this->catalogue(true)
+        );
+
+        return $service->checkout($items, 'm-1', 1, 'COMMON.ACCEPT.INAPP.PAYMENT', 'tok_'.uniqid(), 'card');
+    }
+
     /** @param list<array<string, mixed>> $items */
     private function checkoutUnresolved(array $items, string $status): array
     {
@@ -726,5 +763,44 @@ class CheckoutChargeRecordTest extends PicksDatabaseTestCase
             'bought_at' => now(),
             'meta' => [],
         ]);
+    }
+
+    // -----------------------------------------------------------------
+    // Held for review is not a decline
+    //
+    // Raised by Eric, 2026-12-19. responseCode 4 means a person is looking at
+    // the transaction and it may be approved minutes later. Marked failed - and
+    // with `failed` now terminal for webhooks - the approval could never be
+    // applied, so the buyer was charged and got nothing.
+    // -----------------------------------------------------------------
+
+    public function test_a_held_payment_stays_pending(): void
+    {
+        $this->checkoutHeld([$this->item(1)]);
+
+        $this->assertSame(
+            PicksOrder::STATUS_PENDING,
+            PicksOrder::query()->first()->status,
+            'A review in progress is not a failure, and failed is terminal.'
+        );
+    }
+
+    /** The transaction id has to be kept, or the fraud webhook cannot match it. */
+    public function test_a_held_payment_keeps_its_transaction_id(): void
+    {
+        $this->checkoutHeld([$this->item(1)]);
+
+        $this->assertSame(
+            'txn-held-1',
+            PicksOrder::query()->first()->gateway_transaction_id,
+            'Without this the reviewer decision has nothing to find.'
+        );
+    }
+
+    public function test_a_held_payment_says_it_is_in_review(): void
+    {
+        $result = $this->checkoutHeld([$this->item(1)]);
+
+        $this->assertSame('payment_in_review', $result['code'] ?? null);
     }
 }

@@ -37,21 +37,8 @@ class CheckoutWithTokensTest extends PicksDatabaseTestCase
 
         $this->charged = [];
 
-        Schema::connection(self::CONNECTION)->create('users', function ($table) {
-            $table->bigIncrements('id');
-            $table->string('name')->nullable();
-            $table->string('email')->nullable();
-            $table->unsignedInteger('tokens_purchased')->default(0);
-            $table->unsignedInteger('tokens_bonus')->default(0);
-            $table->unsignedInteger('tokens_makeup')->default(0);
-            $table->timestamps();
-        });
-
-        Artisan::call('migrate', [
-            '--database' => self::CONNECTION,
-            '--path' => 'database/migrations/2026_12_14_090000_create_token_ledger_entries_table.php',
-            '--force' => true,
-        ]);
+        // users and token_ledger_entries now come from PicksDatabaseTestCase,
+        // which needs both for the close-out path. They used to be built here.
     }
 
     protected function tearDown(): void

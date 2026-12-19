@@ -392,4 +392,97 @@ class AuthorizeNetWebhookTest extends PicksDatabaseTestCase
 
         $this->assertSame(PicksOrder::STATUS_CAPTURED, $order->fresh()->status);
     }
+
+    // -----------------------------------------------------------------
+    // Held for review
+    //
+    // Raised by Eric, 2026-12-19, as a consequence of making `failed`
+    // terminal: a held transaction (responseCode 4) was marked failed by
+    // checkout, so the reviewer's later approval could never be applied and
+    // the buyer was charged with no pick. Checkout now leaves it pending and
+    // these events resolve it.
+    // -----------------------------------------------------------------
+
+    public function test_an_approved_review_captures_a_held_sale(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_PENDING);
+        $order->update(['purchase_type' => 'PREPAID']);
+
+        $this->send($this->event('net.authorize.payment.fraud.approved', 'txn-1'))->assertOk();
+
+        $this->assertSame(PicksOrder::STATUS_CAPTURED, $order->fresh()->status);
+        $this->assertNotNull($order->fresh()->captured_at);
+    }
+
+    /** A held PAW hold becomes authorized, not captured - the money comes later. */
+    public function test_an_approved_review_only_authorizes_a_held_paw(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_PENDING);
+        $order->update(['purchase_type' => 'PAW']);
+
+        $this->send($this->event('net.authorize.payment.fraud.approved', 'txn-1'))->assertOk();
+
+        $this->assertSame(
+            PicksOrder::STATUS_AUTHORIZED,
+            $order->fresh()->status,
+            'Capturing a PAW hold at review time would take the money before the game.'
+        );
+    }
+
+    /** The event name is the outcome for a review, so a missing code is fine here. */
+    public function test_an_approved_review_applies_without_a_response_code(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_PENDING);
+        $order->update(['purchase_type' => 'PREPAID']);
+
+        $body = $this->event('net.authorize.payment.fraud.approved', 'txn-1', 'n-1', null);
+        $this->send($body)->assertOk();
+
+        $this->assertSame(PicksOrder::STATUS_CAPTURED, $order->fresh()->status);
+    }
+
+    /** But a code that contradicts the name still wins. */
+    public function test_an_approved_review_carrying_a_decline_code_is_refused(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_PENDING);
+
+        $body = $this->event('net.authorize.payment.fraud.approved', 'txn-1', 'n-1', 2);
+        $this->send($body)->assertOk();
+
+        $this->assertSame(PicksOrder::STATUS_PENDING, $order->fresh()->status);
+    }
+
+    public function test_a_declined_review_fails_the_order(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_PENDING);
+
+        $this->send($this->event('net.authorize.payment.fraud.declined', 'txn-1'))->assertOk();
+
+        $this->assertSame(PicksOrder::STATUS_FAILED, $order->fresh()->status);
+    }
+
+    /** Held itself changes nothing: checkout already left the row pending. */
+    public function test_a_held_notification_leaves_the_order_pending(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_PENDING);
+
+        $this->send($this->event('net.authorize.payment.fraud.held', 'txn-1'))->assertOk();
+
+        $this->assertSame(PicksOrder::STATUS_PENDING, $order->fresh()->status);
+    }
+
+    /**
+     * A review decision never overrules a person.
+     *
+     * If somebody resolved the order by hand in the portal, their call stands
+     * - they had the portal in front of them and this code did not.
+     */
+    public function test_a_review_decision_does_not_touch_an_already_resolved_order(): void
+    {
+        $order = $this->order(PicksOrder::STATUS_CAPTURED);
+
+        $this->send($this->event('net.authorize.payment.fraud.declined', 'txn-1'))->assertOk();
+
+        $this->assertSame(PicksOrder::STATUS_CAPTURED, $order->fresh()->status);
+    }
 }

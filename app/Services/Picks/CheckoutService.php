@@ -44,6 +44,22 @@ class CheckoutService
      */
     private const UNKNOWN_OUTCOME = ['unreachable', 'bad_response'];
 
+    /**
+     * Gateway statuses that are not settled yet, and are not failures.
+     *
+     * UNKNOWN_OUTCOME is "we never heard". 'held_for_review' is the opposite:
+     * Authorize.Net heard us perfectly and a person is now looking at the
+     * transaction (responseCode 4, with a real transaction id). It may be
+     * approved minutes later.
+     *
+     * Marking those failed was always wrong - the gateway's own customer
+     * message says "This payment is being reviewed" - but it became expensive
+     * once `failed` was made terminal for webhooks: the later approval could
+     * not be applied, so the buyer was charged and got nothing. Raised by
+     * Eric, 2026-12-19.
+     */
+    private const NOT_SETTLED = ['unreachable', 'bad_response', 'held_for_review'];
+
     protected TokenSpendPlanner $planner;
 
     protected TokenLedgerService $ledger;
@@ -461,8 +477,16 @@ class CheckoutService
         // where it is looked up in the portal by cart_ref - the same string
         // we send as the invoice number.
         // ------------------------------------------------------------------
-        $outcomeUnknown = ! $result['ok']
-            && in_array($result['status'] ?? '', self::UNKNOWN_OUTCOME, true);
+        $status_ = (string) ($result['status'] ?? '');
+        $outcomeUnknown = ! $result['ok'] && in_array($status_, self::UNKNOWN_OUTCOME, true);
+        $heldForReview = ! $result['ok'] && $status_ === 'held_for_review';
+
+        // Both leave the row pending; they differ only in what resolves them.
+        // An unknown outcome needs a person in the portal. A held one will
+        // resolve itself when the reviewer decides, and the fraud.* webhook
+        // carries that decision - it can match, because held transactions do
+        // have a transaction id.
+        $notSettled = $outcomeUnknown || $heldForReview;
 
         // A declined card leaves the tokens spent against a sale that never
         // happened. Hand them back before anything else.
@@ -472,7 +496,7 @@ class CheckoutService
         // back on a charge that did go through would give the member their
         // tokens AND their card debited. Whoever resolves the row in the
         // portal resolves the tokens with it.
-        if (! $result['ok'] && ! $outcomeUnknown && $plan !== null) {
+        if (! $result['ok'] && ! $notSettled && $plan !== null) {
             $this->ledger->reverse($member, $plan, $cartRef, [
                 'why' => 'card declined',
                 'response_code' => $result['response_code'] ?? null,
@@ -482,7 +506,7 @@ class CheckoutService
         // 6. Record what happened against every row.
         $status = match (true) {
             $result['ok'] => $hold ? PicksOrder::STATUS_AUTHORIZED : PicksOrder::STATUS_CAPTURED,
-            $outcomeUnknown => PicksOrder::STATUS_PENDING,
+            $notSettled => PicksOrder::STATUS_PENDING,
             default => PicksOrder::STATUS_FAILED,
         };
 
@@ -512,6 +536,18 @@ class CheckoutService
                 'status' => $result['status'],
                 'total_cents' => $total,
             ]);
+
+            if ($heldForReview) {
+                // Said as the gateway says it. This one really may complete,
+                // and usually within minutes.
+                return $this->fail(
+                    'payment_in_review',
+                    'This payment is being reviewed by the card network. '
+                    .'We will confirm as soon as it clears - please do not pay again. '
+                    .'Reference '.$cartRef.'.',
+                    ['cart_ref' => $cartRef, 'gateway_status' => $result['status']]
+                );
+            }
 
             if ($outcomeUnknown) {
                 // Deliberately not "payment failed". We do not know that, and

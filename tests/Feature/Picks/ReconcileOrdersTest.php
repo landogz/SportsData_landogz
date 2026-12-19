@@ -38,6 +38,11 @@ class ReconcileOrdersTest extends PicksDatabaseTestCase
             'purchase_type' => 'PREPAID',
             'status' => PicksOrder::STATUS_PENDING,
             'amount_cents' => 2500,
+            // A card-only order, which is what 'channel' => 'card' means here:
+            // the gateway was asked for the whole price. The report shows
+            // cash_cents, because that is the figure that will match the
+            // portal - a part-token cart's list price never appears there.
+            'cash_cents' => 2500,
             'currency' => 'USD',
             'gateway' => 'authorizenet',
             'channel' => 'card',
@@ -200,6 +205,7 @@ class ReconcileOrdersTest extends PicksDatabaseTestCase
                 'cart_ref' => 'CART-ONE',
                 'pick_id' => 100 + $i,
                 'amount_cents' => 1000,
+                'cash_cents' => 1000,
             ]);
         }
 

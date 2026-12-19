@@ -62,6 +62,10 @@ abstract class PicksDatabaseTestCase extends TestCase
             '2026_12_01_090000_create_picks_orders_table.php',
             '2026_12_09_090000_add_charge_attempted_at_to_picks_orders.php',
             '2026_12_14_100000_add_capper_and_token_funding_to_picks_orders.php',
+            // Needed since OrderCloseoutService reads what a cart still owes
+            // back out of the ledger. A close-out is now part of the picks
+            // flow, so the picks harness has to carry it.
+            '2026_12_14_090000_create_token_ledger_entries_table.php',
         ] as $migration) {
             Artisan::call('migrate', [
                 '--database' => self::CONNECTION,
@@ -69,6 +73,21 @@ abstract class PicksDatabaseTestCase extends TestCase
                 '--force' => true,
             ]);
         }
+
+        // Wallets, for the close-out path: returning tokens needs a real user
+        // row, because TokenLedgerService locks and saves one. Hand-built for
+        // the same reason the tokens harness builds it that way - the real
+        // users migration drags in the whole backlog.
+        Schema::connection(self::CONNECTION)->create('users', function ($table) {
+            $table->bigIncrements('id');
+            $table->string('name')->nullable();
+            $table->string('email')->nullable();
+            $table->string('privilege')->nullable();
+            $table->unsignedInteger('tokens_purchased')->default(0);
+            $table->unsignedInteger('tokens_bonus')->default(0);
+            $table->unsignedInteger('tokens_makeup')->default(0);
+            $table->timestamps();
+        });
 
         // The graded-results table, in the shape the collector reads it:
         // only the columns it selects, so a test cannot accidentally depend
