@@ -12,8 +12,14 @@ gone — and Marc raised breakage, which is now §8. Sections 9–11 are the old
 **Nothing is live.** The hold from the 2026-12-02 group review stands, and
 production keys are still to be regenerated at go-live.
 
+**Revised 2026-12-20** after your second review. The five items you raised are
+done, and so is the capper basis: the storefront now sends
+`capper_basis_cents` with every reported sale, which shrinks the upstream job
+in §5 from three columns to one. Your checklist there has been rewritten —
+re-read it rather than working from the earlier version.
+
 Every config value quoted here was read from the running application on
-2026-12-17, not recalled.
+**2026-12-20**, not recalled.
 
 ---
 
@@ -22,7 +28,7 @@ Every config value quoted here was read from the running application on
 | | |
 |---|---|
 | **Blocking everything** | the storefront **signing secret** on devexperts — one column, four things unblocked |
-| **Needs building upstream** | `settle_purchase` endpoint · token-colour columns on `sd_purchases` |
+| **Needs building upstream** | `settle_purchase` endpoint · one `capper_basis_cents` column on `sd_purchases` |
 | **Needs a decision from you** | a public host for two webhooks · who holds the production Authorize.Net keys |
 | **Sandbox proven, production empty** | PayPal — sandbox verified end to end 2026-12-17; **no live credentials anywhere** |
 | **Unsized** | the Green token float — a real-money liability with no report and no expiry policy (§8) |
@@ -41,7 +47,7 @@ The order matters: each prompt is untestable until the one above it is done.
 |---|---|---|---|
 | 1 | **Signing secret** on the storefront `api_keys` row | devexperts, SSH + DB | `prompt-devexperts-signing-secret.md` |
 | 2 | **`settle_purchase` endpoint** + net capper share | `SportsDataExperts` repo | `prompt-devexperts-settle-purchase.md` |
-| 3 | **Token-colour columns** on `sd_purchases` | `SportsDataExperts` repo | **new — see §5, no prompt written yet** |
+| 3 | **`capper_basis_cents` column** on `sd_purchases` | `SportsDataExperts` repo | **see §5 — our half shipped 2026-12-20, no prompt written yet** |
 | 4 | **`pick.graded` webhook** + drain cron | devexperts | `prompt-devexperts-webhook-registration.md` |
 | 5 | **Authorize.Net webhook** | merchant portal | `prompt-authorizenet-webhook-registration.md` |
 
@@ -97,9 +103,16 @@ sudo -u www-data php artisan schedule:list | grep collect-paw
 | `PICKS_ALLOW_UNPAID_RECORD` | reopens a route that hands out picks for free |
 | `PICKS_ALLOW_SAMPLE_PRICING` | prices picks from a bundled fixture — **real cards charged invented amounts** |
 | `PICKS_SAMPLE_WHEN_EMPTY` | shows invented picks with real Buy buttons |
+| `PICKS_TOKEN_CHECKOUT_ACTIVE` | starts token sales — independent of the card gateway, so this is the only thing holding them |
 
-The last two are on the dev box deliberately and are dangerous with a live
+The middle two are on the dev box deliberately and are dangerous with a live
 gateway.
+
+`PICKS_TOKEN_CHECKOUT_ACTIVE` is listed for completeness rather than as a
+chore: unset already means off, and it deliberately does not inherit from
+`PICKS_API_ACTIVE`, so there is nothing to do unless somebody sets it. It is
+here so that when picks do go live, turning token sales on is a decision
+somebody makes on purpose.
 
 ### Confirm the picks connection is the graded database
 
@@ -118,8 +131,7 @@ the collector finds no graded rows, reports `waiting`, and PAW is quietly free.
 ## 4. Where the dev box stands today
 
 For contrast, so nothing here is mistaken for a production reading. Re-read
-from the running application on 2026-12-17, after the PayPal credentials
-arrived:
+from the running application on **2026-12-20**:
 
 ```
 APP_ENV                    local
@@ -131,6 +143,7 @@ paypal secret              set          <- sandbox
 paypal webhook_id          NOT SET      <- so the webhook rejects everything
 catalogue_api_active       true
 purchase_api_active        false
+token_checkout_active      false        <- new 2026-12-20, see below
 storefront_api_key         set
 storefront_signing_secret  NOT SET      <- the one that blocks four things
 allow_paw_on_card          true
@@ -141,13 +154,26 @@ sdxperts_api_base          https://sportsdataexperts.test
 Two of these are the whole story: `storefront_signing_secret` is §2 item 1,
 and `paypal webhook_id` is what makes §7's webhook inert.
 
+**`token_checkout_active` is new**, added 2026-12-20 after you pointed out that
+token checkout works with the card gateway off. `PICKS_TOKEN_CHECKOUT_ACTIVE`
+defaults to **off** and does not inherit from `PICKS_API_ACTIVE`, so there is
+nothing to set in production to keep it off — leaving it unset is the safe
+state, and turning `PICKS_CATALOGUE_API_ACTIVE` on no longer starts token
+sales. It is listed under *Must be ABSENT or false* in §3 for the same reason.
+
 ---
 
-## 5. New 2026-12-17 — token colour never reaches the Experts app
+## 5. Token colour and the capper cut — our half is now built
 
-**This is the one thing on this page nobody has seen before.** It changes what
-cappers are paid, and it has to be fixed before §3's
-`PICKS_PURCHASE_API_ACTIVE=true`.
+> **Updated 2026-12-20.** The storefront now sends the capper basis with every
+> sale (`6f93e2a7`). What follows is unchanged in substance — the Experts app
+> still cannot use it — but **the upstream job got smaller, and the checklist
+> below has been rewritten.** If you read the 2026-12-17 version of this
+> section, read the checklist again: it asked for three columns and now asks
+> for one.
+
+It still changes what cappers are paid, and it still has to be settled before
+§3's `PICKS_PURCHASE_API_ACTIVE=true`.
 
 ### The rule
 
@@ -157,11 +183,25 @@ them, so there is nothing to pass on. One token is one dollar.
 
 Documented at `docs/picks/tokens-rules.md`, section *"What a capper earns on"*.
 
-### This side already enforces it
+### This side already enforces it, and now sends it
 
 `picks_orders` carries the split per line — `cash_cents`, `tokens_green`,
 `tokens_yellow`, `tokens_blue` — and `PicksOrder::capperBasisCents()` is
 `cash_cents + tokens_green × 100`.
+
+Since `6f93e2a7`, both reporting paths send that figure as
+**`capper_basis_cents`**: the checkout itself, and the Retry button on
+`/picks-sales`. One pre-computed number rather than the raw split, which is
+why the upstream checklist is now one column instead of three.
+
+**It is left off the request entirely when the split cannot be trusted** —
+`knownCapperBasisCents()` returns null for a row whose funding does not add up
+to its price, and for the legacy unpaid route, which has no split at all. That
+distinction is the point: an all-Blue sale reconciles and sends a real `0`,
+whereas a row with nothing recorded against its price sends **nothing**, because
+a zero there would assert that no money came in when the truth is that nobody
+knows. Absent means "use the old behaviour"; `0` means "genuinely no cash or
+Green".
 
 ### The Experts app has no idea
 
@@ -189,13 +229,21 @@ what makes it wrong.
 
 ### What needs doing in the Experts repo
 
-- [ ] Add `cash_cents`, `tokens_green`, `tokens_playbucks` to `sd_purchases`, nullable — old rows have no split
-- [ ] Read all three in `record_purchase`, defaulting to `amount_cents` in cash when absent, so existing callers are unchanged
-- [ ] Change `capper_sales` gross to `cash_cents + tokens_green`, falling back to `amount_cents` where the split is null
-- [ ] Carry the Green/Yellow/Blue rule into that repo's own notes
+Rewritten 2026-12-20. Shorter than the version you may have read: because the
+storefront sends one pre-computed figure, the Experts app never has to know
+what a token colour is.
 
-The sportsdata.com side already holds every number. Sending them is a small
-change to `StorefrontCatalogueService::recordPurchase()` — Ian's, not yours.
+- [ ] Add **one** nullable column to `sd_purchases` — `capper_basis_cents`. Nullable matters: every existing row has no split, and null has to keep meaning "fall back to the full price"
+- [ ] Read `capper_basis_cents` in `record_purchase` when present, and store it. When absent, leave it null rather than writing `amount_cents` into it — a stored fallback cannot later be told apart from a real figure
+- [ ] Change `capper_sales` gross to `COALESCE(sd.capper_basis_cents, sd.amount_cents) / 100`, so old rows and callers that do not send it behave exactly as today
+- [ ] Carry the Green/Yellow/Blue rule into that repo's own notes, so the column's meaning survives this conversation
+
+Treat `0` and null as different values throughout. `0` is a real all-playbucks
+sale that owes the capper nothing; null is an unknown split that must behave as
+it does today. Collapsing them is the one mistake that would quietly change
+what cappers are paid.
+
+Our side is done — this is now entirely yours.
 
 ### ⚠ Collision with prompt 2
 
@@ -204,9 +252,12 @@ change to `StorefrontCatalogueService::recordPurchase()` — Ian's, not yours.
 > **No schema change.** Every column needed already exists.
 
 That was true when it was written and **is no longer true.** The capper share
-cannot be computed correctly without the three columns above. Whoever runs that
-prompt needs to know the rule has been superseded, or they will correctly refuse
-to add them.
+cannot be computed correctly without the column above. Whoever runs that prompt
+needs to know the rule has been superseded, or they will correctly refuse to
+add it.
+
+Still a collision, but a smaller one than on 2026-12-17: one nullable column,
+not three.
 
 ---
 
