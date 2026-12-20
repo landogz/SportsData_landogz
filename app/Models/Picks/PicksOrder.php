@@ -92,6 +92,18 @@ class PicksOrder extends Model
     }
 
     /**
+     * capperBasisCents(), or null when the funding split cannot be trusted.
+     *
+     * A blank or inconsistent split is not the same as "no money came in".
+     * An all-blue line reconciles and is a real zero; a line with nothing
+     * recorded against its price is unknown, and must not be reported as one.
+     */
+    public function knownCapperBasisCents(): ?int
+    {
+        return $this->fundingReconciles() ? $this->capperBasisCents() : null;
+    }
+
+    /**
      * Tokens spent on this line, by colour.
      *
      * @return array<string,int>

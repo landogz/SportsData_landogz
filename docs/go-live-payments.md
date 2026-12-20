@@ -158,7 +158,7 @@ holds every number it would need to send:
 - [ ] Add `cash_cents`, `tokens_green`, `tokens_playbucks` to `sd_purchases` (nullable — old rows have no split)
 - [ ] Read all three in `record_purchase`, defaulting to `amount_cents` in cash when absent, so existing callers are unchanged
 - [ ] Change `capper_sales` gross to `cash_cents + tokens_green`, falling back to `amount_cents` where the split is null
-- [ ] Send the three fields from `StorefrontCatalogueService::recordPurchase()`
+- [x] Send `capper_basis_cents` (cash + green, in cents) from `StorefrontCatalogueService::recordPurchase()`; omitted when the split is unknown. It replaces the three separate fields above
 - [ ] Carry the rule into the Experts repo's own notes — here it lives only in `docs/picks/tokens-rules.md` ("What a capper earns on"), which nobody working on that side reads
 
 **This collides with an existing prompt.** `prompt-devexperts-settle-purchase.md`

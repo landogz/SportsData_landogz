@@ -651,6 +651,7 @@ class CheckoutService
                 'group_key' => $o->group_key,
                 'purchase_type' => $o->purchase_type,
                 'amount_cents' => $o->amount_cents,
+                'capper_basis_cents' => $o->knownCapperBasisCents(),
                 'currency' => $o->currency,
                 'payment_ref' => (string) $o->gateway_transaction_id,
                 'channel' => $o->channel,
