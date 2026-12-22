@@ -3,7 +3,9 @@
 namespace App\Services\Bobo;
 
 use App\Repositories\Bobo\BoboRepository;
+use App\Services\Insidescore\InmateExchangeExportService;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Storage;
 use InvalidArgumentException;
 use Throwable;
 
@@ -139,6 +141,66 @@ class BoboService
             'markets' => $markets,
             'rows' => $rowCount,
             'mode' => 'projection',
+        ];
+    }
+
+    /**
+     * Same NFL board as generate(), written as Corrlinks TXT file(s) under storage/bobos/{date}.
+     *
+     * @param  array{sport: string, date: string, markets: list<string>}  $input
+     * @return array<string, mixed>
+     */
+    public function generateNflFile(array $input): array
+    {
+        $result = $this->generate($input);
+        $empty = ((int) ($result['rows'] ?? 0)) === 0;
+        $full = (string) ($result['text'] ?? '');
+        $relativeDir = 'bobos/'.$result['date'];
+        $disk = Storage::disk('public');
+        $disk->makeDirectory($relativeDir);
+
+        foreach ($disk->files($relativeDir) as $old) {
+            if (preg_match('/^nfl(_part\d+|_empty)?\.txt$/', basename($old))) {
+                $disk->delete($old);
+            }
+        }
+
+        $splitter = app(InmateExchangeExportService::class);
+        $chunks = $empty ? [$full] : $splitter->splitByCharLimit($full, InmateExchangeExportService::MAX_CHARS);
+        $files = [];
+        $multi = ! $empty && count($chunks) > 1;
+
+        foreach ($chunks as $i => $chunk) {
+            $part = $i + 1;
+            $filename = $empty
+                ? 'nfl_empty.txt'
+                : ($multi ? "nfl_part{$part}.txt" : 'nfl.txt');
+            $relativePath = $relativeDir.'/'.$filename;
+            $disk->put($relativePath, $chunk);
+            $files[] = [
+                'part' => $part,
+                'filename' => $filename,
+                'path' => 'storage/'.$relativePath,
+                'url' => $disk->url($relativePath),
+                'characters' => strlen($chunk),
+            ];
+            if ($empty) {
+                break;
+            }
+        }
+
+        $first = $files[0];
+
+        return $result + [
+            'empty' => $empty,
+            'character_count' => strlen($full),
+            'file_count' => count($files),
+            'filename' => $first['filename'],
+            'file' => $first['path'],
+            'url' => $first['url'],
+            'directory' => 'storage/'.$relativeDir,
+            'directory_url' => $disk->url($relativeDir),
+            'files' => $files,
         ];
     }
 

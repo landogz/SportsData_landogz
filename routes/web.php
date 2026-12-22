@@ -1215,6 +1215,10 @@ Route::get('/romper-lobby-marquee-photos', [\App\Http\Controllers\RomperLobby\Ro
 Route::prefix('api/v1/bobos')->middleware('auth')->name('api.v1.bobos.')->group(function () {
     Route::post('/generate', [BoboController::class, 'generate'])->name('generate');
     Route::post('/download', [BoboController::class, 'download'])->name('download');
+    // NFL board for inmate automation — same text as /bobos with NFL selected.
+    Route::match(['get', 'post'], '/nfl', [\App\Http\Controllers\Api\Bobo\BoboNflController::class, 'index'])
+        ->middleware('admin')
+        ->name('nfl');
 });
 
 
