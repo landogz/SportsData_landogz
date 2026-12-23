@@ -65,6 +65,7 @@ class PicksSalesController extends Controller
             'group_key' => $order->group_key,
             'purchase_type' => $order->purchase_type,
             'amount_cents' => $order->amount_cents,
+            'capper_basis_cents' => $order->knownCapperBasisCents(),
             'currency' => $order->currency,
             'payment_ref' => (string) $order->gateway_transaction_id,
             'channel' => $order->channel,

@@ -287,4 +287,109 @@
     .mc-stat,.mc-plan,.mc-pack,.mc-btn,.mc-link,.mc-product{transition:none}
     .mc-stat:hover,.mc-plan:hover,.mc-pack:hover,.mc-btn:hover,.mc-link:hover{transform:none}
   }
+
+  /* Token colours. These three are the same values the picks wallet uses
+     (public/js/modules/picks/storefront-cart.js and the picks styles) - the
+     colour IS the rule in Marc's matrix, so the two screens must not drift. */
+  .mc-token{align-items:flex-start;flex-direction:column;gap:.55rem}
+  .mc-token-top{display:flex;align-items:center;gap:.5rem;width:100%}
+  .token-coin{flex:0 0 auto;display:block}
+  .mc-token-name{font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin:0}
+  .mc-token-count{font-size:1.5rem;font-weight:800;line-height:1;margin:0 0 0 auto;color:#0b2545}
+  .mc-token-rule{font-size:.74rem;line-height:1.35;color:var(--mc-muted);margin:0}
+  .mc-token-rule b{color:#334155;font-weight:700}
+  .mc-token--green .mc-token-name{color:#1f9d63}
+  .mc-token--yellow .mc-token-name{color:#a37400}
+  .mc-token--blue .mc-token-name{color:#2f6fd0}
+  .mc-token-total{display:flex;align-items:baseline;gap:.5rem;margin:0 0 .85rem}
+  .mc-token-total strong{font-size:1.15rem;color:#0b2545}
+  .mc-token-total span{font-size:.78rem;color:var(--mc-muted)}
+
+  /* Card dialog.
+     Its own fields rather than .swal2-input: those carry their own width
+     plus side margins, so two of them in a row overflowed the dialog and
+     clipped the CVC. */
+  .tokpay{text-align:left;margin:.25rem 0 0}
+  .tokpay-sum{
+    display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+    padding:.7rem .85rem;border:1px solid var(--mc-line);border-radius:12px;
+    background:var(--mc-soft);margin-bottom:1rem
+  }
+  .tokpay-sum-what{font-size:.82rem;color:var(--mc-muted);line-height:1.3}
+  .tokpay-sum-what b{display:block;color:var(--mc-ink);font-size:.95rem;font-weight:800}
+  .tokpay-sum-price{font-size:1.35rem;font-weight:800;color:var(--mc-ink);white-space:nowrap}
+  .tokpay-field{margin-bottom:.75rem}
+  .tokpay-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+  .tokpay-label{
+    display:block;font-size:.68rem;font-weight:800;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--mc-muted);margin:0 0 .3rem
+  }
+  .tokpay-input{
+    width:100%;box-sizing:border-box;margin:0;
+    padding:.7rem .8rem;font-size:1rem;color:var(--mc-ink);
+    border:1px solid var(--mc-line);border-radius:12px;background:#fff;
+    transition:border-color .15s ease, box-shadow .15s ease;
+    font-variant-numeric:tabular-nums
+  }
+  .tokpay-input::placeholder{color:#cbd5e1}
+  .tokpay-input:focus{
+    outline:none;border-color:var(--mc-accent);
+    box-shadow:0 0 0 3px rgba(234,88,12,.14)
+  }
+  .tokpay-input.is-bad{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.12)}
+  .tokpay-card{position:relative}
+  .tokpay-brand{
+    position:absolute;right:.7rem;top:50%;transform:translateY(-50%);
+    font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--mc-muted)
+  }
+  .tokpay-foot{
+    display:flex;align-items:flex-start;gap:.45rem;margin:.9rem 0 0;
+    font-size:.76rem;line-height:1.4;color:var(--mc-muted)
+  }
+  .tokpay-foot svg{flex:0 0 auto;margin-top:.1rem}
+  .tokpay-sandbox{
+    display:flex;align-items:center;gap:.4rem;margin:.75rem 0 0;padding:.55rem .7rem;
+    border:1px dashed #f59e0b;border-radius:10px;background:#fffbeb;
+    font-size:.76rem;font-weight:700;color:#92400e
+  }
+  /* SweetAlert's own chrome, brought into line with the member centre. */
+  .swal2-popup.tokpay-pop{border-radius:var(--mc-radius);padding:1.6rem 1.5rem 1.35rem}
+  .swal2-popup.tokpay-pop .swal2-title{
+    font-size:1.25rem;font-weight:800;color:var(--mc-ink);padding:0;margin:0 0 .25rem
+  }
+  .swal2-popup.tokpay-pop .swal2-actions{margin:1.15rem 0 0;gap:.6rem;width:100%}
+  .swal2-popup.tokpay-pop .swal2-confirm{
+    flex:1;background:linear-gradient(180deg,#ff7a3d 0%,#ea580c 100%)!important;
+    box-shadow:0 8px 18px rgba(234,88,12,.28);border:0;border-radius:12px;
+    padding:.75rem 1rem;font-weight:800;font-size:.95rem
+  }
+  .swal2-popup.tokpay-pop .swal2-cancel{
+    background:#fff!important;color:var(--mc-ink)!important;
+    border:1px solid var(--mc-line)!important;border-radius:12px;
+    padding:.75rem 1.1rem;font-weight:700;font-size:.95rem;box-shadow:none
+  }
+  .swal2-popup.tokpay-pop .swal2-validation-message{
+    border-radius:10px;background:#fef2f2;color:#b91c1c;font-size:.82rem;margin:.9rem 0 0
+  }
+
+/* PayPal sits under the card form as a second way to pay, not a competing one. */
+.tokpay-or {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.9rem 0 0.7rem;
+    color: #94a3b8;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.tokpay-or::before,
+.tokpay-or::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+.tokpay-paypal { min-height: 38px; }
 </style>

@@ -51,14 +51,14 @@
                 </div>
             </div>
             <div class="calc-finish">
-                <button type="button" class="prd-btn-1 js-slip-checkout-card" id="slip-checkout-card" aria-label="Checkout Card">
+                <button type="button" class="prd-btn-1 js-slip-checkout-card" id="slip-checkout-card" aria-label="Checkout using Card">
                     <i class="far fa-credit-card" aria-hidden="true"></i>
-                    Checkout Card
+                    Checkout using Card
                     <span aria-hidden="true">→</span>
                 </button>
-                <button type="button" class="prd-btn-tokens js-slip-checkout-tokens" id="slip-checkout-tokens" aria-label="Checkout Tokens">
+                <button type="button" class="prd-btn-tokens js-slip-checkout-tokens" id="slip-checkout-tokens" aria-label="Checkout using Tokens">
                     <i class="fas fa-coins" aria-hidden="true"></i>
-                    Checkout Tokens
+                    Checkout using Tokens
                 </button>
                 <button type="button" class="calc-dlt js-slip-clear" aria-label="Clear cart">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">

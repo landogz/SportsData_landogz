@@ -831,6 +831,20 @@
     renderDelivery();
     updateTotals();
     syncCardCartLinks();
+    queueTokenQuote();
+  }
+
+  // render() runs on every cart touch, and a quote is a request. Coalesce
+  // them so adding four picks in a row asks once, not four times.
+  var quoteTimer = null;
+
+  function queueTokenQuote() {
+    if (!tokensConfigured()) return;
+    if (quoteTimer) clearTimeout(quoteTimer);
+    quoteTimer = setTimeout(function () {
+      quoteTimer = null;
+      refreshTokenQuote();
+    }, 250);
   }
 
   function openSlip() {
@@ -1018,6 +1032,53 @@
     });
   }
 
+  // ------------------------------------------------------------------
+  // One key per checkout ATTEMPT.
+  //
+  // Eric, 2026-12-19. Reused on a retry, so a double-click or a dropped
+  // connection is answered with the original outcome instead of charging
+  // twice. Replaced after a DEFINITE decline, because that is a new attempt
+  // with a new card - reusing it would replay the decline forever.
+  //
+  // Deliberately not replaced after an unconfirmed or in-review outcome:
+  // those may still complete, and a fresh key on the retry is exactly how a
+  // buyer gets charged twice for one cart.
+  // ------------------------------------------------------------------
+  var attemptKey = null;
+
+  function currentAttemptKey() {
+    if (!attemptKey) {
+      attemptKey = newAttemptKey();
+    }
+
+    return attemptKey;
+  }
+
+  function newAttemptKey() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+
+    // Older Safari. Random enough for this: it only has to be unique per
+    // member per attempt, and the server scopes it to the rows it wrote.
+    if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+      var bytes = new Uint8Array(16);
+      window.crypto.getRandomValues(bytes);
+
+      return Array.prototype.map
+        .call(bytes, function (b) {
+          return ('0' + b.toString(16)).slice(-2);
+        })
+        .join('');
+    }
+
+    return 'k' + Date.now().toString(16) + Math.random().toString(16).slice(2, 10);
+  }
+
+  function clearAttemptKey() {
+    attemptKey = null;
+  }
+
   function chargeCard() {
     var list = readCart();
     if (!list.length) { toast('Cart is empty', false); return; }
@@ -1048,6 +1109,7 @@
             data_value: opaque.dataValue,
             channel: 'card',
             items: items,
+            idempotency_key: currentAttemptKey(),
           },
           { headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' } }
         );
@@ -1069,6 +1131,11 @@
         writeCart([]);
         render();
         showSlipSuccess();
+
+        // This cart is paid for and emptied, so the next checkout is a new
+        // attempt. Without this, a member who buys again without reloading
+        // would send the old key and be answered with the old receipt.
+        clearAttemptKey();
         notifyCard({
           icon: 'success',
           title: body.code === 'authorized' ? 'Card authorised' : 'Payment approved',
@@ -1087,6 +1154,18 @@
       })
       .catch(function (err) {
         var body = err && err.response && err.response.data;
+        var code = (body && body.code) || '';
+
+        // A new attempt only after a DEFINITE no. payment_unconfirmed and
+        // payment_in_review may still complete, so their retry has to carry
+        // the same key - a fresh one is exactly how a buyer pays twice for
+        // one cart. Anything else (a declined card, a rejected cart, a
+        // network error with no answer) is over, and the next try is a new
+        // attempt.
+        if (code !== 'payment_unconfirmed' && code !== 'payment_in_review') {
+          clearAttemptKey();
+        }
+
         cardError((body && body.message) || (err && err.message) || 'Payment failed. Please try again.');
       })
       .then(function () {
@@ -1098,7 +1177,468 @@
       });
   }
 
+  // ---- the wallet ---------------------------------------------------------
+  // Tokens are a second way to pay, not a second cart. The split between
+  // tokens and card is always the server's answer: the spend order is green,
+  // then yellow, then blue, and working that out here as well would give two
+  // implementations to disagree the first time either changed.
+
+  function tokensConfigured() {
+    return !!(window.SD_TOKENS && window.SD_TOKENS.enabled && typeof axios !== 'undefined');
+  }
+
+  // The shape the checkout and quote endpoints both read. Amounts are
+  // advisory — the server prices every line itself.
+  function cartItemsForApi(list) {
+    return list.map(function (item) {
+      return {
+        pick_id: item.pick_id || null,
+        group_key: item.group_key || null,
+        purchase_type: item.pricing === 'paw' ? 'PAW' : 'PREPAID',
+        amount_cents: Math.round(Number(item.price || 0) * 100),
+      };
+    });
+  }
+
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
+  function toggle(id, show) {
+    var el = document.getElementById(id);
+    if (el) el.hidden = !show;
+  }
+
+  // ---- choosing the token mix ----------------------------------------
+  //
+  // A slider per colour caps how much of it the member is willing to spend.
+  // Untouched, nothing is capped and the plan is the normal green, yellow,
+  // blue order. The split is still worked out by the server - these only say
+  // what the planner may reach for.
+
+  var mixTouched = false;
+
+  // Why the last quote came back empty, so paying can say so.
+  var lastQuoteError = null;
+
+  function mixSliders() {
+    return Array.prototype.slice.call(document.querySelectorAll('[data-mix]'));
+  }
+
+  function mixNumFor(colour) {
+    return document.getElementById('mix-' + colour + '-num');
+  }
+
+  // The slider and the box are two views of one number, so whichever the
+  // member used, the other is brought into line rather than left stale.
+  function setMixValue(colour, value) {
+    var slider = document.getElementById('mix-' + colour);
+    var box = mixNumFor(colour);
+    if (!slider) return 0;
+
+    var max = Number(slider.max || 0);
+    var n = Math.max(0, Math.min(max, Math.round(Number(value) || 0)));
+
+    slider.value = String(n);
+    if (box) box.value = String(n);
+
+    return n;
+  }
+
+  // Slider maxima follow the balance: a member cannot offer what they lack.
+  function syncMixBounds(balances) {
+    var b = balances || {};
+    mixSliders().forEach(function (el) {
+      var colour = el.getAttribute('data-mix');
+      var have = Number(b[colour] || 0);
+      var was = Number(el.value || 0);
+      var box = mixNumFor(colour);
+
+      el.max = String(have);
+      if (box) box.max = String(have);
+
+      // Untouched controls track the balance, so the default reads "all of it".
+      setMixValue(colour, mixTouched ? Math.min(was, have) : have);
+
+      var row = el.closest('.token-mix-row');
+      if (row) row.classList.toggle('is-empty', have === 0);
+      el.disabled = have === 0;
+      if (box) box.disabled = have === 0;
+    });
+  }
+
+  // Null until the member actually moves something, so an untouched cart
+  // sends no caps at all rather than caps that happen to equal the balance.
+  function tokenCaps() {
+    if (!mixTouched) return null;
+
+    var caps = {};
+    mixSliders().forEach(function (el) {
+      caps[el.getAttribute('data-mix')] = Number(el.value || 0);
+    });
+
+    return caps;
+  }
+
+  function mixHint() {
+    var caps = tokenCaps();
+    var hint = document.getElementById('token-mix-hint');
+    if (!hint) return;
+
+    // Worth saying out loud: spending no green means no real money on the
+    // sale, and cappers are paid from cash and green only.
+    hint.textContent = caps && caps.green === 0 && (caps.yellow > 0 || caps.blue > 0)
+      ? 'No Green spent — this is treated as a pre-paid sale.'
+      : '';
+  }
+
+  function resetMix() {
+    mixTouched = false;
+    syncMixBounds((window.SD_TOKENS || {}).balances);
+    mixHint();
+    refreshTokenQuote();
+  }
+
+  function bindMix() {
+    mixSliders().forEach(function (el) {
+      var colour = el.getAttribute('data-mix');
+
+      el.addEventListener('input', function () {
+        mixTouched = true;
+        setMixValue(colour, el.value);
+        mixHint();
+        queueTokenQuote();
+      });
+
+      var box = mixNumFor(colour);
+      if (!box) return;
+
+      box.addEventListener('input', function () {
+        mixTouched = true;
+
+        // An empty box mid-edit is left alone - clearing it to retype should
+        // not snap to 0 under the cursor. 'change' settles it on blur.
+        if (box.value === '') {
+          mixHint();
+          return;
+        }
+
+        setMixValue(colour, box.value);
+        mixHint();
+        queueTokenQuote();
+      });
+
+      box.addEventListener('change', function () {
+        mixTouched = true;
+        setMixValue(colour, box.value === '' ? 0 : box.value);
+        mixHint();
+        queueTokenQuote();
+      });
+
+      // Enter in a number box would otherwise submit something.
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          box.blur();
+        }
+      });
+    });
+
+    var reset = document.getElementById('token-mix-reset');
+    if (reset) reset.addEventListener('click', resetMix);
+  }
+
+  function withCaps(body) {
+    var caps = tokenCaps();
+    if (caps) body.use_tokens = caps;
+
+    return body;
+  }
+
+  function renderWalletBalances(balances) {
+    var b = balances || {};
+    var green = Number(b.green || 0);
+    var yellow = Number(b.yellow || 0);
+    var blue = Number(b.blue || 0);
+
+    setText('tok-green', String(green));
+    setText('tok-yellow', String(yellow));
+    setText('tok-blue', String(blue));
+    setText('tok-total', String(green + yellow + blue));
+
+    syncMixBounds({ green: green, yellow: yellow, blue: blue });
+
+    var wallet = document.getElementById('token-wallet');
+    if (wallet) {
+      // A guest, or a member with nothing to spend, is not shown a panel of
+      // zeros beside a buy button.
+      wallet.hidden = !tokensConfigured() || green + yellow + blue === 0;
+    }
+
+    // The Checkout Tokens button is deliberately left alone. Hiding it from
+    // a member with an empty wallet would also hide the only sign that
+    // tokens exist, and hiding it from a signed-out visitor would break the
+    // login redirect the button already does. Pressing it with nothing to
+    // spend is caught in payWithTokens, which says so rather than falling
+    // through to the card form.
+  }
+
+  function renderTokenSplit(data) {
+    if (!data) {
+      toggle('token-split', false);
+      return;
+    }
+
+    var covered = (Number(data.tokens_total || 0)) * 100;
+    var card = Number(data.card_cents || 0);
+
+    setText('tok-covered', money(covered / 100));
+    setText('tok-card', money(card / 100));
+
+    toggle('token-split', true);
+    toggle('tok-card-line', card > 0);
+
+    // "Add a card" is the right answer only when the wallet is genuinely
+    // short. A member who capped themselves below the cart total already
+    // holds the tokens, and telling them to find a card reads as a fault in
+    // the page rather than a limit they set a moment ago.
+    var note = document.getElementById('tok-card-note');
+    if (note) {
+      var held = 0;
+      var b = data.balances || {};
+      ['green', 'yellow', 'blue'].forEach(function (c) { held += Number(b[c] || 0); });
+
+      var shortBy = Math.ceil(card / 100);
+      var cappedShort = card > 0 && held >= Number(data.tokens_total || 0) + shortBy;
+
+      note.textContent = cappedShort
+        ? 'You are ' + money(card / 100) + ' short because of the limits you set - '
+          + 'you hold ' + held + ' tokens. Raise one, or use the normal order.'
+        : 'Your tokens do not cover the whole cart. Add a card above to pay the balance.';
+
+      note.classList.toggle('is-capped', cappedShort);
+    }
+    toggle('tok-card-note', card > 0);
+    toggle('tok-covered-note', card === 0);
+
+    // Dim a colour the cart does not reach, so it is clear which tokens are
+    // actually being spent rather than merely held.
+    ['green', 'yellow', 'blue'].forEach(function (colour) {
+      var chip = document.querySelector('.token-chip--' + colour);
+      if (!chip) return;
+      var spent = Number((data.tokens || {})[colour] || 0);
+      chip.classList.toggle('is-spent', spent === 0);
+    });
+  }
+
+  var quoteInFlight = null;
+
+  // Ask the server what the wallet would cover. Spends nothing.
+  function refreshTokenQuote() {
+    if (!tokensConfigured()) return Promise.resolve(null);
+
+    renderWalletBalances(window.SD_TOKENS.balances);
+
+    var list = readCart();
+    if (!list.length) {
+      renderTokenSplit(null);
+      return Promise.resolve(null);
+    }
+
+    quoteInFlight = axios
+      .post(
+        window.SD_TOKENS.quoteUrl,
+        withCaps({ items: cartItemsForApi(list) }),
+        { headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' } }
+      )
+      .then(function (res) {
+        var body = (res && res.data) || {};
+        var data = body.data || null;
+
+        if (body.status === false) {
+          // The server looked at this cart and refused it. That is an answer,
+          // not a missing one - keep the reason so paying can report it
+          // instead of silently demanding a card.
+          renderTokenSplit(null);
+          lastQuoteError = body.message || 'Your cart could not be priced.';
+          return null;
+        }
+
+        lastQuoteError = null;
+
+        if (data) {
+          renderWalletBalances(data.balances);
+          renderTokenSplit(data);
+        }
+        return data;
+      })
+      .catch(function (err) {
+        // Could not reach the server at all. A quote is a convenience, so
+        // this stays quiet, but the reason is kept for the same purpose.
+        renderTokenSplit(null);
+        var body = (err && err.response && err.response.data) || {};
+        lastQuoteError = body.message || null;
+        return null;
+      });
+
+    return quoteInFlight;
+  }
+
+  function payWithTokens() {
+    var list = readCart();
+    if (!list.length) {
+      toast('Cart is empty', false);
+      return;
+    }
+
+    var button = document.getElementById('purchase-checkout-tokens');
+    var restore = button ? button.innerHTML : null;
+    if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+
+    function release() {
+      if (button) {
+        button.disabled = false;
+        button.removeAttribute('aria-busy');
+        if (restore !== null) button.innerHTML = restore;
+      }
+    }
+
+    var items = cartItemsForApi(list);
+    var needsCardForThisAttempt = false;
+
+    // Quote first, so the card is only asked for when it is actually needed.
+    refreshTokenQuote()
+      .then(function (quote) {
+        if (!quote) {
+          // Without a quote there is no split, so asking for a card here
+          // would answer a question the member did not ask - they pressed
+          // Checkout Tokens with a wallet that may well cover the cart. Say
+          // what actually went wrong instead.
+          throw new Error(
+            lastQuoteError || 'Your tokens could not be checked just now. Please try again.'
+          );
+        }
+
+        // An empty wallet is not a card payment. Falling through to the card
+        // form here asked for a card number and then complained the card
+        // number was missing - to someone who pressed a button labelled
+        // Checkout Tokens and never mentioned a card.
+        if (Number(quote.tokens_total || 0) === 0) {
+          throw new Error('You have no tokens to spend. Buy tokens first, or use Checkout Card.');
+        }
+
+        var needsCard = quote.needs_card;
+        needsCardForThisAttempt = needsCard;
+
+        if (!needsCard) {
+          // The wallet covers it. No card, no Accept.js, no gateway.
+          return axios.post(
+            window.SD_TOKENS.checkoutUrl,
+            withCaps({ channel: 'token', items: items }),
+            { headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' } }
+          );
+        }
+
+        if (!payConfigured()) {
+          throw new Error(
+            'Your tokens do not cover this cart, and card payment is not available right now.'
+          );
+        }
+
+        return tokeniseCard().then(function (opaque) {
+          wipeCardFields();
+          return axios.post(
+            window.SD_TOKENS.checkoutUrl,
+            withCaps({
+              channel: 'token',
+              data_descriptor: opaque.dataDescriptor,
+              data_value: opaque.dataValue,
+              items: items,
+            }),
+            { headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' } }
+          );
+        });
+      })
+      .then(function (res) {
+        var body = (res && res.data) || {};
+
+        // Same delivery hand-off the card path uses, so a cart paid with
+        // tokens lands in Your Picks exactly as one paid with a card.
+        var cat = catalogueIndex();
+        var stamped = list.map(function (row) {
+          return enrichDeliveryItem(row, cat);
+        });
+        var prior = readDelivered().filter(function (row) {
+          return !stamped.some(function (s) {
+            return cartRowMatches(row, s);
+          });
+        });
+        writeDelivered(stamped.concat(prior).slice(0, 40));
+        writeCart([]);
+        render();
+        showSlipSuccess();
+
+        // The balance moved, so stop showing the one from page load.
+        if (body.data && body.data.balances) {
+          window.SD_TOKENS.balances = body.data.balances;
+        }
+        refreshTokenQuote();
+
+        notifyCard({
+          icon: 'success',
+          title: 'Paid with tokens',
+          html: (body.message || 'Your Picks delivery is ready.') + saleTermsReceipt(list),
+          confirmText: 'Your Picks',
+          denyText: 'Keep browsing',
+        }).then(function (result) {
+          if (result.isConfirmed) {
+            if (window.PicksTabs && typeof window.PicksTabs.show === 'function') {
+              window.PicksTabs.show('purchase');
+            } else {
+              window.location.href = '/picks/purchase';
+            }
+          }
+        });
+      })
+      .catch(function (err) {
+        var res = err && err.response;
+        var body = res && res.data;
+        var message = (body && body.message) || (err && err.message) || 'Payment failed. Please try again.';
+
+        // Too many attempts in a minute. The raw 429 body says nothing a buyer
+        // can act on, so say what actually happened.
+        if (res && res.status === 429) {
+          message = 'Too many checkout attempts. Please wait a minute and try again.';
+        }
+
+        // A balance that moved under the buyer is worth re-reading before
+        // they try again, so the panel does not keep showing the old split.
+        if (body && (body.code === 'tokens_unavailable' || body.code === 'no_tokens')) {
+          refreshTokenQuote();
+        }
+
+        // A toast, always. The card error box sits in the CARD DETAILS block,
+        // a long way above the token panel and usually off screen when paying
+        // by wallet - writing only there looks exactly like the button doing
+        // nothing at all.
+        toast(message, false);
+
+        // The card box too, but only when a card was actually part of this.
+        if (needsCardForThisAttempt && typeof cardError === 'function') {
+          cardError(message);
+        }
+      })
+      .then(release, release);
+  }
+
   function checkout(channel) {
+    // Tokens pay first and the card, if one is needed at all, covers the rest.
+    if (channel === 'token' && tokensConfigured()) {
+      payWithTokens();
+      return;
+    }
+
     // A real card charge replaces the record-only path when the gateway is on.
     if (channel === 'card' && payConfigured()) {
       chargeCard();
@@ -1394,6 +1934,12 @@
   } catch (eClear) {}
 
   render();
+  // Paint what is known from page load, so the panel is not blank while the
+  // first quote is still in flight.
+  if (window.SD_TOKENS && window.SD_TOKENS.enabled) {
+    renderWalletBalances(window.SD_TOKENS.balances);
+    bindMix();
+  }
 
   // "Your Picks" is whatever the server says this member has paid for.
   //

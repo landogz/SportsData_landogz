@@ -49,10 +49,19 @@ class StorefrontCatalogueRepository
                 $picks = [$picks];
             }
 
+            $picks = array_values(array_filter($picks, 'is_array'));
+
+            // A live board with nothing on it is a quiet day, not a failure,
+            // so the empty state is the honest answer. On a dev box that
+            // leaves nothing to click, which is what the switch is for.
+            if ($picks === [] && config('picks.sample_when_empty')) {
+                return $this->sampleCatalogue();
+            }
+
             return [
                 'status' => true,
                 'source' => 'live',
-                'picks' => array_values(array_filter($picks, 'is_array')),
+                'picks' => $picks,
             ];
         } catch (\Throwable) {
             return $this->sampleCatalogue();
@@ -89,8 +98,50 @@ class StorefrontCatalogueRepository
         return [
             'status' => (bool) ($json['status'] ?? true),
             'source' => (string) ($json['source'] ?? 'sample'),
-            'picks' => is_array($picks) ? array_values(array_filter($picks, 'is_array')) : [],
+            'picks' => $this->freshenSample(
+                is_array($picks) ? array_values(array_filter($picks, 'is_array')) : []
+            ),
         ];
+    }
+
+    /**
+     * Move the fixture's lock times forward so the sample board is usable.
+     *
+     * The dates in the file are whenever it was captured, so every sample
+     * pick reads as expired within days of it being written and the board
+     * shows plays nobody can buy. Staggering them a few hours ahead keeps the
+     * fixture a fixed artifact while letting it behave like today's slate.
+     *
+     * This changes no price and sells nothing on its own: pricing still
+     * refuses a sample catalogue unless PICKS_ALLOW_SAMPLE_PRICING is on, so
+     * in production these stay unbuyable however fresh they look.
+     *
+     * @param  list<array<string, mixed>>  $picks
+     * @return list<array<string, mixed>>
+     */
+    private function freshenSample(array $picks): array
+    {
+        $now = now('America/New_York');
+
+        foreach ($picks as $i => $pick) {
+            // Two hours apart, so the board has an order to it rather than
+            // every play locking at the same instant.
+            $lock = $now->copy()->addHours(2 + ($i * 2));
+
+            foreach (['lock_time', 'expiration_date'] as $field) {
+                if (array_key_exists($field, $pick)) {
+                    $picks[$i][$field] = $lock->format('Y-m-d H:i:s');
+                }
+            }
+
+            foreach (['event_datetime', 'event_date', 'game_date'] as $field) {
+                if (array_key_exists($field, $pick) && $pick[$field]) {
+                    $picks[$i][$field] = $lock->copy()->addHour()->format('Y-m-d H:i:s');
+                }
+            }
+        }
+
+        return $picks;
     }
 
     /**

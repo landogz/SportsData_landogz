@@ -15,6 +15,9 @@ npm-debug.log
 yarn-error.log
 /.idea
 /.vscode
+# Editor workspace files, wherever they land - one turned up inside
+# app/Http/Controllers/, so this is not anchored to the root.
+*.code-workspace
 /.cursor
 /docs/Aris
 .DS_Store
@@ -25,3 +28,8 @@ yarn-error.log
 # Local AI agent skills (never push)
 /.agents/
 /.skills.json
+
+# Unsent message drafts. Written to be read once, sent, and deleted - not
+# shared history. A draft about a colleague's work is especially not
+# something to commit to a repo they can read.
+/docs/drafts-*.md

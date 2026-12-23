@@ -91,6 +91,29 @@ A card should answer in ~3s: edge/even → key rhythm live? → where do they co
 - Marquee risk/return modal on `/romper-marquee`
 - **Pillar days (11 / 22 · 30 vs 31 months):** `docs/2mins/marquee-pillar-11-22-study.md` · NFL 2 Mins shares in `docs/2mins/samples/`
 
+## Romper Marquee → VIP (selling)
+
+- **Plan:** `docs/romper-marquee-vip-plan.md` — phases, scope boundary, open decisions
+- Sale box is **config-driven** (`config/romper_marquee.php` → `purchase_special`); Marc wants it edited in code, not bridged to an API
+- Payout inputs already logged in `romper_marquee_indications` (capper · is_win · is_loss · actual)
+- **Blocker before any payout:** `capper` is free text, 37 spellings for ~15 people — needs ids first
+- The Marquee button goes to register, **not** a checkout, until payments exist
+
+## Picks Tokens (Green / Yellow / Blue)
+
+- **Reconciled spec:** `docs/picks/tokens-rules.md` — Marc's five files in `docs/picks/tokens-source/`
+- **Two colour vocabularies share every word.** Green = Win when grading, Green = redeemable token in a wallet. Kept in separate classes on purpose — do not merge them into one enum
+- Green `tokens_purchased` · Yellow `tokens_bonus` · Blue `tokens_makeup` — **1 token = $1**
+- Spend order **green → yellow → blue**; blue is picks-only (store: category 3 / PKG)
+- Built & wired: `TokenColour`, `TokenSpendPlanner`, `TokenLedgerService`, `token_ledger_entries`, `TokenPurchaseService`
+- **Buy** packs on `/token` by card (Authorize.Net) or PayPal — charge first, credit only after capture. Never grant without payment
+- **Spend** on `/picks` via Checkout Tokens; members may cap each colour (slider + box). A cart with no Green is **pre-paid**, which changes capper payout
+- PayPal buys tokens only — it cannot hold a PAW authorization for days. Tokens then buy any pick
+- **Before this takes real money:** `docs/go-live-payments.md`
+- Capper payout is capped by **real money** (card + green), not by the nominal outcome — example 7 is the case that proves it
+- **Open for Marc:** example 8 pays a losing-PAW capper, example 3 doesn't. Code follows example 3
+- Phase 2 needs `ecapper_id` stamped on the order at checkout — never the name
+
 ## Membership Activity (login · permissions · levels · member page)
 
 - **Master (share w/ Tim):** `docs/membership-activity-master.html` · live `https://sportsdata.com/docs/membership-activity-master.html` · pointer `docs/membership-activity-master.md`

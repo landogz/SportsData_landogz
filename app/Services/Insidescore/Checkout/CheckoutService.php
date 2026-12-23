@@ -7,6 +7,7 @@ use App\Models\InmateFacility;
 use App\Models\User;
 use App\Repositories\Insidescore\Checkout\CheckoutOrderRepository;
 use App\Services\InmateAccounts\InmateAccountRenewalService;
+use App\Services\Payments\PayPalClient;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;

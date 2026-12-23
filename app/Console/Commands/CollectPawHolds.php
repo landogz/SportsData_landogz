@@ -107,12 +107,6 @@ class CollectPawHolds extends Command
         $limit = max(1, (int) $this->option('limit'));
         $retryParked = (bool) $this->option('include-parked');
 
-        if (! $dry && ! $gateway->isReady()) {
-            $this->error('Gateway not configured — nothing attempted.');
-
-            return self::FAILURE;
-        }
-
         // Only holds that can still change. An older one has been released by
         // the issuer anyway and needs a person, not a retry.
         $orders = PicksOrder::query()
@@ -128,6 +122,23 @@ class CollectPawHolds extends Command
             $this->info('captured 0 / voided 0 / waiting 0 / failed 0 — no holds to settle.');
 
             return self::SUCCESS;
+        }
+
+        // Asked only once there is something to settle.
+        //
+        // This check used to come first, so while the gateway was switched off
+        // the scheduler logged a failure every 15 minutes with no holds in the
+        // system and nothing to do. A monitor that cries wolf four times an
+        // hour is a monitor nobody reads by the time it matters. Holds present
+        // and no gateway is still a real failure, and still loud - the
+        // difference is that it now means something.
+        if (! $dry && ! $gateway->isReady()) {
+            $this->error(sprintf(
+                'Gateway not configured — %d hold(s) waiting and nothing attempted.',
+                $orders->count()
+            ));
+
+            return self::FAILURE;
         }
 
         $outcomes = $this->outcomes($orders);

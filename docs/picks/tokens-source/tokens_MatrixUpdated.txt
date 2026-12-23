@@ -1,0 +1,51 @@
+  		
+
+
+					     Tokens Matrix
+				
+		       	Reporting  < ------------ >  		Usage  		< ------------ >  	Member
+
+	Token		Grading	 In-House Banking	Acquisition		Display	 	Utility		Value		
+					
+	Gold		Pending	    Finance		C= Card			Green	 	Real		Redeemable
+							O= Online
+	Green		Win	(( $$ retail  ))		I= In-house	Blue	 	Reusable	Replenish			
+													
+	Blue		Loss  	(( $$ prepaid ))		T= Token	Orange	 	Remedy		(( NA/ Staff ))			
+							C= Crdt Card
+	Orange		Loss 	(( no capture ))		M= Manual Adj	Yellow	 	Rewards	Picks 	(( Bonus  0-100 ))			
+								
+	Greyed		No Play	(( no capture ))		Type		Purple	 	Rewards	Store 	(( Points 0-100 ))		
+							G= Guaranteed				
+	Red		Push 	(( no capture ))		P= Prepaid	Red	 	Refills 	Demo / Promos / Buy More
+	
+
+	
+
+				
+		
+	
+
+	
+
+	
+	
+
+
+
+
+				
+		
+			
+		
+	
+		 	
+		 		
+
+	
+
+	
+				
+
+
+

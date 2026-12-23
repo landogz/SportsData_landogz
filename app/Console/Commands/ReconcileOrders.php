@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Picks\PicksOrder;
+use App\Services\Picks\OrderCloseoutService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
@@ -56,7 +57,7 @@ class ReconcileOrders extends Command
 
     protected $description = 'Find checkouts that never finished, and flag the ones that may have taken money.';
 
-    public function handle(): int
+    public function handle(OrderCloseoutService $closeout): int
     {
         // Anything younger than this could still be in flight. An Accept.js
         // token expires in about 15 minutes, which is the longest a checkout
@@ -98,19 +99,45 @@ class ReconcileOrders extends Command
             // picks it covered. Reporting three rows would read as three
             // charges to look for.
             foreach ($atRisk->groupBy('cart_ref') as $cartRef => $rows) {
+                // The CARD amount, not the full price. Raised by Eric
+                // 2026-12-19: a part-token cart showed its list price here, so
+                // anyone checking the portal was looking for a charge that was
+                // never made for that figure. cash_cents is what the gateway
+                // was actually asked for, and it is the only number that will
+                // match the portal.
+                $cardCents = (int) $rows->sum('cash_cents');
+                $tokens = (int) $rows->sum('tokens_green')
+                    + (int) $rows->sum('tokens_yellow')
+                    + (int) $rows->sum('tokens_blue');
+
                 $this->line(sprintf(
-                    '  cart %s  %s  %d pick(s)  member %s  attempted %s',
+                    '  cart %s  card %s%s  %d pick(s)  member %s  attempted %s',
                     $cartRef !== '' ? $cartRef : '(none)',
-                    $this->money($rows->sum('amount_cents')),
+                    $this->money($cardCents),
+                    $tokens > 0 ? sprintf('  + %d token(s)', $tokens) : '',
                     $rows->count(),
                     (string) $rows->first()->member_ref,
                     (string) $rows->first()->charge_attempted_at
                 ));
 
+                if ($tokens > 0) {
+                    $this->line(sprintf(
+                        '        tokens still spent: green %d · yellow %d · blue %d'
+                        .' — returned only when the cart is closed out',
+                        (int) $rows->sum('tokens_green'),
+                        (int) $rows->sum('tokens_yellow'),
+                        (int) $rows->sum('tokens_blue')
+                    ));
+                }
+
                 Log::error('picks.order_unreconciled', [
                     'cart_ref' => $cartRef,
                     'orders' => $rows->pluck('order_ref')->all(),
-                    'amount_cents' => $rows->sum('amount_cents'),
+                    // Both, and named for what they are. list_price_cents is
+                    // kept because the capper report is built on it.
+                    'card_cents' => $cardCents,
+                    'tokens' => $tokens,
+                    'list_price_cents' => (int) $rows->sum('amount_cents'),
                     'member_ref' => (string) $rows->first()->member_ref,
                     'charge_attempted_at' => (string) $rows->first()->charge_attempted_at,
                 ]);
@@ -129,18 +156,27 @@ class ReconcileOrders extends Command
             ));
 
             if ($this->option('abandon')) {
+                $returned = 0;
+
                 foreach ($abandoned as $order) {
                     // Only ever these rows. charge_attempted_at is null, so the
                     // charge provably never happened and there is nothing to
                     // lose by closing them out.
-                    $order->update([
-                        'status' => PicksOrder::STATUS_FAILED,
-                        'gateway_message' => 'Checkout abandoned before payment.',
-                    ]);
-                    $marked++;
+                    //
+                    // Through the close-out path, never a bare status write:
+                    // these carts may have tokens spent on them, and marking
+                    // the row failed without giving those back cost the member
+                    // the tokens and the pick both. Raised by Eric 2026-12-19.
+                    $result = $closeout->closeOut($order, 'Checkout abandoned before payment.');
+                    $marked += $result['orders'] > 0 ? 1 : 0;
+                    $returned += $result['tokens'];
                 }
 
                 $this->line(sprintf('  marked %d failed.', $marked));
+
+                if ($returned > 0) {
+                    $this->line(sprintf('  returned %d token(s) to buyers.', $returned));
+                }
             } else {
                 $this->line('  Re-run with --abandon to mark them failed.');
             }
