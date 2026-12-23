@@ -54,10 +54,75 @@ class ScheduleRowHelper
     {
         $ymd = self::dateToYmd($dateMdY);
         if ($ymd === '') {
-            return $team;
+            return self::cleanKey($team);
         }
 
-        return $team.$ymd;
+        return self::cleanKey($team.$ymd);
+    }
+
+    /** @return array<string, string> UPPER team name => 4D CB_Teams.txt spelling */
+    public static function listNames(): array
+    {
+        static $names = null;
+        if ($names !== null) {
+            return $names;
+        }
+        $path = (string) config('cbb_schedule_builder.teams_path', '');
+        if ($path === '' || ! is_file($path)) {
+            $path = base_path('docs/samples/cbb-2026/CB_Teams.txt');
+        }
+        $names = [];
+        if (! is_file($path)) {
+            return $names;
+        }
+        foreach (file($path, FILE_IGNORE_NEW_LINES) ?: [] as $i => $line) {
+            $parts = explode("\t", trim($line));
+            $name = trim((string) ($parts[0] ?? ''));
+            if ($name === '' || ($i === 0 && strtoupper($name) === 'TEAM')) {
+                continue;
+            }
+            $names[strtoupper($name)] = $name;
+        }
+
+        return $names;
+    }
+
+    /** 4D list spelling for a team name, or the name unchanged. */
+    public static function listName(string $name): string
+    {
+        return self::listNames()[strtoupper($name)] ?? $name;
+    }
+
+    /** Marc's Logs Lite Key has no spaces; Team / Foe keep theirs. */
+    public static function cleanKey(string $key): string
+    {
+        return preg_replace('/\s+/u', '', $key) ?? str_replace([' ', "\t", "\n", "\r"], '', $key);
+    }
+
+    /**
+     * Whole-name comparison key: STATE/SAINT = ST, NORTH/NORTHERN = N, etc.
+     * Two names match only when the full names agree, never on a substring.
+     */
+    public static function teamMatchKey(string $name): string
+    {
+        $tokens = [
+            'STATE' => 'ST', 'SAINT' => 'ST',
+            'NORTH' => 'N', 'NORTHERN' => 'N',
+            'SOUTH' => 'S', 'SOUTHERN' => 'S',
+            'EAST' => 'E', 'EASTERN' => 'E',
+            'WEST' => 'W', 'WESTERN' => 'W',
+            'CENTRAL' => 'C',
+        ];
+        $parts = preg_split('/[^A-Z0-9]+/', strtoupper($name)) ?: [];
+        $out = '';
+        foreach ($parts as $part) {
+            if ($part === '') {
+                continue;
+            }
+            $out .= $tokens[$part] ?? $part;
+        }
+
+        return $out;
     }
 
     /**
@@ -118,7 +183,7 @@ class ScheduleRowHelper
     {
         $date = (string) ($row['date'] ?? '');
         $team = (string) ($row['team'] ?? '');
-        $key = (string) ($row['key'] ?? '');
+        $key = self::cleanKey((string) ($row['key'] ?? ''));
         if ($key === '' && $team !== '' && $date !== '') {
             $key = self::makeKey($team, $date);
         }

@@ -60,13 +60,14 @@ class CbbScheduleBuilderService
         ?string $date = null,
         ?string $dateFrom = null,
         ?string $dateTo = null,
-        bool $withOdds = true
+        bool $withOdds = true,
+        bool $format35 = false
     ): array {
-        $built = $this->buildRows($files, $conferences, $fillEspn, $source, $date, $dateFrom, $dateTo, $withOdds);
+        $built = $this->buildRows($files, $conferences, $fillEspn, $source, $date, $dateFrom, $dateTo, $withOdds, $format35);
 
         return [
             'rows' => array_map(
-                static fn (array $r) => ScheduleRowHelper::toExportRow($r),
+                fn (array $r) => $format35 ? $this->to35PreviewRow($r) : ScheduleRowHelper::toExportRow($r),
                 $built['rows']
             ),
             'counts' => $built['counts'],
@@ -90,16 +91,17 @@ class CbbScheduleBuilderService
         ?string $date = null,
         ?string $dateFrom = null,
         ?string $dateTo = null,
-        bool $withOdds = true
+        bool $withOdds = true,
+        bool $format35 = false
     ): array {
         $source = strtolower(trim($source)) ?: 'upload';
 
         if ($source === 'espn' && $dateFrom && $dateTo && ! $date) {
-            return $this->exportRangeZip($dateFrom, $dateTo, $conferences, $withOdds);
+            return $this->exportRangeZip($dateFrom, $dateTo, $conferences, $withOdds, $format35);
         }
 
-        $built = $this->buildRows($files, $conferences, $fillEspn, $source, $date, $dateFrom, $dateTo, $withOdds);
-        $tsv = $this->rowsToTsv($built['rows']);
+        $built = $this->buildRows($files, $conferences, $fillEspn, $source, $date, $dateFrom, $dateTo, $withOdds, $format35);
+        $tsv = $this->rowsToTsv($built['rows'], $format35);
 
         $filename = 'cbb_schedule_export.txt';
         if ($source === 'espn' && ! empty($built['date'])) {
@@ -120,13 +122,13 @@ class CbbScheduleBuilderService
      * @param  list<string>  $conferences
      * @return array{body: string, filename: string, content_type: string}
      */
-    private function exportRangeZip(string $dateFrom, string $dateTo, array $conferences, bool $withOdds): array
+    private function exportRangeZip(string $dateFrom, string $dateTo, array $conferences, bool $withOdds, bool $format35 = false): array
     {
         $teams = $this->repository->loadTeams();
         $from = ScheduleRowHelper::normalizeDate($dateFrom);
         $to = ScheduleRowHelper::normalizeDate($dateTo);
         $this->assertRangeAllowed($from, $to, $withOdds);
-        $range = $this->espnCbbScheduleBuilder->buildRange($from, $to, $teams, $withOdds);
+        $range = $this->espnCbbScheduleBuilder->buildRange($from, $to, $teams, $withOdds, $format35);
 
         $tmp = tempnam(sys_get_temp_dir(), 'csb_zip_');
         if ($tmp === false) {
@@ -142,10 +144,10 @@ class CbbScheduleBuilderService
 
         $selected = $this->normalizeConferences($conferences);
         foreach ($range['by_date'] as $mdY => $dayRows) {
-            $filtered = $this->filterByConferences($dayRows, $selected);
+            $filtered = $this->filterByConferences($dayRows, $selected, $format35);
             $ymd = ScheduleRowHelper::dateToYmd((string) $mdY);
             $name = $ymd !== '' ? 'CBB_'.$ymd.'_schedule.txt' : 'CBB_day_schedule.txt';
-            $zip->addFromString($name, $this->rowsToTsv($filtered));
+            $zip->addFromString($name, $this->rowsToTsv($filtered, $format35));
         }
         $zip->close();
 
@@ -175,7 +177,8 @@ class CbbScheduleBuilderService
         ?string $date,
         ?string $dateFrom,
         ?string $dateTo,
-        bool $withOdds
+        bool $withOdds,
+        bool $format35 = false
     ): array {
         $teams = $this->repository->loadTeams();
         $selected = $this->normalizeConferences($conferences);
@@ -195,7 +198,7 @@ class CbbScheduleBuilderService
                 $metaFrom = $from;
                 $metaTo = $to;
                 $this->assertRangeAllowed($from, $to, $withOdds);
-                $range = $this->espnCbbScheduleBuilder->buildRange($from, $to, $teams, $withOdds);
+                $range = $this->espnCbbScheduleBuilder->buildRange($from, $to, $teams, $withOdds, $format35);
                 $all = $range['all'];
             } else {
                 $day = ScheduleRowHelper::normalizeDate((string) $date);
@@ -204,7 +207,7 @@ class CbbScheduleBuilderService
                 }
                 $metaDate = $day;
                 $siteCounters = null;
-                $all = $this->espnCbbScheduleBuilder->buildDay($day, $teams, $siteCounters, $withOdds);
+                $all = $this->espnCbbScheduleBuilder->buildDay($day, $teams, $siteCounters, $withOdds, $format35);
             }
         } else {
             foreach ($files as $file) {
@@ -225,7 +228,7 @@ class CbbScheduleBuilderService
             }
         }
 
-        $filtered = $this->filterByConferences($all, $selected);
+        $filtered = $this->filterByConferences($all, $selected, $format35);
 
         usort($filtered, static function (array $a, array $b): int {
             $da = ScheduleRowHelper::dateToYmd((string) ($a['date'] ?? ''));
@@ -261,8 +264,18 @@ class CbbScheduleBuilderService
     /**
      * @param  list<array<string, mixed>>  $rows
      */
-    private function rowsToTsv(array $rows): string
+    private function rowsToTsv(array $rows, bool $format35 = false): string
     {
+        if ($format35) {
+            $lines = [];
+            foreach ($rows as $row) {
+                $lines[] = implode("\t", $this->to35Cells($row));
+            }
+
+            // Mac OS 9 CB 3.5 files: no header, CR line endings.
+            return $lines === [] ? '' : implode("\r", $lines)."\r";
+        }
+
         $header = config('cbb_schedule_builder.export_header', []);
         $lines = [implode("\t", $header)];
         foreach ($rows as $row) {
@@ -275,6 +288,133 @@ class CbbScheduleBuilderService
         }
 
         return implode("\n", $lines)."\n";
+    }
+
+    /**
+     * CB 3.5 layout: Team, Foe, M/D/YYYY, Line, Site, TScore, FScore, hasLine, True, TConf, FConf, Key, sameConf, '', '', 0, 0.
+     *
+     * @param  array<string, mixed>  $row
+     * @return list<string>
+     */
+    private function to35Cells(array $row): array
+    {
+        $team = $this->name35((string) ($row['team'] ?? ''));
+        $foe = $this->name35((string) ($row['foe'] ?? ''));
+        $ymd = ScheduleRowHelper::dateToYmd((string) ($row['date'] ?? ''));
+        $date = $ymd !== '' ? Carbon::createFromFormat('Ymd', $ymd)->format('n/j/Y') : (string) ($row['date'] ?? '');
+        $line = $this->num35($row['line'] ?? null);
+        $site = (string) ($row['site'] ?? '');
+        $tScore = (string) (int) ($row['t_score'] ?? 0);
+        $fScore = (string) (int) ($row['f_score'] ?? 0);
+        $tConf = $this->conf35((string) ($row['t_conf'] ?? ''), $team);
+        $fConf = $this->conf35((string) ($row['f_conf'] ?? ''), $foe);
+
+        $cells = [
+            $team,
+            $foe,
+            $date,
+            $line,
+            $site,
+            $tScore,
+            $fScore,
+            ((float) $line) != 0.0 ? 'True' : 'False',
+            'True',
+            $tConf,
+            $fConf,
+            $team.$ymd,
+            $tConf === $fConf ? 'True' : 'False',
+            '',
+            '',
+            '0',
+            '0',
+        ];
+
+        // Uploaded CB 3.5 rows keep Marc's own names, conferences and flags.
+        $dump = $row['dump_35'] ?? null;
+        if (is_array($dump) && count($dump) >= 13) {
+            foreach ([0, 1, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] as $i) {
+                $cells[$i] = (string) ($dump[$i] ?? $cells[$i]);
+            }
+            if ($dump[3] !== '' && is_numeric($dump[3]) && (float) $dump[3] == (float) $line) {
+                $cells[3] = (string) $dump[3];
+            } elseif ((float) $line != 0.0) {
+                $cells[7] = 'True';
+            }
+        }
+
+        return $cells;
+    }
+
+    /** @return array<string, mixed> */
+    private function to35PreviewRow(array $row): array
+    {
+        $c = $this->to35Cells($row);
+
+        return [
+            'Team' => $c[0],
+            'Foe' => $c[1],
+            'Date' => $c[2],
+            'Site' => $c[4],
+            'Line' => $c[3],
+            'OULine' => '',
+            'TScore' => $c[5],
+            'FScore' => $c[6],
+            'TConf' => $c[9],
+            'FConf' => $c[10],
+            'RVNG' => '',
+            'Key' => $c[11],
+            'source' => (string) ($row['source'] ?? ''),
+        ];
+    }
+
+    private function name35(string $name): string
+    {
+        static $aliases = null;
+        if ($aliases === null) {
+            $aliases = [];
+            $map = (array) config('cbb_schedule_builder.format_35_names', []);
+            foreach ($map as $value) {
+                $aliases[strtoupper((string) $value)] = (string) $value;
+            }
+            foreach ($map as $key => $value) {
+                $aliases[strtoupper((string) $key)] = (string) $value;
+            }
+        }
+
+        return ScheduleRowHelper::listName((string) ($aliases[strtoupper($name)] ?? $name));
+    }
+
+    private function isZ(string $name): bool
+    {
+        return $name !== '' && strtoupper($name[0]) === 'Z';
+    }
+
+    private function conf35(string $conf, string $name): string
+    {
+        if ($this->isZ($name)) {
+            return 'ZZZ';
+        }
+
+        $confs = (array) config('cbb_schedule_builder.format_35_confs', []);
+        $key = strtoupper($name);
+        if (array_key_exists($key, $confs)) {
+            return (string) $confs[$key];
+        }
+
+        return $conf !== '' ? $conf : '???';
+    }
+
+    private function num35(mixed $v): string
+    {
+        if ($v === null || $v === '' || ! is_numeric($v)) {
+            return '0';
+        }
+        $f = (float) $v;
+        if (abs($f - round($f)) < 0.00001) {
+            return (string) (int) round($f);
+        }
+
+        return rtrim(rtrim(number_format($f, 2, '.', ''), '0'), '.');
     }
 
     /** @param  list<UploadedFile>  $files */
@@ -368,7 +508,7 @@ class CbbScheduleBuilderService
      * @param  list<string>  $selected
      * @return list<array<string, mixed>>
      */
-    private function filterByConferences(array $rows, array $selected): array
+    private function filterByConferences(array $rows, array $selected, bool $format35 = false): array
     {
         if ($selected === [] || $this->isAllConferencesSelected($selected)) {
             return $rows;
@@ -377,7 +517,10 @@ class CbbScheduleBuilderService
         $clean = [];
         foreach ($rows as $row) {
             $t = strtoupper((string) ($row['t_conf'] ?? ''));
+            $f = strtoupper((string) ($row['f_conf'] ?? ''));
             if ($t !== '' && isset($set[$t])) {
+                $clean[] = $row;
+            } elseif ($format35 && $this->isZ((string) ($row['team'] ?? '')) && ($f === '' || isset($set[$f]))) {
                 $clean[] = $row;
             }
         }

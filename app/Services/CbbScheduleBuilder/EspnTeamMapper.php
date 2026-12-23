@@ -27,7 +27,15 @@ class EspnTeamMapper
         'TEXAS CHRISTIAN' => 'TCU', 'TCU' => 'TCU',
         'SMU' => 'SMU', 'SOUTHERN METHODIST' => 'SMU',
         'VCU' => 'VCU', 'VIRGINIA COMMONWEALTH' => 'VCU',
-        'SAINT MARYS' => 'ST MARYS', 'ST MARYS CA' => 'ST MARYS', "SAINT MARY'S" => 'ST MARYS',
+        'SAINT MARYS' => 'ST MARYS CAL', 'ST MARYS CA' => 'ST MARYS CAL', "SAINT MARY'S" => 'ST MARYS CAL', 'ST MARYS' => 'ST MARYS CAL',
+        'UNC WILMINGTON' => 'NC WILMINGTON', 'NORTH CAROLINA WILMINGTON' => 'NC WILMINGTON',
+        'KENNESAW STATE' => 'KENNESAW',
+        'LOUISIANA TECH' => 'LA TECH',
+        'NORTH CAROLINA A&T' => 'NC A&T', 'NC A&T' => 'NC A&T',
+        'UC SANTA BARBARA' => 'UCSB',
+        'UT ARLINGTON' => 'TEXAS ARLINGTON',
+        'UTEP' => 'TEXAS EL PASO',
+        'SEATTLE U' => 'SEATTLE', 'SEATTLE UNIVERSITY' => 'SEATTLE',
         'SAINT JOSEPHS' => 'ST JOSEPHS', 'ST JOSEPHS' => 'ST JOSEPHS',
         'SAINT BONAVENTURE' => 'ST BONAVENTURE', 'ST BONAVENTURE' => 'ST BONAVENTURE',
         'MIDDLE TENNESSEE' => 'MID TENN ST', 'MIDDLE TENNESSEE STATE' => 'MID TENN ST',
@@ -59,7 +67,7 @@ class EspnTeamMapper
         'UL MONROE' => 'LA MONROE', 'LOUISIANA MONROE' => 'LA MONROE',
         'LOUISIANA' => 'LA LAFAYETTE', 'LOUISIANA LAFAYETTE' => 'LA LAFAYETTE', 'UL LAFAYETTE' => 'LA LAFAYETTE',
         'KENT STATE' => 'KENT ST', 'BALL STATE' => 'BALL ST',
-        'OHIO' => 'OHIO U', 'OHIO UNIVERSITY' => 'OHIO U',
+        'OHIO' => 'OHIO', 'OHIO UNIVERSITY' => 'OHIO',
         'PURDUE FORT WAYNE' => 'IUPU-FT WAYNE', 'IPFW' => 'IUPU-FT WAYNE',
         'IU INDIANAPOLIS' => 'IUPUI',
         'GEORGE MASON' => 'G MASON', 'GEORGE WASHINGTON' => 'G WASHINGTON',
@@ -115,31 +123,89 @@ class EspnTeamMapper
             $n = $this->aliases[$n];
         }
 
+        $list = $this->listNames();
         if (isset($teams[$n])) {
-            return ['name' => $n, 'edit' => true];
+            return ['name' => $list[strtoupper($n)] ?? $n, 'edit' => true];
         }
 
         // Fuzzy: strip punctuation and retry
         foreach ($teams as $team => $_) {
             if ($this->normKey($team) === $this->normKey($n)) {
-                return ['name' => $team, 'edit' => true];
+                return ['name' => $list[strtoupper((string) $team)] ?? $team, 'edit' => true];
             }
         }
 
+        // Same school spelled differently (MURRAY STATE = MURRAY ST). Never substring:
+        // WEST FLORIDA must not become FLORIDA.
+        $kn = ScheduleRowHelper::teamMatchKey($n);
         foreach ($teams as $team => $_) {
-            $kt = $this->normKey($team);
-            $kn = $this->normKey($n);
-            if ($kt !== '' && $kn !== '' && (str_contains($kn, $kt) || str_contains($kt, $kn))) {
-                return ['name' => $team, 'edit' => true];
+            if ($kn !== '' && ScheduleRowHelper::teamMatchKey((string) $team) === $kn) {
+                return ['name' => $list[strtoupper((string) $team)] ?? $team, 'edit' => true];
             }
         }
 
-        return ['name' => 'Z'.$n, 'edit' => false];
+        $z = 'Z'.$n;
+        $zAliases = (array) config('cbb_schedule_builder.format_35_names', []);
+        if (isset($zAliases[$z])) {
+            return ['name' => (string) $zAliases[$z], 'edit' => false];
+        }
+        if (isset($list[$z])) {
+            return ['name' => $list[$z], 'edit' => false];
+        }
+        $kz = ScheduleRowHelper::teamMatchKey($z);
+        foreach ($this->zKeys() as $zk => $zName) {
+            if ($kz !== '' && $zk === $kz) {
+                return ['name' => $zName, 'edit' => false];
+            }
+        }
+
+        return ['name' => $z, 'edit' => false];
+    }
+
+    /** @var array<string, string>|null */
+    private ?array $zKeys = null;
+
+    /** @return array<string, string> UPPER name => 4D list spelling */
+    private function listNames(): array
+    {
+        return ScheduleRowHelper::listNames();
+    }
+
+    /** @return array<string, string> match key => 4D Z spelling */
+    private function zKeys(): array
+    {
+        if ($this->zKeys !== null) {
+            return $this->zKeys;
+        }
+        $this->zKeys = [];
+        $z = [];
+        foreach ($this->listNames() as $upper => $name) {
+            if (str_starts_with($upper, 'Z')) {
+                $z[] = $name;
+            }
+        }
+        foreach ($z as $name) {
+            $k = ScheduleRowHelper::teamMatchKey($name);
+            if (! isset($this->zKeys[$k])) {
+                $this->zKeys[$k] = $name;
+            }
+        }
+
+        return $this->zKeys;
+    }
+
+    /** Alias-resolved, abbreviation-aware whole-name key for comparing two team names. */
+    public function matchKey(string $raw): string
+    {
+        $n = $this->norm($raw);
+        $n = $this->aliases[$n] ?? $n;
+
+        return ScheduleRowHelper::teamMatchKey($n);
     }
 
     private function norm(string $s): string
     {
-        $s = strtoupper(trim($s));
+        $s = strtoupper(trim(\Illuminate\Support\Str::ascii($s)));
         $s = str_replace(["'", '.', ','], '', $s);
         $s = preg_replace('/\s+/', ' ', $s) ?? $s;
 

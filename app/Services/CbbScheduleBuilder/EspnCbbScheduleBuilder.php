@@ -24,7 +24,7 @@ class EspnCbbScheduleBuilder
      * @param  array{h?: array<string, int>, a?: array<string, int>}|null  $siteCounters
      * @return list<array<string, mixed>>
      */
-    public function buildDay(string $dateMdY, array $teams, ?array &$siteCounters = null, bool $withOdds = true): array
+    public function buildDay(string $dateMdY, array $teams, ?array &$siteCounters = null, bool $withOdds = true, bool $includeZ = false): array
     {
         $ymd = ScheduleRowHelper::dateToYmd($dateMdY);
         if ($ymd === '') {
@@ -75,7 +75,7 @@ class EspnCbbScheduleBuilder
             $hEdit = $hMap['edit'];
             $aEdit = $aMap['edit'];
 
-            if (! $hEdit && ! $aEdit) {
+            if (! $includeZ && ! $hEdit && ! $aEdit) {
                 continue;
             }
 
@@ -85,13 +85,13 @@ class EspnCbbScheduleBuilder
             if ($neutral) {
                 $hSite = $aSite = 'N';
             } else {
-                if ($hEdit) {
+                if ($hEdit || $includeZ) {
                     $siteCounters['h'][$hName] = ($siteCounters['h'][$hName] ?? 0) + 1;
                     $hSite = 'H'.$siteCounters['h'][$hName];
                 } else {
                     $hSite = 'H1';
                 }
-                if ($aEdit) {
+                if ($aEdit || $includeZ) {
                     $siteCounters['a'][$aName] = ($siteCounters['a'][$aName] ?? 0) + 1;
                     $aSite = 'A'.$siteCounters['a'][$aName];
                 } else {
@@ -113,7 +113,7 @@ class EspnCbbScheduleBuilder
                 }
             }
 
-            if ($hEdit) {
+            if ($hEdit || $includeZ) {
                 $foe = $aName;
                 $rows[] = [
                     'team' => $hName,
@@ -124,15 +124,15 @@ class EspnCbbScheduleBuilder
                     'ou_line' => $ou,
                     't_score' => $hScore,
                     'f_score' => $aScore,
-                    't_conf' => (string) ($teams[$hName] ?? ''),
-                    'f_conf' => str_starts_with($foe, 'Z') ? '' : (string) ($teams[$foe] ?? ''),
+                    't_conf' => (string) ($teams[strtoupper($hName)] ?? ''),
+                    'f_conf' => str_starts_with(strtoupper($foe), 'Z') ? '' : (string) ($teams[strtoupper($foe)] ?? ''),
                     'rvng' => 'Z0',
                     'key' => ScheduleRowHelper::makeKey($hName, $dateMdY),
                     'source' => 'espn',
                     'rot' => null,
                 ];
             }
-            if ($aEdit) {
+            if ($aEdit || $includeZ) {
                 $foe = $hName;
                 $awayLine = $homeSpread !== null ? -1 * (float) $homeSpread : null;
                 $rows[] = [
@@ -144,8 +144,8 @@ class EspnCbbScheduleBuilder
                     'ou_line' => $ou,
                     't_score' => $aScore,
                     'f_score' => $hScore,
-                    't_conf' => (string) ($teams[$aName] ?? ''),
-                    'f_conf' => str_starts_with($foe, 'Z') ? '' : (string) ($teams[$foe] ?? ''),
+                    't_conf' => (string) ($teams[strtoupper($aName)] ?? ''),
+                    'f_conf' => str_starts_with(strtoupper($foe), 'Z') ? '' : (string) ($teams[strtoupper($foe)] ?? ''),
                     'rvng' => 'Z0',
                     'key' => ScheduleRowHelper::makeKey($aName, $dateMdY),
                     'source' => 'espn',
@@ -161,7 +161,7 @@ class EspnCbbScheduleBuilder
      * @param  array<string, string>  $teams
      * @return array{by_date: array<string, list<array<string, mixed>>>, all: list<array<string, mixed>>}
      */
-    public function buildRange(string $fromMdY, string $toMdY, array $teams, bool $withOdds = true): array
+    public function buildRange(string $fromMdY, string $toMdY, array $teams, bool $withOdds = true, bool $includeZ = false): array
     {
         $from = Carbon::createFromFormat('Ymd', ScheduleRowHelper::dateToYmd($fromMdY))->startOfDay();
         $to = Carbon::createFromFormat('Ymd', ScheduleRowHelper::dateToYmd($toMdY))->startOfDay();
@@ -175,7 +175,7 @@ class EspnCbbScheduleBuilder
         $cursor = $from->copy();
         while ($cursor->lte($to)) {
             $mdY = $cursor->format('m/d/y');
-            $dayRows = $this->buildDay($mdY, $teams, $siteCounters, $withOdds);
+            $dayRows = $this->buildDay($mdY, $teams, $siteCounters, $withOdds, $includeZ);
             $byDate[$mdY] = $dayRows;
             foreach ($dayRows as $r) {
                 $all[] = $r;

@@ -37,6 +37,7 @@ class CbbScheduleBuilderController extends Controller
                 $request->input('date_from'),
                 $request->input('date_to'),
                 $request->boolean('with_odds', true),
+                $request->boolean('format_35', false),
             );
 
             return response()->json([
@@ -65,6 +66,7 @@ class CbbScheduleBuilderController extends Controller
                 $request->input('date_from'),
                 $request->input('date_to'),
                 $request->boolean('with_odds', true),
+                $request->boolean('format_35', false),
             );
 
             return response($out['body'], 200, [

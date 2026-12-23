@@ -269,6 +269,10 @@
     <div class="csb-toolbar" style="margin-top:.65rem">
       <button type="button" class="csb-btn csb-btn-primary" id="csbPreviewBtn">Preview</button>
       <button type="button" class="csb-btn csb-btn-dark" id="csbExportBtn">Download</button>
+      <label class="csb-toggle" title="CB 3.5 layout: Team, Foe, M/D/YYYY, Line, Site, TScore, FScore, with spaced Keys">
+        <input type="checkbox" id="csbFormat35">
+        CB 3.5 format
+      </label>
     </div>
 
     <div class="csb-chips" id="csbChips" aria-live="polite"></div>
@@ -348,5 +352,5 @@
     maxRangeDaysWithOdds: @json($maxLineDays),
   };
 </script>
-<script src="{{ asset('js/modules/cbb-schedule-builder/admin-board.js') }}?v=7"></script>
+<script src="{{ asset('js/modules/cbb-schedule-builder/admin-board.js') }}?v=8"></script>
 @endpush

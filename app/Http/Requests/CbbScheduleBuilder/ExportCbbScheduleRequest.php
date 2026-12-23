@@ -25,12 +25,13 @@ class ExportCbbScheduleRequest extends FormRequest
             'conferences.*' => 'string|max:16',
             'fill_espn' => 'nullable|boolean',
             'with_odds' => 'nullable|boolean',
+            'format_35' => 'nullable|boolean',
         ];
     }
 
     protected function prepareForValidation(): void
     {
-        foreach (['fill_espn', 'with_odds'] as $key) {
+        foreach (['fill_espn', 'with_odds', 'format_35'] as $key) {
             if ($this->has($key)) {
                 $v = $this->input($key);
                 $this->merge([

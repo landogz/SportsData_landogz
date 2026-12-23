@@ -105,6 +105,8 @@
       var fd = new FormData();
       var src = currentSource();
       fd.append('source', src);
+      var format35 = document.getElementById('csbFormat35');
+      fd.append('format_35', format35 && format35.checked ? '1' : '0');
 
       selectedConferences().forEach(function (c) {
         fd.append('conferences[]', c);

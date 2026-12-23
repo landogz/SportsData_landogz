@@ -306,6 +306,6 @@ class DianaMsgParser
     {
         $name = preg_replace('/\s+/', ' ', trim($name)) ?? '';
 
-        return strtoupper($name);
-    }
+            return ScheduleRowHelper::listName(strtoupper($name));
+        }
 }

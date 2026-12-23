@@ -1,0 +1,67 @@
+<?php
+
+namespace Tests\Unit\CbbScheduleBuilder;
+
+use App\Services\CbbScheduleBuilder\EspnTeamMapper;
+use App\Services\CbbScheduleBuilder\ScheduleRowHelper;
+use Tests\TestCase;
+
+class CbbKeyAndMapperTest extends TestCase
+{
+    public function test_key_has_no_spaces(): void
+    {
+        $this->assertSame('NOTREDAME20261101', ScheduleRowHelper::makeKey('NOTRE DAME', '11/01/26'));
+
+        $row = ScheduleRowHelper::toExportRow([
+            'team' => 'MIAMI FL',
+            'date' => '11/02/26',
+            'key' => 'MIAMI FL20261102',
+        ]);
+        $this->assertSame('MIAMI FL', $row['Team']);
+        $this->assertSame('MIAMIFL20261102', $row['Key']);
+    }
+
+    public function test_mapper_does_not_collapse_different_schools(): void
+    {
+        $teams = [
+            'FLORIDA' => 'SEC',
+            'MURRAY ST' => 'MVC',
+            'KENT' => 'MAC',
+            'OHIO' => 'MAC',
+            'SAN JOSE ST' => 'MWC',
+        ];
+        $mapper = new EspnTeamMapper;
+
+        $this->assertSame(['name' => 'FLORIDA', 'edit' => true], $mapper->map('FLORIDA', $teams));
+        $this->assertSame(['name' => 'ZW FLORIDA', 'edit' => false], $mapper->map('WEST FLORIDA', $teams));
+        $this->assertSame(['name' => 'ZFLORIDA GULF', 'edit' => false], $mapper->map('FLORIDA GULF COAST', $teams));
+        $this->assertSame(['name' => 'Campbell', 'edit' => true], $mapper->map('Campbell', ['CAMPBELL' => '']));
+        $this->assertSame(['name' => 'MURRAY ST', 'edit' => true], $mapper->map('MURRAY STATE', $teams));
+        $this->assertSame(['name' => 'OHIO', 'edit' => true], $mapper->map('OHIO', $teams));
+        $this->assertSame(['name' => 'SAN JOSE ST', 'edit' => true], $mapper->map('SAN JOSÉ STATE', $teams));
+        $this->assertFalse($mapper->map('EASTERN KENTUCKY', $teams)['edit']);
+    }
+    public function test_format_35_row_matches_cb_35_layout(): void
+    {
+        $svc = app(\App\Services\CbbScheduleBuilder\CbbScheduleBuilderService::class);
+        $m = new \ReflectionMethod($svc, 'to35Cells');
+        $m->setAccessible(true);
+        $cells = $m->invoke($svc, [
+            'team' => 'NOTRE DAME',
+            'foe' => 'VILLANOVA',
+            'date' => '11/01/26',
+            'site' => 'N',
+            'line' => 7.5,
+            't_score' => 74,
+            'f_score' => 72,
+            't_conf' => 'ACC',
+            'f_conf' => 'BES',
+            'key' => 'NOTREDAME20261101',
+        ]);
+
+        $this->assertSame([
+            'NOTRE DAME', 'VILLANOVA', '11/1/2026', '7.5', 'N', '74', '72',
+            'True', 'True', '???', '???', 'NOTRE DAME20261101', 'True', '', '', '0', '0',
+        ], $cells);
+    }
+}

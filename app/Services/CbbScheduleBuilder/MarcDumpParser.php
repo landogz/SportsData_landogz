@@ -60,7 +60,7 @@ class MarcDumpParser
             $fConf = ScheduleRowHelper::resolveConf($fConfRaw, $foe, $teams);
             $key = $keyDump !== '' ? $keyDump : ScheduleRowHelper::makeKey($team, $date);
 
-            $rows[] = [
+            $row = [
                 'team' => $team,
                 'foe' => $foe,
                 'date' => $date,
@@ -76,6 +76,10 @@ class MarcDumpParser
                 'source' => 'dump',
                 'rot' => null,
             ];
+            if (count($parts) >= 13) {
+                $row['dump_35'] = array_map(static fn ($v) => (string) $v, array_slice(array_pad($parts, 17, ''), 0, 17));
+            }
+            $rows[] = $row;
         }
 
         return $rows;
@@ -112,12 +116,12 @@ class MarcDumpParser
         if ($name === '') {
             return '';
         }
-        if (($name[0] === 'z' || $name[0] === 'Z') && strlen($name) > 1 && $name[1] !== ' ') {
-            return 'Z'.strtoupper(substr($name, 1));
-        }
+            if (($name[0] === 'z' || $name[0] === 'Z') && strlen($name) > 1 && $name[1] !== ' ') {
+                return ScheduleRowHelper::listName('Z'.strtoupper(substr($name, 1)));
+            }
 
-        return strtoupper($name);
-    }
+            return ScheduleRowHelper::listName(strtoupper($name));
+        }
 
     /** @param  list<string>  $parts */
     private function isClaudeEnriched(array $parts): bool

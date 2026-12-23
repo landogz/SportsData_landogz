@@ -10,6 +10,10 @@ use Illuminate\Support\Facades\Log;
  */
 class EspnCbbEnricher
 {
+    public function __construct(
+        private EspnTeamMapper $mapper,
+    ) {}
+
     /**
      * @param  list<array<string, mixed>>  $rows
      * @return list<array<string, mixed>>
@@ -330,15 +334,9 @@ class EspnCbbEnricher
 
     private function namesMatch(string $a, string $b): bool
     {
-        $ka = $this->normKey($a);
-        $kb = $this->normKey($b);
-        if ($ka === '' || $kb === '') {
-            return false;
-        }
-        if ($ka === $kb) {
-            return true;
-        }
+        $ka = $this->mapper->matchKey($a);
+        $kb = $this->mapper->matchKey($b);
 
-        return str_contains($ka, $kb) || str_contains($kb, $ka);
+        return $ka !== '' && $ka === $kb;
     }
 }
