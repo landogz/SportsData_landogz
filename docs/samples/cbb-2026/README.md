@@ -25,7 +25,7 @@ Still **no Rot**. Test one of these in Logs Lite / local 4D before the full wind
 
 **[`CBB_2026Claude_schedule_1103_1211.txt`](CBB_2026Claude_schedule_1103_1211.txt)** — ~2054 rows
 
-- Built from ESPN D1 scoreboard + [`CB_Teams.txt`](CB_Teams.txt) edit list
+- Built from ESPN D1 scoreboard + [`CB_Teams.txt`](../../../resources/cbb-schedule-builder/CB_Teams.txt) edit list
 - Non-Z subjects only; Z foes when opponent is not on the edit list
 - Site `H#` / `A#` counted from season start (11/1); neutrals `N`
 - `RVNG` = `Z0`
@@ -45,7 +45,7 @@ Team	Foe	Date	Site	TConf	FConf	RVNG
 ## Early dump convert (Nov 1–2 samples only)
 
 ```bash
-python3 convert_to_interpreted.py CB-NEW_3.txt CB_Teams.txt CBB_2026Claude_schedule.txt
+python3 convert_to_interpreted.py CB-NEW_3.txt ../../../resources/cbb-schedule-builder/CB_Teams.txt CBB_2026Claude_schedule.txt
 ```
 
 Dump files (`CB-NEW_*.txt`) are Marc’s schedule-export shape (Line/Site/scores) — convert offline; do not upload dumps to `/twominutes-4d` (that panel wants Rot/TC 2 Mins files).

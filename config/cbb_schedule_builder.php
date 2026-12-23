@@ -6,7 +6,7 @@ $allConferences = [
 ];
 
 return [
-    'teams_path' => storage_path('app/cbb-schedule-builder/CB_Teams.txt'),
+    'teams_path' => resource_path('cbb-schedule-builder/CB_Teams.txt'),
 
     /*
     | Marc: default ALL conferences — catch what’s available (no hand-picking 17).

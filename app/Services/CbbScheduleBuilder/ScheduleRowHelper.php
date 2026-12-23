@@ -69,7 +69,7 @@ class ScheduleRowHelper
         }
         $path = (string) config('cbb_schedule_builder.teams_path', '');
         if ($path === '' || ! is_file($path)) {
-            $path = base_path('docs/samples/cbb-2026/CB_Teams.txt');
+            $path = resource_path('cbb-schedule-builder/CB_Teams.txt');
         }
         $names = [];
         if (! is_file($path)) {

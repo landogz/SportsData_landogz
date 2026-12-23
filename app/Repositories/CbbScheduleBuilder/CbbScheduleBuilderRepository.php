@@ -27,7 +27,7 @@ class CbbScheduleBuilderRepository
     {
         $path = (string) config('cbb_schedule_builder.teams_path', '');
         if ($path === '' || ! is_file($path)) {
-            $fallback = base_path('docs/samples/cbb-2026/CB_Teams.txt');
+            $fallback = resource_path('cbb-schedule-builder/CB_Teams.txt');
             $path = is_file($fallback) ? $fallback : '';
         }
         if ($path === '') {

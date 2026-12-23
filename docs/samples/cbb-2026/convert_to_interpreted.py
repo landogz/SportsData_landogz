@@ -6,7 +6,7 @@ Output: Team\\tFoe\\tDate\\tSite\\tTConf\\tFConf\\tRVNG
 
 Usage:
   python3 convert_to_interpreted.py [dump.txt] [teams.txt] [out.txt]
-Defaults: CB-NEW_3.txt, CB_Teams.txt, CBB_2026Claude_schedule.txt (same folder).
+Defaults: CB-NEW_3.txt, CBB_2026Claude_schedule.txt (same folder), CB_Teams.txt (resources/cbb-schedule-builder).
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_DUMP = HERE / "CB-NEW_3.txt"
-DEFAULT_TEAMS = HERE / "CB_Teams.txt"
+DEFAULT_TEAMS = HERE.parents[2] / "resources" / "cbb-schedule-builder" / "CB_Teams.txt"
 DEFAULT_OUT = HERE / "CBB_2026Claude_schedule.txt"
 
 HEADER = "Team\tFoe\tDate\tSite\tTConf\tFConf\tRVNG"

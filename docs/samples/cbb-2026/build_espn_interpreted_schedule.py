@@ -19,7 +19,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TEAMS_PATH = HERE / "CB_Teams.txt"
+TEAMS_PATH = HERE.parents[2] / "resources" / "cbb-schedule-builder" / "CB_Teams.txt"
 OUT_PATH = HERE / "CBB_2026Claude_schedule_1103_1211.txt"
 
 SEASON_START = date(2026, 11, 1)

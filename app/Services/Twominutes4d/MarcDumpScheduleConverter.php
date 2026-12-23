@@ -332,7 +332,7 @@ class MarcDumpScheduleConverter
      */
     private function loadEditTeams(): array
     {
-        $path = base_path('docs/samples/cbb-2026/CB_Teams.txt');
+        $path = (string) config('cbb_schedule_builder.teams_path', resource_path('cbb-schedule-builder/CB_Teams.txt'));
         if (! is_readable($path)) {
             return [];
         }

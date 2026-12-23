@@ -78,7 +78,7 @@ def fetch_odds(event_id: str) -> tuple[float | None, float | None]:
 
 
 def main() -> int:
-    teams = mod.load_teams(HERE / "CB_Teams.txt")
+    teams = mod.load_teams(HERE.parents[2] / "resources" / "cbb-schedule-builder" / "CB_Teams.txt")
     lookup = mod.build_lookup(teams)
 
     sb = get_json(
