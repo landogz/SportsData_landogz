@@ -27,10 +27,10 @@
                     </div>
                     <div class="col-12 col-xl-4 col-lg-4 col-md-4 checkout-btn-container">
                         <button id="checkout-card" class="btn btn-primary">
-                            <i class="far fa-credit-card me-2"></i> Checkout Card
+                            <i class="far fa-credit-card me-2"></i> Checkout using Card
                         </button>
                         <button id="checkout-tokens" class="btn btn-success">
-                            <i class="fas fa-coins me-2"></i> Checkout Tokens
+                            <i class="fas fa-coins me-2"></i> Checkout using Tokens
                         </button>
                     </div>
                 </div>

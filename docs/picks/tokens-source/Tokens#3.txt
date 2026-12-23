@@ -1,0 +1,52 @@
+
+
+3RD TOKEN
+Reusable Tokens
+
+REAL TOKENS
+-	green
+-	redeemable
+-	universal use
+
+BONUS TOKENS
+-	yellow
+-	non-redeemable
+-	universal use
+
+REUSABLE TOKENS
+-	blue
+-	non-redeemable
+-	used only for GPICKS / Category =3 & Category =PKG
+
+order of use:
+Green
+Yellow
+Blue
+
+Available for use
+				Picks			Store
+Green				Yes			Yes
+Yellow				Yes			Yes
+Blue				Yes			*Specific items
+							Category 3
+							Category PKG
+
+			Credit Card Sales
+Guaranteed Picks	win			loss/ push / no play
+			money captured		money voided
+
+Pre Paid Sales
+			money captured		money captured*
+
+						upon results equal amount of funds
+						replenished into BLUE account
+
+			Token Sales
+Guaranteed Picks	win			loss / push / no play
+			tokens captured		tokens replenished
+
+
+
+
+
+	

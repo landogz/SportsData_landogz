@@ -4,7 +4,7 @@ namespace Tests\Unit\Insidescore\Checkout;
 
 use App\Services\Insidescore\Checkout\CheckoutPricingService;
 use App\Services\Insidescore\Checkout\CheckoutService;
-use App\Services\Insidescore\Checkout\PayPalClient;
+use App\Services\Payments\PayPalClient;
 use App\Repositories\Insidescore\Checkout\CheckoutOrderRepository;
 use App\Services\InmateAccounts\InmateAccountRenewalService;
 use Mockery;

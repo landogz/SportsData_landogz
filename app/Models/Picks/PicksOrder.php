@@ -2,6 +2,7 @@
 
 namespace App\Models\Picks;
 
+use App\Support\Tokens\TokenColour;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -47,6 +48,10 @@ class PicksOrder extends Model
 
     protected $casts = [
         'amount_cents' => 'integer',
+        'cash_cents' => 'integer',
+        'tokens_green' => 'integer',
+        'tokens_yellow' => 'integer',
+        'tokens_blue' => 'integer',
         'rating_number' => 'integer',
         'user_id' => 'integer',
         'meta' => 'array',
@@ -69,5 +74,76 @@ class PicksOrder extends Model
     public function amountDollars(): string
     {
         return number_format($this->amount_cents / 100, 2, '.', '');
+    }
+
+    /**
+     * What this line is worth to the capper who sold it, in cents.
+     *
+     * Cash and green only. Yellow and blue are playbucks — the house never
+     * received money for them, so there is nothing to pass on. This is the
+     * basis, not the payout: whether the capper is actually paid depends on
+     * how the pick graded, which is settled elsewhere.
+     *
+     * One token is one dollar.
+     */
+    public function capperBasisCents(): int
+    {
+        return (int) $this->cash_cents + ((int) $this->tokens_green * 100);
+    }
+
+    /**
+     * capperBasisCents(), or null when the funding split cannot be trusted.
+     *
+     * A blank or inconsistent split is not the same as "no money came in".
+     * An all-blue line reconciles and is a real zero; a line with nothing
+     * recorded against its price is unknown, and must not be reported as one.
+     */
+    public function knownCapperBasisCents(): ?int
+    {
+        return $this->fundingReconciles() ? $this->capperBasisCents() : null;
+    }
+
+    /**
+     * Tokens spent on this line, by colour.
+     *
+     * @return array<string,int>
+     */
+    public function tokensUsed(): array
+    {
+        return [
+            TokenColour::GREEN => (int) $this->tokens_green,
+            TokenColour::YELLOW => (int) $this->tokens_yellow,
+            TokenColour::BLUE => (int) $this->tokens_blue,
+        ];
+    }
+
+    /** Yellow and blue — the part no money came in for. */
+    public function playbucks(): int
+    {
+        return (int) $this->tokens_yellow + (int) $this->tokens_blue;
+    }
+
+    /** Everything that funded this line, in cents. Should equal amount_cents. */
+    public function fundingTotalCents(): int
+    {
+        return (int) $this->cash_cents + (array_sum($this->tokensUsed()) * 100);
+    }
+
+    /**
+     * Does the recorded funding still add up to what was charged?
+     *
+     * A false here means the row cannot be trusted for a payout: either the
+     * split was written wrong, or the price moved after it was recorded.
+     * Worth finding before a capper is paid from it.
+     */
+    public function fundingReconciles(): bool
+    {
+        return $this->fundingTotalCents() === (int) $this->amount_cents;
+    }
+
+    /** Was any of this paid for with tokens? */
+    public function usedTokens(): bool
+    {
+        return array_sum($this->tokensUsed()) > 0;
     }
 }

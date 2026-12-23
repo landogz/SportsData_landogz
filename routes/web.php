@@ -295,9 +295,18 @@ Route::get('/api/v1/picks/delivered', [App\Http\Controllers\Api\Picks\DeliveredC
     ->name('api.v1.picks.delivered');
 // Takes the card. Throttled harder than the rest: a card endpoint is a tempting
 // place to test stolen numbers, and a real buyer checks out once.
+// 10 a minute. Tight enough that this is no use for card testing, loose
+// enough that a buyer who mistypes a card, fixes it, and adjusts their token
+// mix is not locked out mid-purchase. The quote beside it allows 60 - reading
+// what the wallet would cover spends nothing.
 Route::post('/api/v1/picks/checkout', [App\Http\Controllers\Api\Picks\CheckoutController::class, 'store'])
-    ->middleware(['auth', 'throttle:5,1'])
+    ->middleware(['auth', 'throttle:10,1'])
     ->name('api.v1.picks.checkout');
+// What the wallet would cover. Read-only and spends nothing, so it is not
+// throttled as hard as the charge — the cart asks again whenever it changes.
+Route::post('/api/v1/picks/token-quote', [App\Http\Controllers\Api\Picks\CheckoutController::class, 'tokenQuote'])
+    ->middleware(['auth', 'throttle:60,1'])
+    ->name('api.v1.picks.token-quote');
 // Authorize.Net posts here. No 'auth' — there is no session on a server-to-server
 // call — and no CSRF (see VerifyCsrfToken::$except). Authenticated instead by the
 // Signature Key, checked before the body is parsed. Throttled generously: the
@@ -475,8 +484,19 @@ Route::middleware('auth')->group(function () {
 
 Route::prefix('api/v1/member-center')->middleware('auth')->name('api.v1.member-center.')->group(function () {
     Route::get('/entitlements', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'entitlements'])->name('entitlements');
+    // Payment endpoints are rate limited: these take money and credit
+    // spendable balance, so they are worth far more to hammer than a read.
+    //
+    // Two tenders, deliberately not one route. The card path is ours and
+    // charges inline through Authorize.Net. The PayPal path is the member
+    // -order flow - create, then capture - because PayPal approval happens
+    // off-site and the webhook needs a durable order row to finish against
+    // if our capture call never lands. Both credit through the token ledger.
     Route::post('/subscribe/tokens', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'subscribe'])->middleware('throttle:20,1')->name('subscribe');
     Route::post('/subscribe/orders', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'createSubscriptionOrder'])->middleware('throttle:10,1')->name('subscribe.orders.store');
+    Route::post('/tokens', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'buyTokens'])
+        ->middleware('throttle:12,1')
+        ->name('tokens');
     Route::post('/tokens/orders', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'createTokenOrder'])->middleware('throttle:10,1')->name('tokens.orders.store');
     Route::post('/orders/{uuid}/capture', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'captureOrder'])->middleware('throttle:10,1')->name('orders.capture');
     Route::post('/promo', [\App\Http\Controllers\Api\MemberCenter\MemberCenterController::class, 'redeemPromo'])->name('promo');

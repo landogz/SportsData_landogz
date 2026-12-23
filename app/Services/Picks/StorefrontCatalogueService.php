@@ -274,6 +274,13 @@ class StorefrontCatalogueService
             'closing_line' => $payload['closing_line'] ?? null,
         ];
 
+        // What the capper earns on: cash and green only. Left off the request
+        // entirely when the caller does not know the split (the legacy unpaid
+        // route) - a zero would say no money came in.
+        if (isset($payload['capper_basis_cents'])) {
+            $order['capper_basis_cents'] = (int) $payload['capper_basis_cents'];
+        }
+
         // Writing only. The catalogue is read under its own switch, so prices
         // can be live while sales are still recorded locally.
         if (! config('picks.purchase_api_active')) {

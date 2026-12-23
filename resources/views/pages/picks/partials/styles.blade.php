@@ -1650,6 +1650,16 @@ select.filter-select:hover, select.filter-select:focus { border-color: var(--war
     gap: 8px;
     margin: 0 0 12px;
 }
+/* Spans both tiles: these totals are the board's, not the cart's. */
+.checkout-pack-caption {
+    grid-column: 1 / -1;
+    margin: 0 0 2px;
+    color: #64748b;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
 .checkout-pack-tile {
     display: flex;
     flex-direction: column;
@@ -2983,5 +2993,226 @@ body:has(.picks-bet-slip--floating:not([hidden])) #button {
 @media (min-width: 768px) and (max-width: 1023px) {
     .delivery-meta-table { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .delivery-grade-line { flex: 0 1 220px; }
+}
+
+/* ---- the wallet -------------------------------------------------------
+   Token colours are their own vocabulary and are NOT the grading colours:
+   green here is a redeemable token, not a winning pick. They are written as
+   their own variables rather than reusing --win and --loss so that a change
+   to grading never silently restyles a balance.                          */
+.token-wallet {
+    margin: 18px 0 20px;
+    padding: 20px 22px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+.token-wallet-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.token-wallet-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--ink);
+}
+.token-wallet-total { font-size: 1rem; font-weight: 700; color: rgba(14, 21, 40, 0.65); }
+.token-balances {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+}
+.token-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 16px;
+    font-size: 1.02rem;
+    font-weight: 600;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+.token-chip strong { font-variant-numeric: tabular-nums; }
+.token-coin {
+    flex: 0 0 auto;
+    display: block;
+}
+.token-chip.is-spent { opacity: 0.45; }
+.token-note {
+    margin: 0;
+    font-size: 0.92rem;
+    color: rgba(14, 21, 40, 0.55);
+}
+.token-split {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+}
+.token-split-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 7px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+.token-split-line strong { font-variant-numeric: tabular-nums; font-size: 1.2rem; }
+.token-split-line.is-card strong { color: var(--accent); }
+.token-split-note {
+    margin: 9px 0 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+.token-split-note.is-covered { color: #1f9d63; }
+@media (max-width: 520px) {
+    .token-balances { gap: 7px; }
+    .token-chip { font-size: 0.92rem; padding: 7px 12px; }
+    .token-wallet { padding: 15px 16px; }
+    .token-wallet-title { font-size: 1.05rem; }
+    .token-split-line { font-size: 1rem; }
+}
+
+/* Choosing the token mix. */
+.token-mix {
+    margin: 0 0 0.85rem;
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    padding-top: 0.7rem;
+}
+.token-mix-summary {
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #2f6fd0;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.token-mix-summary::-webkit-details-marker { display: none; }
+.token-mix-summary::before { content: '\25B8'; transition: transform 0.15s ease; }
+.token-mix[open] .token-mix-summary::before { transform: rotate(90deg); }
+.token-mix-summary:hover { text-decoration: underline; }
+.token-mix-body { margin-top: 1.1rem; }
+.token-mix-row {
+    display: grid;
+    grid-template-columns: 8.2rem 1fr 5.4rem;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 0.85rem;
+}
+.token-mix-row.is-empty { opacity: 0.45; }
+.token-mix-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+.token-mix-range {
+    width: 100%;
+    accent-color: #2f6fd0;
+    margin: 0;
+    height: 1.6rem;
+    cursor: pointer;
+}
+.token-mix-range::-webkit-slider-runnable-track { height: 0.55rem; border-radius: 999px; }
+.token-mix-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: -0.48rem;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #2f6fd0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+}
+.token-mix-row[data-colour="green"] .token-mix-range::-webkit-slider-thumb { border-color: #1f9d63; }
+.token-mix-row[data-colour="yellow"] .token-mix-range::-webkit-slider-thumb { border-color: #e0a800; }
+.token-mix-row[data-colour="green"] .token-mix-range { accent-color: #1f9d63; }
+.token-mix-row[data-colour="yellow"] .token-mix-range { accent-color: #e0a800; }
+.token-mix-num {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 0.6rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #0f172a;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid rgba(15, 23, 42, 0.16);
+    border-radius: 8px;
+    background: #fff;
+}
+.token-mix-num:focus {
+    outline: none;
+    border-color: #2f6fd0;
+    box-shadow: 0 0 0 3px rgba(47, 111, 208, 0.14);
+}
+.token-mix-num:disabled { background: #f1f5f9; color: #94a3b8; }
+.token-mix-row[data-colour="green"] .token-mix-num:focus {
+    border-color: #1f9d63;
+    box-shadow: 0 0 0 3px rgba(31, 157, 99, 0.14);
+}
+.token-mix-row[data-colour="yellow"] .token-mix-num:focus {
+    border-color: #e0a800;
+    box-shadow: 0 0 0 3px rgba(224, 168, 0, 0.16);
+}
+.token-mix-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 0.55rem;
+}
+.token-mix-reset {
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    background: #fff;
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+}
+.token-mix-reset:hover { border-color: #2f6fd0; color: #2f6fd0; }
+.token-mix-hint { font-size: 0.9rem; font-weight: 600; color: #b45309; }
+@media (max-width: 480px) {
+    .token-mix-row { grid-template-columns: 6.6rem 1fr 4.4rem; gap: 0.6rem; }
+}
+
+/* Sample picks are invented plays with real Buy buttons: say so loudly. */
+.sample-banner {
+    max-width: var(--page-max, 1280px);
+    margin: 0 auto 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px dashed #f59e0b;
+    border-left: 4px solid #f59e0b;
+    border-radius: 10px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 0.86rem;
+    line-height: 1.45;
+}
+.sample-banner strong { color: #78350f; }
+
+/* A shortfall the member caused by capping is advice, not a problem. */
+.token-split-note.is-capped {
+    color: #92400e;
+    background: #fffbeb;
+    border-left: 3px solid #f59e0b;
+    padding: 0.45rem 0.65rem;
+    border-radius: 6px;
 }
 </style>

@@ -136,10 +136,58 @@ return [
     'storefront_api_active' => $picksApiActive,
     'catalogue_api_active' => $picksFlag('PICKS_CATALOGUE_API_ACTIVE'),
     'purchase_api_active' => $picksFlag('PICKS_PURCHASE_API_ACTIVE'),
+    /*
+    |--------------------------------------------------------------------------
+    | Token checkout
+    |--------------------------------------------------------------------------
+    |
+    | Whether picks may be paid for with tokens at all.
+    |
+    | Raised by Eric, 2026-12-19: token checkout works even when the card
+    | gateway is off, because it never calls the gateway. So turning on
+    | PICKS_CATALOGUE_API_ACTIVE - which only means "read live prices" - would
+    | have started real token sales before card payments were approved.
+    |
+    | Deliberately NOT built with $picksFlag(): that helper falls back to
+    | PICKS_API_ACTIVE when unset, and inheriting is the exact coupling this
+    | switch exists to break. Unset means OFF, on every environment, including
+    | one where every other picks flag is on.
+    |
+    | Enforced in CheckoutService, not only in the controller or the page, so
+    | that a request made directly cannot spend tokens while it is off.
+    |
+    |   PICKS_TOKEN_CHECKOUT_ACTIVE=true
+    */
+    'token_checkout_active' => filter_var(
+        env('PICKS_TOKEN_CHECKOUT_ACTIVE', false),
+        FILTER_VALIDATE_BOOLEAN
+    ),
+
     'storefront_api_key' => env('PICKS_STOREFRONT_API_KEY', ''),
     'storefront_signing_secret' => env('PICKS_STOREFRONT_SIGNING_SECRET', ''),
     // Relative to resource_path() — tracked in git (not storage/app).
     'storefront_sample_path' => 'fixtures/picks/get_picks.sample.json',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Sample picks on an empty board
+    |--------------------------------------------------------------------------
+    |
+    | The live API answering with no picks is a normal, quiet day — not a
+    | fault — so the board shows an empty state rather than the sample. That
+    | leaves nothing to click through on a dev box between slates, which is
+    | what this is for: when the live read succeeds and returns nothing, serve
+    | the bundled fixture instead so the cart and checkout can be exercised.
+    |
+    | OFF by default, and it must stay off in production. These are invented
+    | plays with real Buy buttons: a member could pay real money, or spend
+    | real tokens, on a pick that does not exist. Wherever it is on, the board
+    | says so in a banner on every page that shows them.
+    |
+    | A live read that FAILS still falls back to the sample regardless of this
+    | switch — that path is about the site staying up, and it predates this.
+    */
+    'sample_when_empty' => env('PICKS_SAMPLE_WHEN_EMPTY', false),
 
     /*
     | Allow PriceAuthority to set prices from the bundled sample fixture.

@@ -61,13 +61,20 @@
                     </div>
                 </div>
 
-                <div class="checkout-pack-row" role="group" aria-label="Pack prices">
+                {{--
+                    These are the WHOLE BOARD's totals - every pick added up,
+                    priced each way - not this cart. Sitting unlabelled inside
+                    the checkout panel they read as the buyer's own subtotals,
+                    which is a bad place to be wrong about money.
+                --}}
+                <div class="checkout-pack-row" role="group" aria-label="Price for the whole board">
+                    <p class="checkout-pack-caption">Whole board &mdash; all {{ (int) (($soloCount ?? 0) + ($multiCount ?? 0)) }} plays</p>
                     <div class="checkout-pack-tile is-prepaid">
-                        <span class="checkout-pack-label">Pre-Paid</span>
+                        <span class="checkout-pack-label">All Pre-Paid</span>
                         <span class="checkout-pack-amount">${{ number_format((float) ($packTotalPrepaid ?? 0), 2) }}</span>
                     </div>
                     <div class="checkout-pack-tile is-paw">
-                        <span class="checkout-pack-label">PAW</span>
+                        <span class="checkout-pack-label">All PAW</span>
                         <span class="checkout-pack-amount">${{ number_format((float) ($packTotalPaw ?? 0), 2) }}</span>
                     </div>
                 </div>
@@ -144,21 +151,121 @@
                     </p>
                 </div>
 
+                {{--
+                    The wallet.
+
+                    Hidden until the script confirms there is a signed-in
+                    member with a balance, so a guest or an empty wallet is
+                    not shown a panel of zeros next to a buy button.
+
+                    The split is filled from the server's quote, never worked
+                    out here: the spend order is green, then yellow, then
+                    blue, and a second implementation of it in the browser
+                    would disagree with the real one the first time either
+                    changed. Until the quote lands, no numbers are claimed.
+                --}}
+                <div id="token-wallet" class="token-wallet" hidden>
+                    <div class="token-wallet-head">
+                        <h4 class="token-wallet-title">
+                            <i class="fas fa-coins" aria-hidden="true"></i> Your tokens
+                        </h4>
+                        <span class="token-wallet-total"><strong id="tok-total">0</strong> available</span>
+                    </div>
+
+                    <ul class="token-balances" aria-label="Token balances">
+                        <li class="token-chip token-chip--green">
+                            @include('partials.tokens.icon', ['colour' => 'green', 'size' => 20])
+                            Green <strong id="tok-green">0</strong>
+                        </li>
+                        <li class="token-chip token-chip--yellow">
+                            @include('partials.tokens.icon', ['colour' => 'yellow', 'size' => 20])
+                            Yellow <strong id="tok-yellow">0</strong>
+                        </li>
+                        <li class="token-chip token-chip--blue">
+                            @include('partials.tokens.icon', ['colour' => 'blue', 'size' => 20])
+                            Blue <strong id="tok-blue">0</strong>
+                        </li>
+                    </ul>
+
+                    <p class="token-note">
+                        One token is one dollar. Green is spent first, then Yellow, then Blue.
+                    </p>
+
+                    {{--
+                        Choosing the mix. Collapsed by default: the order above
+                        is the rule, and this is for the member who wants to
+                        hold a colour back rather than something they must set.
+                    --}}
+                    <details id="token-mix" class="token-mix">
+                        <summary class="token-mix-summary">Choose which tokens to spend</summary>
+
+                        <div class="token-mix-body">
+                            @foreach([['green','Green'],['yellow','Yellow'],['blue','Blue']] as [$slug, $label])
+                                <div class="token-mix-row" data-colour="{{ $slug }}">
+                                    <label class="token-mix-label" for="mix-{{ $slug }}">
+                                        @include('partials.tokens.icon', ['colour' => $slug, 'size' => 19])
+                                        {{ $label }}
+                                    </label>
+                                    <input type="range" class="token-mix-range" id="mix-{{ $slug }}"
+                                           min="0" max="0" step="1" value="0"
+                                           data-mix="{{ $slug }}"
+                                           aria-label="{{ $label }} tokens to spend">
+                                    {{--
+                                        The same number, typeable. A slider is
+                                        quick but cannot hit 137 of 220 without
+                                        a fight, so either control sets the
+                                        value and each follows the other.
+                                    --}}
+                                    <input type="number" class="token-mix-num" id="mix-{{ $slug }}-num"
+                                           min="0" max="0" step="1" value="0"
+                                           inputmode="numeric"
+                                           data-mix-num="{{ $slug }}"
+                                           aria-label="{{ $label }} tokens to spend, as a number">
+                                </div>
+                            @endforeach
+
+                            <div class="token-mix-foot">
+                                <button type="button" class="token-mix-reset" id="token-mix-reset">
+                                    Use the normal order
+                                </button>
+                                <span class="token-mix-hint" id="token-mix-hint"></span>
+                            </div>
+                        </div>
+                    </details>
+
+                    <div id="token-split" class="token-split" hidden aria-live="polite">
+                        <p class="token-split-line">
+                            <span>Tokens cover</span>
+                            <strong id="tok-covered">$0.00</strong>
+                        </p>
+                        <p class="token-split-line is-card" id="tok-card-line" hidden>
+                            <span>Card pays the rest</span>
+                            <strong id="tok-card">$0.00</strong>
+                        </p>
+                        <p class="token-split-note" id="tok-card-note" hidden>
+                            Your tokens do not cover the whole cart. Add a card above to pay the balance.
+                        </p>
+                        <p class="token-split-note is-covered" id="tok-covered-note" hidden>
+                            Your tokens cover this cart in full &mdash; no card needed.
+                        </p>
+                    </div>
+                </div>
+
                 <div class="cart-actions checkout-actions">
-                    <button type="button" id="purchase-checkout-card" class="btn-buy btn-prepaid" aria-label="Checkout Card">
+                    <button type="button" id="purchase-checkout-card" class="btn-buy btn-prepaid" aria-label="Checkout using Card">
                         <span class="buy-row">
                             <i class="far fa-credit-card buy-icon" aria-hidden="true"></i>
                             <span class="buy-copy">
-                                <span class="buy-label">Checkout Card</span>
+                                <span class="buy-label">Checkout using Card</span>
                                 <span class="buy-price js-slip-total">$0.00</span>
                             </span>
                         </span>
                     </button>
-                    <button type="button" id="purchase-checkout-tokens" class="btn-buy btn-paw" aria-label="Checkout Tokens">
+                    <button type="button" id="purchase-checkout-tokens" class="btn-buy btn-paw" aria-label="Checkout using Tokens">
                         <span class="buy-row">
                             <i class="fas fa-coins buy-icon" aria-hidden="true"></i>
                             <span class="buy-copy">
-                                <span class="buy-label">Checkout Tokens</span>
+                                <span class="buy-label">Checkout using Tokens</span>
                                 <span class="buy-price js-slip-total">$0.00</span>
                             </span>
                         </span>

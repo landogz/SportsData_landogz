@@ -14,5 +14,29 @@
 @endphp
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <script>window.MemberCenterConfig = @json($mcCfg);</script>
-<script src="{{ asset('js/modules/member-center/app.js') }}?v=3"></script>
+@if(config('authorizenet.enabled') && config('authorizenet.public_client_key'))
+{{--
+    Accept.js tokenises the card in the browser: the number goes straight to
+    Authorize.Net and never reaches our server, only a single-use token comes
+    back. The Public Client Key is meant to be public and the API Login ID is
+    an identifier, not a secret. The Transaction Key and Signature Key are
+    NEVER rendered here.
+--}}
+<script src="{{ config('authorizenet.endpoints.'.config('authorizenet.env').'.accept_js') }}" charset="utf-8"></script>
+<script>
+    window.SD_PAY = {
+        clientKey: @json(config('authorizenet.public_client_key')),
+        apiLoginID: @json(config('authorizenet.login_id')),
+        env: @json(config('authorizenet.env')),
+    };
+</script>
+@endif
+{{--
+    PayPal is NOT loaded with a tag here. MemberCenterConfig.paypalClientId
+    above carries the id, and app.js fetches the SDK only once a page actually
+    has a button to draw - so a member who never opens a buy screen never
+    loads it. The client id is public by design; the secret is never rendered
+    and only leaves the server in the token request PayPalClient makes.
+--}}
+<script src="{{ asset('js/modules/member-center/app.js') }}?v=6"></script>
 <script src="{{ asset('js/modules/member-email-settings/index.js') }}?v=1"></script>

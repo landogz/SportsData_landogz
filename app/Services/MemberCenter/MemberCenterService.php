@@ -5,9 +5,11 @@ namespace App\Services\MemberCenter;
 use App\Models\User;
 use App\Repositories\Insidescore\Checkout\CheckoutOrderRepository;
 use App\Repositories\MemberCenter\MemberCenterRepository;
-use App\Services\Insidescore\Checkout\PayPalClient;
+use App\Services\Payments\PayPalClient;
 use App\Services\MemberAccess\MemberAccessService;
 use App\Services\MemberPromo\PromoCodeService;
+use App\Services\Tokens\TokenLedgerService;
+use App\Support\Tokens\TokenColour;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -20,7 +22,8 @@ class MemberCenterService
         protected MemberCenterRepository $repository,
         protected MemberAccessService $access,
         protected CheckoutOrderRepository $insidescoreOrders,
-        protected PayPalClient $paypal
+        protected PayPalClient $paypal,
+        protected TokenLedgerService $ledger
     ) {
     }
 
@@ -201,10 +204,31 @@ class MemberCenterService
      */
     public function tokenPage(User $user): array
     {
+        // Reads the balance straight off the user rather than building the
+        // whole dashboard and discarding all but one key of it. The dashboard
+        // also loads entitlements, recent orders and InsideScore orders, so
+        // the token page used to fail outright wherever InsideScore was not
+        // installed - and ran several queries to show four numbers that cost
+        // none.
         return [
-            'tokens' => $this->dashboard($user)['tokens'],
+            'tokens' => $this->tokenBalances($user),
             'packs' => config('member_center.token_packs', []),
             'paypal_client_id' => (string) config('services.paypal.client_id'),
+        ];
+    }
+
+    /**
+     * The three colours and their total, read straight off the row.
+     *
+     * @return array<string, int>
+     */
+    private function tokenBalances(User $user): array
+    {
+        return [
+            'purchased' => (int) $user->tokens_purchased,
+            'bonus' => (int) $user->tokens_bonus,
+            'makeup' => (int) $user->tokens_makeup,
+            'total' => $user->tokensTotal(),
         ];
     }
 
@@ -239,13 +263,40 @@ class MemberCenterService
                 throw new InvalidArgumentException('Not enough tokens: ' . $plan['name'] . ' costs ' . $cost . ' tokens (you have ' . $locked->tokensTotal() . ').');
             }
 
+            // ---------------------------------------------------------------
+            // SPEND ORDER: left exactly as it arrived from main - makeup
+            // (Blue), then bonus (Yellow), then purchased (Green).
+            //
+            // That is the REVERSE of the order written down in CLAUDE.md and
+            // docs/picks/tokens-rules.md ("spent Green, then Yellow, then
+            // Blue"), and it spends Blue on a subscription, which the same
+            // note says is picks-only. Either the docs are stale or this is a
+            // bug - and which tokens a member loses first is not a question
+            // to settle from a diff, so the behaviour is preserved and the
+            // disagreement is flagged for Marc instead.
+            //
+            // What HAS changed is that every move now goes through the
+            // ledger, so whichever order wins, the balance stays explainable.
+            // ---------------------------------------------------------------
             $remaining = $cost;
-            foreach (['tokens_makeup', 'tokens_bonus', 'tokens_purchased'] as $col) {
-                $take = min((int) $locked->{$col}, $remaining);
-                $locked->{$col} = (int) $locked->{$col} - $take;
+            $ref = 'SUB-'.$plan['code'].'-'.now()->timestamp;
+            foreach ([TokenColour::BLUE, TokenColour::YELLOW, TokenColour::GREEN] as $colour) {
+                if ($remaining <= 0) {
+                    continue;
+                }
+
+                $take = min((int) $locked->{TokenColour::column($colour)}, $remaining);
+                if ($take <= 0) {
+                    continue;
+                }
+
+                $this->ledger->debit($locked, $colour, $take, TokenLedgerService::REASON_SPEND, $ref, null, [
+                    'plan' => $plan['code'],
+                    'kind' => 'subscription',
+                ]);
                 $remaining -= $take;
             }
-            $locked->save();
+            $locked->refresh();
 
             $order = $this->repository->createOrder([
                 'user_id' => $locked->id,
@@ -540,9 +591,28 @@ class MemberCenterService
             return;
         }
 
-        $user->increment('tokens_purchased', (int) ($meta['tokens'] ?? 0));
-        if ((int) ($meta['bonus'] ?? 0) > 0) {
-            $user->increment('tokens_bonus', (int) $meta['bonus']);
+        // Through the ledger, never increment(). The columns are the balance
+        // but the ledger is the explanation: credit them directly and
+        // TokenLedgerService::reconcile() can no longer tell a real
+        // discrepancy from one we caused ourselves.
+        $ref = 'MO-'.$order->uuid;
+        $green = (int) ($meta['tokens'] ?? 0);
+        $yellow = (int) ($meta['bonus'] ?? 0);
+
+        if ($green > 0) {
+            $this->ledger->credit($user, TokenColour::GREEN, $green, TokenLedgerService::REASON_ACQUIRE, $ref, null, [
+                'pack' => $order->plan_code,
+                'gateway' => 'paypal',
+                'paypal_capture_id' => $meta['paypal_capture_id'] ?? null,
+            ]);
+        }
+
+        if ($yellow > 0) {
+            $this->ledger->credit($user, TokenColour::YELLOW, $yellow, TokenLedgerService::REASON_ACQUIRE, $ref, null, [
+                'pack' => $order->plan_code,
+                'gateway' => 'paypal',
+                'bonus' => true,
+            ]);
         }
     }
 
@@ -610,12 +680,36 @@ class MemberCenterService
         $meta = (array) $order->meta;
         $shortfall = 0;
         if ($user && $order->kind === 'token') {
-            foreach (['tokens_purchased' => (int) ($meta['tokens'] ?? 0), 'tokens_bonus' => (int) ($meta['bonus'] ?? 0)] as $col => $want) {
-                $take = min((int) $user->{$col}, $want);
+            // Same rule on the way back out. A clawback the ledger never saw
+            // is the one a member disputes, and it is also the one that
+            // decides what a capper is owed - green is real money.
+            $ref = 'MO-'.$order->uuid.'-'.$reason;
+            $wanted = [
+                TokenColour::GREEN => (int) ($meta['tokens'] ?? 0),
+                TokenColour::YELLOW => (int) ($meta['bonus'] ?? 0),
+            ];
+
+            foreach ($wanted as $colour => $want) {
+                if ($want <= 0) {
+                    continue;
+                }
+
+                // Only what is still there. Tokens already spent are gone -
+                // recorded as a shortfall rather than driving the balance
+                // negative, because the play they bought has been delivered.
+                $held = (int) $user->{TokenColour::column($colour)};
+                $take = min($held, $want);
                 $shortfall += $want - $take;
-                $user->{$col} = (int) $user->{$col} - $take;
+
+                if ($take > 0) {
+                    $this->ledger->debit($user, $colour, $take, TokenLedgerService::REASON_ADJUST, $ref, null, [
+                        'order' => $order->uuid,
+                        'refund_reason' => $reason,
+                    ]);
+                }
             }
-            $user->save();
+
+            $user->refresh();
         } elseif ($user && $order->kind === 'subscription') {
             $expires = $user->subscription_expires_at
                 ? $user->subscription_expires_at->copy()->subDays(max(1, (int) ($meta['days'] ?? 1)))
