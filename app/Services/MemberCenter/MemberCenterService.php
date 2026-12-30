@@ -161,15 +161,19 @@ class MemberCenterService
     /**
      * @return array<string, mixed>
      */
-    public function subscriptionsPage(User $user): array
+    public function subscriptionsPage(User $user, ?string $plan = null, ?string $sport = null): array
     {
+        $sports = $this->earlySportOptions();
+
         return [
+            'selected_plan' => $plan !== null && array_key_exists($plan, (array) config('member_center.plans', [])) ? $plan : null,
+            'selected_sport' => in_array($sport, array_column($sports, 'code'), true) ? $sport : null,
             'user' => $this->userPayload($user),
             'subscription' => $this->dashboard($user)['subscription'],
             'plans' => array_map(fn ($p) => $p + ['token_cost' => $this->planTokenCost($p)], array_values(config('member_center.plans', []))),
             'tokens' => $this->dashboard($user)['tokens'],
             'paypal_client_id' => (string) config('services.paypal.client_id'),
-            'sports' => $this->earlySportOptions(),
+            'sports' => $sports,
             'insidescore' => $this->insidescorePayload($user->id),
         ];
     }

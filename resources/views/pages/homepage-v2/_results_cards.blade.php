@@ -20,8 +20,9 @@
         $isLoss = is_string($profit) && str_starts_with($profitTrim, '-');
         $isWin = ! $isLoss && $profitTrim !== '0' && $profitTrim !== '';
         $slug = \Illuminate\Support\Str::slug($title);
+        $recapUrl = (string) ($box['recap_url'] ?? '');
       @endphp
-      <article class="hv2-results-card{{ $leagues !== [] ? ' hv2-results-card--core' : '' }}" data-report="{{ $slug }}">
+      <article class="hv2-results-card{{ $leagues !== [] ? ' hv2-results-card--core' : '' }}{{ $recapUrl !== '' ? ' hv2-results-card--linked' : '' }}" data-report="{{ $slug }}">
         <header class="hv2-results-card-head">
           <h3 class="hv2-results-card-title">{{ $title }}</h3>
           <span class="hv2-results-record">{{ $wins }}-{{ $loss }}</span>
@@ -70,6 +71,10 @@
               </li>
             @endforeach
           </ul>
+        @endif
+
+        @if($recapUrl !== '')
+          <a class="hv2-recap-link" href="{{ url($recapUrl) }}" aria-label="See yday Results for {{ $title }}">See yday Results <span aria-hidden="true">&rarr;</span></a>
         @endif
       </article>
     @endforeach

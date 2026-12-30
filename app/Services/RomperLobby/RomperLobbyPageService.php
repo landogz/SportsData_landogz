@@ -109,6 +109,7 @@ class RomperLobbyPageService
                     'wins' => $minutes['win'] ?? 0,
                     'loss' => $minutes['loss'] ?? 0,
                     'profit' => $minutes['profit'] ?? '0',
+                    'recap_url' => '/yday?product=2mins',
                 ],
                 [
                     'title' => 'Marquee',
@@ -122,6 +123,7 @@ class RomperLobbyPageService
                     'loss' => $core['loss'] ?? 0,
                     'profit' => $core['profit'] ?? '0',
                     'leagues' => $core['leagues'] ?? [],
+                    'recap_url' => '/yday?product=4core',
                 ],
             ],
         ];
@@ -352,6 +354,7 @@ class RomperLobbyPageService
         return [
             'id' => '2mins',
             'label' => '2 Mins',
+            'recap_url' => '/yday?product=2mins',
             'ready' => $hasData,
             'wheel' => '2M',
             'groups' => [
@@ -394,6 +397,7 @@ class RomperLobbyPageService
         return [
             'id' => '4core',
             'label' => '4 Core',
+            'recap_url' => '/yday?product=4core',
             'ready' => $hasData,
             'wheel' => '4C',
             'groups' => [

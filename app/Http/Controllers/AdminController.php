@@ -390,7 +390,7 @@ public function nba4update(Request $request)
             $updated = DB::table('nba4s')
                 ->where('id', $validated['id'])
                 ->where('game', 'today')
-                ->update(['status' => $value]);
+                ->update(['status' => $value, 'updated_at' => now()]);
             
             // A value set to what it already held changes no rows, and MySQL
             // reports 0 affected. Treating that as a failure is what made
@@ -2369,7 +2369,7 @@ public function nfl4update(Request $request)
             $updated = DB::table('nfl4s')
                 ->where('id', $validated['id'])
                 ->where('game', 'today')
-                ->update(['status' => $value]);
+                ->update(['status' => $value, 'updated_at' => now()]);
 
         } elseif ($validated['column'] === 'series') {
             // Convert empty string to null for series field
@@ -3062,7 +3062,7 @@ public function cfb4update(Request $request)
             $updated = DB::table('cfb4s')
                 ->where('id', $validated['id'])
                 ->where('game', 'today')
-                ->update(['status' => $value]);
+                ->update(['status' => $value, 'updated_at' => now()]);
 
         } elseif ($validated['column'] === 'series') {
             // Convert empty string to null for series field

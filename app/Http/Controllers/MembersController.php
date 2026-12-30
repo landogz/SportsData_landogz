@@ -36,10 +36,17 @@ class MembersController extends Controller
         ]);
     }
 
-    public function subscriptions(): View
+    public function subscriptions(Request $request): View
     {
+        $plan = $request->query('plan');
+        $sport = $request->query('sport');
+
         return view('auth.members.subscriptions', [
-            'page' => $this->memberCenter->subscriptionsPage(Auth::user()),
+            'page' => $this->memberCenter->subscriptionsPage(
+                Auth::user(),
+                is_string($plan) ? $plan : null,
+                is_string($sport) ? $sport : null
+            ),
         ]);
     }
 

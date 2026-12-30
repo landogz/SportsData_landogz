@@ -217,6 +217,12 @@ Route::post('/email/unsubscribe', [\App\Http\Controllers\EmailListUnsubscribe\Em
 Route::post('/api/v1/email-list/unsubscribe', [\App\Http\Controllers\Api\EmailListUnsubscribe\EmailListUnsubscribeController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('api.v1.email-list.unsubscribe');
+Route::get('/yday', [\App\Http\Controllers\YdayRecap\YdayRecapPageController::class, 'index'])
+    ->name('yday-recap');
+Route::get('/api/v1/yday-recap', [\App\Http\Controllers\Api\YdayRecap\YdayRecapController::class, 'show'])
+    ->middleware('throttle:60,1')
+    ->name('api.v1.yday-recap.show');
+
 Route::get('/2mins-complex', [\App\Http\Controllers\TwominutesComplex\TwominutesComplexPageController::class, 'index'])
     ->name('twominutes-complex');
 Route::get('/api/v1/twominutes-complex/board', [\App\Http\Controllers\Api\TwominutesComplex\TwominutesComplexController::class, 'board'])

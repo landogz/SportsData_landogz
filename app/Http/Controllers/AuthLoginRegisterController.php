@@ -820,6 +820,7 @@ class AuthLoginRegisterController extends Controller
             '/picks/purchase',
             '/insidescore/checkout',
             '/insidescorepricing',
+            '/subscriptions',
         ];
 
         return in_array($path, $exact, true);

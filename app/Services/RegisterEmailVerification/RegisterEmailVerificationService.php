@@ -241,6 +241,7 @@ class RegisterEmailVerificationService
             '/picks/purchase',
             '/insidescore/checkout',
             '/insidescorepricing',
+            '/subscriptions',
         ], true);
     }
 

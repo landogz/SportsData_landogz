@@ -144,6 +144,9 @@
           </div>
         @endif
       </div>
+      @if(! empty($tab['recap_url']))
+        <a class="hv2-recap-link hv2-recap-link--tab" href="{{ url($tab['recap_url']) }}">See yday Results <span aria-hidden="true">&rarr;</span></a>
+      @endif
       @if($isResultsTab)
         <div class="hv2-hero-kpi-week">{{ $resultsFootnote }}</div>
       @elseif($ready && $footnote)

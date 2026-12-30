@@ -11,6 +11,8 @@
   $earlyCode = config('member_access.early_plan_code', 'early');
   $tokenTotal = (int) ($page['tokens']['total'] ?? 0);
   $paypalReady = filled($page['paypal_client_id'] ?? null);
+  $selectedPlan = $page['selected_plan'] ?? null;
+  $selectedSport = $page['selected_sport'] ?? null;
 @endphp
 @include('auth.members.partials.styles')
 @include('auth.members.partials.header', [
@@ -40,7 +42,8 @@
 
   <div class="mc-grid mc-grid-3">
     @foreach($plans as $plan)
-      <article class="mc-plan {{ !empty($plan['featured']) ? 'is-featured' : '' }}">
+      @php $isSelected = $selectedPlan !== null && $selectedPlan === ($plan['code'] ?? ''); @endphp
+      <article class="mc-plan {{ !empty($plan['featured']) ? 'is-featured' : '' }} {{ $isSelected ? 'is-selected' : '' }}" @if($isSelected) id="mc-selected-plan" @endif>
         @if(!empty($plan['featured']))
           <span class="mc-badge is-hot">Recommended</span>
         @endif
@@ -61,7 +64,7 @@
           <select id="mc-sport-{{ $plan['code'] }}" class="form-select mb-2" data-mc-sport-for="{{ $plan['code'] }}" style="min-height:44px;border-radius:10px;">
             <option value="">Select sport…</option>
             @foreach($sports as $sport)
-              <option value="{{ $sport['code'] }}">{{ $sport['label'] }}</option>
+              <option value="{{ $sport['code'] }}" @if($selectedSport === $sport['code']) selected @endif>{{ $sport['label'] }}</option>
             @endforeach
           </select>
         @endif
@@ -95,4 +98,12 @@
 
 @push('scripts')
 @include('auth.members.partials.scripts')
+@if($selectedPlan)
+<script>
+  window.addEventListener('load', function () {
+    var plan = document.getElementById('mc-selected-plan');
+    if (plan) plan.scrollIntoView({ block: 'center' });
+  });
+</script>
+@endif
 @endpush

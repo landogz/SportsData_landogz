@@ -156,6 +156,7 @@
     box-shadow:0 12px 32px rgba(234,88,12,.16);
     background:linear-gradient(180deg,#fff 0%,#fffaf5 100%);
   }
+  .mc-plan.is-selected{outline:3px solid #2563eb;outline-offset:3px;}
   .mc-badge{
     display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;padding:.3rem .75rem;
     font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;width:fit-content;

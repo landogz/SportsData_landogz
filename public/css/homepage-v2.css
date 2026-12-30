@@ -6149,6 +6149,51 @@ body.homepage-v2 .hv2-hero-kpi-panel--results .hv2-hero-kpi-week {
   font-size: 0.64rem;
 }
 
+body.homepage-v2 .hv2-results-card--linked {
+  position: relative;
+}
+
+body.homepage-v2 .hv2-recap-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: auto;
+  padding-top: 0.3rem;
+  color: #c8321c;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* The whole card is the tap target. */
+body.homepage-v2 .hv2-results-card--linked .hv2-recap-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+
+body.homepage-v2 .hv2-results-card--linked .hv2-recap-link:focus-visible {
+  outline: none;
+}
+
+body.homepage-v2 .hv2-results-card--linked .hv2-recap-link:focus-visible::after {
+  outline: 3px solid #2563eb;
+  outline-offset: 1px;
+}
+
+body.homepage-v2 .hv2-recap-link--tab {
+  min-height: 44px;
+  margin-top: 0;
+  padding-top: 0;
+  color: #ff8f5c;
+  font-size: 0.85rem;
+}
+
 /* Second lobby section: Game Odds + Live Picks | Featured Marquee */
 body.homepage-v2 .hv2-lobby .hv2-lobby__grid--capped {
   margin-top: 32px;

@@ -2170,3 +2170,113 @@ body:not(.cfb-conf-ready) .cfb-team-bundle:not([data-cfb-playoff]) [data-cfb-tea
   margin-left: 10px;
   margin-right: 10px;
 }
+
+/* Yday recap page (/yday) */
+.ydr {
+  --ydr-ink: #0e1528;
+  --ydr-muted: #5b6478;
+  --ydr-line: #e2e6ee;
+  --ydr-panel: #121a2f;
+  --ydr-accent: #d63a1f;
+  --ydr-win: #0f7a4a;
+  --ydr-loss: #c62828;
+  background: #f3f5f9;
+  color: var(--ydr-ink);
+  padding: 28px 16px 48px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.ydr *, .ydr *::before, .ydr *::after { box-sizing: border-box; }
+.ydr h1, .ydr h2, .ydr h3, .ydr p, .ydr ul, .ydr dl, .ydr dd { margin: 0; padding: 0; color: inherit; font-family: inherit; letter-spacing: normal; text-transform: none; }
+.ydr ul { list-style: none; }
+.ydr a { text-decoration: none; }
+.ydr [hidden] { display: none !important; }
+.ydr a:focus-visible, .ydr button:focus-visible, .ydr summary:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.ydr-wrap { max-width: 1120px; margin: 0 auto; }
+.ydr-head { margin-bottom: 16px; }
+.ydr .ydr-kicker { color: var(--ydr-accent); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.ydr .ydr-title { font-size: 30px; font-weight: 800; line-height: 1.15; }
+.ydr .ydr-h2 { font-size: 20px; font-weight: 800; line-height: 1.25; }
+.ydr .ydr-muted { color: var(--ydr-muted); font-size: 14px; }
+
+.ydr-body { position: relative; transition: opacity .15s; }
+.ydr-body.is-loading { opacity: .55; pointer-events: none; }
+.ydr-body.is-loading::after {
+  content: ""; position: absolute; top: 120px; left: 50%; width: 32px; height: 32px; margin-left: -16px;
+  border: 3px solid var(--ydr-line); border-top-color: var(--ydr-accent); border-radius: 50%;
+  animation: ydr-spin .7s linear infinite;
+}
+@keyframes ydr-spin { to { transform: rotate(360deg); } }
+
+.ydr-tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 16px; background: var(--ydr-panel); border-radius: 12px; max-width: 360px; }
+.ydr .ydr-tab { flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 9px; color: #c9d0de; font-weight: 700; }
+.ydr .ydr-tab.is-active { background: #fff; color: var(--ydr-ink); }
+
+.ydr-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.ydr-recap, .ydr-offer { min-width: 0; }
+
+.ydr-sports { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.ydr .ydr-sport { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; min-height: 44px; padding: 0 16px; border: 1px solid #cfd5e1; border-radius: 999px; background: #fff; color: var(--ydr-ink); font-weight: 700; font-size: 15px; }
+.ydr .ydr-sport.is-active { background: var(--ydr-accent); border-color: var(--ydr-accent); color: #fff; }
+
+.ydr-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; margin-bottom: 12px; background: #fff; border: 1px solid var(--ydr-line); border-radius: 12px; }
+.ydr-stats { display: flex; gap: 8px; }
+.ydr-stats > div { min-width: 68px; padding: 6px 10px; background: #eef1f7; border-radius: 8px; text-align: center; }
+.ydr-stats dt, .ydr-details dt { font-size: 12px; font-weight: 700; color: var(--ydr-muted); text-transform: uppercase; }
+.ydr .ydr-stats dd { font-size: 26px; font-weight: 800; line-height: 1.15; }
+.ydr .ydr-stats dd.is-win { color: var(--ydr-win); }
+.ydr .ydr-stats dd.is-loss { color: var(--ydr-loss); }
+
+.ydr-games { display: grid; gap: 8px; }
+.ydr-game { background: #fff; border: 1px solid var(--ydr-line); border-radius: 12px; overflow: hidden; }
+.ydr-game-row { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px; list-style: none; }
+summary.ydr-game-row { cursor: pointer; }
+.ydr-game-row::-webkit-details-marker { display: none; }
+.ydr-logo { flex: 0 0 36px; width: 36px; height: 36px; object-fit: contain; }
+.ydr-game-main { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.ydr-team { display: block; font-weight: 700; }
+.ydr-line { margin-left: 4px; color: var(--ydr-muted); font-weight: 600; white-space: nowrap; }
+.ydr-meta { display: block; color: var(--ydr-muted); font-size: 13px; }
+.ydr-result { flex: 0 0 auto; min-width: 54px; padding: 4px 8px; border-radius: 6px; text-align: center; font-size: 13px; font-weight: 800; background: #eef1f7; color: var(--ydr-muted); }
+.ydr-result.is-win { background: #e3f4ec; color: var(--ydr-win); }
+.ydr-result.is-loss { background: #fdeaea; color: var(--ydr-loss); }
+.ydr-chevron { flex: 0 0 9px; width: 9px; height: 9px; border-right: 2px solid var(--ydr-muted); border-bottom: 2px solid var(--ydr-muted); transform: rotate(45deg); transition: transform .15s; }
+.ydr-chevron.is-empty { visibility: hidden; }
+.ydr-game[open] .ydr-chevron { transform: rotate(-135deg); }
+.ydr .ydr-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px 16px; padding: 12px 14px 14px; border-top: 1px solid var(--ydr-line); background: #fafbfd; }
+.ydr-details .is-wide { grid-column: 1 / -1; }
+.ydr .ydr-details dd { font-weight: 600; overflow-wrap: anywhere; }
+
+.ydr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
+.ydr .ydr-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ydr-accent); font-weight: 700; }
+.ydr .ydr-btn { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 18px; border: 2px solid var(--ydr-accent); border-radius: 10px; background: var(--ydr-accent); color: #fff; font-size: 15px; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.ydr .ydr-btn--ghost { background: #fff; color: var(--ydr-ink); border-color: #cfd5e1; }
+.ydr-empty { padding: 24px 16px; background: #fff; border: 1px solid var(--ydr-line); border-radius: 12px; }
+.ydr .ydr-empty .ydr-muted { margin: 6px 0; }
+
+.ydr .ydr-offer { display: grid; gap: 12px; padding: 18px; background: var(--ydr-panel); border-radius: 14px; color: #fff; }
+.ydr-pass { display: grid; gap: 12px; padding: 14px; background: #fff; color: var(--ydr-ink); border: 2px solid transparent; border-radius: 12px; }
+.ydr-pass.is-featured { border-color: #ff7a3d; }
+.ydr-pass-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.ydr .ydr-pass-name { font-size: 17px; font-weight: 800; line-height: 1.25; }
+.ydr .ydr-price { font-size: 26px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.ydr-price span { font-size: 13px; font-weight: 600; color: var(--ydr-muted); }
+.ydr .ydr-features { display: grid; gap: 4px; font-size: 14px; }
+.ydr-features li { position: relative; padding-left: 20px; }
+.ydr-features li::before { content: "\2713"; position: absolute; left: 0; color: var(--ydr-win); font-weight: 800; }
+
+@media (min-width: 900px) {
+  .ydr { padding: 40px 24px 64px; }
+  .ydr .ydr-title { font-size: 38px; }
+  .ydr-grid { grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; }
+  .ydr-offer { position: sticky; top: 20px; }
+}
+@media (max-width: 400px) {
+  .ydr { padding: 20px 12px 36px; }
+  .ydr-game-row { gap: 8px; padding: 10px; }
+  .ydr-logo { flex-basis: 30px; width: 30px; height: 30px; }
+  .ydr .ydr-offer { padding: 14px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ydr-body, .ydr-chevron { transition: none; }
+}
