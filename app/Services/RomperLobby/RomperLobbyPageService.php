@@ -150,6 +150,12 @@ class RomperLobbyPageService
         ));
     }
 
+    /** KPI tabs on their own, for callers that don't need the rest of the lobby. */
+    public function indicationTabs(array $core): array
+    {
+        return $this->buildIndicationTabs($this->marqueeIndications->lobbyKpis(), $core);
+    }
+
     /**
      * KPI tabs, each described as two metric groups so one panel template can
      * render ledgers that do not share the Marquee's Risk/ROI vocabulary.
@@ -309,6 +315,7 @@ class RomperLobbyPageService
             'event_at' => $eventAt,
             'event_when' => (string) ($featured['event_when'] ?? ''),
             'seat_state' => $seatState,
+            'pick_loaded' => $pickLoaded,
             'url' => (string) ($featured['url'] ?? '#'),
             'period' => (string) ($featured['period'] ?? 'yday') === 'last7' ? 'last7' : 'yday',
             'away' => [

@@ -29,7 +29,7 @@ class EmailSenderController extends Controller
             'to_ids.*' => 'integer|exists:email_list,id',
             'cc'       => 'nullable|string|max:2000',
             'subject'  => 'required|string|max:255',
-            'template' => 'required|string|in:dark,blank,blackbook,google,romper_room,romper_marquee',
+            'template' => 'required|string|in:dark,blank,blackbook,google,romper_room,romper_marquee,morning_scoreboard',
             'buzz_greeting' => 'nullable|string|max:4000',
             'buzz_body' => 'nullable|string|max:50000',
             'attachments.*' => 'nullable|file|max:10240', // 10MB per file
@@ -147,7 +147,7 @@ class EmailSenderController extends Controller
 
         if ($validated['template'] === 'romper_marquee') {
             $templateView = 'emails.raw-html';
-        } elseif (in_array($validated['template'], ['blank', 'romper_room'], true)) {
+        } elseif (in_array($validated['template'], ['blank', 'romper_room', 'morning_scoreboard'], true)) {
             $templateView = 'emails.bulk-email-blank';
         } elseif ($validated['template'] === 'google') {
             $templateView = 'emails.bulk-email-google';
@@ -323,7 +323,7 @@ class EmailSenderController extends Controller
         try {
             // For custom blank / Google-style emails, we alter the weather card per-recipient.
             // Split recipients based on whether they have ip_address in `email_list`.
-            $isCustomWeatherTemplate = in_array($validated['template'], ['blank', 'google'], true);
+            $isCustomWeatherTemplate = in_array($validated['template'], ['blank', 'google', 'morning_scoreboard'], true);
             if ($isCustomWeatherTemplate) {
                 $withIpRows = $recipientRows->filter(function ($r) {
                     return !empty($r->ip_address);
@@ -456,6 +456,11 @@ class EmailSenderController extends Controller
                         );
                     }
 
+                    // Don't mail the sample weather when the lookup came back empty.
+                    if ($validated['template'] === 'morning_scoreboard' && ($tempC === null || $tempC === '')) {
+                        $emailBodyWithWeather = $injectWeatherLogin((string) $emailBodyWithWeather);
+                    }
+
                     // Replace the weather card name ("Marc Lawrence") with email_list.name.
                     $uniqueNames = $rowsForIp
                         ->pluck('name')
@@ -469,7 +474,7 @@ class EmailSenderController extends Controller
                         $nameToUse = $uniqueNames[0] ?? '';
                         $emailBodyWithWeather = $injectWeatherName($emailBodyWithWeather, (string) $nameToUse);
 
-                        $bodyToSend = in_array($validated['template'], ['blank', 'romper_room'], true)
+                        $bodyToSend = in_array($validated['template'], ['blank', 'romper_room', 'morning_scoreboard'], true)
                             ? $this->stripBlackbookPreviewOuterColumns($emailBodyWithWeather)
                             : $emailBodyWithWeather;
 
@@ -493,7 +498,7 @@ class EmailSenderController extends Controller
                                 (string) ($row->name ?? '')
                             );
 
-                            $bodyToSend = in_array($validated['template'], ['blank', 'romper_room'], true)
+                            $bodyToSend = in_array($validated['template'], ['blank', 'romper_room', 'morning_scoreboard'], true)
                                 ? $this->stripBlackbookPreviewOuterColumns($emailBodyPersonalized)
                                 : $emailBodyPersonalized;
 
@@ -514,7 +519,7 @@ class EmailSenderController extends Controller
 
                 if (!empty($withoutIpEmails)) {
                     $emailBodyNoWeather = $injectWeatherLogin((string) $emailBody);
-                    if (in_array($validated['template'], ['blank', 'romper_room'], true)) {
+                    if (in_array($validated['template'], ['blank', 'romper_room', 'morning_scoreboard'], true)) {
                         $emailBodyNoWeather = $this->stripBlackbookPreviewOuterColumns($emailBodyNoWeather);
                     }
                     Mail::send(new BulkEmail(

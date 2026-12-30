@@ -29,6 +29,10 @@
   .email-controls-marquee{display:none;}
   .email-preview-inner.email-preview--romper{background:#d6d3ce;}
   .email-preview-inner.email-preview--marquee{background:#0b1c2e;padding:0;}
+  @media (max-width: 767px){.email-preview-frame.email-preview-frame--morning{padding:0;margin:0 -1rem;}}
+  /* Two-column email needs the full page width to preview. */
+  .email-custom-grid.email-custom-grid--morning{grid-template-columns:minmax(0,1fr);}
+  .email-custom-grid--morning .email-custom-card{position:static;}
   .email-fragment-marquee-frame{display:block;width:100%;min-height:70vh;height:80vh;border:0;background:#0b1c2e;}
   .email-custom-hidden{display:none;}
   .email-google-section{border:1px solid #e5e7eb;border-radius:10px;margin-bottom:0.75rem;background:#fafafa;overflow:visible;}
@@ -131,8 +135,9 @@
               <option value="romper_room">Romper Room (4-column Playbook)</option>
               <option value="romper_marquee">SDXperts Marquee</option>
               <option value="google">Google-style</option>
+              <option value="morning_scoreboard">Morning Scoreboard</option>
             </select>
-            <div class="email-custom-hint">SportsData: classic blackbook layout. Romper Room: Marc 4-column mockup with LIVE SPORTS MARQUEE (PB-SDX /fetch-data). SDXperts Marquee: live <a href="{{ url('/email-romper-marquee') }}">/email-romper-marquee</a> snapshot. Google-style: three independent sections.</div>
+            <div class="email-custom-hint">SportsData: classic blackbook layout. Romper Room: Marc 4-column mockup with LIVE SPORTS MARQUEE (PB-SDX /fetch-data). SDXperts Marquee: live <a href="{{ url('/email-romper-marquee') }}">/email-romper-marquee</a> snapshot. Google-style: three independent sections. Morning Scoreboard: RECAP banner, weather, Sports Recap, KPIs, Marquee and The Pulse with day pass and live chat buttons.</div>
           </div>
           <div class="email-custom-field">
             <label>Recipients <small>(select email(s))</small></label>
@@ -186,6 +191,9 @@
         @endphp
         <div id="emailControlsMarquee" class="email-controls-marquee">
           <p class="email-custom-hint" style="margin-bottom:0.75rem;">Sends the live SDXperts Marquee snapshot (hero, What's Buzzing, 5-pack, tickets, Risk &amp; Return, Y'day rail). Recipients and subject still apply. Open the standalone send page at <a href="{{ url('/email-romper-marquee') }}">/email-romper-marquee</a>.</p>
+        </div>
+        <div id="emailControlsMorning" style="display:none;">
+          <p class="email-custom-hint" style="margin-bottom:0.75rem;">Uses the greeting and body above with the latest Sports Recap, KPIs, Marquee pick and The Pulse. The weather card is a sample: recipients with an IP get their local weather and name, and everyone else gets a login button. Buttons open <a href="{{ url('/subscriptions') }}" target="_blank" rel="noopener">/subscriptions</a> and <a href="{{ url('/live-chat') }}" target="_blank" rel="noopener">/live-chat</a>. Sending also saves this greeting and body to the Lobby.</p>
         </div>
         <div id="emailControlsRomper" class="email-controls-romper">
           <p class="email-custom-hint" style="margin-bottom:0.75rem;">LIVE SPORTS MARQUEE connects to Playbook SDXperts via <code>/fetch-data</code>. Edit headline and odds below, then Save Marquee to Lobby for <a href="{{ url('/romper-lobby') }}" target="_blank" rel="noopener">/romper-lobby</a>.</p>
@@ -342,6 +350,9 @@
             </div>
             <div id="emailFragmentRomperRoom" class="email-fragment-panel" style="display:none;">
               {!! view('emails.romper-room.preview-fragment', ['resultsCenter' => $resultsCenter ?? null])->render() !!}
+            </div>
+            <div id="emailFragmentMorning" class="email-fragment-panel" style="display:none;">
+              {!! view('emails.morning-scoreboard.preview-fragment', ['resultsCenter' => $resultsCenter ?? null, 'romperBuzz' => $savedBuzz])->render() !!}
             </div>
             <div id="emailFragmentMarquee" class="email-fragment-panel" style="display:none;">
               <iframe id="emailFragmentMarqueeFrame" class="email-fragment-marquee-frame" title="SDXperts Marquee email" src="about:blank" data-src="{{ route('email-romper-marquee.preview') }}"></iframe>
@@ -663,6 +674,14 @@
     bindText('ec-buzz-body', '#emailFragmentSportsdata .ec-buzz-body', (val) => {
       const escaped = val.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
       return escaped.split(/\n{2,}/).map(p => '<p>'+p.replace(/\n/g,'<br>')+'</p>').join('');
+    });
+    bindText('ec-buzz-greeting', '#emailFragmentMorning .ms-greeting', (val) =>
+      val.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    );
+    bindText('ec-buzz-body', '#emailFragmentMorning .ms-body', (val) => {
+      const escaped = val.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return escaped.split(/\n{2,}/).map(p => p.trim()).filter(Boolean)
+        .map(p => '<p style="margin:0 0 12px;">'+p.replace(/\n/g,'<br>')+'</p>').join('');
     });
     const buzzGreetingInput = document.getElementById('ec-buzz-greeting');
     const buzzBodyInput = document.getElementById('ec-buzz-body');
@@ -1261,14 +1280,21 @@
       const isRomper = sel.value === 'romper_room';
       const isMarquee = sel.value === 'romper_marquee';
       const isBlank = sel.value === 'blank';
+      const isMorning = sel.value === 'morning_scoreboard';
+      const panelMs = document.getElementById('emailFragmentMorning');
+      const ctrlMs = document.getElementById('emailControlsMorning');
+      if (panelMs) panelMs.style.display = isMorning ? 'block' : 'none';
+      if (ctrlMs) ctrlMs.style.display = isMorning ? 'block' : 'none';
       inner.classList.toggle('email-preview--google', isGoogle);
       inner.classList.toggle('email-preview--romper', isRomper);
       inner.classList.toggle('email-preview--marquee', isMarquee);
+      inner.parentElement.classList.toggle('email-preview-frame--morning', isMorning);
+      inner.closest('.email-custom-grid').classList.toggle('email-custom-grid--morning', isMorning);
       if (panelSd) panelSd.style.display = isBlank ? 'block' : 'none';
       if (panelGo) panelGo.style.display = isGoogle ? 'block' : 'none';
       if (panelRr) panelRr.style.display = isRomper ? 'block' : 'none';
       if (panelMq) panelMq.style.display = isMarquee ? 'block' : 'none';
-      if (ctrlSd) ctrlSd.style.display = (isBlank || isRomper) ? 'block' : 'none';
+      if (ctrlSd) ctrlSd.style.display = (isBlank || isRomper || isMorning) ? 'block' : 'none';
       if (ctrlGo) ctrlGo.style.display = isGoogle ? 'block' : 'none';
       if (ctrlRr) ctrlRr.style.display = isRomper ? 'block' : 'none';
       if (ctrlMq) ctrlMq.style.display = isMarquee ? 'block' : 'none';
@@ -1294,7 +1320,9 @@
       const isGoogle = tpl === 'google';
       const isRomper = tpl === 'romper_room';
       const isMarquee = tpl === 'romper_marquee';
-      const panel = isGoogle
+      const panel = tpl === 'morning_scoreboard'
+        ? document.getElementById('emailFragmentMorning')
+        : isGoogle
         ? document.getElementById('emailFragmentGoogle')
         : (isRomper
           ? document.getElementById('emailFragmentRomperRoom')
