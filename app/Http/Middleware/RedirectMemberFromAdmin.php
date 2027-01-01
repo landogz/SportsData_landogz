@@ -59,6 +59,8 @@ class RedirectMemberFromAdmin
         'twominutes-4d',
         'cbb-schedule-builder',
         'romper-lobby-marquee-photos',
+        'api/v1/romper-marquee',
+        'api/v1/romper-lobby',
         'header-wings',
         'cfb-header-wings',
         'cbfgames',
@@ -133,6 +135,8 @@ class RedirectMemberFromAdmin
         'insidescore/checkout',
         'insidescore/renewal-unsubscribe',
         'api/v1/insidescore/checkout',
+        // Public Marquee panel; the rest of api/v1/romper-marquee is admin.
+        'api/v1/romper-marquee/risk-return',
     ];
 
     public function handle(Request $request, Closure $next): Response

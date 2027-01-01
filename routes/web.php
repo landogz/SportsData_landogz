@@ -239,7 +239,7 @@ Route::get('/api/v1/twominutes-matrix/file', [\App\Http\Controllers\Api\Twominut
 
 Route::prefix('api/v1/romper-marquee')->name('api.v1.romper-marquee.')->group(function () {
     Route::get('risk-return', [\App\Http\Controllers\Api\RomperMarquee\RiskReturnController::class, 'show'])->name('risk-return');
-    Route::middleware('auth')->group(function () {
+    Route::middleware(['auth', 'admin'])->group(function () {
         Route::get('buzz', [\App\Http\Controllers\Api\RomperMarquee\RomperMarqueeBuzzController::class, 'show'])->name('buzz.show');
         Route::put('buzz', [\App\Http\Controllers\Api\RomperMarquee\RomperMarqueeBuzzController::class, 'update'])->name('buzz.update');
         Route::post('buzz', [\App\Http\Controllers\Api\RomperMarquee\RomperMarqueeBuzzController::class, 'update'])->name('buzz.store');
@@ -1301,7 +1301,7 @@ Route::get('/email-custom', function () {
     return view('auth.admin.email-sender.custom', compact('contacts', 'resultsCenter', 'romperBuzz', 'romperMarquee'));
 })->name('email-custom')->middleware('auth');
 
-Route::prefix('api/v1/romper-lobby')->middleware('auth')->name('api.v1.romper-lobby.')->group(function () {
+Route::prefix('api/v1/romper-lobby')->middleware(['auth', 'admin'])->name('api.v1.romper-lobby.')->group(function () {
     Route::get('buzz', [\App\Http\Controllers\Api\RomperLobby\RomperBuzzController::class, 'show'])->name('buzz.show');
     Route::put('buzz', [\App\Http\Controllers\Api\RomperLobby\RomperBuzzController::class, 'update'])->name('buzz.update');
     Route::post('buzz', [\App\Http\Controllers\Api\RomperLobby\RomperBuzzController::class, 'update'])->name('buzz.store');
