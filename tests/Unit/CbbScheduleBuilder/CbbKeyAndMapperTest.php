@@ -41,6 +41,17 @@ class CbbKeyAndMapperTest extends TestCase
         $this->assertSame(['name' => 'SAN JOSE ST', 'edit' => true], $mapper->map('SAN JOSÉ STATE', $teams));
         $this->assertFalse($mapper->map('EASTERN KENTUCKY', $teams)['edit']);
     }
+
+    public function test_promoted_edit_teams_map_from_espn_names(): void
+    {
+        $teams = ['CAL BAPTIST' => 'BWS', 'SACRAMENTO ST' => 'BWS', 'UTAH VALLEY' => 'BWS', 'DENVER' => 'WCC'];
+        $mapper = new EspnTeamMapper;
+
+        $this->assertSame(['name' => 'CAL BAPTIST', 'edit' => true], $mapper->map('California Baptist', $teams));
+        $this->assertSame(['name' => 'Sacramento St', 'edit' => true], $mapper->map('Sacramento State', $teams));
+        $this->assertSame(['name' => 'UTAH VALLEY', 'edit' => true], $mapper->map('Utah Valley', $teams));
+        $this->assertSame(['name' => 'DENVER', 'edit' => true], $mapper->map('Denver', $teams));
+    }
     public function test_format_35_row_matches_cb_35_layout(): void
     {
         $svc = app(\App\Services\CbbScheduleBuilder\CbbScheduleBuilderService::class);
