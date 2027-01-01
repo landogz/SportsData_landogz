@@ -65,7 +65,7 @@ class Twominutes4dConflictResolver
             $rowsA = $byTeam[$a] ?? [];
             $rowsB = $byTeam[$b] ?? [];
             $game = $this->resolveGame($a, $rowsA, $b, $rowsB);
-            $gameOut[] = $game;
+            $gamesOut[] = $game;
 
             foreach ($game['row_tags'] as $uuid => $tag) {
                 $byUuid[$uuid] = $tag;
@@ -84,13 +84,13 @@ class Twominutes4dConflictResolver
                 $byUuid[$uuid] = $tag;
             }
             $byTeamTag[$team] = $solo['team_tag'];
-            $gameOut[] = $solo['game'];
+            $gamesOut[] = $solo['game'];
         }
 
         return [
             'by_uuid' => $byUuid,
             'by_team' => $byTeamTag,
-            'games' => $gameOut,
+            'games' => $gamesOut,
         ];
     }
 
