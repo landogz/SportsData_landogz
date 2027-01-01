@@ -63,6 +63,7 @@ class CbbKeyAndMapperTest extends TestCase
             'date' => '11/01/26',
             'site' => 'N',
             'line' => 7.5,
+            'ou_line' => 145.5,
             't_score' => 74,
             'f_score' => 72,
             't_conf' => 'ACC',
@@ -73,6 +74,37 @@ class CbbKeyAndMapperTest extends TestCase
         $this->assertSame([
             'NOTRE DAME', 'VILLANOVA', '11/1/2026', '7.5', 'N', '74', '72',
             'True', 'True', '???', '???', 'NOTRE DAME20261101', 'True', '', '', '0', '0',
+            '145.5',
         ], $cells);
+    }
+
+    public function test_dump_round_trip_keeps_ou_145_5(): void
+    {
+        $path = base_path('docs/samples/cbb-2026/CB-NEW_4.txt');
+        $this->assertFileExists($path);
+        $parser = app(\App\Services\CbbScheduleBuilder\MarcDumpParser::class);
+        $rows = $parser->parse((string) file_get_contents($path), []);
+        $row = null;
+        foreach ($rows as $candidate) {
+            if (($candidate['team'] ?? '') === 'VILLANOVA' && ($candidate['foe'] ?? '') === 'NOTRE DAME') {
+                $row = $candidate;
+                break;
+            }
+        }
+        $this->assertNotNull($row);
+        $this->assertEquals(145.5, $row['ou_line']);
+        $this->assertSame('145.5', $row['dump_35'][17] ?? null);
+
+        $svc = app(\App\Services\CbbScheduleBuilder\CbbScheduleBuilderService::class);
+        $m = new \ReflectionMethod($svc, 'to35Cells');
+        $m->setAccessible(true);
+        $cells = $m->invoke($svc, $row);
+        $this->assertCount(18, $cells);
+        $this->assertSame('145.5', $cells[17]);
+
+        $preview = new \ReflectionMethod($svc, 'to35PreviewRow');
+        $preview->setAccessible(true);
+        $out = $preview->invoke($svc, $row);
+        $this->assertSame('145.5', $out['OULine']);
     }
 }

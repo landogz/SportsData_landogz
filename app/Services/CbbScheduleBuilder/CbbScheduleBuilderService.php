@@ -291,7 +291,7 @@ class CbbScheduleBuilderService
     }
 
     /**
-     * CB 3.5 layout: Team, Foe, M/D/YYYY, Line, Site, TScore, FScore, hasLine, True, TConf, FConf, Key, sameConf, '', '', 0, 0.
+     * CB 3.5 layout: Team, Foe, M/D/YYYY, Line, Site, TScore, FScore, hasLine, True, TConf, FConf, Key, sameConf, '', '', 0, 0, OU.
      *
      * @param  array<string, mixed>  $row
      * @return list<string>
@@ -303,6 +303,7 @@ class CbbScheduleBuilderService
         $ymd = ScheduleRowHelper::dateToYmd((string) ($row['date'] ?? ''));
         $date = $ymd !== '' ? Carbon::createFromFormat('Ymd', $ymd)->format('n/j/Y') : (string) ($row['date'] ?? '');
         $line = $this->num35($row['line'] ?? null);
+        $ou = $this->num35($row['ou_line'] ?? null);
         $site = (string) ($row['site'] ?? '');
         $tScore = (string) (int) ($row['t_score'] ?? 0);
         $fScore = (string) (int) ($row['f_score'] ?? 0);
@@ -327,6 +328,7 @@ class CbbScheduleBuilderService
             '',
             '0',
             '0',
+            $ou,
         ];
 
         // Uploaded CB 3.5 rows keep Marc's own names, conferences and flags.
@@ -339,6 +341,10 @@ class CbbScheduleBuilderService
                 $cells[3] = (string) $dump[3];
             } elseif ((float) $line != 0.0) {
                 $cells[7] = 'True';
+            }
+            $dumpOu = (string) ($dump[17] ?? '');
+            if ((float) $ou == 0.0 && $dumpOu !== '' && is_numeric($dumpOu) && (float) $dumpOu != 0.0) {
+                $cells[17] = $this->num35($dumpOu);
             }
         }
 
@@ -356,7 +362,7 @@ class CbbScheduleBuilderService
             'Date' => $c[2],
             'Site' => $c[4],
             'Line' => $c[3],
-            'OULine' => '',
+            'OULine' => $c[17] ?? '0',
             'TScore' => $c[5],
             'FScore' => $c[6],
             'TConf' => $c[9],

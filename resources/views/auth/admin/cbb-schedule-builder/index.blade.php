@@ -7,6 +7,7 @@
   $conferences = $meta['conferences'] ?? [];
   $seasonStart = $meta['season_start'] ?? '2026-11-01';
   $maxLineDays = (int) ($meta['max_range_days_with_odds'] ?? 3);
+  $sports = $meta['sports'] ?? [['id' => 'cbb', 'label' => 'CBB', 'season_start' => $seasonStart]];
   $today = now()->toDateString();
 @endphp
 
@@ -196,11 +197,11 @@
 </style>
 
 <div class="pagetitle">
-  <h1>CBB Schedule Builder</h1>
+  <h1>Schedule Builder</h1>
   <nav>
     <ol class="breadcrumb">
       <li class="breadcrumb-item"><a href="{{ url('/dashboard') }}">Home</a></li>
-      <li class="breadcrumb-item active">CBB Schedule Builder</li>
+      <li class="breadcrumb-item active">Schedule Builder</li>
     </ol>
   </nav>
 </div>
@@ -215,13 +216,23 @@
 >
   <div class="csb-card">
     <div class="csb-title">Build · Preview · Download</div>
-    <p class="csb-hint">
-      <strong>Build from ESPN</strong> (no hand-typing) for one day or 11/01→current,
+    <p class="csb-hint" id="csbHint">
+      <strong>Build from ESPN</strong> (no hand-typing) for one day or season start→current,
       or upload Marc CB-NEW / Diana MSG. Export keeps <strong>Date</strong>, <strong>Key</strong>, Line, OU, scores.
       Conferences default to <strong>all</strong>.
     </p>
 
-    <div class="csb-mode" role="radiogroup" aria-label="Build source">
+    <div class="csb-mode" role="radiogroup" aria-label="Sport" id="csbSportGroup">
+      @foreach ($sports as $sport)
+        @php $sportId = (string) ($sport['id'] ?? ''); @endphp
+        <label class="{{ $sportId === 'cbb' ? 'is-active' : '' }}">
+          <input type="radio" name="csbSport" value="{{ $sportId }}" @if ($sportId === 'cbb') checked @endif>
+          {{ $sport['label'] ?? strtoupper($sportId) }}
+        </label>
+      @endforeach
+    </div>
+
+    <div class="csb-mode" role="radiogroup" aria-label="Build source" id="csbSourceGroup">
       <label class="is-active">
         <input type="radio" name="csbSource" value="espn" checked>
         Build from ESPN
@@ -258,7 +269,7 @@
     <div class="csb-toolbar" id="csbUploadPane" hidden>
       <div class="csb-field" style="flex:2 1 260px">
         <label for="csbFiles">Files (multi)</label>
-        <input id="csbFiles" type="file" multiple accept=".txt,.rtf,text/plain">
+        <input id="csbFiles" type="file" multiple accept=".txt,.csv,.rtf,text/plain,text/csv">
       </div>
       <label class="csb-toggle">
         <input type="checkbox" id="csbFillEspn" checked>
@@ -269,7 +280,7 @@
     <div class="csb-toolbar" style="margin-top:.65rem">
       <button type="button" class="csb-btn csb-btn-primary" id="csbPreviewBtn">Preview</button>
       <button type="button" class="csb-btn csb-btn-dark" id="csbExportBtn">Download</button>
-      <label class="csb-toggle" title="CB 3.5 layout: Team, Foe, M/D/YYYY, Line, Site, TScore, FScore, with spaced Keys">
+      <label class="csb-toggle" id="csbFormat35Wrap" title="CB 3.5 layout: Team, Foe, M/D/YYYY, Line, Site, TScore, FScore, OU">
         <input type="checkbox" id="csbFormat35">
         CB 3.5 format
       </label>
@@ -278,7 +289,7 @@
     <div class="csb-chips" id="csbChips" aria-live="polite"></div>
   </div>
 
-  <div class="csb-card">
+  <div class="csb-card" id="csbConfCard">
     <div class="csb-title">Conferences (default: all)</div>
     <div class="csb-conf-actions">
       <button type="button" class="csb-btn csb-btn-ghost" id="csbSelectAllConf">Select all</button>
@@ -289,7 +300,7 @@
       @foreach ($conferences as $conf)
         @php $checked = in_array($conf, $defaults, true); @endphp
         <label class="csb-conf">
-          <input type="checkbox" class="csb-conf-cb" value="{{ $conf }}" @checked($checked)>
+          <input type="checkbox" class="csb-conf-cb" value="{{ $conf }}" @if ($checked) checked @endif>
           <span>{{ $conf }}</span>
         </label>
       @endforeach
@@ -350,7 +361,8 @@
     defaultConferences: @json($defaults),
     seasonStart: @json($seasonStart),
     maxRangeDaysWithOdds: @json($maxLineDays),
+    sports: @json($sports),
   };
 </script>
-<script src="{{ asset('js/modules/cbb-schedule-builder/admin-board.js') }}?v=8"></script>
+<script src="{{ asset('js/modules/cbb-schedule-builder/admin-board.js') }}?v=10"></script>
 @endpush

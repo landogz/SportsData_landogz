@@ -74,14 +74,14 @@ return [
         ],
         [
             'key' => 'cbb_schedule_builder',
-            'label' => 'CBB Schedule Builder',
+            'label' => 'Schedule Builder',
             'icon' => 'bi-upload',
             'items' => [
                 [
-                    'label' => 'CBB Schedule Builder',
+                    'label' => 'Schedule Builder',
                     'route' => 'cbb-schedule-builder.index',
                     'icon' => 'bi-upload',
-                    'keywords' => ['cbb', 'schedule', 'builder', 'import', 'diana', 'msg', 'logs lite', '4dd'],
+                    'keywords' => ['cbb', 'nba', 'cfb', 'nfl', 'schedule', 'builder', 'import', 'diana', 'msg', 'logs lite', '4dd'],
                 ],
             ],
         ],

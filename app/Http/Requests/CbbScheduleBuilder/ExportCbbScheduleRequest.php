@@ -15,6 +15,7 @@ class ExportCbbScheduleRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'sport' => 'nullable|string|in:cbb,nba,cfb,nfl',
             'source' => 'nullable|string|in:upload,espn',
             'files' => 'nullable|array|min:1',
             'files.*' => 'file|max:51200',
@@ -44,7 +45,9 @@ class ExportCbbScheduleRequest extends FormRequest
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $v) {
-            $source = strtolower((string) $this->input('source', 'upload'));
+            $sport = strtolower((string) $this->input('sport', 'cbb'));
+            $defaultSource = ($sport !== '' && $sport !== 'cbb') ? 'espn' : 'upload';
+            $source = strtolower((string) $this->input('source', $defaultSource));
             if ($source === 'espn') {
                 $hasDay = filled($this->input('date'));
                 $hasRange = filled($this->input('date_from')) && filled($this->input('date_to'));

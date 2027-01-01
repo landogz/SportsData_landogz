@@ -545,7 +545,7 @@
       <li class="nav-item">
         <a class="nav-link collapsed" href="{{ route('cbb-schedule-builder.index') }}">
           <i class="bi bi-upload"></i>
-          <span>CBB Schedule Builder</span>
+          <span>Schedule Builder</span>
         </a>
       </li>
 

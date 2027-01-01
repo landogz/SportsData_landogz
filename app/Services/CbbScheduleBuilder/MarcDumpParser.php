@@ -77,7 +77,7 @@ class MarcDumpParser
                 'rot' => null,
             ];
             if (count($parts) >= 13) {
-                $row['dump_35'] = array_map(static fn ($v) => (string) $v, array_slice(array_pad($parts, 17, ''), 0, 17));
+                $row['dump_35'] = array_map(static fn ($v) => (string) $v, array_slice(array_pad($parts, 18, ''), 0, 18));
             }
             $rows[] = $row;
         }

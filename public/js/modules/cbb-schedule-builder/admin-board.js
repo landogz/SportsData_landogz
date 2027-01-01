@@ -68,18 +68,78 @@
       return el ? el.value : 'espn';
     }
 
+    function currentSport() {
+      var el = document.querySelector('input[name="csbSport"]:checked');
+      if (!el) {
+        el = document.querySelector('input[name="csbSport"][value="cbb"]');
+        if (el) el.checked = true;
+      }
+      return el ? el.value : 'cbb';
+    }
+
+    function sportMeta(id) {
+      var list = cfg.sports || [];
+      for (var i = 0; i < list.length; i++) {
+        if (list[i] && list[i].id === id) return list[i];
+      }
+      return { id: id, season_start: cfg.seasonStart };
+    }
+
+    function uploadHint(sport) {
+      if (sport === 'nba') {
+        return 'Upload NBA logs CSV (<strong>Team, Foe, Date, TScore, FScore, SU, ATS, OULINE, OUATS, RVNG</strong>) or a builder export. Fill gaps from ESPN needs Date and works on files with 3 unique dates or fewer.';
+      }
+      if (sport === 'cfb') {
+        return 'Upload CFB schedule TXT (<strong>Team Foe Site Site SU TScore FScore Line OULine Site</strong>). The sample has no Date, so ESPN fill needs dates in the file.';
+      }
+      if (sport === 'nfl') {
+        return 'Upload NFL schedule TXT (<strong>Team Foe Site RVNG Date SU TScore FScore</strong>) or a builder export with Line and OULine.';
+      }
+      return '<strong>Build from ESPN</strong> (no hand-typing) for one day or season start→current, or upload Marc CB-NEW / Diana MSG. Export keeps <strong>Date</strong>, <strong>Key</strong>, Line, OU, scores. Conferences default to <strong>all</strong>.';
+    }
+
     function syncSourceUi() {
+      var sport = currentSport();
       var src = currentSource();
+      var confCard = document.getElementById('csbConfCard');
+      var formatWrap = document.getElementById('csbFormat35Wrap');
+      var format35 = document.getElementById('csbFormat35');
+      var hint = document.getElementById('csbHint');
+      if (confCard) confCard.hidden = sport !== 'cbb';
+      if (formatWrap) formatWrap.hidden = sport !== 'cbb';
+      if (sport !== 'cbb' && format35) format35.checked = false;
       if (espnPane) espnPane.hidden = src !== 'espn';
       if (uploadPane) uploadPane.hidden = src !== 'upload';
       document.querySelectorAll('.csb-mode label').forEach(function (lab) {
-        var input = lab.querySelector('input[name="csbSource"]');
+        var input = lab.querySelector('input[type="radio"]');
         lab.classList.toggle('is-active', !!(input && input.checked));
       });
+      if (hint) {
+        hint.innerHTML =
+          src === 'upload'
+            ? uploadHint(sport)
+            : sport === 'cbb'
+              ? uploadHint('cbb')
+              : '<strong>Build from ESPN</strong> for ' +
+                sport.toUpperCase() +
+                '. Export keeps Line, OU, and finals in this sport’s sample columns.';
+      }
     }
 
     document.querySelectorAll('input[name="csbSource"]').forEach(function (el) {
       el.addEventListener('change', syncSourceUi);
+    });
+    document.querySelectorAll('input[name="csbSport"]').forEach(function (el) {
+      el.addEventListener('change', function () {
+        var meta = sportMeta(currentSport());
+        if (dateFrom && meta.season_start) dateFrom.value = meta.season_start;
+        hasPreviewRows = false;
+        setPreviewCount(0);
+        setPreviewPanels('empty');
+        if (chips) chips.innerHTML = '';
+        syncExportEnabled();
+        syncSourceUi();
+      });
     });
     syncSourceUi();
 
@@ -103,14 +163,18 @@
 
     function buildFormData() {
       var fd = new FormData();
+      var sport = currentSport();
       var src = currentSource();
+      fd.append('sport', sport);
       fd.append('source', src);
       var format35 = document.getElementById('csbFormat35');
-      fd.append('format_35', format35 && format35.checked ? '1' : '0');
+      fd.append('format_35', sport === 'cbb' && format35 && format35.checked ? '1' : '0');
 
-      selectedConferences().forEach(function (c) {
-        fd.append('conferences[]', c);
-      });
+      if (sport === 'cbb') {
+        selectedConferences().forEach(function (c) {
+          fd.append('conferences[]', c);
+        });
+      }
 
       if (src === 'espn') {
         fd.append('with_odds', withOdds && withOdds.checked ? '1' : '0');
@@ -148,12 +212,16 @@
 
     function exportFilenameFallback() {
       var src = currentSource();
+      var prefix = currentSport().toUpperCase();
       if (src === 'espn') {
         if (useRange && useRange.checked) {
-          return 'CBB_schedules.zip';
+          return prefix + '_schedules.zip';
         }
         var d = dateInput && dateInput.value ? dateInput.value.replace(/-/g, '') : '';
-        return d ? 'CBB_' + d + '_schedule.txt' : 'cbb_schedule_export.txt';
+        if (currentSport() === 'nba') {
+          return d ? 'NBA_' + d + '_logs.csv' : 'nba_logs.csv';
+        }
+        return d ? prefix + '_' + d + '_schedule.txt' : prefix.toLowerCase() + '_schedule_export.txt';
       }
       var files = fileInput && fileInput.files ? fileInput.files : [];
       if (!files.length) return 'cbb_schedule_export.txt';
@@ -162,8 +230,9 @@
         base = base.replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^[._-]+|[._-]+$/g, '');
         return base || 'import';
       }
-      if (files.length === 1) return stem(files[0].name) + '_schedule.txt';
-      return stem(files[0].name) + '_plus' + (files.length - 1) + '_schedule.txt';
+      var ext = currentSport() === 'nba' ? '.csv' : '.txt';
+      if (files.length === 1) return stem(files[0].name) + '_schedule' + ext;
+      return stem(files[0].name) + '_plus' + (files.length - 1) + '_schedule' + ext;
     }
 
     function filenameFromContentDisposition(header) {
