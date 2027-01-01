@@ -64,6 +64,5 @@
   <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="{{ asset('js/modules/email-list-unsubscribe/index.js') }}"></script>
-  @include('partials.google-analytics')
 </body>
 </html>
