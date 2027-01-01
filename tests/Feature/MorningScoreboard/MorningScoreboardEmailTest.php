@@ -97,7 +97,7 @@ class MorningScoreboardEmailTest extends TestCase
         $this->assertStringContainsString('No finals on the board yet', $html);
         $this->assertStringContainsString('Join live chat', $html);
         $this->assertStringContainsString('class="rme-unsub"', $html);
-        $this->assertStringContainsString('PO Box 2686002, Weston, FL 33326', $html);
+        $this->assertStringContainsString('PO Box 268602, Weston, FL 33326', $html);
         $this->assertStringNotContainsString('2643 Miller Court', $html);
     }
 
@@ -168,7 +168,7 @@ class MorningScoreboardEmailTest extends TestCase
 
         $urls = [];
         foreach ($sent as $email => $mail) {
-            $this->assertStringContainsString('PO Box 2686002, Weston, FL 33326', $mail->emailBody);
+            $this->assertStringContainsString('PO Box 268602, Weston, FL 33326', $mail->emailBody);
             $this->assertStringNotContainsString('2643 Miller Court', $mail->emailBody);
             $this->assertMatchesRegularExpression('/class="rme-unsub" href="https:\/\/sportsdata\.com\/email\/unsubscribe\?[^"]*email='.preg_quote(urlencode($email), '/').'/', $mail->emailBody);
             $this->assertArrayHasKey('List-Unsubscribe', $mail->mailHeaders);
