@@ -115,6 +115,13 @@ class YdayRecapTest extends TestCase
         ]))['offer'];
         $this->assertTrue($paid['active']);
         $this->assertSame('/2mins-matrix?sport=nba', $paid['board_url']);
+
+        $expired = $service->build('2mins', null, $this->member([
+            'subscription_plan' => 'weekly', 'subscription_expires_at' => now()->subDay(),
+            'permission_level' => 1,
+        ]))['offer'];
+        $this->assertFalse($expired['active']);
+        $this->assertNotSame([], $expired['plans']);
     }
 
     public function test_members_return_to_subscriptions_after_auth(): void

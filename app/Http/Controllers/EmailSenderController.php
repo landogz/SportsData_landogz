@@ -478,7 +478,8 @@ class EmailSenderController extends Controller
                             ? $this->stripBlackbookPreviewOuterColumns($emailBodyWithWeather)
                             : $emailBodyWithWeather;
 
-                        Mail::send(new BulkEmail(
+                        $this->sendCustomBodies(
+                            $validated['template'],
                             $withIpEmails,
                             array_values($ccEmails),
                             $validated['subject'],
@@ -487,7 +488,7 @@ class EmailSenderController extends Controller
                             $templateView,
                             $viewData,
                             $inlineImageMap
-                        ));
+                        );
                         $sentAny = true;
                     } else {
                         // BulkEmail can't personalize one body for multiple recipients,
@@ -502,7 +503,8 @@ class EmailSenderController extends Controller
                                 ? $this->stripBlackbookPreviewOuterColumns($emailBodyPersonalized)
                                 : $emailBodyPersonalized;
 
-                            Mail::send(new BulkEmail(
+                            $this->sendCustomBodies(
+                                $validated['template'],
                                 [(string) $row->email],
                                 array_values($ccEmails),
                                 $validated['subject'],
@@ -511,7 +513,7 @@ class EmailSenderController extends Controller
                                 $templateView,
                                 $viewData,
                                 $inlineImageMap
-                            ));
+                            );
                             $sentAny = true;
                         }
                     }
@@ -522,7 +524,8 @@ class EmailSenderController extends Controller
                     if (in_array($validated['template'], ['blank', 'romper_room', 'morning_scoreboard'], true)) {
                         $emailBodyNoWeather = $this->stripBlackbookPreviewOuterColumns($emailBodyNoWeather);
                     }
-                    Mail::send(new BulkEmail(
+                    $this->sendCustomBodies(
+                        $validated['template'],
                         $withoutIpEmails,
                         array_values($ccEmails),
                         $validated['subject'],
@@ -531,7 +534,7 @@ class EmailSenderController extends Controller
                         $templateView,
                         $viewData,
                         $inlineImageMap
-                    ));
+                    );
                     $sentAny = true;
                 }
 
@@ -883,5 +886,62 @@ class EmailSenderController extends Controller
         }
 
         return $inner;
+    }
+
+    /**
+     * Morning Scoreboard sells passes, so each recipient gets their own unsubscribe link.
+     * Other custom templates keep the existing batch send.
+     *
+     * @param  list<string>  $emails
+     * @param  list<string>  $ccEmails
+     * @param  list<array{path: string, name: string}>  $tempFiles
+     * @param  array<string, mixed>  $viewData
+     * @param  array<string, string>  $inlineImageMap
+     */
+    private function sendCustomBodies(
+        string $template,
+        array $emails,
+        array $ccEmails,
+        string $subject,
+        string $body,
+        array $tempFiles,
+        string $templateView,
+        array $viewData,
+        array $inlineImageMap
+    ): void {
+        if ($template !== 'morning_scoreboard') {
+            Mail::send(new BulkEmail(
+                $emails,
+                $ccEmails,
+                $subject,
+                $body,
+                $tempFiles,
+                $templateView,
+                $viewData,
+                $inlineImageMap
+            ));
+
+            return;
+        }
+
+        $unsub = app(EmailListUnsubscribeService::class);
+        foreach ($emails as $email) {
+            $email = trim((string) $email);
+            if ($email === '') {
+                continue;
+            }
+            $url = $unsub->inboxUrl($email);
+            Mail::send(new BulkEmail(
+                [$email],
+                $ccEmails,
+                $subject,
+                $unsub->inject($body, $url),
+                $tempFiles,
+                $templateView,
+                $viewData,
+                $inlineImageMap,
+                $unsub->mailHeaders($url)
+            ));
+        }
     }
 }

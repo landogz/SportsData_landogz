@@ -595,5 +595,6 @@
   </script>
   <script src="{{ asset('js/modules/register-email-verification/index.js') }}?v=2"></script>
 
+  @include('partials.google-analytics')
 </body>
 </html>

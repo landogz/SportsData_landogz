@@ -182,5 +182,6 @@
     })();
   </script>
   @endif
+  @include('partials.google-analytics')
 </body>
 </html>

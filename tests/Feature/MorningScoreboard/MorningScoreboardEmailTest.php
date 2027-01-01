@@ -96,6 +96,8 @@ class MorningScoreboardEmailTest extends TestCase
         $this->assertStringContainsString('Featured pick coming soon.', $html);
         $this->assertStringContainsString('No finals on the board yet', $html);
         $this->assertStringContainsString('Join live chat', $html);
+        $this->assertStringContainsString('class="rme-unsub"', $html);
+        $this->assertStringContainsString('2643 Miller Court, Weston, FL 33326', $html);
     }
 
     public function test_service_drops_placeholder_pick_and_empty_sports(): void
@@ -162,5 +164,14 @@ class MorningScoreboardEmailTest extends TestCase
             $this->assertStringContainsString('class="weather-details" style="display:none;"', $sent[$email]->emailBody);
             $this->assertStringContainsString('class="weather-login-cta" style="display:block;text-align:center;"', $sent[$email]->emailBody);
         }
+
+        $urls = [];
+        foreach ($sent as $email => $mail) {
+            $this->assertStringContainsString('2643 Miller Court, Weston, FL 33326', $mail->emailBody);
+            $this->assertMatchesRegularExpression('/class="rme-unsub" href="https:\/\/sportsdata\.com\/email\/unsubscribe\?[^"]*email='.preg_quote(urlencode($email), '/').'/', $mail->emailBody);
+            $this->assertArrayHasKey('List-Unsubscribe', $mail->mailHeaders);
+            $urls[] = $mail->mailHeaders['List-Unsubscribe'];
+        }
+        $this->assertCount(3, array_unique($urls));
     }
 }

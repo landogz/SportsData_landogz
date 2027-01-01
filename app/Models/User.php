@@ -66,7 +66,17 @@ class User extends Authenticatable
 
     public function isPaid(): bool
     {
-        return $this->hasActiveSubscription() || (int) $this->permission_level >= 1;
+        if ($this->hasActiveSubscription()) {
+            return true;
+        }
+
+        if ((int) $this->permission_level < 1) {
+            return false;
+        }
+
+        // A past expiry ends a bought plan even if the flag was left on.
+        // No expiry date means an admin set the flag by hand.
+        return ! $this->subscription_expires_at || $this->subscription_expires_at->isFuture();
     }
 
     /**

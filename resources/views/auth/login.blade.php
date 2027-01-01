@@ -572,5 +572,6 @@
   <!-- Template Main JS File -->
   <script src="{{ asset('rolan/assets/js/main.js') }}"></script>
 
+  @include('partials.google-analytics')
 </body>
 </html>

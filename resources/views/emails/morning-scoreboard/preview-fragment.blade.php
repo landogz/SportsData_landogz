@@ -429,7 +429,11 @@
         </tr>
 
         <tr>
-          <td align="center" bgcolor="#383838" style="background-color:#383838;padding:14px 16px;text-align:center;{{ $font }}font-size:12px;color:#e5e5e5;line-height:1.5;">&copy; {{ date('Y') }} SportsData Odds. All rights reserved.</td>
+          <td align="center" bgcolor="#383838" style="background-color:#383838;padding:14px 16px;text-align:center;{{ $font }}font-size:12px;color:#e5e5e5;line-height:1.5;">
+            <a class="rme-unsub" href="{{ $unsubscribeUrl ?? '#' }}" style="display:inline-block;{{ $font }}font-size:14px;font-weight:700;color:#0b1c2e;background:#ffffff;text-decoration:none;border-radius:8px;padding:10px 16px;line-height:1.2;">Unsubscribe</a>
+            <div style="padding-top:10px;">2643 Miller Court, Weston, FL 33326</div>
+            <div style="padding-top:6px;">&copy; {{ date('Y') }} SportsData Odds. All rights reserved.</div>
+          </td>
         </tr>
       </table>
       <!--[if mso]></td></tr></table><![endif]-->

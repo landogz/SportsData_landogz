@@ -60,7 +60,7 @@ class MemberAccessService
             return true;
         }
 
-        if ($user->hasActiveSubscription() || (int) $user->permission_level >= 1) {
+        if ($user->isPaid()) {
             return true;
         }
 

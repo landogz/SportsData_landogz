@@ -259,21 +259,8 @@
 {{--     <script src="js/swiper-bundle.min.js"></script>
     <script src="js/script.js"></script> --}}
 
-    <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y0R4PNSYS3"></script>
+  @include('partials.google-analytics')
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-Y0R4PNSYS3');
-
-    setTimeout(function() {
-      gtag('event', 'member_high_duration', {
-        'engagement_time_seconds': 300
-      });
-    }, 300000);
-
     $.ajaxSetup({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

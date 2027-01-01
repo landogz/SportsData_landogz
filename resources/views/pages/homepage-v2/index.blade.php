@@ -482,5 +482,6 @@
             }
         })();
     </script>
+    @include('partials.google-analytics')
 </body>
 </html>

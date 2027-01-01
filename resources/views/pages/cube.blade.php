@@ -1097,6 +1097,7 @@
     btn.textContent = '✓ Copied!'; btn.classList.add('copied');
     setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2200);
   }
-</script> 
+</script>
+@include('partials.google-analytics')
 </body>
 </html>
